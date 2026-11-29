@@ -14,7 +14,7 @@ Los operadores: entradas exactas 2 e^{i Theta/n} sqrt(|o_c|/|o_r|), 1, 1/sqrt2, 
 e^{2 pi i j q/(M n)}; las fases se calculan en mpmath (30 cifras) y se redondean, y las entradas en coma
 flotante tienen error relativo <= 16u. Los duplicados (sumas de varias entradas en la misma posición) se acotan
 con la matriz de valores absolutos de los sumandos.
-Uso: python scripts/serie_intervalos.py n K salida.npz [M] [cubica] [cuarta] [k0] [js=0,1,...] [verbose]
+Uso: python scripts/serie_intervalos.py n K salida.npz [M] [cubica] [cuarta] [k0] [js=0,1,...] [verbose] [D=..]\n(D: solo Theta = 0 y la hessiana, en la base truncada a D >= K + 2 saltos de los patrones, en momento 0)
 (js: solo esos valores de Theta = 2 pi j/M; junta.py une las partes).
 """
 import sys
@@ -228,6 +228,64 @@ def operadores(n, j, M, k0=False):
     return H0, T, Os, P
 
 
+def operadores_trunc(n, D):
+    """Como operadores(..., k0=True) con Theta = 0, pero solo sobre las órbitas a <= D saltos de los patrones
+    (BFS de radio_F.conjunto_k). Los términos que salen del conjunto se descartan: la serie es exacta hasta
+    el orden K si D >= K + 2 para la hessiana (psi_m a <= m saltos, xi_m a <= m + 2)."""
+    import radio_F as RF
+    R, pw, pats = RF.conjunto_k(n, D)
+    per = RF.canon(R, n)[2]
+    sq = np.sqrt(per.astype(float))
+    N = R.size
+    dig = (R[:, None] // pw[None, :]) % 3
+    dig = dig.T                                     # dig[s] = dígito del sitio s
+
+    def fila(new):
+        rep = RF.canon(new, n)[0]
+        idx = np.searchsorted(R, rep)
+        ok = (idx < N) & (R[np.minimum(idx, N - 1)] == rep)
+        return idx, ok
+    H0 = np.zeros(N)
+    filas, cols = [], []
+    for s_ in range(n):
+        k = (s_ + 1) % n
+        a, b = dig[s_], dig[k]
+        H0 -= ((b - a) % 3 == 1)
+        msk = (a < 2) & (b > 0)
+        idx, ok = fila(R[msk] + pw[s_] - pw[k])
+        filas.append(idx[ok]); cols.append(np.nonzero(msk)[0][ok])
+    r = np.concatenate(filas); c = np.concatenate(cols)
+    vals = 2.0 * sq[c] / sq[r]
+    A = sp.coo_matrix((vals.astype(complex), (r, c)), shape=(N, N)).tocsr()
+    Aabs = sp.coo_matrix((np.abs(vals) * (1 + DEL), (r, c)), shape=(N, N)).tocsr()
+    T = Op(A + A.getH(), (Aabs + Aabs.T) * (1 + 4 * U), DEL + gam(2 * n))
+    Os = []
+    for w in W:
+        Mw = NG.mat9(B[w])
+        rows, cs, vs = [], [], []
+        for s_ in range(n):
+            k = (s_ + 1) % n
+            col = dig[s_] * 3 + dig[k]
+            for row in range(9):
+                coef = Mw[row, col]
+                msk = np.abs(coef) > 0
+                if not msk.any():
+                    continue
+                new = R[msk] + (row // 3 - dig[s_][msk]) * pw[s_] + (row % 3 - dig[k][msk]) * pw[k]
+                idx, ok = fila(new)
+                rr, cc = idx[ok], np.nonzero(msk)[0][ok]
+                rows.append(rr); cs.append(cc)
+                vs.append(coef[msk][ok] * sq[cc] / sq[rr])
+        vv = np.concatenate(vs); rr = np.concatenate(rows); cc = np.concatenate(cs)
+        O = sp.coo_matrix((vv, (rr, cc)), shape=(N, N))
+        Oa = sp.coo_matrix((np.abs(vv) * (1 + DEL), (rr, cc)), shape=(N, N))
+        Os.append(Op(O, Oa * (1 + 4 * U), DEL + gam(4 * n)))
+    P = np.unique(np.searchsorted(R, RF.canon(pats, n)[0]))
+    assert P.size == 1 and R[P[0]] == RF.canon(pats, n)[0][0]
+    print(f"  base truncada: {N} órbitas a <= {D} saltos", flush=True)
+    return H0, T, Os, P
+
+
 # ---------------------------------------------------------------- series (último eje = orden)
 def conv_abs(a, b, K):
     out = np.zeros(np.broadcast_shapes(a.shape, b.shape))
@@ -302,8 +360,8 @@ def resolver(rhs_s, T, E, den, P, Psi, K, Kmin_norm=1):
     return stack(xs)
 
 
-def serie(n, K, j, M, cubica=True, cuarta=False, verbose=False, k0=False):
-    H0, T, Os, P = operadores(n, j, M, k0)
+def serie(n, K, j, M, cubica=True, cuarta=False, verbose=False, k0=False, ops=None):
+    H0, T, Os, P = operadores(n, j, M, k0) if ops is None else ops
     N = H0.size
     E0 = H0[P[0]]
     den = E0 - H0
@@ -401,10 +459,17 @@ if __name__ == "__main__":
     for a in sys.argv:
         if a.startswith('js='):
             js = [int(x) for x in a[3:].split(',')]
+    Dt = None
+    for a in sys.argv:
+        if a.startswith('D='):
+            Dt = int(a[2:])
+    if Dt is not None:
+        assert M == 1 and Dt >= K + 2 and 'cubica' not in sys.argv and 'cuarta' not in sys.argv
     out = {}
     for j in js:
-        r = serie(n, K, j, M, cubica=(j == 0) or ('cubica' in sys.argv), cuarta='cuarta' in sys.argv,
-                  k0='k0' in sys.argv, verbose='verbose' in sys.argv)
+        r = serie(n, K, j, M, cubica=((j == 0) or ('cubica' in sys.argv)) and Dt is None,
+                  cuarta='cuarta' in sys.argv, k0='k0' in sys.argv, verbose='verbose' in sys.argv,
+                  ops=operadores_trunc(n, Dt) if Dt is not None else None)
         for key, v in r.items():
             out.setdefault(key, []).append(v.m)
             out.setdefault(key + '_r', []).append(v.r)

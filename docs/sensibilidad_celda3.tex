@@ -59,7 +59,7 @@ sensibilidad de $p$ es exactamente la de la energía, de orden $\eps^n$ con el c
 analiticidad por Bauer--Fike, un lema de soporte ponderado y series en $\eps$ con colas de Cauchy;
 queda certificada, con constantes explícitas y aritmética de intervalos (radios rigurosos de redondeo), para
 $0<\eps\le1{,}07\cdot10^{-4}$ ($n=6$), $1{,}21\cdot10^{-2}$ ($n=9$), $6{,}4\cdot10^{-3}$ ($n=12$),
-$4{,}8\cdot10^{-3}$ ($n=15$) y $5{,}0\cdot10^{-6}$ ($n=18$). Separamos con cuidado lo demostrado
+$4{,}8\cdot10^{-3}$ ($n=15$) y $5{,}4\cdot10^{-6}$ ($n=18$). Separamos con cuidado lo demostrado
 analíticamente de lo comprobado o certificado numéricamente, y damos los guiones que reproducen cada
 número.
 \end{abstract}
@@ -118,8 +118,7 @@ Sección~\ref{sec:cotas}, los Lemas~\ref{lem:bf} y~\ref{lem:soporte}, la positiv
 racionales y el esquema de Newton--Kantorovich son demostraciones. Los radios del
 Teorema~\ref{teo:principal} son un certificado asistido por ordenador: los coeficientes de las series
 se calculan en doble precisión con radios rigurosos de redondeo (aritmética punto medio-radio), y las cotas se
-evalúan con redondeo dirigido (Sección~\ref{sec:intervalos}); la excepción es el Newton sin graduar de $n=18$,
-comprobado en una rejilla. Los valores de los SDP y las
+evalúan con redondeo dirigido (Sección~\ref{sec:intervalos}); también el Newton sin graduar de $n=18$ (Sección~\ref{sec:sin_graduar}). Los valores de los SDP y las
 comparaciones con diagonalización exacta (ED) son numéricos.
 
 %=====================================================================
@@ -419,7 +418,7 @@ $n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
 \midrule
 $j$ ($K=2j+1$), valores de $\Theta$ & $16$, $16$ & $20$, $10$ & $20$, $8$ & $24$, $8$ & $24$, $6$\\
 $\eps_F(n)$ certificado & $4{,}27\cdot10^{-2}$ & $2{,}54\cdot10^{-2}$ & $1{,}53\cdot10^{-2}$ & $1{,}13\cdot10^{-2}$ & $7{,}4\cdot10^{-3}$\\
-$\eps_n$ del Teorema~\ref{teo:principal} & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}0\cdot10^{-6}$\\
+$\eps_n$ del Teorema~\ref{teo:principal} & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -736,10 +735,10 @@ $O(\eps^{2n-8})$ para $n=18$. Los radios son
 \toprule
 $n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
 \midrule
-$\eps_n$ & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}0\cdot10^{-6}$\\
-cota de $\delta_n$ en el borde & $4\cdot10^{-27}$ & $8\cdot10^{-21}$ & $9\cdot10^{-25}$ & $9\cdot10^{-26}$ & $6\cdot10^{-86}$\\
-término principal en el borde & $2\cdot10^{-23}$ & $2\cdot10^{-16}$ & $6\cdot10^{-25}$ & $8\cdot10^{-33}$ & $6\cdot10^{-93}$\\
-$\eps_n^*$ ($\delta_n<$ mitad del principal) & $\eps_n$ & $\eps_n$ & $6{,}3\cdot10^{-3}$ & $3{,}4\cdot10^{-3}$ & $1{,}1\cdot10^{-6}$\\
+$\eps_n$ & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$\\
+cota de $\delta_n$ en el borde & $4\cdot10^{-27}$ & $8\cdot10^{-21}$ & $9\cdot10^{-25}$ & $9\cdot10^{-26}$ & $4\cdot10^{-85}$\\
+término principal en el borde & $2\cdot10^{-23}$ & $2\cdot10^{-16}$ & $6\cdot10^{-25}$ & $8\cdot10^{-33}$ & $3\cdot10^{-92}$\\
+$\eps_n^*$ ($\delta_n<$ mitad del principal) & $\eps_n$ & $\eps_n$ & $6{,}3\cdot10^{-3}$ & $3{,}39\cdot10^{-3}$ & $1{,}07\cdot10^{-6}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -764,11 +763,11 @@ variación en $\Theta$ de $p$ solo queda determinada por la de $\pE$ si la cota 
 rango de $\pE$, $\approx4|b_0|\eps^n/(n(\bar e-e_R))$ (con $\bar e-e_R\approx2/3$). En el borde, el término principal
 supera a la cota de $\delta_n$ en $n=6,9$ (por factores de $6\cdot10^3$ y $3\cdot10^4$),
 pero no en $n=12,15,18$. En $n=15$ Kantorovich llega hasta $4{,}8\cdot10^{-3}$ y la sensibilidad queda
-identificada para $\eps\le\eps_{15}^*=3{,}4\cdot10^{-3}$. En $n=12$ Kantorovich llega hasta $6{,}4\cdot10^{-3}$, donde
+identificada para $\eps\le\eps_{15}^*=3{,}39\cdot10^{-3}$. En $n=12$ Kantorovich llega hasta $6{,}4\cdot10^{-3}$, donde
 la cota de $\delta_{12}$ es $1{,}4$ veces el principal; la sensibilidad queda identificada para
 $\eps\le\eps_{12}^*=6{,}3\cdot10^{-3}$ (Sección~\ref{sec:limites}), casi todo el rango. En $n=18$ la cota de $\delta_n$ va como $\eps^{2n-8}$ y el término principal como $\eps^n$, así
 que el cociente cae como $\eps^{10}$, y la sensibilidad queda identificada solo para
-$\eps\le\eps_{18}^*=1{,}1\cdot10^{-6}$ (\scr{z23\_kantorovich.py} con $4|b_0|$ de \scr{b0\_flotante.py}). En
+$\eps\le\eps_{18}^*=1{,}07\cdot10^{-6}$ (\scr{z23\_kantorovich.py} con $4|b_0|$ de \scr{b0\_flotante.py}). En
 $(\eps_{18}^*,\eps_{18}]$ el teorema sigue valiendo como desigualdad, pero no ve $\Theta$
 (Figura~\ref{fig:deficit}).
 
@@ -780,8 +779,8 @@ $(\eps_{18}^*,\eps_{18}]$ el teorema sigue valiendo como desigualdad, pero no ve
 razón $1{,}01$, \scr{figuras.py}); $n=18$: sin graduar (la cuenta de \scr{z23\_kantorovich.py}). Cada curva
 llega hasta el borde de Kantorovich; la sensibilidad queda identificada a la izquierda del cruce, $\eps_n^*$.
 En $n=12$ el cruce está casi en el borde ($6{,}30$ frente a $6{,}43\cdot10^{-3}$); en $n=15$, en
-$3{,}40\cdot10^{-3}$ de $4{,}86\cdot10^{-3}$: la cota de $\delta_{15}$ va como $\eps^{26}$ hasta
-$\sim10^{-3}$ y desde ahí crece más deprisa, por el término de $C_5$; en $n=18$ la pendiente $\eps^{28}$ frente a $\eps^{18}$ lo adelanta a $1{,}1\cdot10^{-6}$,
+$3{,}39\cdot10^{-3}$ de $4{,}86\cdot10^{-3}$: la cota de $\delta_{15}$ va como $\eps^{26}$ hasta
+$\sim10^{-3}$ y desde ahí crece más deprisa, por el término de $C_5$; en $n=18$ la pendiente $\eps^{28}$ frente a $\eps^{18}$ lo adelanta a $1{,}07\cdot10^{-6}$,
 un quinto del rango.}
 \label{fig:deficit}
 \end{figure}
@@ -1045,7 +1044,7 @@ $(0{,}031471,\,1{,}39883\cdot10^{-4},\,2{,}82928\cdot10^{-3},\,0{,}0886828,\,0{,
 $(0{,}0262074,\,2{,}14742\cdot10^{-5},\,7{,}66691\cdot10^{-4},\,0{,}0522126,\,0{,}401969,\,0{,}399606)$ para $n=12$ y
 $(0{,}0208816,\,6{,}71838\cdot10^{-5},\,2{,}21054\cdot10^{-4},\,0{,}0564851,\,0{,}998908,\,0{,}99904)$ para $n=15$.
 En $n=6,9$ la cota de $\delta_n$ queda en todo el rango muy por debajo de la mitad del principal, así que
-$\eps_n^*=\eps_n$; en $n=15$ la cruza en $\eps_{15}^*=3{,}4\cdot10^{-3}$. En $n=15$ la comparación con el
+$\eps_n^*=\eps_n$; en $n=15$ la cruza en $\eps_{15}^*=3{,}39\cdot10^{-3}$. En $n=15$ la comparación con el
 principal empieza en $10^{-19}$ (por debajo, $\eps^{15}$ desborda la coma flotante y el cociente solo baja), y
 el tramo $(0,10^{-30}]$ se cubre igual que en $n\le12$: $\hat J(0)$ es la misma matriz que en $n=9,12$ (hasta
 $4\cdot10^{-15}$), con el mismo certificado de Sylvester.
@@ -1094,18 +1093,21 @@ $6$ & $1{,}0764\cdot10^{-4}$ & $=\eps_6$ & $0{,}481$ & $4{,}271\cdot10^{-2}$, $1
 $9$ & $1{,}2151\cdot10^{-2}$ & $=\eps_9$ & $0{,}393$ & $2{,}542\cdot10^{-2}$, $20$\\
 $12$ & $6{,}4275\cdot10^{-3}$ & $6{,}3008\cdot10^{-3}$ & $0{,}476$ & $1{,}533\cdot10^{-2}$, $20$\\
 $15$ & $4{,}8645\cdot10^{-3}$ & $3{,}3999\cdot10^{-3}$ & $0{,}438$ & $1{,}129\cdot10^{-2}$, $24$\\
-$18$ & --- & --- & --- & $1{,}44\cdot10^{-3}$, $12$\\
+$18^\dagger$ & $5{,}4393\cdot10^{-6}$ & $1{,}0744\cdot10^{-6}$ & $0{,}482$ & $1{,}44\cdot10^{-3}$, $12$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
-Los radios coinciden con los de coma flotante en las cifras publicadas. Los radios pesan poco porque los órdenes
+${}^\dagger$Newton sin graduar (Sección~\ref{sec:sin_graduar}). Los radios de $n\le15$ coinciden con los de coma
+flotante en las cifras publicadas; los $\eps_n^*$ de $n=15,18$ se dan ahora por debajo ($3{,}39\cdot10^{-3}$ y
+$1{,}07\cdot10^{-6}$, antes redondeados a $3{,}4\cdot10^{-3}$ y $1{,}1\cdot10^{-6}$), y $\eps_{18}$ sube de $5{,}0$ a
+$5{,}4\cdot10^{-6}$ porque la cota de $\chi$ es mejor. Los radios pesan poco porque los órdenes
 altos, donde son mayores, entran multiplicados por $\eps^k$, y en el borde $h_{\rm K}$ salta en orden $1$ de un
 intervalo al siguiente. En $n=18$, (F) con $j=12$ ya da
-$1{,}44\cdot10^{-3}\gg\eps_{18}$; con $j=24$, la versión con radios pediría $\sim16$~GB. Quedan fuera de esta
-recertificación el Newton sin graduar de $n=18$ (Sección~\ref{sec:sin_graduar}), con la positividad de $\chi$
-en una rejilla, y los datos $\sigma_N$, $\sigma_\infty$ y (F$_x$) de la Sección~\ref{sec:datos_ext}.
+$1{,}44\cdot10^{-3}\gg\eps_{18}$; con $j=24$, la versión con radios pediría $\sim16$~GB. El Newton sin graduar de $n=18$ y la positividad de $\chi$ se recertifican igual
+(Sección~\ref{sec:sin_graduar}). Quedan fuera los datos $\sigma_N$, $\sigma_\infty$ y (F$_x$) de la
+Sección~\ref{sec:datos_ext}.
 
 \subsection{$n=18$: Newton--Kantorovich sin graduar}\label{sec:sin_graduar}
 
@@ -1118,9 +1120,24 @@ $\chi\ge1{,}3\cdot10^{-3}\eps^4$ en $W$ se obtiene de la serie de $\chi$ de orde
 hasta orden $4$) y de su resto de Cauchy con la cota $|\chi|\le M_n=(4\sqrt2\eps_a+t')/t'^2$ que da
 Bauer--Fike (\scr{radio\_chi\_bf.py}), válida para $|\eps|<5{,}7\cdot10^{-5}$ ($n=15$) y
 $4{,}0\cdot10^{-5}$ ($n=18$). Kantorovich con $\beta\le1/(2\kappa''\eps^4)$ da los radios
-$6{,}9\cdot10^{-8}$ ($n=15$) y $5{,}0\cdot10^{-6}$ ($n=18$, $\eps_a=1{,}57\cdot10^{-2}$,
-$t'=1{,}11\cdot10^{-2}$), con déficit $O(|D|^2/\eps^4)=O(\eps^{2n-8})$. Aquí las condiciones se comprueban
-en una rejilla geométrica de $6000$ valores de $\eps$, no por intervalos como en $n\le15$. Para $n=15$ el
+$6{,}9\cdot10^{-8}$ ($n=15$, en una rejilla de $\eps$) y, para $n=18$, el de abajo, con déficit
+$O(|D|^2/\eps^4)=O(\eps^{2n-8})$.
+
+\paragraph{$n=18$ con aritmética de intervalos} (\scr{n18\_intervalos.py}). La positividad se certifica
+con la hessiana graduada de la Sección~\ref{sec:intervalos}. Como $B(\eps)=B_0+\eps B_1$ con $B_0$ ortonormal y
+$\|B_1\|_F=3{,}127$, se tiene $\chi_W(\eps)\succeq\eps^4\lambda_{\min}(\hat J(\eps))/(2(1+3{,}127\eps)^2)$, y
+$\lambda_{\min}(\hat J)$ se acota por intervalos ($LDL^{\mathsf T}$ exacto y Weyl con radios, derivada y la cola de
+Cauchy del polidisco $\eps_a=0{,}015$, $R=(2\cdot10^{-5},10^{-3},0{,}05)$). Se usa la serie de la hessiana en
+$\Theta=0$ hasta orden $8$, con radios, en la base de momento $0$ truncada a $10$ saltos de los patrones
+($447489$ órbitas, $65$~s, $6$~GB), que es exacta hasta ese orden (comprobado en $n=15$ contra el sector
+completo). Sale $\hat J(0)$ con $\lambda_{\min}=3{,}9615\cdot10^{-3}$, la misma matriz que en $n=9,12,15$, y
+$\chi_W\ge1{,}98\cdot10^{-3}\eps^4$ en todo el rango (antes $1{,}3\cdot10^{-3}$, con $\lambda_{\min}$ en $7$ puntos).
+Las condiciones de Kantorovich se comprueban en intervalos de razón $1{,}01$ desde $10^{-30}$, en mpmath, con el
+$\kappa$ certificado de cada intervalo y los parámetros $\eps_a=1{,}5713\cdot10^{-2}$, $t'=1{,}1111\cdot10^{-2}$
+de \scr{z23\_kantorovich.py}. El déficit se acota con un punto fijo verificado (supersolución). Con
+$4|b_0|\ge20789{,}15$ (sumandos del mismo signo en \scr{b0\_flotante.py}, error relativo $<10^{-12}$) se obtiene:
+Kantorovich vale en $(0,5{,}4393\cdot10^{-6}]$, con $h_{\rm K}=0{,}482$ en el borde, y el déficit queda por debajo
+de la mitad del principal hasta $\eps_{18}^*=1{,}0744\cdot10^{-6}$. Para $n=15$ el
 Teorema~\ref{teo:principal} usa el Newton graduado ($4{,}8\cdot10^{-3}$); el radio sin graduar queda como
 comparación.
 
@@ -1169,7 +1186,7 @@ que sugieren la ED y la serie hay, en $n=6$, de $1{,}4$ a $3{,}4$ órdenes de ma
   procesos de $\sim1{,}5$~GB). Kantorovich vale hasta $4{,}8\cdot10^{-3}$, con un corte abrupto como en
   $n=9,12$ ($h_{\rm K}$ salta de $0{,}44$ a $1{,}01$ en un intervalo, por $C_5$). La condición
   $n\mathcal A<1-R_s$ del polidisco obliga a $\eps_a\lesssim0{,}021$. El déficit, $O(\eps^{2n-4})$, cruza la
-  mitad del principal en $\eps_{15}^*=3{,}4\cdot10^{-3}$. Con $j=10$ el radio de (F) era $2{,}1\cdot10^{-3}$ y
+  mitad del principal en $\eps_{15}^*=3{,}39\cdot10^{-3}$. Con $j=10$ el radio de (F) era $2{,}1\cdot10^{-3}$ y
   habría mandado; con $j=24$ (\scr{radio\_F.py}, $K=49$) sube a $1{,}13\cdot10^{-2}$. Sin graduar el radio era
   $6{,}9\cdot10^{-8}$.
 \item En general, acercarse a la ED pediría un dominio de analiticidad mayor que el de Bauer--Fike
@@ -1393,10 +1410,10 @@ $10^{-8}$--$10^{-12}$).\\
 (Proposición~\ref{prop:tunel}). Radio $\eps_F(n)>\eps_n$ para $n=6,\dots,18$: certificado asistido por
 ordenador con aritmética de intervalos. ED hasta $\eps=0{,}15$ ($n\le15$).\\
 Positividad graduada de $K_1$ y $\chi$ en orden $\eps^4$ & Exacta (Sylvester en racionales).\\
-$\chi\ge1{,}3\cdot10^{-3}\eps^4$ ($n=15,18$) & Coeficientes de orden $5$--$8$ en coma flotante validada;
-$\lambda_{\min}$ de la serie truncada comprobada en una rejilla de $\eps$, no en intervalos.\\
+$\chi\ge1{,}98\cdot10^{-3}\eps^4$ ($n=18$) & Certificado asistido por ordenador con aritmética de intervalos
+(Sección~\ref{sec:sin_graduar}).\\
 Lemas~\ref{lem:bf}, \ref{lem:soporte}, \ref{lem:corrientes}; Newton--Kantorovich y el déficit & Demostrados.\\
-Radios del Teorema~\ref{teo:principal} ($n=18$) & Rejilla de $\eps$ (no intervalos), con las cotas de la Sección~\ref{sec:sin_graduar}. En $n=18$, el término principal domina a $\delta_n$ solo para $\eps\le1{,}1\cdot10^{-6}$.\\
+Radios del Teorema~\ref{teo:principal} ($n=18$) & Certificado asistido por ordenador con aritmética de intervalos, con las cotas de la Sección~\ref{sec:sin_graduar}. En $n=18$, el término principal domina a $\delta_n$ solo para $\eps\le1{,}07\cdot10^{-6}$.\\
 Radios del Teorema~\ref{teo:principal} ($n=6,9,12,15$) & Certificado asistido por ordenador con aritmética de
 intervalos: coeficientes de serie con radios rigurosos de redondeo, cotas con redondeo dirigido,
 $\lambda_{\min}$ por $LDL^{\mathsf T}$ exacto (Sección~\ref{sec:intervalos}).\\
@@ -1428,9 +1445,9 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     $\exp(n\cdot O(\eps^2))$ con signo fijo, por ejemplo con el gas de eventos de túnel del cuaderno (Z17).
   \end{itemize}
   Además, sin graduar, la cota del déficit ($\propto\eps^{2n-8}$) solo queda por debajo del término
-  principal ($\propto\eps^n$) en una fracción del rango de Kantorovich: en $n=18$, hasta $1{,}1\cdot10^{-6}$ de
+  principal ($\propto\eps^n$) en una fracción del rango de Kantorovich: en $n=18$, hasta $1{,}07\cdot10^{-6}$ de
   $5\cdot10^{-6}$, y en $n=21$--$30$ tampoco en el borde. El Newton graduado, con déficit
-  $O(\eps^{2n-4})$, reduce ese hueco: en $n=15$ deja $\eps_{15}^*=3{,}4\cdot10^{-3}$ de $4{,}8\cdot10^{-3}$.
+  $O(\eps^{2n-4})$, reduce ese hueco: en $n=15$ deja $\eps_{15}^*=3{,}39\cdot10^{-3}$ de $4{,}8\cdot10^{-3}$.
   Para $n=18$ la serie de respuesta en el sector de momento $0$ tiene $2{,}45\cdot10^6$ estados, $20$ veces
   los de $n=15$, y los vectores de respuesta ($\sim17$~GB con $K=30$) no caben en memoria tal cual.
 \item \emph{Radios realistas.} Cerrar la distancia entre los radios certificados y los que sugiere la
@@ -1496,7 +1513,7 @@ Guion & Qué hace\\
 \texttt{certifica\_Fx.py} & Certificación de (F$_x$) por el complemento de Schur sobre los patrones (Sección~\ref{sec:datos_ext}).\\
 \texttt{optimiza\_\allowbreak parametros.py} & Optimización de los parámetros del polidisco, fila por fila (Sección~\ref{sec:datos_ext}).\\
 \texttt{optimiza\_\allowbreak principal.py} & Optimización con objetivo $\eps_n^*$ para datos autoconsistentes ($n=6,9,12,15$, Sección~\ref{sec:limites}).\\
-\texttt{*\_intervalos.py} & Series, Kantorovich y (F) con aritmética de intervalos (Sección~\ref{sec:intervalos}).\\
+\texttt{*\_intervalos.py} & Series, Kantorovich, (F) y $n=18$ con aritmética de intervalos (Sección~\ref{sec:intervalos}).\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1549,6 +1566,8 @@ python scripts/radio_F_intervalos.py 9 20 10 k
 python scripts/radio_F_intervalos.py 12 20 8 k
 python scripts/radio_F_intervalos.py 15 24 8 k
 python scripts/radio_F_intervalos.py 18 12 6 k
+python scripts/serie_intervalos.py 18 8 ichi18.npz 1 D=10
+python scripts/n18_intervalos.py ichi18.npz
 \end{verbatim}
 Cada certificación imprime los ceros graduados violados, el ruido fuera de la regla de corrientes, el
 óptimo de la rejilla gruesa y el rango certificado con $h$, $\lambda_{\min}$, $\eta$ y el déficit en el

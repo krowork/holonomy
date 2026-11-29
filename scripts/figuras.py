@@ -117,7 +117,7 @@ def deficit_serie(npz):
 
 def deficit_n18():
     """La misma cuenta que z23_kantorovich.analiza para n = 18 (eps_a = 1,57e-2, t' = 1,11e-2)."""
-    n, kap = 18, 0.002674 / 2
+    n, kap = 18, 1.9806e-3                                   # kappa certificado (n18_intervalos.py)
     s2 = 2 ** 0.5
     best = None
     for ea in np.linspace(0.05, 0.95, 19) / (2 * s2 * n):     # el mismo óptimo que z23_kantorovich.py
@@ -161,7 +161,7 @@ def fig_deficit():
     fig, ax = plt.subplots(figsize=(6.0, 3.2))
     for dat, n, b4, col, emax, est in ((d12, 12, 1001.08, AZUL, 6.43e-3, 6.30e-3),
                                        (d15, 15, 4476.36, AQUA, 4.86e-3, 3.40e-3),
-                                       (d18, 18, 20789.16, NARANJA, 5.0e-6, 1.1e-6)):
+                                       (d18, 18, 20789.16, NARANJA, 5.4393e-6, 1.0744e-6)):
         e = dat[:, 0]
         ax.loglog(e, dat[:, 1], color=col, label=fr'$n={n}$: cota de $\delta_n$')
         ax.loglog(e, principal(n, b4, e) / 2, color=col, ls='--', label=fr'$n={n}$: principal$/2$')
@@ -184,8 +184,8 @@ def fig_deficit():
 # ------------------------------------------------------------------ 3. radios por n
 def fig_radios():
     n = np.array([6, 9, 12, 15, 18])
-    eps_n = np.array([1.07e-4, 1.21e-2, 6.4e-3, 4.8e-3, 5.0e-6])
-    eps_s = np.array([1.07e-4, 1.21e-2, 6.3e-3, 3.4e-3, 1.1e-6])
+    eps_n = np.array([1.07e-4, 1.21e-2, 6.4e-3, 4.8e-3, 5.4e-6])
+    eps_s = np.array([1.07e-4, 1.21e-2, 6.3e-3, 3.39e-3, 1.07e-6])
     eps_F = np.array([4.27e-2, 2.54e-2, 1.53e-2, 1.13e-2, 7.4e-3])
     fig, ax = plt.subplots(figsize=(6.0, 3.4))
     ax.semilogy(n, eps_F, color=AQUA, marker='s', ms=5, label=r'$\varepsilon_F(n)$: (F) certificada')

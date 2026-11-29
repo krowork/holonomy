@@ -5669,6 +5669,26 @@ intervalo (una hebra).
 Todos iguales a los de coma flotante en las cifras publicadas. Queda en coma flotante: Newton sin graduar de
 n = 18 (rejilla, positividad de χ), datos σ_N, σ_∞ y (F_x). (F) de n = 18 con j = 24 y radios pediría ~16 GB.
 
+**9.32 n = 18 con aritmética de intervalos** (2026-11-29; `serie_intervalos.py 18 8 ichi18.npz 1 D=10`,
+`n18_intervalos.py`; recogido en `sensibilidad_celda3.tex`, § n = 18 sin graduar).
+
+*χ.* Hessiana en Θ = 0 hasta orden 8 con radios en la base de momento 0 truncada a D = K + 2 = 10 saltos
+(ψ_m a ≤ m saltos, ξ_m a ≤ m + 2): 447 489 órbitas, 65 s, 5,9 GB; exacta hasta orden K (n = 15: igual al
+sector completo dentro de los radios, con 62 255 órbitas frente a 119 183). En la base graduada,
+χ_W ⪰ ε⁴ λ_min(Ĵ(ε)) / (2 σ_max(B)²), con B₀ ortonormal y σ_max(B) ≤ 1 + 3,127ε; λ_min(Ĵ) por intervalos
+(LDLᵀ exacto + Weyl, cola de Cauchy con ε_a = 0,015, R = (2·10⁻⁵, 10⁻³, 0,05)). Ĵ(0): λ_min = 3,9615·10⁻³,
+la matriz universal. **κ ≥ 1,9807·10⁻³** en [10⁻³⁰, 5,44·10⁻⁶] (antes κ′ = 1,337·10⁻³, de 0,9·mín en 7 puntos
+y la mitad para la cola).
+
+*Newton sin graduar.* Intervalos de razón 1,01 desde 10⁻³⁰ en mpmath, con el κ de cada intervalo y los
+parámetros de `z23_kantorovich.py` (ε_a = 1,5713·10⁻², t′ = 1,1111·10⁻²); déficit con un punto fijo verificado
+(supersolución). 4|b₀| ≥ 20789,15. **ε₁₈ = 5,4393·10⁻⁶** (antes 5,0·10⁻⁶, rejilla), h = 0,482 en el borde,
+déficit ≤ 4,3·10⁻⁸⁵; **ε*₁₈ = 1,0744·10⁻⁶**. 31 s.
+
+*Redondeos corregidos.* ε*₁₅ = 3,3999·10⁻³ y ε*₁₈ = 1,0744·10⁻⁶ se publicaban como 3,4·10⁻³ y 1,1·10⁻⁶, por
+encima del valor certificado; ahora 3,39·10⁻³ y 1,07·10⁻⁶. Todo el Teorema principal (n = 6–18) queda con
+aritmética de intervalos.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
