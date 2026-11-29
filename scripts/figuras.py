@@ -186,7 +186,7 @@ def fig_radios():
     n = np.array([6, 9, 12, 15, 18])
     eps_n = np.array([1.07e-4, 1.21e-2, 6.4e-3, 4.8e-3, 5.0e-6])
     eps_s = np.array([1.07e-4, 1.21e-2, 6.3e-3, 3.4e-3, 1.1e-6])
-    eps_F = np.array([3.08e-2, 1.83e-2, 8.8e-3, 5.5e-3, 4.5e-5])
+    eps_F = np.array([4.27e-2, 2.54e-2, 1.53e-2, 1.13e-2, 7.4e-3])
     fig, ax = plt.subplots(figsize=(6.0, 3.4))
     ax.semilogy(n, eps_F, color=AQUA, marker='s', ms=5, label=r'$\varepsilon_F(n)$: (F) certificada')
     ax.semilogy(n, eps_n, color=AZUL, marker='o', ms=5, label=r'$\varepsilon_n$: Teorema principal')

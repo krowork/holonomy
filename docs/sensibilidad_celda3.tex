@@ -416,15 +416,23 @@ $g_\kappa=\lambda_\kappa-\lambda_0$ ($\kappa=\pm2\pi/3$).
 \toprule
 $n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
 \midrule
-$j$ ($K=2j+1$), valores de $\Theta$ & $8$, $8$ & $12$, $8$ & $12$, $8$ & $14$, $4$ & $8$, $2$\\
-$\eps_F(n)$ certificado & $3{,}08\cdot10^{-2}$ & $1{,}83\cdot10^{-2}$ & $8{,}8\cdot10^{-3}$ & $5{,}5\cdot10^{-3}$ & $4{,}5\cdot10^{-5}$\\
+$j$ ($K=2j+1$), valores de $\Theta$ & $16$, $16$ & $20$, $10$ & $20$, $8$ & $24$, $8$ & $24$, $6$\\
+$\eps_F(n)$ certificado & $4{,}27\cdot10^{-2}$ & $2{,}54\cdot10^{-2}$ & $1{,}53\cdot10^{-2}$ & $1{,}13\cdot10^{-2}$ & $7{,}4\cdot10^{-3}$\\
 $\eps_n$ del Teorema~\ref{teo:principal} & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}0\cdot10^{-6}$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
-En todos los casos el radio lo limita la serie, no el tope $\varrho_0$ de Bauer--Fike. (Una versión anterior
+En todos los casos el radio lo limita la serie, no el tope $\varrho_0$ de Bauer--Fike: crece con $j$ sin
+saturar (en $n=18$: $5{,}1\cdot10^{-4}$, $1{,}4\cdot10^{-3}$, $3{,}7\cdot10^{-3}$, $5{,}8\cdot10^{-3}$ y $7{,}4\cdot10^{-3}$ con
+$j=10,12,16,20,24$), así que la caída con $n$ de versiones anteriores ($4{,}5\cdot10^{-5}$ en $n=18$ con $j=8$) era
+del orden $j$, no de la física. Cada sector $q$ se calcula en su sector de momento $k=-2\pi q/3$, en la base de
+órbitas de traslación $|r,k\rangle=p_r^{-1/2}\sum_{s<p_r}e^{-iks}T^s|r\rangle$ (solo órbitas con $e^{ikp_r}=1$),
+con $\langle r',k|A|r,k\rangle=\sqrt{p_r/p_{r'}}\sum A_{c'r}e^{ikt}$, $c'=T^tr'$: la misma serie que en la base
+de configuraciones (comprobado en $n=9,15,18$, radios idénticos) con $\sim n$ veces menos estados ($2{,}4\cdot10^6$
+por sector en $n=18$, $j=24$). La parte imaginaria de los coeficientes, que es redondeo, queda $\le4\cdot10^{-14}$
+relativa en cada orden, por debajo de la tolerancia $10^{-12}$ con la que se acota la resta. (Una versión anterior
 exigía $\eps\le1/(4\sqrt2\,n)$ para los sectores cargados, con un hueco de $1$ en lugar de $2$; en $n=6$ ese
 tope daba $2{,}9\cdot10^{-2}$.) En todos los casos $\eps_F(n)>\eps_n$, así que (F) vale en
 todo el rango del Teorema~\ref{teo:principal}. El coeficiente principal de la serie coincide con $3|t_n|$
@@ -1063,8 +1071,8 @@ La misma vía da, para $n=21$, $24$ y $30$, los radios $2{,}8\cdot10^{-5}$, $2{,
 $1{,}3\cdot10^{-5}$ para Newton--Kantorovich. No los incluimos en el Teorema~\ref{teo:principal} por tres
 razones. (a) Usan la serie de $\chi$ de orden $8$ calculada en $n=18$. El Corolario~\ref{cor:universal} prueba
 que los coeficientes son los mismos para todo $n\ge21$, pero no que coincidan con los de $n=18$, y calcularlos
-en $n=21$ no cabe en memoria. (b) Falta el radio $\eps_F(n)$ de (F), que decrece deprisa con $n$
-($5{,}5\cdot10^{-3}$ en $n=15$, $4{,}5\cdot10^{-5}$ en $n=18$). (c) En esos bordes la cota del déficit supera al
+en $n=21$ no cabe en memoria. (b) Falta el radio $\eps_F(n)$ de (F) para esos $n$; baja despacio con $n$
+($1{,}13\cdot10^{-2}$ en $n=15$, $7{,}4\cdot10^{-3}$ en $n=18$, con $j=24$), pero hay que certificarlo en cada uno. (c) En esos bordes la cota del déficit supera al
 término principal ($2\cdot10^{-80}$ frente a $\sim10^{-92}$ en $n=21$, con $4|b_0|$ extrapolado), como en $n=18$.
 \end{observacion}
 
@@ -1104,7 +1112,7 @@ que sugieren la ED y la serie hay, en $n=6$, de $1{,}4$ a $3{,}4$ órdenes de ma
   $n=9,12$ ($h_{\rm K}$ salta de $0{,}44$ a $1{,}01$ en un intervalo, por $C_5$). La condición
   $n\mathcal A<1-R_s$ del polidisco obliga a $\eps_a\lesssim0{,}021$. El déficit, $O(\eps^{2n-4})$, cruza la
   mitad del principal en $\eps_{15}^*=3{,}4\cdot10^{-3}$. Con $j=10$ el radio de (F) era $2{,}1\cdot10^{-3}$ y
-  habría mandado; con $j=14$ (\scr{radio\_F.py}, $K=29$) sube a $5{,}5\cdot10^{-3}$. Sin graduar el radio era
+  habría mandado; con $j=24$ (\scr{radio\_F.py}, $K=49$) sube a $1{,}13\cdot10^{-2}$. Sin graduar el radio era
   $6{,}9\cdot10^{-8}$.
 \item En general, acercarse a la ED pediría un dominio de analiticidad mayor que el de Bauer--Fike
   ($\eps_a\sim1/(3n)$). Ese dominio existe: el test de la raíz sobre la serie de Rayleigh--Schrödinger de
@@ -1354,7 +1362,9 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     radio de positividad de $\chi$: el desplazamiento $D\sim\nu^{n-2}$ mejora con $n$. No la incluimos aquí;
   \item \emph{universalidad de $\chi$}: demostrada entre los $n\ge21$ (Corolario~\ref{cor:universal}). Falta
     enlazarla con una serie calculable (la de $n=18$ en orden $8$, o la de orden $8$ en $n=21$);
-  \item \emph{(F) uniforme.} Es la pieza que falta de verdad. $\eps_F(n)$ cae deprisa con $n$, y es de
+  \item \emph{(F) uniforme.} Es la pieza que falta de verdad. Con $j$ suficiente, $\eps_F(n)$ baja despacio
+    ($4{,}3\cdot10^{-2}$ en $n=6$, $7{,}4\cdot10^{-3}$ en $n=18$; $n\eps_F$ pasa de $0{,}26$ a $0{,}13$, todos aún
+    limitados por $j$), y es de
     esperar: las correcciones relativas al túnel son de orden $n\eps^2$ (un par de saltos de ida y vuelta
     en cualquiera de los $n$ enlaces). Un radio uniforme pide escribir $a_{\pm1}$ como $t_n\eps^{2n/3}$ por
     $\exp(n\cdot O(\eps^2))$ con signo fijo, por ejemplo con el gas de eventos de túnel del cuaderno (Z17).
@@ -1406,7 +1416,7 @@ Guion & Qué hace\\
 \texttt{celda\_k\_flujo.py} & Sector de carga, hamiltoniano con flujo en el gauge uniforme y ED.\\
 \texttt{orden\_kn.py} & Exponentes efectivos del Teorema~\ref{teo:caminos} (16 valores de $\Theta$).\\
 \texttt{orden\_theta.py} & Coeficientes exactos $B$, $b_\kappa$ del Teorema~\ref{teo:enrollamiento} y comparación con ED.\\
-\texttt{radio\_F.py} & Radio certificado $\eps_F(n)$ de (F): series de $\lambda_\kappa-\lambda_0$ por sectores de momento, con colas de Cauchy de Bauer--Fike.\\
+\texttt{radio\_F.py} & Radio certificado $\eps_F(n)$ de (F): series de $\lambda_\kappa-\lambda_0$ por sectores de momento (opción \texttt{k}: en la base de órbitas de traslación), con colas de Cauchy de Bauer--Fike.\\
 \texttt{tunel\_signo.py} & Coeficiente del túnel $t_n$ y su signo (Proposición~\ref{prop:tunel}), comparación con ED y momento del fundamental; signos de $B$ y $b_0$ hasta $n=15$ (Corolario~\ref{cor:b0}).\\
 \texttt{sdp\_sensibilidad.py} & SDP de $p(6,\Theta)$ por bloques de carga y momento (\texttt{NREF}, \texttt{NTH}, \texttt{SOLVER} en el entorno); con \texttt{NREF=12}, los datos de la Sección~\ref{sec:cotas}; con \texttt{NREF=6}, los autoconsistentes.\\
 \texttt{sdp\_piezas.py} & SDP de piezas, $p_{\rm pieza}(\ell)$.\\
@@ -1447,14 +1457,14 @@ python scripts/serie_respuesta.py 15 30 sr15q.npz 6 cubica cuarta k0
 python scripts/optimiza_principal.py sr15q.npz
 \end{verbatim}
 
-\paragraph{Reproducción de $\eps_F(n)$} (argumentos: $n$, $j$ y número de valores de $\Theta$; menos de un
-minuto cada uno, y $3$~GB de memoria en $n=18$).
+\paragraph{Reproducción de $\eps_F(n)$} (argumentos: $n$, $j$, número de valores de $\Theta$ y \texttt{k} para
+los sectores de momento; de segundos a $5$~min y $8$~GB en $n=18$).
 \begin{verbatim}
-python scripts/radio_F.py 6 8 8
-python scripts/radio_F.py 9 12 8
-python scripts/radio_F.py 12 12 8
-python scripts/radio_F.py 15 14 4
-python scripts/radio_F.py 18 8 2
+python scripts/radio_F.py 6 16 16 k
+python scripts/radio_F.py 9 20 10 k
+python scripts/radio_F.py 12 20 8 k
+python scripts/radio_F.py 15 24 8 k
+python scripts/radio_F.py 18 24 6 k
 \end{verbatim}
 Cada certificación imprime los ceros graduados violados, el ruido fuera de la regla de corrientes, el
 óptimo de la rejilla gruesa y el rango certificado con $h$, $\lambda_{\min}$, $\eta$ y el déficit en el

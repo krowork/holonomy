@@ -20,7 +20,10 @@
    por Bauer-Fike, quedan por encima del multiplete con el mismo eps < 1/(2 sqrt2 n).
    err_k = TOL * (|E_k^(q)| + |E_k^(0)|) acota el redondeo de la resta.
 
-Uso: python scripts/radio_F.py n j [M]       (por ejemplo 9 12 8)
+Uso: python scripts/radio_F.py n j [M] [k]   (por ejemplo 9 12 8)
+  k: cada sector q en su sector de momento (base de órbitas de traslación |r,k> = p_r^{-1/2} sum_{s<p_r}
+     e^{-iks} T^s|r>, k = -2 pi q/3, solo órbitas con e^{ik p_r} = 1); <r',k|A|r,k> = sqrt(p_r/p_r') sum A_{c'r}
+     e^{ikt} con c' = T^t r'. Misma serie con ~n veces menos estados (para n = 18 con j > 10).
 """
 import os
 import sys
@@ -53,17 +56,89 @@ def montar(n, j):
     return N, H0, r, c, pats
 
 
+def canon(c, n):
+    """Representante (mínimo código de la órbita de traslación), t con c = T^t rep, y periodo."""
+    top = 3 ** (n - 1)
+    rot, rep = c.copy(), c.copy()
+    jb = np.zeros(c.size, dtype=np.int64)
+    per = np.zeros(c.size, dtype=np.int64)
+    for j in range(1, n + 1):
+        rot = rot // 3 + (rot % 3) * top                  # T: dígito i <- dígito i + 1
+        m = rot < rep
+        rep[m] = rot[m]; jb[m] = j
+        per[(per == 0) & (rot == c)] = j
+    return rep, (-jb) % n, per
+
+
+def conjunto_k(n, D):
+    """Representantes de las órbitas a <= D saltos de los patrones (BFS sobre representantes)."""
+    pw = 3 ** np.arange(n, dtype=np.int64)
+    pats = np.array([int(np.dot([(x + rr) % 3 for x in range(n)], pw)) for rr in range(3)], dtype=np.int64)
+    cur = np.unique(canon(pats, n)[0])
+    vistos = cur.copy()
+    for d in range(D):
+        dig = (cur[:, None] // pw[None, :]) % 3
+        nuevos = []
+        for s in range(n):
+            k = (s + 1) % n
+            a, b = dig[:, s], dig[:, k]
+            m = (a < 2) & (b > 0)
+            nuevos.append(cur[m] + pw[s] - pw[k])
+            m = (a > 0) & (b < 2)
+            nuevos.append(cur[m] - pw[s] + pw[k])
+        nv = np.unique(canon(np.concatenate(nuevos), n)[0])
+        nv = nv[~np.isin(nv, vistos, assume_unique=True)]
+        vistos = np.union1d(vistos, nv)
+        cur = nv
+        print(f"  profundidad {d + 1}: {nv.size} órbitas nuevas, total {vistos.size}", flush=True)
+    return vistos, pw, pats
+
+
+def montar_k(n, j, q, base=None):
+    R, pw, pats = base if base is not None else conjunto_k(n, j)
+    per = canon(R, n)[2]
+    kq = -2 * np.pi * q / 3
+    vale = (per * q) % 3 == 0                             # e^{i k p_r} = 1
+    nuevo = -np.ones(R.size, dtype=np.int64); nuevo[vale] = np.arange(vale.sum())
+    codes = R[vale]; pr = per[vale]
+    N = codes.size
+    dig = (codes[:, None] // pw[None, :]) % 3
+    H0 = -np.sum((np.roll(dig, -1, axis=1) - dig) % 3 == 1, axis=1).astype(float)
+    filas, cols, pesos = [], [], []
+    for s in range(n):
+        k = (s + 1) % n
+        a, b = dig[:, s], dig[:, k]
+        msk = (a < 2) & (b > 0)                           # S+_s S-_k
+        rep, t, _ = canon(codes[msk] + pw[s] - pw[k], n)
+        idx = np.searchsorted(R, rep)
+        ok = (idx < R.size) & (R[np.minimum(idx, R.size - 1)] == rep)
+        ok[ok] = vale[idx[ok]]
+        col = np.nonzero(msk)[0][ok]; fil = nuevo[idx[ok]]
+        filas.append(fil); cols.append(col)
+        pesos.append(np.sqrt(pr[col] / pr[fil]) * np.exp(1j * kq * t[ok]))
+    r, c, w = np.concatenate(filas), np.concatenate(cols), np.concatenate(pesos)
+    P0 = nuevo[np.searchsorted(R, canon(pats, n)[0][0])]
+    return N, H0, r, c, w, [P0]
+
+
 def serie_lambda(n, j, th, q, datos):
-    N, H0, r, c, pats = datos
-    A = sp.coo_matrix((2.0 * np.exp(1j * th / n) * np.ones(r.size), (r, c)), shape=(N, N)).tocsr()
+    if len(datos) == 6:                                   # sector de momento: chi_q = sqrt(3) |r_P, k>
+        N, H0, r, c, w, pats = datos
+    else:
+        N, H0, r, c, pats = datos
+        w = np.ones(r.size)
+    A = sp.coo_matrix((2.0 * np.exp(1j * th / n) * w, (r, c)), shape=(N, N)).tocsr()
     T = (A + A.getH()).tocsr()
     E0 = -float(n)
     d = H0 - E0
     esP = np.zeros(N, bool); esP[pats] = True
     d[esP] = 1.0
     chi = np.zeros(N, complex)
-    for rr, p in enumerate(pats):
-        chi[p] = np.exp(2j * np.pi * q * rr / 3)
+    if len(datos) == 6:
+        chi[pats[0]] = np.sqrt(3.0)
+    else:
+        for rr, p in enumerate(pats):
+            chi[p] = np.exp(2j * np.pi * q * rr / 3)
     psi = [chi]
     E = [0.0]                                          # E_k de lambda - E0
     peor = 0.0
@@ -100,15 +175,21 @@ def serie_lambda(n, j, th, q, datos):
     return lam.real, np.abs(lam.imag).max(), peor, acuerdo
 
 
-def coeficientes(n, j, M):
-    datos = montar(n, j)
+def coeficientes(n, j, M, k=False):
+    if k:
+        base = conjunto_k(n, j)
+        dq = {q: montar_k(n, j, q, base) for q in range(3)}
+        print("  estados por sector q = 0, 1, 2:", [dq[q][0] for q in range(3)], flush=True)
+    else:
+        datos = montar(n, j)
+        dq = {q: datos for q in range(3)}
     K = 2 * j + 1
     m = 2 * n // 3
     th = 2 * np.pi * np.arange(M) / M
     lam = {}
     for q in range(3):
         for s, t in enumerate(th):
-            lam[q, s], im, peor, ac = serie_lambda(n, j, t, q, datos)
+            lam[q, s], im, peor, ac = serie_lambda(n, j, t, q, dq[q])
             if s == 0:
                 print(f"  q={q}: |Im| max {im:.1e}, patrones fuera de chi {peor:.1e}, RS vs Rayleigh {ac:.1e}",
                       flush=True)
@@ -156,7 +237,7 @@ if __name__ == "__main__":
     K = 2 * j + 1
     if M <= 2 * (K // n):
         raise SystemExit(f"hace falta M > {2 * (K // n)}")
-    res, K, m = coeficientes(n, j, M)
+    res, K, m = coeficientes(n, j, M, k='k' in sys.argv[4:])
     for q in (1, 2):
         R = res[q]
         print(f"  q={q}: ruido en órdenes < {m}: {R['ruido_bajo']:.1e} (escala {R['escala_bajo']:.1e}); "

@@ -5448,7 +5448,8 @@ haciendo falta el recuento fino del túnel (2n/3 saltos simples). Con el salto d
 Σ|Δs|, ese recuento no es inmediato; la numérica (n = 15 se separa de la universal justo en K + 2 = 2n/3) dice
 que el salto doble no adelanta el túnel, pero no está demostrado.
 
-*5. (F) uniforme es la pieza que falta.* ε_F(n) cae deprisa (2,1·10⁻³ en n = 15, 4,5·10⁻⁵ en n = 18). Es de
+*5. (F) uniforme es la pieza que falta.* ε_F(n) parecía caer deprisa (2,1·10⁻³ en n = 15, 4,5·10⁻⁵ en n = 18),
+pero era del orden j; con j = 24 baja despacio (9.30). Es de
 esperar: las correcciones relativas al túnel son O(nε²). Un radio uniforme pide `a_{±1} = t_n ε^{2n/3}·exp(n·O(ε²))`
 con signo fijo, por ejemplo con el gas de eventos de Z17.
 
@@ -5612,6 +5613,31 @@ hasta ~10⁻³ y luego crece por C₅. La comparación con el principal empieza 
 el cociente solo baja). **(F):** con j = 10 el radio era 2,1·10⁻³ y habría mandado; `radio_F.py 15 12 4` da
 3,85·10⁻³ y `radio_F.py 15 14 4` (K = 29, 105 s, 2,8 GB) **5,51·10⁻³ > ε₁₅**. Así **δ_n = O(ε^{2n−4}) para
 n ≤ 15**; solo n = 18 queda sin graduar.
+
+**9.30 ε_F(n) con j mayor** (2026-11-29; `scripts/radio_F.py n j M k`; recogido en `sensibilidad_celda3.tex`).
+
+En n = 18 la versión en la base de configuraciones no pasaba de j = 10 (12 GB; j = 11 agota la memoria). La
+opción `k` calcula cada sector q en su sector de momento k = −2πq/3 (T χ_q = w^{−q} χ_q), en la base de órbitas
+de traslación |r,k⟩ = p_r^{−1/2} Σ_{s<p_r} e^{−iks} T^s|r⟩, solo con las órbitas de e^{ik p_r} = 1, y
+⟨r′,k|A|r,k⟩ = √(p_r/p_r′) Σ A_{c′r} e^{ikt} con c′ = T^t r′. El BFS de j saltos se hace sobre representantes
+(la distancia a los patrones es invariante por traslación). χ_q = √3 |r_P, k⟩. Mismos coeficientes y radios que
+la base de configuraciones en n = 9 (j = 8), 15 (j = 12, 3,852·10⁻³) y 18 (j = 10, 5,087·10⁻⁴); n = 18, j = 10
+pasa de 12 GB y 323 s a 1 GB y 49 s.
+
+| n | j (K), M | estados por sector | ε_F antes | **ε_F ahora** |
+|---|---|---|---|---|
+| 6 | 16 (33), 16 | — | 3,08·10⁻² (j = 8) | **4,27·10⁻²** |
+| 9 | 20 (41), 10 | — | 1,83·10⁻² (j = 12) | **2,54·10⁻²** |
+| 12 | 20 (41), 8 | — | 8,8·10⁻³ (j = 12) | **1,53·10⁻²** |
+| 15 | 24 (49), 8 | — | 5,5·10⁻³ (j = 14) | **1,13·10⁻²** |
+| 18 | 24 (49), 6 | 2,39·10⁶ (5 min, 8 GB) | 4,5·10⁻⁵ (j = 8) | **7,42·10⁻³** |
+
+n = 18 con j = 10, 12, 14, 16, 18, 20, 22, 24: 5,09·10⁻⁴, 1,44·10⁻³, 2,56·10⁻³, 3,70·10⁻³, 4,77·10⁻³, 5,75·10⁻³,
+6,63·10⁻³, 7,42·10⁻³; no satura (ρ₀ = 1,96·10⁻²). La parte imaginaria de los coeficientes de λ_q (redondeo) es
+≤ 4·10⁻¹⁴ relativa en cada orden (n = 18, j = 24), por debajo de TOL = 10⁻¹². M > 2⌊K/n⌋ obliga a M = 6 desde
+j = 18 en n = 18 y a M = 8 en n = 12, 15 con K ≥ 45. **Consecuencias:** la caída de ε_F con n era del orden j; n·ε_F
+baja de 0,26 (n = 6) a 0,13 (n = 18), todos aún limitados por j; (F) deja de limitar un Newton graduado en n = 18 (el de n = 15 queda con margen,
+1,13·10⁻² frente a 4,8·10⁻³).
 
 #### Balance para la carga entera
 
