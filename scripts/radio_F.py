@@ -35,6 +35,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from k1_serie_rapida import conjunto  # noqa: E402
 
 TOL = 1e-12
+# e^{-2 pi i s/3} (s = 0, 1, 2), redondeadas desde mpmath
+import mpmath as _mp  # noqa: E402
+PH3 = {q: np.array([complex(_mp.expjpi(_mp.mpf(-2 * s) / 3)) for s in range(3)]) for q in range(3)}
 
 
 def montar(n, j):
@@ -115,7 +118,7 @@ def montar_k(n, j, q, base=None):
         ok[ok] = vale[idx[ok]]
         col = np.nonzero(msk)[0][ok]; fil = nuevo[idx[ok]]
         filas.append(fil); cols.append(col)
-        pesos.append(np.sqrt(pr[col] / pr[fil]) * np.exp(1j * kq * t[ok]))
+        pesos.append(np.sqrt(pr[col] / pr[fil]) * PH3[q][(q * t[ok]) % 3])   # e^{ikt} = e^{-2 pi i q t/3}
     r, c, w = np.concatenate(filas), np.concatenate(cols), np.concatenate(pesos)
     P0 = nuevo[np.searchsorted(R, canon(pats, n)[0][0])]
     return N, H0, r, c, w, [P0]

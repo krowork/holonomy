@@ -57,7 +57,7 @@ $n=18$), de modo que la
 sensibilidad de $p$ es exactamente la de la energía, de orden $\eps^n$ con el coeficiente de (i).
 (iv) La prueba de (iii) es un Newton--Kantorovich graduado en una familia de Hellmann--Feynman, con
 analiticidad por Bauer--Fike, un lema de soporte ponderado y series en $\eps$ con colas de Cauchy;
-queda certificada, con constantes explícitas calculadas en coma flotante validada, para
+queda certificada, con constantes explícitas y aritmética de intervalos (radios rigurosos de redondeo), para
 $0<\eps\le1{,}07\cdot10^{-4}$ ($n=6$), $1{,}21\cdot10^{-2}$ ($n=9$), $6{,}4\cdot10^{-3}$ ($n=12$),
 $4{,}8\cdot10^{-3}$ ($n=15$) y $5{,}0\cdot10^{-6}$ ($n=18$). Separamos con cuidado lo demostrado
 analíticamente de lo comprobado o certificado numéricamente, y damos los guiones que reproducen cada
@@ -117,8 +117,9 @@ En corto: los Teoremas~\ref{teo:caminos} y~\ref{teo:enrollamiento}, las cotas de
 Sección~\ref{sec:cotas}, los Lemas~\ref{lem:bf} y~\ref{lem:soporte}, la positividad graduada exacta en
 racionales y el esquema de Newton--Kantorovich son demostraciones. Los radios del
 Teorema~\ref{teo:principal} son un certificado asistido por ordenador: los coeficientes de las series
-se calculan en doble precisión (validados contra diagonalización exacta, contra los racionales exactos
-y por la estructura de corrientes), no en aritmética de intervalos. Los valores de los SDP y las
+se calculan en doble precisión con radios rigurosos de redondeo (aritmética punto medio-radio), y las cotas se
+evalúan con redondeo dirigido (Sección~\ref{sec:intervalos}); la excepción es el Newton sin graduar de $n=18$,
+comprobado en una rejilla. Los valores de los SDP y las
 comparaciones con diagonalización exacta (ED) son numéricos.
 
 %=====================================================================
@@ -439,8 +440,9 @@ todo el rango del Teorema~\ref{teo:principal}. El coeficiente principal de la se
 exacto ($n\le15$; para $n=18$ da $3|t_{18}|\approx84572{,}79$). La serie sumada coincide con la ED
 ($n=6,9$; $\Theta=0,\pi$; $\eps=0{,}02$ y $0{,}05$) hasta el redondeo de la ED. Los coeficientes de orden
 $<m$, que se ponen a cero, salen $\le10^{-13}$ relativos. La naturaleza de estos radios es la misma que la de
-los $\eps_n$: coeficientes en doble precisión validados, con un margen de redondeo de $10^{-12}$ relativo, y
-colas de Cauchy rigurosas.
+los $\eps_n$: con radios rigurosos de redondeo en lugar del margen de $10^{-12}$
+(\scr{radio\_F\_intervalos.py}, Sección~\ref{sec:intervalos}) salen los mismos radios, y las colas de Cauchy
+son rigurosas.
 
 \subsection{El orden en que cada nivel nota $\Theta$}
 
@@ -1049,6 +1051,62 @@ el tramo $(0,10^{-30}]$ se cubre igual que en $n\le12$: $\hat J(0)$ es la misma 
 $4\cdot10^{-15}$), con el mismo certificado de Sylvester.
 
 
+\subsection{Aritmética de intervalos}\label{sec:intervalos}
+
+Los radios de $n=6,\dots,15$ y los $\eps_F(n)$ se recertifican sin margen heurístico de redondeo, en dos capas.
+
+\paragraph{Series con radios.} Cada cantidad de la serie se lleva como punto medio y radio
+(guiones \scr{serie\_intervalos.py} y \scr{radio\_F\_intervalos.py}), $(m,r)$ con $|{\rm exacto}-m|\le r$ componente a componente; el punto medio
+$m$ es exactamente lo que calcula la versión sin radios, \scr{serie\_respuesta.py}. Los radios se propagan con las cotas estándar del
+redondeo al más próximo en doble precisión ($u=2^{-53}$): $u|{\rm suma}|$ por suma, $3u|a||b|$ por producto
+complejo, $\gamma_N\sum|a_i||b_i|$ con $\gamma_N=2(N+3)u/(1-2(N+3)u)$ por producto escalar de $N$ términos
+(cualquier orden de suma) y $u|{\rm cociente}|$ por división entre los enteros exactos $E_0-H_0$. Los radios,
+que son sumas no negativas calculadas a su vez en coma flotante, se inflan por $1+2\cdot10^{-8}$ en cada paso
+(más $10^{-300}$, por el subdesbordamiento). Las fases $e^{2\pi i jq/(Mn)}$ y $e^{-2\pi iqt/3}$ se calculan en
+mpmath y se redondean; cada entrada de $T$ y de los $O_a(\Theta)$ tiene así error relativo $\le16u$, y las
+entradas que suman varios términos se acotan con la matriz de valores absolutos de los sumandos. La
+transformación a las coordenadas $y$ y la transformada de Fourier en $\Theta$ (DFT explícita, con giros
+redondeados) propagan los radios. Los ceros que imponen los lemas (graduación, soporte, regla de corrientes,
+órdenes $<m$ del túnel) se ponen a cero, y los valores calculados caben en sus radios con holgura: el cociente
+$|{\rm valor}|/{\rm radio}$ es $\le8\cdot10^{-3}$ en $n=6$, $\le6\cdot10^{-3}$ en $n=9$ y $\le5\cdot10^{-3}$ en $n=12$ y $\le3\cdot10^{-3}$ en $n=15$
+(en (F), $\le2\cdot10^{-3}$). El radio relativo de los coeficientes crece con el orden: $\sim10^{-13}$ en los órdenes bajos y hasta $3\cdot10^{-6}$ en el orden $K$ ($n=9,12$). Todo
+se calcula en el sector de momento $0$; el coste es $\sim2$--$3$ veces el de la serie sin radios.
+
+\paragraph{Cotas con redondeo dirigido} (\scr{kantorovich\_\allowbreak intervalos.py}). Cada coeficiente entra como
+$|c|+r$. Las potencias de $\eps$ y los escalares (la constante $A$ de Bauer--Fike, la cola de Cauchy, el radio
+de la bola) se calculan en mpmath y se redondean hacia fuera, y las sumas no negativas se inflan por
+$1+10^{-8}$. $\lambda_{\min}$ de la matriz en coma flotante $W\hat J(\eps_l)W$ se acota por debajo con un
+$LDL^{\mathsf T}$ exacto, en racionales, de $W\hat JW-\mu I$ (todos los pivotes positivos). La diferencia con la
+matriz exacta (radios, redondeo, derivada en el intervalo, parte de $\Theta$, cola de Cauchy) se resta por su
+norma de Frobenius (Weyl). $d$, $\eta$, la bola, $h_{\rm K}$ y el déficit se calculan en mpmath, porque con $\eps$
+pequeño se subdesbordan en coma flotante; así el déficit se compara con el principal desde $10^{-30}$, sin el
+argumento de monotonía de antes ($10^{-25}$, y $10^{-19}$ en $n=15$). $4|b_0|$ es el racional exacto, y el
+principal se toma en su mínimo sobre el intervalo ($\eps_l^n$ arriba, $\eps_r$ en el denominador).
+
+\paragraph{Resultado.} Con los parámetros de la Sección~\ref{sec:prueba}, todos los radios se reproducen:
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $\eps_n$ (intervalos) & $\eps_n^*$ (intervalos) & $h_{\rm K}$ en el borde & $\eps_F(n)$ (intervalos), $j$\\
+\midrule
+$6$ & $1{,}0764\cdot10^{-4}$ & $=\eps_6$ & $0{,}481$ & $4{,}271\cdot10^{-2}$, $16$\\
+$9$ & $1{,}2151\cdot10^{-2}$ & $=\eps_9$ & $0{,}393$ & $2{,}542\cdot10^{-2}$, $20$\\
+$12$ & $6{,}4275\cdot10^{-3}$ & $6{,}3008\cdot10^{-3}$ & $0{,}476$ & $1{,}533\cdot10^{-2}$, $20$\\
+$15$ & $4{,}8645\cdot10^{-3}$ & $3{,}3999\cdot10^{-3}$ & $0{,}438$ & $1{,}129\cdot10^{-2}$, $24$\\
+$18$ & --- & --- & --- & $1{,}44\cdot10^{-3}$, $12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Los radios coinciden con los de coma flotante en las cifras publicadas. Los radios pesan poco porque los órdenes
+altos, donde son mayores, entran multiplicados por $\eps^k$, y en el borde $h_{\rm K}$ salta en orden $1$ de un
+intervalo al siguiente. En $n=18$, (F) con $j=12$ ya da
+$1{,}44\cdot10^{-3}\gg\eps_{18}$; con $j=24$, la versión con radios pediría $\sim16$~GB. Quedan fuera de esta
+recertificación el Newton sin graduar de $n=18$ (Sección~\ref{sec:sin_graduar}), con la positividad de $\chi$
+en una rejilla, y los datos $\sigma_N$, $\sigma_\infty$ y (F$_x$) de la Sección~\ref{sec:datos_ext}.
+
 \subsection{$n=18$: Newton--Kantorovich sin graduar}\label{sec:sin_graduar}
 
 Para $n\ge15$ basta la versión sin graduar (\scr{z23\_kantorovich.py}), en el polidisco
@@ -1333,15 +1391,15 @@ Valores de $p$, $\ploc$, $\pE$, $p_{\rm pieza}$ & Numéricos (SDP por punto inte
 $10^{-8}$--$10^{-12}$).\\
 (F): fundamental en momento $0$ & Demostrado para $\eps$ pequeño y todo $n\in3\mathbb Z$
 (Proposición~\ref{prop:tunel}). Radio $\eps_F(n)>\eps_n$ para $n=6,\dots,18$: certificado asistido por
-ordenador, de la misma naturaleza que los $\eps_n$. ED hasta $\eps=0{,}15$ ($n\le15$).\\
+ordenador con aritmética de intervalos. ED hasta $\eps=0{,}15$ ($n\le15$).\\
 Positividad graduada de $K_1$ y $\chi$ en orden $\eps^4$ & Exacta (Sylvester en racionales).\\
 $\chi\ge1{,}3\cdot10^{-3}\eps^4$ ($n=15,18$) & Coeficientes de orden $5$--$8$ en coma flotante validada;
 $\lambda_{\min}$ de la serie truncada comprobada en una rejilla de $\eps$, no en intervalos.\\
 Lemas~\ref{lem:bf}, \ref{lem:soporte}, \ref{lem:corrientes}; Newton--Kantorovich y el déficit & Demostrados.\\
 Radios del Teorema~\ref{teo:principal} ($n=18$) & Rejilla de $\eps$ (no intervalos), con las cotas de la Sección~\ref{sec:sin_graduar}. En $n=18$, el término principal domina a $\delta_n$ solo para $\eps\le1{,}1\cdot10^{-6}$.\\
-Radios del Teorema~\ref{teo:principal} ($n=6,9,12,15$) & Certificado asistido por ordenador: coeficientes de serie en
-doble precisión validados (ED, racionales exactos, regla de corrientes); cotas de $\lambda_{\min}$ por
-intervalos con la derivada de la serie; sin aritmética de intervalos.\\
+Radios del Teorema~\ref{teo:principal} ($n=6,9,12,15$) & Certificado asistido por ordenador con aritmética de
+intervalos: coeficientes de serie con radios rigurosos de redondeo, cotas con redondeo dirigido,
+$\lambda_{\min}$ por $LDL^{\mathsf T}$ exacto (Sección~\ref{sec:intervalos}).\\
 Lema~\ref{lem:testigo} & Demostrado, bajo (F$_x$).\\
 (F$_x$) & Certificado asistido por ordenador en todos los rangos de la Sección~\ref{sec:datos_ext} (complemento de Schur con mayorante); ED para $n=9$, $\eps=0{,}05$--$0{,}12$.\\
 Datos $\sigma_N$, $\sigma_\infty$ (Sección~\ref{sec:datos_ext}) & Horquilla y sensibilidad en ventanas: certificado asistido por ordenador, como en $n\le12$. $\sigma_\infty$: además, Z26 del cuaderno.\\
@@ -1438,6 +1496,7 @@ Guion & Qué hace\\
 \texttt{certifica\_Fx.py} & Certificación de (F$_x$) por el complemento de Schur sobre los patrones (Sección~\ref{sec:datos_ext}).\\
 \texttt{optimiza\_\allowbreak parametros.py} & Optimización de los parámetros del polidisco, fila por fila (Sección~\ref{sec:datos_ext}).\\
 \texttt{optimiza\_\allowbreak principal.py} & Optimización con objetivo $\eps_n^*$ para datos autoconsistentes ($n=6,9,12,15$, Sección~\ref{sec:limites}).\\
+\texttt{*\_intervalos.py} & Series, Kantorovich y (F) con aritmética de intervalos (Sección~\ref{sec:intervalos}).\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1465,6 +1524,31 @@ python scripts/radio_F.py 9 20 10 k
 python scripts/radio_F.py 12 20 8 k
 python scripts/radio_F.py 15 24 8 k
 python scripts/radio_F.py 18 24 6 k
+\end{verbatim}
+\paragraph{Reproducción con aritmética de intervalos} (Sección~\ref{sec:intervalos}; las series con radios
+tardan $6$--$7$~min en $n=6,9$, $29$~min en $n=12$ y $1{,}8$~h en $n=15$, repartidas en tres procesos de $\sim6$~GB;
+cada recorrido riguroso, $5$--$30$~min).
+\begin{verbatim}
+python scripts/serie_intervalos.py 6 36 is6.npz 16 cubica cuarta k0
+python scripts/kantorovich_intervalos.py is6.npz 0.0210494 1.89802e-4 \
+       8.82334e-3 0.419174 1.00018 1.00076
+python scripts/serie_intervalos.py 9 40 is9.npz 12 cubica cuarta k0
+python scripts/kantorovich_intervalos.py is9.npz 0.031471 1.39883e-4 \
+       2.82928e-3 0.0886828 0.999792 1.00001
+python scripts/serie_intervalos.py 12 30 is12.npz 8 cubica cuarta k0
+python scripts/kantorovich_intervalos.py is12.npz 0.0262074 2.14742e-5 \
+       7.66691e-4 0.0522126 0.401969 0.399606
+python scripts/serie_intervalos.py 15 30 is15_01.npz 6 cubica cuarta k0 js=0,1
+python scripts/serie_intervalos.py 15 30 is15_23.npz 6 cubica cuarta k0 js=2,3
+python scripts/serie_intervalos.py 15 30 is15_45.npz 6 cubica cuarta k0 js=4,5
+python scripts/junta_intervalos.py is15.npz is15_01.npz is15_23.npz is15_45.npz
+python scripts/kantorovich_intervalos.py is15.npz 0.0208816 6.71838e-5 \
+       2.21054e-4 0.0564851 0.998908 0.99904
+python scripts/radio_F_intervalos.py 6 16 16 k
+python scripts/radio_F_intervalos.py 9 20 10 k
+python scripts/radio_F_intervalos.py 12 20 8 k
+python scripts/radio_F_intervalos.py 15 24 8 k
+python scripts/radio_F_intervalos.py 18 12 6 k
 \end{verbatim}
 Cada certificación imprime los ceros graduados violados, el ruido fuera de la regla de corrientes, el
 óptimo de la rejilla gruesa y el rango certificado con $h$, $\lambda_{\min}$, $\eta$ y el déficit en el

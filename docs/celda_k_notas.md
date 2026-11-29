@@ -5639,6 +5639,36 @@ j = 18 en n = 18 y a M = 8 en n = 12, 15 con K ≥ 45. **Consecuencias:** la ca�
 baja de 0,26 (n = 6) a 0,13 (n = 18), todos aún limitados por j; (F) deja de limitar un Newton graduado en n = 18 (el de n = 15 queda con margen,
 1,13·10⁻² frente a 4,8·10⁻³).
 
+**9.31 Aritmética de intervalos** (2026-11-29; `serie_intervalos.py`, `junta_intervalos.py`,
+`kantorovich_intervalos.py`, `radio_F_intervalos.py`; recogido en `sensibilidad_celda3.tex`, § Aritmética de intervalos).
+
+*Series con radios.* Punto medio-radio: (m, r) con |exacto − m| ≤ r; m es lo mismo que calcula
+`serie_respuesta.py`. Redondeo al más próximo, u = 2⁻⁵³: suma u|s|; producto complejo 3u|a||b|; producto escalar
+de N términos γ_N Σ|a_i||b_i|, γ_N = 2(N+3)u/(1 − 2(N+3)u); división por los enteros E₀ − H₀, u|q|. Los radios
+(sumas no negativas en coma flotante) se inflan ×(1 + 2·10⁻⁸) + 10⁻³⁰⁰ en cada paso. Fases desde mpmath;
+entradas de T y O_a con error ≤ 16u; duplicados acotados con |sumandos|. Transformación a y y DFT explícita
+con radios. Ceros impuestos por los lemas: |valor|/radio ≤ 8·10⁻³ (n = 6), 6·10⁻³ (9), 5·10⁻³ (12), 3·10⁻³ (15);
+en (F) ≤ 2·10⁻³. Radio relativo: ~10⁻¹³ en órdenes bajos, hasta 3·10⁻⁶ en el orden K (n = 9, 12). Coste:
+n = 6, 9: 6–7 min; n = 12: 29 min, 0,9 GB; n = 15: 1,8 h en tres procesos de ~6 GB (dos Θ cada uno).
+
+*Cotas con redondeo dirigido.* |c| + r; potencias y escalares en mpmath hacia fuera; sumas ×(1 + 10⁻⁸);
+λ_min de W Ĵ(ε_l) W en coma flotante por LDLᵀ exacto en racionales de WĴW − μI, y Weyl con la Frobenius del
+resto (radios, redondeo, derivada, Θ, cola). d, η, bola, h y déficit en mpmath (con ε pequeño se
+subdesbordan): el déficit se compara con el principal desde 10⁻³⁰ (antes desde 10⁻²⁵, 10⁻¹⁹ en n = 15, con un
+argumento de monotonía). 4|b₀| racional exacto; principal en su mínimo sobre el intervalo. ~0,05 s por
+intervalo (una hebra).
+
+| n | ε_n | ε*_n | h en el borde | ε_F (j) |
+|---|---|---|---|---|
+| 6 | 1,0764·10⁻⁴ | = ε₆ | 0,481 | 4,271·10⁻² (16) |
+| 9 | 1,2151·10⁻² | = ε₉ | 0,393 | 2,542·10⁻² (20) |
+| 12 | 6,4275·10⁻³ | 6,3008·10⁻³ | 0,476 | 1,533·10⁻² (20) |
+| 15 | 4,8645·10⁻³ | 3,3999·10⁻³ | 0,438 | 1,129·10⁻² (24) |
+| 18 | — | — | — | 1,44·10⁻³ (12) |
+
+Todos iguales a los de coma flotante en las cifras publicadas. Queda en coma flotante: Newton sin graduar de
+n = 18 (rejilla, positividad de χ), datos σ_N, σ_∞ y (F_x). (F) de n = 18 con j = 24 y radios pediría ~16 GB.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
