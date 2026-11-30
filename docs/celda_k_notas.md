@@ -6439,6 +6439,37 @@ uniforme de 9.34 (1,19·10⁻⁴, nivel Z17) quedarían cubiertos salvo ε*.
 
 *Corrección.* `n18_intervalos.py` incluía en el κ mínimo el intervalo en el que falla la condición. Ahora solo
 cuenta los válidos. No cambia ningún radio publicado.
+**9.41 Uniformidad en n en el artículo: Teorema principal para todo n ≥ 21** (2026-11-30;
+`scripts/uniforme_intervalos.py`; `sensibilidad_celda3.tex`, Sección «Uniformidad en n»).
+
+*Qué pasa al artículo.* Una sección nueva, con las pruebas condensadas:
+- Z15c, que es el Lema de Peierls por denominadores;
+- Z16, que es Kotecký–Preiss continuo con inducción por anchura;
+- Z17, el multiplete;
+- Z26, χ uniforme;
+- el Lema PF, el Lema T y el Teorema F_U;
+- el Teorema nuevo para todo n ≥ 21.
+
+Las tablas de estado y de guiones pasan a `longtable`.
+
+*El teorema uniforme, con intervalos.*
+- **Constantes de Z26** (`certifica_tO.py`, extremos superiores): con (ε_a, t′) = (7·10⁻³, 3·10⁻³),
+  W̄ ≤ 4,130774·10⁻⁴ y q ≤ 1,025053·10⁻² (otras cuatro parejas en el guion).
+- **Positividad.** χ_W ≥ ε⁴λ_min(Ĵ₈)/(2σ²) − M_χ(n)r⁹/(1−r), con Ĵ₈ la serie universal de n = 21 truncada (sin la
+  cola de Bauer–Fike) y M_χ(n) = (2W̄ + 2q/n)/t′².
+- **Kantorovich.** Con A_e(n) = W̄ + q/n en el polidisco de Z26.
+- **Monotonía.** A_e, M_χ, D_W, |p_E − 1| y |χ(Θ) − χ(0)| decrecen con n, así que basta comprobarlo en n = 21.
+- **Resultado.** Con (7·10⁻³, 3·10⁻³): κ ≥ 5,24·10⁻⁴, Kantorovich en (0, 1,2300·10⁻⁵], h = 0,366 en el borde.
+  Las demás parejas dan 1,22, 1,16, 0,93 y 0,71·10⁻⁵.
+
+**Teorema principal para todo n ∈ 3ℤ con n ≥ 21 y 0 < ε ≤ ε_U = 1,23·10⁻⁵**, con (F) del Teorema F_U (1,19·10⁻⁴).
+No se afirma un ε* uniforme: hace falta una cota inferior de |b₀| para todo n.
+
+*Qué es riguroso.*
+- **Certificado con intervalos:** las constantes de Z15c–Z17 y Z26, y el teorema uniforme.
+- **Asistido en coma flotante:** el Teorema F_U (G(0,05) y la integral del Lema T), con margen ≈ 10 frente a lo
+  que usa el teorema uniforme.
+- **Condensado en el artículo:** las pruebas de Z15c–Z17. El detalle completo está en 9.12–9.13.
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
