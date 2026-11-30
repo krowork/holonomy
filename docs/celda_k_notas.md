@@ -6067,6 +6067,69 @@ uniforme valdría hasta el radio de Z17 (8,2·10⁻³). En n = 6 ya sobra: U₆/
   definir los eventos de Z17 con esa granularidad (esqueleto de vuelta mínima + gas alrededor) en lugar de como
   componentes conexas, y rehacer Z17 c) con esa partición. Es el mismo trabajo que Z17 con un defecto móvil.
 
+**9.36 Lema D: evidencia, piezas demostradas y el obstáculo** (2026-11-30).
+
+*Enunciado buscado.* Para |ε| < ε_2 y eventos de Z17 con d = 1 y J = +n (y sus simétricos):
+
+    Σ K(γ) ≤ C n · 2^n |ε|^n |U_n| · e^{c|ε|²n} .
+
+Con él, el cociente por celda es 0,685ε·e^{3cε²}. (F) uniforme valdría entonces hasta el radio de Z17, salvo los
+eventos con |w| ≥ 2, que tienen ≥ 2n saltos. Para estos basta la inclinación de 9.34 con e^{−2ηn}: cociente
+por celda (2/x)⁶ε⁴/8, < 1 si ε < 6,6·10⁻³.
+
+*Evidencia (Feshbach de 9.33 frente a la vuelta mínima de 9.35).* Sea X_n = (W₁/W₀)/((U_n/T_n)ε^{n/3}), el
+vestido de los eventos con vuelta relativo al del túnel, en z = λ₀. La tabla da c = log X_n/(ε²n):
+
+| ε | n = 6 | n = 9 | n = 12 | n = 15 |
+|---|---|---|---|---|
+| 0,05 | 1,59 | 1,48 | 1,71 | — |
+| 0,1 | 1,59 | 1,53 | 1,46 | 1,42 |
+| 0,2 | 1,55 | 1,77 | 1,73 | 1,68 |
+| 0,3 | 1,21 | 1,90 | 2,25 | 2,48 |
+
+**El Lema D se cumple con c ≈ 1,6** para ε ≤ 0,2, sin tendencia en n. En ε = 0,3 c crece con n: es la
+transición en la que en 9.33 se cerraba el margen ℓ_Q − λ₀ (≈ 27/n²).
+
+*Piezas demostradas.*
+1. **Esqueleto.** Un evento con d = 1 y J = +n tiene corriente neta F_j = (1, 0, 2) en los enlaces
+   (3k, 3k+1, 3k+2), así que cada enlace A tiene ≥ 1 salto a la derecha y cada enlace C ≥ 2. Se elige un
+   esqueleto S: uno de los saltos a la derecha en cada A y dos en cada C. Lo que sobra en cada enlace está
+   equilibrado (tantos a la derecha como a la izquierda), es decir, son excursiones e_j(t) ∈ ℤ de 0 a 0. Las
+   elecciones son Π_j C(R_j, F_j) ≤ 2^{#saltos extra}, que se absorbe en el peso de las excursiones (ε² por par).
+   El esqueleto puede violar la capacidad, así que se compara con U_n sin la restricción a′ > c: es la misma
+   cadena de Laplace sin esa restricción, también computable.
+2. **Localidad.** Con h = h_S + e y σ_j = h_{j−1} + h_j + h_{j+1}, el enlace j es pared si y solo si σ_j ≢ 0.
+   Las paredes de h y de h_S solo difieren en N(t) = {j : e_{j−1}, e_j o e_{j+1} ≠ 0}, y en cada j se cumple
+   [σ_S + σ_e ≢ 0] ≥ [σ_e ≢ 0] − [σ_S ≢ 0].
+3. **Peso.** |W(γ)| = (2|ε|)^m ∫ e^{−∫W}, con W ≥ 2 en todo instante: un anillo con una sola pared no cumple
+   Σ incrementos ≡ 0.
+
+*El obstáculo.* Un esqueleto a medio camino (n = 12, dos celdas hechas) tiene W = 4. Con un bloque de 6
+excursiones +1 en enlaces consecutivos queda W = 2: **las excursiones pueden borrar paredes del esqueleto**.
+- No hay una cota puntual W ≥ θW_S + α·(paredes relativas de e) con θ, α > 0: el caso σ_S ≢ 0, σ_e ≡ −σ_S
+  da pared 0.
+- Con un esqueleto arbitrario, los factores e^{−W_S t} de las integrales de Laplace del esqueleto no están
+  cubiertos mientras dura el bloque.
+- Físicamente, el bloque es la misma vuelta por otro camino: el esqueleto se eligió mal.
+
+*Dos salidas.*
+- **(a) Esqueleto canónico.** Elegir S en función del evento para que las excursiones no cancelen paredes:
+  por ejemplo, los últimos saltos a la derecha de cada enlace, o el esqueleto de menor ∫W_S. La prueba tendría
+  que mostrar que, con esa elección, W ≥ W_S + (paredes relativas de e)/c en N(t). El ejemplo indica que hace
+  falta reasignar hops entre esqueleto y excursiones, no solo elegirlos.
+- **(b) Operador de transferencia en el espacio, en z = λ₀.** Por Laplace, el peso de cualquier historia es
+  ∫ e^{−Σ_j ∫wall_j}, con wall_j función de las trayectorias h_{j−1}, h_j, h_{j+1}: es una cadena en el espacio
+  con espines = trayectorias temporales de un enlace. Se fija la duración D y se paga la energía libre del
+  vacío φ por enlace y unidad de tiempo, que es la elección z = λ₀ de 9.33. Entonces la suma sobre eventos con
+  J = n es Tr 𝒯_{1,D}^n, y la del túnel Tr 𝒯_{0,D}^n, con operadores positivos que tienen el mismo vestido. El
+  Lema D se reduce a sup_D Λ₁(D)/Λ₀(D) ≤ (0,685ε)^{1/3}e^{cε²}: teoría de perturbaciones de dos operadores
+  positivos. Su autovalor principal en ε → 0 son las cadenas de 9.35 y del Lema T. Hay que justificar el
+  margen en z = λ₀ de forma uniforme (Z17 da el hueco γ′ de todo H, no directamente el de QHQ).
+
+*Estado.* El Lema D no está demostrado. Los números dicen que es cierto con c ≈ 1,6, y con él el radio de (F)
+uniforme pasaría de 1,19·10⁻⁴ (9.34) a min(8,2·10⁻³, 6,6·10⁻³) = 6,6·10⁻³. La vía (b) parece la más directa,
+porque no necesita esqueletos.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
