@@ -5817,6 +5817,115 @@ Signo de W_{±1}: negativo solo con n = 9 y 15 (n impar, ε > 0), como predice e
 Con 1–3, (F) uniforme quedaría con el radio menor de los tres. Las piezas 1 y 2 serían seguramente bastante
 mayores que el 8,2·10⁻³ de Z17, que queda como cuello de botella a través de la pieza 3.
 
+**9.34 (F) uniforme por el gas de eventos de Z17** (2026-11-30; `scripts/F_uniforme_z17.py`; recogido en
+`sensibilidad_celda3.tex`, problemas abiertos).
+
+*Idea.* En 9.33 faltaban tres cotas uniformes:
+- R_n, que tenía que cancelar el vestido extensivo del vacío;
+- el margen del bloque Q;
+- los sectores de carga ≠ 0.
+
+Z17 (9.6, 9.13 c) ya da las dos últimas: con ε real y |ε| < 8,2·10⁻³, los tres niveles más bajos de **todo**
+H son λ_p = n f_n + t_p, separados del resto por γ′, y los sectores cargados entran en R_t. También factoriza
+el vestido, que está en f_n y en los factores de borde de cada evento. Así que (F) uniforme equivale a
+**t₀ < t_{±1} para toda Θ**, una afirmación sobre el gas unidimensional de eventos de túnel.
+
+*Paso 1: positividad de los eventos.*
+- Se trabaja en el marco estocástico de 9.33, con el gauge U que conmuta con T, de modo que los momentos no
+  cambian. En Θ_s cada historia de Dyson pesa Π(−εv) ≥ 0, así que W(γ) ≥ 0.
+- Los b_c, f y u son sumas de racimos de contornos contraíbles, y por tanto reales con ε real.
+- Por eso K(γ) = W(γ) e^{b_c(γ⁻) + b_{c′}(γ⁺)} e^{−f|N(γ)|} ≥ 0 en Θ_s.
+- **Dependencia en Θ.** En un contorno contraíble la carga vuelve a su sitio, así que la corriente neta por
+  cada enlace es 0 y el peso no depende de Θ. Esto vale también para f_n, b_c y u, incluidos los racimos que
+  dan la vuelta. Un evento γ lleva la fase e^{i(Θ−Θ_s)J(γ)/n}, con J la suma de saltos con signo.
+- **J de un evento c → c + 1.** Cada salto cambia Σ_j j s_j en ±1 mod n, así que J mod n está fijado por los
+  extremos. Para un camino mínimo J = 0: en la construcción de la Proposición del túnel, cada celda tiene un
+  salto a la izquierda y uno a la derecha. Por tanto J = nw, y
+  - κ_d(Θ) = Σ_w κ_{d,w} e^{iw(Θ−Θ_s)}, con κ_{d,w} ≥ 0,
+  - donde κ_{d,w} es la actividad por unidad de tiempo de los eventos c → c + d con vuelta w, a c fijo.
+  - Un evento con w ≠ 0 tiene |J| ≥ n, y por tanto **≥ n saltos**.
+
+*Paso 2: el criterio.* La matriz de una cadena de eventos, sumada sobre sus traslaciones, es circulante.
+Su autovalor p es Σ_D m_D ω^{pD}, donde D es el desplazamiento total de etiquetas. Los racimos con D ≡ 0
+contribuyen igual a todo t_p, y en particular los eventos de d = 0 se cancelan exactamente en t_p − t₀.
+Queda
+- t_{±1} − t₀ = Re Σ_{d=1,2} κ_d (1 − ω^{±d}) − (racimos de ≥ 2 eventos con D ≢ 0)
+- ≥ (3/2) S₀ − √3 S_w − Corr,
+
+donde
+- S₀ = κ_{1,0} + κ_{2,0};
+- S_w = Σ_{d=1,2} Σ_{w≠0} κ_{d,w};
+- Corr ≤ η (S₀ + S_w). Todo racimo con D ≢ 0 contiene un evento de d ≠ 0, y KP en 1D da para el resto un
+  factor e^{a(C)} − 1 = O(q_n). En n ≥ 21, q_n ~ 10⁻²⁰, así que basta η = 10⁻².
+
+**(F) vale si S_w/S₀ < (√3/2)(1 − η) − O(η).** Es el criterio de 9.33 escrito sobre eventos, con el vestido
+ya factorizado.
+
+*Paso 3: cota inferior de S₀ (caminos mínimos).*
+- Todo camino de 2n/3 saltos de c₀ a c₁ es **un solo contorno espacial**. Por la Proposición del túnel, cada
+  salto baja en 2 la distancia L¹ a c₁. Una componente contraíble devuelve su región a la configuración de
+  partida, así que su contribución neta a la distancia es 0, y no puede ser una suma de −2.
+- Su peso integrado (primer salto en [0, 1), cualquier posición) es (2|ε|)^{2n/3} Π 1/E_i, con E_i el número
+  de paredes. Es exactamente un sumando de T_n.
+- Con e^{b} ≥ e^{−a(γ)}, e^{−f|N|} ≥ e^{−3W_anc∫E} y λ′ = 2a + 3W_anc:
+
+      S₀ ≥ 2|T_n| |ε|^{2n/3} e^{−2aκ(2n/3)} (1 + λ′)^{−(2n/3 − 1)}
+
+  (c₀ → c₂ da el mismo T_n por reflexión; comprobado hasta n = 15).
+
+*Paso 4: cota superior de S_w (Z15c con m ≥ n).*
+- ‖K(γ)‖ ≤ |W(γ)| e^{2a(γ) + 3W_anc∫E} (9.13 c, 3). Se suma sobre las n posiciones del primer salto. Con
+  e^{σ(m−n)} ≥ 1, la recurrencia V de Z15c, que vale en el anillo (9.13 c, 1), da
+
+      S_w ≤ n G(x) (A|ε| e^{2aκ} / x)^n ,   G(x) = W_anc(x, λ′) ,   A = 4 .
+
+- G está certificado hasta x = 0,05, limitado por la cola b′S/(1−λ) ≤ 1 con S = 19,47: G(0,05) ≤ 9,125·10⁻⁴.
+- Así, el coste por salto de los eventos con vuelta es ≤ 80,2|ε|.
+
+*Resultado.* La condición R_n := S_w/S₀ < (√3/2)(1 − η) se cumple si |ε| < ε_n, con
+ε_n = [(√3/2)(1−η)·2|T_n|·pen / (n G (80,2)^n)]^{3/n}. Constantes de Z17 en ε ≤ 2·10⁻⁵: a = 10⁻³, κ = 1,
+q = 4·10⁻⁷ (`constantes_continuo.z17`).
+
+| n | T_n | \|T_n/T_{n−3}\| | ε_n |
+|---|---|---|---|
+| 6 | −13,037 | — | 1,23·10⁻⁴ |
+| 9 | −81,383 | 6,242 | 4,95·10⁻⁵ |
+| 12 | −551,45 | 6,776 | 3,30·10⁻⁵ |
+| 15 | −3 894,1 | 7,062 | 2,65·10⁻⁵ |
+| 18 | −2,8191·10⁴ | 7,239 | 2,31·10⁻⁵ |
+| 21 | −2,0750·10⁵ | 7,361 | 2,10·10⁻⁵ |
+| 24 | −1,5456·10⁶ | 7,449 | 1,97·10⁻⁵ |
+| 27 | −1,1616·10⁷ | 7,515 | 1,88·10⁻⁵ |
+
+Para n > 27, con |T_{n+3}/T_n| ≥ g, el ínfimo sobre n de ε_n es:
+- 9,63·10⁻⁶ con g = 5;
+- **1,20·10⁻⁵** con g = 6,24, el cociente de n = 9;
+- 1,44·10⁻⁵ con g = 7,52, el de n = 27.
+
+El límite n → ∞ es g x³/(A³e^{6aκ}) = g·1,94·10⁻⁶.
+
+*Lectura.*
+- **Por la vía de Z17, (F) uniforme se reduce a un lema combinatorio:** el crecimiento de T_n,
+  |T_{n+3}| ≥ g|T_n|.
+  - Cualquier g da un radio uniforme g·1,94·10⁻⁶.
+  - Con el g = 6,24 que se observa ya en n = 9, (F) uniforme vale con |ε| < 1,20·10⁻⁵. Es del orden del radio
+    de positividad de χ con el que Newton–Kantorovich sin graduar vale para todo n ≥ 21 (≈ 1,2·10⁻⁵,
+    problemas abiertos del artículo), así que (F) dejaría de ser el cuello de botella.
+  - Para n ≤ 27 no hace falta el lema: ε_n ≥ 1,88·10⁻⁵ con T_n calculado.
+- **Las piezas 2 y 3 de 9.33 desaparecen:** el margen y los sectores cargados vienen de Z17. La pieza 1 cambia
+  de naturaleza. Ya no hay que cancelar el vestido, porque la positividad y las cotas de Z16 por evento,
+  e^{±a(γ)}, lo hacen. Lo que queda es contar caminos mínimos.
+- **De dónde sale el crecimiento de T_n.** Restringido a caminos con ≤ 3, 4 o 5 paredes, crece como un
+  polinomio, unas 2 veces o unas 3 veces cada 3 sitios, respectivamente: un dominio de c₁ que crece por sus
+  paredes, a 2 saltos por celda con energías 3, 2, 3, 2…. El 7,5 de T_n completo viene de caminos con muchos
+  dominios a la vez. Hay más paredes, pero muchas más maneras de ordenarlos. Una prueba de |T_{n+3}| ≥ g|T_n|
+  tiene que contar esos caminos. Insertar una celda en un camino de n sitios pierde un factor por denominador
+  y no sirve.
+- **Holgura.** El coste por salto de los eventos con vuelta es ≤ 80|ε|. Los números de 9.33
+  (R_n ≈ (0,9ε^{1/3})^n) piden del orden de 1,8|ε|. Toda la pérdida está en la entropía de contornos de Z15c
+  (máximos sobre estados, Maclaurin en las fusiones). Una cota más fina de los eventos con vuelta subiría el
+  radio en proporción al cubo de esa mejora.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0

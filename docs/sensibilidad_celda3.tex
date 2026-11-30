@@ -1461,9 +1461,18 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     y el margen converge en $n$. Con $\eps=0{,}3$ el margen se cierra como $n^{-2}$, y con $\eps\ge0{,}4$ falla
     el criterio. El radio uniforme que sugieren los números está entre $0{,}2$ y $0{,}3$.
 
-    Faltan tres cotas uniformes: la de $W_{w\ne0}/W_0$, que debe cancelar el vestido extensivo del vacío;
-    la del margen; y la de los sectores de carga $\ne0$. Para la de $W_{w\ne0}/W_0$, la vía natural es el gas de
-    eventos de túnel del cuaderno (Z17), junto con la positividad.
+    \emph{Gas de eventos de Z17} (cuaderno, 9.34). Con $|\eps|<8{,}2\cdot10^{-3}$, Z17 ya da el margen y los
+    sectores de carga $\ne0$: los tres niveles más bajos de todo $H$ son $nf_n+t_p$. También factoriza el vestido.
+    En el marco estocástico las actividades de los eventos de túnel son $\ge0$, así que (F) se sigue de
+    $S_w<\frac{\sqrt3}{2}(1-\eta)S_0$, donde $S_0$ y $S_w$ suman los eventos sin vuelta y con vuelta.
+    \begin{itemize}
+    \item Abajo, por los caminos mínimos: $S_0\ge2|T_n|\eps^{2n/3}$, salvo factores $1+O(10^{-3})$ por salto.
+    \item Arriba, por la recurrencia de Z15c con al menos $n$ saltos: $S_w\le nG(0{,}05)(80{,}2\,\eps)^n$.
+    \end{itemize}
+    Con $T_n$ calculado, (F) vale para $|\eps|<\eps_n$, con $\eps_n\ge1{,}88\cdot10^{-5}$ en $n\le27$. Para todo
+    $n$ basta un lema combinatorio, $|T_{n+3}|\ge g|T_n|$, que da $|\eps|<g\cdot1{,}94\cdot10^{-6}$. El cociente
+    observado crece de $6{,}24$ ($n=9$) a $7{,}52$ ($n=27$), y con $g=6{,}24$ el radio es $1{,}20\cdot10^{-5}$, del
+    orden del de positividad de $\chi$ para $n\ge21$. Lo que falta es demostrar ese lema.
   \end{itemize}
   Además, sin graduar, la cota del déficit ($\propto\eps^{2n-8}$) solo queda por debajo del término
   principal ($\propto\eps^n$) en una fracción del rango de Kantorovich: en $n=18$, hasta $1{,}07\cdot10^{-6}$ de
@@ -1513,7 +1522,7 @@ Guion & Qué hace\\
 \texttt{orden\_kn.py} & Exponentes efectivos del Teorema~\ref{teo:caminos} (16 valores de $\Theta$).\\
 \texttt{orden\_theta.py} & Coeficientes exactos $B$, $b_\kappa$ del Teorema~\ref{teo:enrollamiento} y comparación con ED.\\
 \texttt{radio\_F.py} & Radio certificado $\eps_F(n)$ de (F): series de $\lambda_\kappa-\lambda_0$ por sectores de momento (opción \texttt{k}: en la base de órbitas de traslación), con colas de Cauchy de Bauer--Fike.\\
-\texttt{F\_uniforme.py} & (F) por vueltas: $\sum_{w\ne0}|W_w|/W_0$ y margen de Feshbach (problema abierto 1).\\
+\texttt{F\_uniforme*.py} & (F) uniforme por Feshbach ($W_w$) y por eventos de Z17 ($T_n$, $\eps_n$).\\
 \texttt{tunel\_signo.py} & Coeficiente del túnel $t_n$ y su signo (Proposición~\ref{prop:tunel}), comparación con ED y momento del fundamental; signos de $B$ y $b_0$ hasta $n=15$ (Corolario~\ref{cor:b0}).\\
 \texttt{sdp\_sensibilidad.py} & SDP de $p(6,\Theta)$ por bloques de carga y momento (\texttt{NREF}, \texttt{NTH}, \texttt{SOLVER} en el entorno); con \texttt{NREF=12}, los datos de la Sección~\ref{sec:cotas}; con \texttt{NREF=6}, los autoconsistentes.\\
 \texttt{sdp\_piezas.py} & SDP de piezas, $p_{\rm pieza}(\ell)$.\\
