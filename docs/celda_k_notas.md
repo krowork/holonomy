@@ -6195,6 +6195,104 @@ y por tanto ℓ_Q − λ₀ ≤ δ|a|²/(1 − |a|²) (cota variacional exacta).
 - La evidencia numérica del Lema D (c ≈ 1,6, tabla de arriba) sigue en pie para n ≪ 1/ε²: es la que dan los
   W_w de Feshbach en ese régimen. Para n grande, la pregunta correcta es la de Z17.
 
+**9.37 El Lema D dentro de Z17: enunciado, reducción y plan** (2026-11-30).
+
+Tras 9.36 (el margen de QHQ no es uniforme), el Lema D se plantea sobre los eventos de Z17, medidos respecto
+del vacío vestido, y no sobre caminos de Feshbach.
+
+*Marco.*
+- ε real con |ε| < ε₂ = 8,2·10⁻³.
+- Marco estocástico de 9.33, con el gauge U que conmuta con T.
+- Eventos de Z17 (9.13 c): contornos espaciales γ, es decir, componentes conexas del conjunto excitado que dan
+  la vuelta en el espacio, con actividad K(γ) = W(γ) e^{b_c(γ⁻)+b_{c′}(γ⁺)} e^{−f|N(γ)|} ≥ 0.
+- De cada evento se usan: m(γ), el número de saltos; d ∈ ℤ₃, el desplazamiento de etiqueta; J = nw, la
+  corriente neta (9.34); y la anclaje del primer salto en [0, 1), con la fase inferior fija.
+
+Para d ∈ {1, 2} y σ = ±1 se define
+
+    Λ_{d,σ}(n) := Σ_{γ: d(γ) = d, J(γ) = σn} K(γ) .
+
+S_w de 9.34 es Σ_{d,σ} Λ_{d,σ} más la parte con |w| ≥ 2.
+
+**Lema D (Z17).** Existen ε_D > 0 y constantes C, p, c, independientes de n, tales que para |ε| < ε_D, todo
+n ∈ 3ℤ y todos d, σ:
+
+    Λ_{d,σ}(n) ≤ C n^p |U_n| |ε|^n e^{c ε² n} ,
+
+con U_n la suma de la vuelta mínima de 9.35, que incluye las amplitudes 2^n. Las cuatro clases (d, σ) tienen la
+misma vuelta mínima, |U_n| por caminos (comprobado hasta n = 15), por la reflexión j → −j, que cambia J → −J y
+d → −d.
+
+*Qué daría.*
+- **Las vueltas simples.** Λ_{d,σ}/S₀ ≤ C n^p (|U_n|/|T_n|) ε^{n/3} e^{cε²n}/pen. Con |U_n/T_n| ≈ (0,685)^{n/3}
+  por el Lema T y 9.35, el cociente por celda es 0,685ε·e^{3cε²}. En n ≥ 21 y ε ≲ 10⁻², R_n queda muy por debajo
+  de √3/2 para cualquier C, p razonables: en n = 21 y ε = 6·10⁻³, (U₂₁/T₂₁)ε⁷ ~ 10⁻¹⁷.
+- **Las vueltas múltiples (|w| ≥ 2)** siguen con la inclinación de 9.34 (e^{−2ηn}). Esto fija un techo propio,
+  ε_{w≥2}. Con las constantes certificadas de Z17 (a = 0,01244 y κ = 1, válidas en todo |ε| ≤ 8,198·10⁻³ por
+  monotonía) y x = 0,05, el cociente por celda e^{−6η}/(8ε² e^{−4aκ}(1+λ′)^{−2}) vale 0,011, 0,058, 0,20, 0,54 y
+  0,84 en ε = 2, 3, 4, 5 y 5,5·10⁻³, y cruza 1 en ≈ 5,6·10⁻³. Así, **ε_{w≥2} ≈ 5·10⁻³** con margen. Contando
+  también las vueltas dobles con su cadena exacta, desaparecería.
+- **n ≤ 18** quedan cubiertos por los ε_F(n) certificados por series, todos ≥ 7,4·10⁻³.
+- **Teorema F_U″ (condicional al Lema D).** (F) vale para todo n ∈ 3ℤ y toda Θ si
+  0 < |ε| < min(ε_D, ε_{w≥2}, 7,4·10⁻³) ≈ min(ε_D, 5·10⁻³).
+
+*Forma de suma de contornos.* Como K(γ) ≤ |W(γ)| e^{2a(γ) + 3W_anc∫E}, con a(γ) = a(∫E + κm), basta
+
+    Σ_{γ: d, J = σn} (2|ε|e^{2aκ})^{m(γ)} ∫ e^{−(1−λ′)∫E_γ} ≤ C n^p |U_n|^{(λ′)} |ε|^n e^{cε²n} ,
+
+con |U_n|^{(λ′)} la vuelta mínima con los denominadores multiplicados por (1 − λ′). La diferencia con |U_n| es
+e^{O(λ′)n}, con λ′ = O(ε²).
+
+**El término mínimo es exacto.** Los eventos con J = σn y m = n son exactamente los caminos de U_n, y cada uno
+es un solo contorno:
+- todos los saltos van en un sentido, mientras que un contorno contraíble necesita J = 0 en él;
+- dos contornos espaciales con d₁ + d₂ = d necesitan ≥ 4n/3 > n saltos.
+
+Su peso es el sumando de Laplace de 9.35.
+
+*Interpretación: un escalón de altura.* En el cilindro (enlaces × tiempo), la historia es la altura h_j(t), y
+la pared es σ_j = h_{j−1} + h_j + h_{j+1} ≢ 0 (mod 3).
+- Un evento con vuelta sube la altura en una unidad en todos los enlaces, además del túnel F⁰: es un
+  **escalón** que rodea el cilindro.
+- U_n es el escalón plano.
+- El Lema D dice que la tensión del escalón por celda es ≥ log(1/(0,685ε)) − 3cε², respecto de la del túnel.
+
+Esto sugiere la técnica de Dobrushin para interfaces: **techos y paredes**.
+- **Celda techo.** Una celda k es techo si sus tres enlaces llevan exactamente los saltos mínimos: uno a la
+  derecha en A, ninguno en B y dos a la derecha en C (para σ = +1). La definición es canónica y no hace falta
+  elegir esqueleto: es el arreglo del obstáculo de 9.36.
+- **Pared.** Una racha maximal de celdas que no son techo. Como los flujos netos por enlace están fijados, una
+  celda que no es techo tiene un enlace con L_j ≥ 1 saltos a la izquierda y R_j = F_j + L_j a la derecha. Por
+  tanto, **≥ 2 saltos extra por celda de pared**.
+- **El peso de Laplace se factoriza a lo largo de la cadena.** La pared del enlace j depende de h_{j−1}, h_j,
+  h_{j+1}, así que el peso es un producto de núcleos entre celdas vecinas. Entre techos es el núcleo K de 9.35.
+  Una pared aporta un núcleo modificado en su tramo.
+
+*Lo que hay que demostrar.*
+- **(D1) La conexión.** γ es conexo en el espacio-tiempo, una condición global. Restricciones locales no la
+  sustituyen: una fluctuación de dos celdas lejos en el tiempo cumple cualquier condición de solape entre
+  vecinas, y sin la conexión el vacío lejano da e^{cε²nD}, con D ~ √n. La salida es Z16/Z17 mismo:
+  K(γ) = W(γ) Z_vac(complemento de γ)/Z_vac, así que Σ K(γ) es un cociente entre las historias con un único
+  contorno espacial más vacío y el vacío.
+  - En el numerador ya no hace falta la conexión de γ: las fluctuaciones no conexas son vacío y se cancelan
+    con el denominador.
+  - Queda una restricción solo en el tiempo, la de un único contorno espacial. Se trata con la anclaje y una
+    ventana de tiempo, como en el paso 5 de 9.6.
+- **(D2) Actividades de las paredes.** Una pared de ℓ celdas, relativa a ℓ techos y con el núcleo de Perron de
+  K como referencia, tiene actividad ≤ (κ_w ε²)^ℓ.
+  - Con el conteo crudo de Z15c dentro de la pared (≈ 40|ε| por salto, también para los 3ℓ saltos "mínimos"
+    de la pared) sale κ_w ~ 40³/5,48·40² ≈ 2·10⁷, y la expansión converge solo si ε ≲ 2·10⁻⁴.
+  - Con conteo exacto de las paredes pequeñas (enumeración local, que es un problema finito) y crudo solo para
+    las grandes, se puede esperar κ_w = O(10–100) y ε_D ~ 10⁻²–10⁻³. La ED (9.36: c ≈ 1,6) sugiere κ_w del
+    orden de 5 por celda.
+- **(D3) El gas de paredes sobre la cadena.** Es un gas de polímeros unidimensional con interacción a través
+  del núcleo positivo K. Pesando con el autovector de Perron de K, cada celda aporta e^{O(κ_wε²)}, y la
+  convergencia es la condición de KP en 1D.
+
+*Valoración.* (D1) es la parte estructural: reaprovecha Z16/Z17 y es la que pide más cuidado. (D3) es estándar.
+**El radio lo decide (D2)**: con conteo crudo apenas mejora el 1,19·10⁻⁴ actual (≈ 2·10⁻⁴), y con conteo fino de
+las paredes pequeñas podría llegar a 10⁻³–5·10⁻³.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
