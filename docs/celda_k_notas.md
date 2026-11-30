@@ -6342,6 +6342,32 @@ moderado.
   excursión dura mucho, ese aumento se acumula. La cota tiene que cobrar a la excursión su duración, con el
   e^{−3τ} de sus propias paredes cuando no cancela, y tratar el caso que cancela como un escalón distinto (otro
   techo), no como un techo con ruido.
+
+*Orden superior: qué da una cota y qué no* (2026-11-30).
+- **Una excursión.** Mientras dura, cambia las paredes de ≤ 3 enlaces.
+  - Si no cancela paredes del escalón, añade las suyas, y su duración τ se paga con e^{−3τ}.
+  - Si cancela, en el peor caso quita el decaimiento e^{−w_e L_e} de una o dos aristas de la cadena de Laplace
+    durante su vida. Con una arista sin decaimiento la integral sigue siendo finita, porque sus vecinas
+    (C_{k−1}, A_k) y (C_k, A_{k+1}) se alargan con ella.
+
+  El **factor de realce por arista** η = ∫(cadena sin la arista e)/∫(cadena) es una constante del núcleo K,
+  calculable. Esto da para paredes de un par una cota (C ε²) por celda con C explícito: la versión rigurosa de
+  9.38 en primer orden.
+- **k excursiones.** Pueden quitar hasta 3k decaimientos. Si solo queda el W ≥ 2 global (e^{−2D}), la integral
+  sobre los tiempos relativos crece como (3k)!/2^{3k}, que gana a ε^{2k}. Así acotada, la serie en el número de
+  pares es asintótica, no convergente. Las configuraciones responsables no son ruido: son **otros escalones**.
+  - **Ejemplo.** El bloque de 9.36 tiene 12 saltos más y 2 paredes menos.
+  - **Dónde está el problema.** Su peso real es pequeño (ε¹²), pero la comparación contra un techo fijo no lo
+    ve.
+- **Lo que hace falta.** La contabilidad de Pirogov–Sinai para el escalón. Los techos tienen que incluir todos
+  los arreglos locales de baja energía, es decir, varios tipos de techo con su propia cadena de Laplace. Las
+  paredes son entonces lo que no es ningún techo, y para ellas sí vale una cota de Peierls: cada salto extra
+  cuesta ε y cada unidad de pared × tiempo cuesta e^{−1}, sin cancelaciones. Es reconstruir la teoría de 9.35
+  con varios tipos de techo y su matriz de transferencia entre tipos.
+
+**Estado de D2.** El primer orden es exacto (9.38) y la versión rigurosa de un par es accesible con el factor
+de realce η. El orden superior, con convergencia, exige la versión de techos múltiples. No es un ajuste de
+constantes: es el siguiente proyecto, del tamaño de 9.12–9.13.
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
