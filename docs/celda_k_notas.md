@@ -6293,6 +6293,55 @@ Esto sugiere la técnica de Dobrushin para interfaces: **techos y paredes**.
 **El radio lo decide (D2)**: con conteo crudo apenas mejora el 1,19·10⁻⁴ actual (≈ 2·10⁻⁴), y con conteo fino de
 las paredes pequeñas podría llegar a 10⁻³–5·10⁻³.
 
+**9.38 D2 en primer orden: las paredes de un par** (2026-11-30; `scripts/paredes_primer_orden.py`).
+
+*Qué se calcula.* La actividad de las paredes más pequeñas: un par extra derecha–izquierda en un enlace,
+sobre la vuelta mínima (J = n) y sobre el túnel (J = 0), con el vacío restado. Con z = −n − δ y
+δ = (4/3)nε² (la energía del vacío por sitio es −(4/3)ε², comprobado por ED: δ/(nε²) = 1,40 en n = 6, ε = 0,1),
+hasta orden relativo ε²:
+
+    Σ_caminos (2ε)^m Π 1/(W_i + δ) = ε^{m₀} [U⁽⁰⁾ + ε² (U⁽¹⁾ − (4/3)n U⁽⁰⁾′)] .
+
+- U⁽⁰⁾ es la suma mínima.
+- U⁽¹⁾ suma los caminos de m₀ + 2 saltos con la misma corriente: el multiconjunto mínimo más un par en un enlace.
+- U⁽⁰⁾′ suma los mínimos ponderados con Σ_i 1/W_i, la derivada respecto de δ.
+- Se define r = (U⁽¹⁾ − (4/3)n U⁽⁰⁾′)/U⁽⁰⁾.
+
+| n | U⁽¹⁾/U⁽⁰⁾ vuelta | vacío vuelta | r_w | U⁽¹⁾/U⁽⁰⁾ túnel | vacío túnel | r_t | (r_w − r_t)/n |
+|---|---|---|---|---|---|---|---|
+| 6 | 28,91 | 11,46 | 17,45 | 16,31 | 8,30 | 8,01 | 1,574 |
+| 9 | 51,89 | 24,63 | 27,26 | 33,69 | 19,62 | 14,07 | 1,466 |
+| 12 | 78,41 | 41,34 | 37,07 | 54,72 | 34,45 | 20,26 | 1,400 |
+| 15 | 107,99 | 61,11 | 46,88 | 78,84 | 52,32 | 26,52 | 1,357 |
+
+*Lectura.*
+- **El primer orden coincide con la ED.** (r_w − r_t)/n frente a log X_n/(ε²n) de 9.36 con ε = 0,1: 1,57 / 1,47 /
+  1,40 / 1,36 frente a 1,59 / 1,53 / 1,46 / 1,42. La diferencia es de orden ε². El Lema D en primer orden es
+  exactamente esto.
+- **D1 se ve funcionar.** U⁽¹⁾/U⁽⁰⁾ y el término del vacío crecen más deprisa que n, por las fluctuaciones
+  lejanas, que dan ≈ n·D con D ~ √n. Su diferencia r es lineal en n:
+  - la vuelta sube 9,81 por celda en todos los pasos;
+  - el túnel sube 6,06, 6,20 y 6,26.
+
+  Lo que queda es local: es la actividad de las paredes de un par pegadas al escalón.
+- **Actividad de pared por celda en primer orden.** κ_w⁽¹⁾ ≈ 9,8 ε² para la vuelta y κ_t⁽¹⁾ ≈ 6,3 ε² para el
+  túnel. La diferencia, ≈ 3,6 por celda (≈ 1,2 por sitio), es el c asintótico. Los valores de n finito
+  (1,57 → 1,36) se acercan a él por arriba.
+
+*Qué falta para D2 riguroso.* Hay que acotar las paredes de todos los órdenes: ℓ celdas y cualquier número de
+pares extra, incluidas las que borran paredes del escalón (9.36), por (κ ε²)^ℓ respecto de ℓ techos, con κ
+moderado.
+- **Cuánto hace falta.** El gas de paredes de D3 converge si κε² ≲ 0,1, y el cociente por celda pide
+  0,685ε·e^{κε²} < 1. Para llegar a ε ≈ 5·10⁻³ basta κ ≲ 4·10³; para 2·10⁻³, κ ≲ 2,5·10⁴.
+- **Dónde estamos.** El valor real en primer orden es ≈ 10. El conteo crudo de Z15c da ≈ 2·10⁷. Contando
+  exactos los saltos mínimos de la celda de pared, con la cadena de Laplace normalizada con Perron, y crudos solo
+  los extra (≈ 40² por par, más los factores de solape en el tiempo), cabe esperar κ ~ 10³–10⁴, en el límite de
+  lo necesario.
+- **El punto delicado sigue siendo la cancelación.** Una pared que borra paredes del escalón aumenta el peso de
+  los huecos de Laplace que solapa, en un factor ≤ (3k + 2)/2 por hueco con k excursiones activas. Si una
+  excursión dura mucho, ese aumento se acumula. La cota tiene que cobrar a la excursión su duración, con el
+  e^{−3τ} de sus propias paredes cuando no cancela, y tratar el caso que cancela como un escalón distinto (otro
+  techo), no como un techo con ruido.
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
