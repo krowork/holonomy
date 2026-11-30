@@ -5689,6 +5689,134 @@ déficit ≤ 4,3·10⁻⁸⁵; **ε*₁₈ = 1,0744·10⁻⁶**. 31 s.
 encima del valor certificado; ahora 3,39·10⁻³ y 1,07·10⁻⁶. Todo el Teorema principal (n = 6–18) queda con
 aritmética de intervalos.
 
+**9.33 (F) uniforme: Perron–Frobenius y reducción de Feshbach por vueltas** (2026-11-30;
+`scripts/F_uniforme.py n ε…`; recogido en `sensibilidad_celda3.tex`, problemas abiertos).
+
+*Qué se busca.* (F) con un radio que no dependa de n: el nivel de momento 0 es el fundamental del sector
+de carga 0 de H_n(ε, Θ) para toda Θ. Hasta ahora solo había ε_F(n) por series (9.30). Aquí se reduce (F)
+a una desigualdad entre dos sumas positivas de caminos, y se mide esa desigualdad para n = 6–15. Lo que
+queda sin demostrar está en el último apartado.
+
+*Lema PF (riguroso, todo n ∈ 3ℤ y todo ε real).* Llamamos Θ_s al **flujo estocástico**:
+- Θ_s = 0 si ε < 0, o si n es par;
+- Θ_s = π si ε > 0 y n es impar.
+
+En Θ_s el fundamental del sector de carga 0 es único, positivo en un gauge adecuado y de momento 0.
+Prueba:
+- *ε < 0, Θ = 0.* Todos los elementos fuera de la diagonal son ≤ 0.
+- *n par, ε > 0, Θ = 0.* Se usa G = (−1)^{Σ_j j s_j}. Un salto interior cambia Σ j s_j en ±1. El salto que
+  cruza el borde lo cambia en ±(n−1), que es impar. Así G cambia el signo de todos los saltos. Además
+  T G T⁻¹ = G·(−1)^{Σ s_j − n s_{n−1}} = G, porque Σ s_j = n es par.
+- *n impar, ε > 0, Θ = π.* Se usa U = e^{−iα Σ j s_j} con α = π/n + π. La amplitud de un salto interior
+  queda en ε e^{iπ/n} e^{−iα} = −ε. La del salto de borde queda en ε e^{iπ/n} e^{iα(n−1)} = ε e^{iπn} = −ε.
+  T conmuta con U porque e^{iαn} = e^{iπ(n+1)} = 1.
+
+En los tres casos, en el marco girado:
+- H es estocástica (elementos fuera de la diagonal ≤ 0).
+- H es irreducible en el sector: el BFS de `radio_F.conjunto_k` lo agota desde los patrones.
+- H conmuta con la traslación T.
+
+Por Perron–Frobenius el fundamental ψ es único y estrictamente positivo. Tψ es otro fundamental positivo, así
+que Tψ = ψ. Con H(−ε, Θ) ≅ H(ε, Θ + nπ) se cubren los dos signos de ε. ∎
+**(F) vale en Θ_s sin restricción de tamaño**; lo que falta es el resto de Θ.
+
+*Reducción de Feshbach.* Sean P los tres patrones y Q el resto del sector de carga 0. Sea
+ℓ_Q(Θ) = λ_min(QH(Θ)Q). La matriz Q H(Θ) Q tiene la misma diagonal que Q H(Θ_s) Q y elementos fuera de la
+diagonal de módulo menor o igual. Por dominación (Perron–Frobenius, desigualdad diamagnética), ℓ_Q(Θ) ≥ ℓ_Q(Θ_s) =: ℓ_Q.
+Por el mismo argumento, E(Θ) ≥ E(Θ_s) =: z_s.
+
+Para z < ℓ_Q, el complemento de Schur sobre P es la matriz circulante A(z) = circ(a₀, a₁, ā₁), con
+autovalores
+- μ_κ(z) = a₀ + a₁ e^{iκ} + ā₁ e^{−iκ}.
+
+Propiedades:
+- A′(z) = −P H(Q H Q − z)⁻² H P ⪯ 0, así que f_κ := μ_κ − z es estrictamente decreciente, con pendiente ≤ −1.
+- Por entrelazamiento, en cada sector de momento hay a lo sumo un nivel por debajo de ℓ_Q, y es la raíz de f_κ.
+
+En el marco estocástico, (Q H Q − z)⁻¹ ≥ 0 entrada a entrada. Es una serie de Neumann positiva de caminos, con
+denominadores E_cl − z ≥ ℓ_Q − z > 0. Con z fijo, a₁ es un polinomio trigonométrico en Θ:
+- a₁(z, Θ) = −Σ_w W_w(z) e^{iwΘ}, donde w es el número de vueltas de la carga del camino c_r → c_{r+1}.
+  Como J = n w, un camino con w ≠ 0 tiene al menos n saltos, frente a 2n/3 para el túnel.
+- W₀ > 0.
+- W_w ≥ 0, salvo con n impar y ε > 0, donde (−1)^w W_w ≥ 0.
+- Por reflexión, W_w = W_{−w}.
+
+*Criterio.* Sea R_n(z) := Σ_{w≠0}|W_w(z)| / W₀(z), y sea X = Σ_{w≠0} W_w e^{iwΘ}. Con κ = ±2π/3,
+- μ_κ − μ₀ = 2 Re(a₁(e^{iκ} − 1)) ≥ 3W₀ − 2√3 |X| ≥ W₀(3 − 2√3 R_n).
+
+Sea z₀(Θ) la raíz de f₀. Supongamos que el fundamental está en el sector κ ≠ 0, con z_κ < z₀(Θ). Entonces
+- f₀(z_κ) > 0 = f_κ(z_κ),
+- es decir, μ_κ(z_κ) < μ₀(z_κ), con z_κ ∈ [z_s, z₀(Θ)].
+
+**(F) vale en Θ si R_n(z) < √3/2 en [z_s, z₀(Θ)] y z₀(Θ) < ℓ_Q.** El intervalo es corto. f₀(·; Θ) se
+diferencia de f₀(·; Θ_s) solo en los términos con w ≠ 0 de a₀ y de a₁, y la pendiente es ≤ −1. Por tanto
+z₀(Θ) − z_s es menor que la suma de esos términos, de orden ε^n.
+
+*Números* (z = z_s, M = 8 valores de Θ y FFT, base de órbitas de traslación en cada sector de momento).
+`F_uniforme.py` coincide con un Feshbach en la base de configuraciones para n = 6 y 9. Con n ≥ 15 resuelve con
+gradiente conjugado precondicionado (H_QQ − z es definida positiva). En n = 12, CG y LU coinciden en todos los
+dígitos impresos. La LU de n = 15 (≈ 1,2·10⁵ estados por sector) se llenaba: 17 GB y más de 4 h. Con CG, minutos.
+
+R_n (condición: < 0,866):
+
+| ε | n = 6 | n = 9 | n = 12 | n = 15 | ρ = (R₁₅/R₁₂)^{1/3} |
+|---|---|---|---|---|---|
+| 0,05 | 2,25·10⁻³ | 7,52·10⁻⁵ | 2,54·10⁻⁶ | — | (0,32, de 9→12) |
+| 0,1 | 9,67·10⁻³ | 6,68·10⁻⁴ | 4,60·10⁻⁵ | 3,17·10⁻⁶ | 0,410 |
+| 0,2 | 5,10·10⁻² | 8,79·10⁻³ | 1,42·10⁻³ | 2,25·10⁻⁴ | 0,541 |
+| 0,3 | 0,152 | 0,073 | 0,036 | 0,018 | 0,792 |
+| 0,4 | 0,284 | 0,272 | 0,297 | 0,357 | 1,06 |
+| 0,5 | 0,400 | 0,534 | 0,826 | **1,374** | 1,18 |
+
+ℓ_Q − z_s (margen de la reducción):
+
+| ε | n = 6 | n = 9 | n = 12 | n = 15 |
+|---|---|---|---|---|
+| 0,1 | 1,713 | 1,674 | 1,665 | 1,662 |
+| 0,2 | 1,129 | 0,927 | 0,849 | 0,817 |
+| 0,3 | 0,712 | 0,358 | 0,202 | 0,119 |
+| 0,4 | 0,557 | 0,195 | 0,076 | 0,031 |
+| 0,5 | 0,513 | 0,145 | 0,045 | 0,014 |
+
+Precisión de las entradas pequeñas:
+- "—": W_{±1} queda por debajo de la precisión relativa de μ ≈ −n. Pasa en n = 12 con ε = 0,02 y en n = 15
+  con ε = 0,05.
+- W_{±2} se pliega sobre W_{∓6} con M = 8, y es despreciable en todo el rango.
+
+Signo de W_{±1}: negativo solo con n = 9 y 15 (n impar, ε > 0), como predice el Lema PF.
+
+*Lectura.*
+- **ε ≤ 0,2: el criterio vale con mucho margen, y mejora con n.**
+  - R_n cae de forma geométrica: R_n ≈ C ρ(ε)^n, con ρ/ε^{1/3} = 0,88 (ε = 0,1) y 0,93 (ε = 0,2). Es lo
+    esperado: cociente entre caminos de n saltos y caminos de 2n/3 saltos.
+  - El margen ℓ_Q − z_s converge en n: ≈ 1,66 y ≈ 0,8.
+- **ε = 0,3: R_n sigue bajando a la mitad cada 3 sitios, pero el margen se cierra.**
+  - El margen va como ≈ 27/n². Un ajuste m_∞ + c/n² con n = 12 y 15 da m_∞ ≈ 0.
+  - Las paredes entre patrones se abaratan cerca del radio de convergencia de λ₀(ε) (≈ 0,3, Sección de
+    límites del artículo): hay un estado de Q que se acerca al fundamental.
+  - La reducción de Feshbach sobre P deja de estar bien condicionada antes de que falle el criterio.
+- **ε ≥ 0,4: el criterio suficiente falla** (R₁₅ = 1,37 con ε = 0,5). Esto no dice que (F) falle, sino que
+  la reducción sobre los tres patrones ya no describe el fundamental.
+- Radio uniforme que sugieren los números: entre 0,2 y 0,3, unas 30 veces el ε_F(18) = 7,4·10⁻³ de las series.
+
+*Qué falta para un teorema.*
+1. **Cota superior uniforme de R_n(z) en [z_s, z₀(Θ)]**, por ejemplo R_n ≤ C ρ^{n/3} con ρ < 1.
+   - Arriba: W_w con w ≠ 0 suma caminos de ≥ n saltos.
+   - Abajo: hace falta una cota inferior de W₀ que no pierda el vestido extensivo del vacío
+     (z_s ≈ −n − (4/3) n ε²). Los factores exp(n·O(ε²)) deben cancelarse entre numerador y denominador.
+   - Vía natural: el gas de eventos de túnel de Z17 (9.5–9.13), que ya factoriza el vestido con radio uniforme
+     8,2·10⁻³, junto con la positividad de este apartado. La positividad sustituye el control de signo que
+     Z17 obtenía por cotas.
+   - Otra vía: comparar sumas positivas de caminos, inyectando cada camino con vuelta en uno sin vuelta con
+     peso relativo ≤ ρ.
+2. **Margen uniforme ℓ_Q − z_s ≥ δ > 0.** Es un hueco de una excitación sobre el vacío vestido, del tipo de 7.11
+   (Gershgorin para el generador vestido) o de Z16.
+3. **Sectores de carga ≠ 0.** Su energía clásica es ≥ −n + 2. Un radio uniforme pide comparar fundamentales
+   vestidos, no energías clásicas. Z17 lo da con ε < 8,2·10⁻³; no hay todavía nada para ε mayor.
+
+Con 1–3, (F) uniforme quedaría con el radio menor de los tres. Las piezas 1 y 2 serían seguramente bastante
+mayores que el 8,2·10⁻³ de Z17, que queda como cuello de botella a través de la pieza 3.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
