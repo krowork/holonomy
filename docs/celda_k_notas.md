@@ -6368,6 +6368,41 @@ moderado.
 **Estado de D2.** El primer orden es exacto (9.38) y la versión rigurosa de un par es accesible con el factor
 de realce η. El orden superior, con convergencia, exige la versión de techos múltiples. No es un ajuste de
 constantes: es el siguiente proyecto, del tamaño de 9.12–9.13.
+**9.39 Paredes de un par: la cota puntual no es local** (2026-11-30; `scripts/paredes_un_par.py`).
+
+*La cota puntual.* Se toma un evento con vuelta y un par extra, descompuesto en esqueleto más excursión en el
+enlace j (sobrecuenta ≤ F_j + 1). La excursión solo cambia las paredes de j−1, j y j+1: borra como mucho las M del
+esqueleto que haya allí y pone una en cada uno de los otros 3 − M enlaces. Así,
+
+    W_real ≥ W′ = max(2, W_esq + 3 − 2M)
+
+mientras dura. Se suma sobre el esqueleto y las excursiones que tocan el escalón (pared del esqueleto en j−2..j+2
+o salto en j−3..j+3 durante la excursión) con 2^{n+2} Π 1/W′, que es una cota superior. A′ es la misma suma con el
+W real y la capacidad del estado real (exacta salvo la sobrecuenta).
+
+| n | B/U_n (cota con W′) | A′/U_n (W real) |
+|---|---|---|
+| 6 | 669,3 | 44,06 |
+| 9 | 2 237,4 | 80,25 |
+| 12 | 6 070,9 | 119,39 |
+| 15 | — | 161,54 |
+
+*Lectura.*
+- **La cota puntual crece más deprisa que n** (por celda +1568 y +3834). Con un escalón de pocas paredes
+  (W_esq = 2–3) y M ≥ 1, W′ = 2 o W_esq: la excursión pegada al escalón no paga decaimiento propio y lo acompaña.
+  La idea del factor de realce finito (9.38, «Orden superior») **falla ya con un par si se aplica punto a punto**.
+  Lo que hace pequeño al par es que, al moverse el escalón, la excursión deja de cancelar y pasa a costar e^{−3τ},
+  y una cota que mira cada instante por separado no lo ve.
+- **A′ sí es una cota rigurosa** de los eventos de un par para cada n: suma positiva exacta, sobrecuenta ≤ 3 y
+  conexión permisiva. Por celda sube +36,2, +39,1 y +42,1, todavía creciendo despacio. Es del orden de 40 ε² por
+  celda, cuatro veces el 9,8 con el vacío restado (9.38), porque A′ no resta las fluctuaciones pegadas que en K se
+  compensan con e^{b}e^{−f|N|}. Para la uniformidad en n haría falta el límite por transferencia, que no está.
+
+*Consecuencia para el Lema D.* Ni siquiera las paredes de un par admiten una cota local punto a punto. Hacen
+falta cálculos exactos de las paredes pequeñas (como A′, que es finito para cada tamaño de pared) y un argumento
+de transferencia para la uniformidad; para las grandes, la teoría con varios tipos de techo (9.38). La constante
+para un par, ≈ 40, sí queda dentro de lo necesario (κ ≲ 4·10³ para ε ≈ 5·10⁻³). El radio demostrado de (F) uniforme
+sigue siendo 1,19·10⁻⁴ (9.34).
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
