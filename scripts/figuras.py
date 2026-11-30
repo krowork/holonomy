@@ -183,10 +183,10 @@ def fig_deficit():
 
 # ------------------------------------------------------------------ 3. radios por n
 def fig_radios():
-    n = np.array([6, 9, 12, 15, 18])
-    eps_n = np.array([1.07e-4, 1.21e-2, 6.4e-3, 4.8e-3, 5.4e-6])
-    eps_s = np.array([1.07e-4, 1.21e-2, 6.3e-3, 3.39e-3, 1.07e-6])
-    eps_F = np.array([4.27e-2, 2.54e-2, 1.53e-2, 1.13e-2, 7.4e-3])
+    n = np.array([6, 9, 12, 15, 18, 21])
+    eps_n = np.array([1.07e-4, 1.21e-2, 6.4e-3, 4.8e-3, 5.4e-6, 3.39e-5])
+    eps_s = np.array([1.07e-4, 1.21e-2, 6.3e-3, 3.39e-3, 1.07e-6, 3.44e-6])
+    eps_F = np.array([4.27e-2, 2.54e-2, 1.53e-2, 1.13e-2, 7.4e-3, 6.43e-5])
     fig, ax = plt.subplots(figsize=(6.0, 3.4))
     ax.semilogy(n, eps_F, color=AQUA, marker='s', ms=5, label=r'$\varepsilon_F(n)$: (F) certificada')
     ax.semilogy(n, eps_n, color=AZUL, marker='o', ms=5, label=r'$\varepsilon_n$: Teorema principal')
@@ -199,7 +199,7 @@ def fig_radios():
     ax.set_xlabel(r'$n$')
     ax.set_ylabel(r'$\varepsilon$')
     ax.set_ylim(1e-8, 1)
-    ax.set_xlim(5, 19)
+    ax.set_xlim(5, 22)
     rejilla(ax, 'y')
     ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
     fig.tight_layout()

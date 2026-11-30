@@ -11,7 +11,9 @@
    |p_E - 1| en er; kappa el^4 en el; el déficit con un punto fijo verificado (supersolución); y el déficit frente
    al principal 4|b0| el^18 / (18 (2/3 + 2 c2 er^2)) con 4|b0| >= 20789,15 (b0_flotante.py: sumandos del mismo
    signo, error relativo < 1e-12).
-Uso: python scripts/n18_intervalos.py ichi18.npz
+Uso: python scripts/n18_intervalos.py ichi18.npz [n=18]
+También vale para n = 21 (hessiana de serie_intervalos.py 21 8 x.npz 1 D=10, universal para todo n >= 21 por el
+Corolario de universalidad): cambian 4|b0| (B4_INF), el polidisco (eps_a) y los parámetros de z23.
 """
 import os
 import sys
@@ -28,8 +30,9 @@ from serie_intervalos import gam, U  # noqa: E402
 sys.argv = _argv
 
 mp.mp.prec = 120
-n = 18
-B4_INF = mp.mpf('20789.15')
+n = int(sys.argv[2]) if len(sys.argv) > 2 else 18
+B4_INF = {18: mp.mpf('20789.15'), 21: mp.mpf('99128.05')}.get(n)        # 4|b0| >= ... (b0_flotante.py n; redondeado hacia abajo)
+EPS_A = {18: 0.015, 21: 0.014}.get(n, 0.29 / n)             # polidisco de lam_inf: n * Amp < 1 - R[2]
 TAUH = mp.mpf(3) / 5                 # |tau_h| >= 0,6
 TAUN = mp.mpf(1)                     # ||tau||_HS <= 1
 ub = KI.ub
@@ -142,15 +145,17 @@ def newton(S, ea, tp, el, er, kap):
     x = 2 * beta * d
     h = beta ** 2 * L * d
     defE = (x * d / 2 + mp.mpf(3) / 5 * L * x ** 3) / TAUH
+    if B4_INF is None:                                  # sin 4|b0|: solo el radio de Kantorovich
+        return (h <= mp.mpf(1) / 2 and x <= tp / 2), h, defE, mp.inf
     princ = B4_INF * E_l ** n / (n * (mp.mpf(2) / 3 + 2 * mp.mpf(S['c2']) * E_r ** 2))
     return (h <= mp.mpf(1) / 2 and x <= tp / 2), h, defE, princ / 2
 
 
 if __name__ == "__main__":
     S = carga(sys.argv[1])
-    print(f"n=18 K={S['K']}: |valor|/radio en los ceros graduados de la hessiana (debe ser <= 1): {S['viol']:.2g}; "
+    print(f"n={n} K={S['K']}: |valor|/radio en los ceros graduados de la hessiana (debe ser <= 1): {S['viol']:.2g}; "
           f"c2 <= {S['c2']:.6f}", flush=True)
-    eps_a, R = 0.015, (2e-5, 1e-3, 0.05)
+    eps_a, R = EPS_A, (2e-5, 1e-3, 0.05)
     _, J00 = lam_inf(S, 1e-30, 1.01e-30, eps_a, R)
     print(f"  lambda_min(J(0)) = {np.linalg.eigvalsh(J00).min():.6e}", flush=True)
     ea, tp = z23_params()
@@ -160,8 +165,9 @@ if __name__ == "__main__":
     while True:
         er = el * 1.01
         kap = kappa_inf(S, el, er, eps_a, R)
-        kmin = min(kmin, kap)
         ok, h, de, p2 = newton(S, ea, tp, el, er, kap)
+        if ok:
+            kmin = min(kmin, kap)
         if eD is None and ok and not de < p2:
             eD = el
             print(f"  déficit >= principal/2 desde {el:.4e} (déficit <= {float(de):.2e}, principal/2 >= {float(p2):.2e})")

@@ -6403,6 +6403,42 @@ falta cálculos exactos de las paredes pequeñas (como A′, que es finito para 
 de transferencia para la uniformidad; para las grandes, la teoría con varios tipos de techo (9.38). La constante
 para un par, ≈ 40, sí queda dentro de lo necesario (κ ≲ 4·10³ para ε ≈ 5·10⁻³). El radio demostrado de (F) uniforme
 sigue siendo 1,19·10⁻⁴ (9.34).
+**9.40 χ universal enlazada: n = 21 en el Teorema principal** (2026-11-30; `serie_intervalos.py 21 8 x.npz 1 D=10`,
+`n18_intervalos.py x.npz 21`, `b0_flotante.py 21`, `radio_F_intervalos.py 21 10 4 k`; recogido en
+`sensibilidad_celda3.tex`).
+
+*La serie de n = 21.* La base de momento 0 truncada a 10 saltos tiene 2 081 585 órbitas, 4,65 veces las de n = 18.
+Para que cupiera:
+- en `serie_intervalos.py`, los operadores O_a se construyen de uno en uno (perezosos);
+- con la base truncada no se guarda Φ: se reconstruye para la hessiana.
+
+Con eso, n = 18 baja de 5,9 a 3,5 GB (6 min) y reproduce exactamente los radios publicados (κ ≥ 1,980668·10⁻³,
+ε₁₈ = 5,4393·10⁻⁶, ε*₁₈ = 1,0744·10⁻⁶). n = 21 sale en 53 min y 15,2 GB.
+
+**Los coeficientes de n = 18 y n = 21 coinciden en todos los órdenes ≤ 8** hasta ≈ 10⁻¹⁵ relativo, por debajo de
+los radios de intervalo (de 10⁻¹⁰ en orden 0 a 5·10⁻⁴ en orden 8). La serie de n = 18 ya era la universal, aunque el
+Corolario de universalidad solo lo garantice desde n = 21.
+
+*n = 21, completo y con intervalos.*
+- χ_W ≥ 1,8769·10⁻³ ε⁴ (polidisco ε_a = 0,014; con 0,015 no se cumple n·A < 1 − R₂).
+- Parámetros de z23: ε_a = 1,5152·10⁻², t′ = 4,762·10⁻³.
+- 4|b₀| ≥ 99 128,05 (`b0_flotante.py 21`: 4 min, 3,3 GB; B(c₀→c_{±1}) = 11 706,65, B(c₀→c₀) = 1 368,71).
+- **Kantorovich sin graduar en (0, 3,3937·10⁻⁵]**, con h = 0,455 en el borde; déficit ≤ 1,1·10⁻⁷⁷ y principal ≥ 8·10⁻⁹¹.
+- **ε*₂₁ = 3,4416·10⁻⁶.**
+- **(F) por series con intervalos: ε_F(21) = 6,435·10⁻⁵** (j = 10, K = 21, M = 4; 4,5 min, 6 GB; c_m ≥ 622 484).
+
+n = 21 entra en el Teorema principal con ε₂₁ = 3,39·10⁻⁵ y ε*₂₁ = 3,44·10⁻⁶, sin depender de Z17 ni del
+Corolario, porque la hessiana se calcula en el propio n = 21.
+
+*n = 24 y 30 (Observación del artículo).* Con la misma hessiana, que es universal para n ≥ 21, y ε_a = 0,29/n:
+- n = 24: χ_W ≥ 1,448·10⁻⁴ ε⁴ y ε₂₄ = 4,7600·10⁻⁵;
+- n = 30: χ_W ≥ 4,39·10⁻⁵ ε⁴ y ε₃₀ = 3,3601·10⁻⁵.
+
+Les faltan (F) por series (la base de radio_F crece) y 4|b₀| (la DP de b₀ en n = 24 rondaría los 20 GB). Con la (F)
+uniforme de 9.34 (1,19·10⁻⁴, nivel Z17) quedarían cubiertos salvo ε*.
+
+*Corrección.* `n18_intervalos.py` incluía en el κ mínimo el intervalo en el que falla la condición. Ahora solo
+cuenta los válidos. No cambia ningún radio publicado.
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0

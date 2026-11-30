@@ -196,8 +196,7 @@ def operadores(n, j, M, k0=False):
     A = sp.coo_matrix((vals, (r, c)), shape=(N, N)).tocsr()
     Aabs = sp.coo_matrix((np.abs(vals) * (1 + DEL), (r, c)), shape=(N, N)).tocsr()
     T = Op(A + A.getH(), (Aabs + Aabs.T) * (1 + 4 * U), DEL + gam(2 * n))
-    Os = []
-    for w in W:
+    def construir(w):
         Mw = NG.mat9(B[w])
         rows, cs, vs = [], [], []
         for s in range(n):
@@ -259,8 +258,7 @@ def operadores_trunc(n, D):
     A = sp.coo_matrix((vals.astype(complex), (r, c)), shape=(N, N)).tocsr()
     Aabs = sp.coo_matrix((np.abs(vals) * (1 + DEL), (r, c)), shape=(N, N)).tocsr()
     T = Op(A + A.getH(), (Aabs + Aabs.T) * (1 + 4 * U), DEL + gam(2 * n))
-    Os = []
-    for w in W:
+    def construir(w):
         Mw = NG.mat9(B[w])
         rows, cs, vs = [], [], []
         for s_ in range(n):
@@ -277,9 +275,10 @@ def operadores_trunc(n, D):
                 rows.append(rr); cs.append(cc)
                 vs.append(coef[msk][ok] * sq[cc] / sq[rr])
         vv = np.concatenate(vs); rr = np.concatenate(rows); cc = np.concatenate(cs)
-        O = sp.coo_matrix((vv, (rr, cc)), shape=(N, N))
-        Oa = sp.coo_matrix((np.abs(vv) * (1 + DEL), (rr, cc)), shape=(N, N))
-        Os.append(Op(O, Oa * (1 + 4 * U), DEL + gam(4 * n)))
+        O = sp.coo_matrix((vv, (rr, cc)), shape=(N, N)).tocsr()
+        Oa = sp.coo_matrix((np.abs(vv) * (1 + DEL), (rr, cc)), shape=(N, N)).tocsr()
+        return Op(O, Oa * (1 + 4 * U), DEL + gam(4 * n))
+    Os = [(lambda w=w: construir(w)) for w in W]      # perezosos: se construyen de uno en uno en serie()
     P = np.unique(np.searchsorted(R, RF.canon(pats, n)[0]))
     assert P.size == 1 and R[P[0]] == RF.canon(pats, n)[0][0]
     print(f"  base truncada: {N} órbitas a <= {D} saltos", flush=True)
@@ -387,19 +386,34 @@ def serie(n, K, j, M, cubica=True, cuarta=False, verbose=False, k0=False, ops=No
     Nn = braket(Psi, Psi, K)
     iN = sinv(Nn, K)
     nb = len(W)
+    perezoso = callable(Os[0])
+    getO = (lambda a: Os[a]()) if perezoso else (lambda a: Os[a])
+    guarda_phi = not perezoso or cubica or cuarta
+
+    def phi_de(a):
+        Ua = (getO(a) @ Psi.T).T
+        ex = smul(braket(Psi, Ua, K), iN, K)
+        return ex, Ua - comb(ex, Psi, K)
     grad, Phi, Xi = [], [], []
     for a in range(nb):
-        Ua = (Os[a] @ Psi.T).T
-        ex = smul(braket(Psi, Ua, K), iN, K)
+        ex, ph = phi_de(a)
         grad.append(ex / float(n))
-        ph = Ua - comb(ex, Psi, K)
         xi = resolver(ph, T, E, den, P, Psi, K)
-        Phi.append(ph); Xi.append(xi)
+        if guarda_phi:
+            Phi.append(ph)
+        Xi.append(xi)
+        if verbose:
+            print(f"  xi a = {a}", flush=True)
     grad = stack(grad)
-    Phi = stack(Phi); Xi = stack(Xi)                          # nb x (K+1) x N
+    Xi = stack(Xi)                                            # nb x (K+1) x N
+    if guarda_phi:
+        Phi = stack(Phi)
     if verbose:
         print(f"  xi: radio relativo máximo {(Xi.r.max(axis=2) / (1e-300 + Xi.a.max(axis=2))).max():.1e}", flush=True)
-    S = stack([stack([braket(Phi[a], Xi[b], K) for b in range(nb)]) for a in range(nb)])
+    if guarda_phi:
+        S = stack([stack([braket(Phi[a], Xi[b], K) for b in range(nb)]) for a in range(nb)])
+    else:                                                     # Phi_a se reconstruye (igual, determinista)
+        S = stack([stack([braket(phi_de(a)[1], Xi[b], K) for b in range(nb)]) for a in range(nb)])
     S = smul(S, iN, K)
     hess = -(S + S.transpose(1, 0, 2).conj()) / float(n)
     out = dict(E=E / float(n), grad=grad, hess=hess, N=Nn)

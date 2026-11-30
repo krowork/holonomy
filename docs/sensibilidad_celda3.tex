@@ -109,7 +109,7 @@ orden de $\eps$ ve $p$ la holonomía, y con qué coeficiente.
   por Newton--Kantorovich las ecuaciones de marginales para el fundamental de $H+\sum_ax_aO_a$. El
   jacobiano es la susceptibilidad estática, con direcciones blandas de orden $\eps^4$, y la prueba
   necesita una versión graduada, con pesos $(1,\eps,\eps^2)$, apoyada en un lema de soporte ponderado.
-  Las constantes se certifican para $n=6,9,12,15,18$ con radios explícitos.
+  Las constantes se certifican para $n=6,9,12,15,18,21$ con radios explícitos.
 \end{enumerate}
 
 \paragraph{Qué es analítico y qué es numérico.} La Sección~\ref{sec:estado} lo resume en una tabla.
@@ -308,9 +308,8 @@ enlaces vive en un arco de $\le n-1$ sitios y da el coeficiente del racimo levan
 \end{proof}
 
 \noindent
-El corolario no dice nada de $n=18$ en orden $8$ ($K+2=10>8$). La comparación de la serie de $n=18$ con la
-universal descansa en un recuento más fino (túnel en $2n/3$ saltos simples) y en la coincidencia numérica de
-$n=15$ y $18$ hasta el orden $6$.
+El corolario no dice nada de $n=18$ en orden $8$ ($K+2=10>8$). Numéricamente, la serie de $n=18$ coincide con la de
+$n=21$, que es la universal, hasta $10^{-15}$ relativo en todos los órdenes $\le8$ (Sección~\ref{sec:sin_graduar}).
 
 \subsection{El túnel y la hipótesis (F)}
 
@@ -411,14 +410,14 @@ $g_\kappa=\lambda_\kappa-\lambda_0$ ($\kappa=\pm2\pi/3$).
   Bauer--Fike, quedan por encima del multiplete con la misma condición $|\eps|<\varrho_0$.
 \end{itemize}
 
-\begin{center}
-\begin{tabular}{cccccc}
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccc}
 \toprule
-$n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
+$n$ & $6$ & $9$ & $12$ & $15$ & $18$ & $21$\\
 \midrule
-$j$ ($K=2j+1$), valores de $\Theta$ & $16$, $16$ & $20$, $10$ & $20$, $8$ & $24$, $8$ & $24$, $6$\\
-$\eps_F(n)$ certificado & $4{,}27\cdot10^{-2}$ & $2{,}54\cdot10^{-2}$ & $1{,}53\cdot10^{-2}$ & $1{,}13\cdot10^{-2}$ & $7{,}4\cdot10^{-3}$\\
-$\eps_n$ del Teorema~\ref{teo:principal} & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$\\
+$j$ ($K=2j+1$), valores de $\Theta$ & $16$, $16$ & $20$, $10$ & $20$, $8$ & $24$, $8$ & $24$, $6$ & $10$, $4$\\
+$\eps_F(n)$ certificado & $4{,}27\cdot10^{-2}$ & $2{,}54\cdot10^{-2}$ & $1{,}53\cdot10^{-2}$ & $1{,}13\cdot10^{-2}$ & $7{,}4\cdot10^{-3}$ & $6{,}43\cdot10^{-5}$\\
+$\eps_n$ del Teorema~\ref{teo:principal} & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$ & $3{,}39\cdot10^{-5}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -722,23 +721,23 @@ la predicción de segundo orden (términos de orden superior, no aclarados).
 \subsection{Enunciado}
 
 \begin{teorema}[la sensibilidad de $p$ es la de la energía]\label{teo:principal}
-Sean datos autoconsistentes (Sección~\ref{sec:datos}) y $n\in\{6,9,12,15,18\}$. Para todo $\eps$ real
+Sean datos autoconsistentes (Sección~\ref{sec:datos}) y $n\in\{6,9,12,15,18,21\}$. Para todo $\eps$ real
 con $0<\eps\le\eps_n$ y toda $\Theta$ real,
 \[
   p_E^{(0)}(n,\Theta)-\delta_n(\Theta)\ \le\ p(n,\Theta)\ \le\ \pE(n,\Theta),
 \]
 donde $p_E^{(0)}$ es $\pE$ con $\lambda_0(n,\Theta,\eps)$ en lugar de $E_0(n,\Theta)$ y $\delta_n\ge0$
 tiene la cota explícita de la Sección~\ref{sec:prueba}, que es $O(\eps^{2n-4})$ para $n=6,9,12,15$ y
-$O(\eps^{2n-8})$ para $n=18$. Los radios son
-\begin{center}
-\begin{tabular}{cccccc}
+$O(\eps^{2n-8})$ para $n=18,21$. Los radios son
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccc}
 \toprule
-$n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
+$n$ & $6$ & $9$ & $12$ & $15$ & $18$ & $21$\\
 \midrule
-$\eps_n$ & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$\\
-cota de $\delta_n$ en el borde & $4\cdot10^{-27}$ & $8\cdot10^{-21}$ & $9\cdot10^{-25}$ & $9\cdot10^{-26}$ & $4\cdot10^{-85}$\\
-término principal en el borde & $2\cdot10^{-23}$ & $2\cdot10^{-16}$ & $6\cdot10^{-25}$ & $8\cdot10^{-33}$ & $3\cdot10^{-92}$\\
-$\eps_n^*$ ($\delta_n<$ mitad del principal) & $\eps_n$ & $\eps_n$ & $6{,}3\cdot10^{-3}$ & $3{,}39\cdot10^{-3}$ & $1{,}07\cdot10^{-6}$\\
+$\eps_n$ & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$ & $3{,}39\cdot10^{-5}$\\
+cota de $\delta_n$ en el borde & $4\cdot10^{-27}$ & $8\cdot10^{-21}$ & $9\cdot10^{-25}$ & $9\cdot10^{-26}$ & $4\cdot10^{-85}$ & $1{,}1\cdot10^{-77}$\\
+término principal en el borde & $2\cdot10^{-23}$ & $2\cdot10^{-16}$ & $6\cdot10^{-25}$ & $8\cdot10^{-33}$ & $3\cdot10^{-92}$ & $8\cdot10^{-91}$\\
+$\eps_n^*$ ($\delta_n<$ mitad del principal) & $\eps_n$ & $\eps_n$ & $6{,}3\cdot10^{-3}$ & $3{,}39\cdot10^{-3}$ & $1{,}07\cdot10^{-6}$ & $3{,}44\cdot10^{-6}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -762,12 +761,13 @@ Sección~\ref{sec:prueba}. La naturaleza de los radios es la de un certificado a
 variación en $\Theta$ de $p$ solo queda determinada por la de $\pE$ si la cota de $\delta_n$ es menor que el
 rango de $\pE$, $\approx4|b_0|\eps^n/(n(\bar e-e_R))$ (con $\bar e-e_R\approx2/3$). En el borde, el término principal
 supera a la cota de $\delta_n$ en $n=6,9$ (por factores de $6\cdot10^3$ y $3\cdot10^4$),
-pero no en $n=12,15,18$. En $n=15$ Kantorovich llega hasta $4{,}8\cdot10^{-3}$ y la sensibilidad queda
+pero no en $n=12,15,18,21$. En $n=15$ Kantorovich llega hasta $4{,}8\cdot10^{-3}$ y la sensibilidad queda
 identificada para $\eps\le\eps_{15}^*=3{,}39\cdot10^{-3}$. En $n=12$ Kantorovich llega hasta $6{,}4\cdot10^{-3}$, donde
 la cota de $\delta_{12}$ es $1{,}4$ veces el principal; la sensibilidad queda identificada para
 $\eps\le\eps_{12}^*=6{,}3\cdot10^{-3}$ (Sección~\ref{sec:limites}), casi todo el rango. En $n=18$ la cota de $\delta_n$ va como $\eps^{2n-8}$ y el término principal como $\eps^n$, así
 que el cociente cae como $\eps^{10}$, y la sensibilidad queda identificada solo para
-$\eps\le\eps_{18}^*=1{,}07\cdot10^{-6}$ (\scr{z23\_kantorovich.py} con $4|b_0|$ de \scr{b0\_flotante.py}). En
+$\eps\le\eps_{18}^*=1{,}07\cdot10^{-6}$ (\scr{z23\_kantorovich.py} con $4|b_0|$ de \scr{b0\_flotante.py}); en
+$n=21$, igual, para $\eps\le\eps_{21}^*=3{,}44\cdot10^{-6}$ de $3{,}39\cdot10^{-5}$. En
 $(\eps_{18}^*,\eps_{18}]$ el teorema sigue valiendo como desigualdad, pero no ve $\Theta$
 (Figura~\ref{fig:deficit}).
 
@@ -1094,6 +1094,7 @@ $9$ & $1{,}2151\cdot10^{-2}$ & $=\eps_9$ & $0{,}393$ & $2{,}542\cdot10^{-2}$, $2
 $12$ & $6{,}4275\cdot10^{-3}$ & $6{,}3008\cdot10^{-3}$ & $0{,}476$ & $1{,}533\cdot10^{-2}$, $20$\\
 $15$ & $4{,}8645\cdot10^{-3}$ & $3{,}3999\cdot10^{-3}$ & $0{,}438$ & $1{,}129\cdot10^{-2}$, $24$\\
 $18^\dagger$ & $5{,}4393\cdot10^{-6}$ & $1{,}0744\cdot10^{-6}$ & $0{,}482$ & $1{,}44\cdot10^{-3}$, $12$\\
+$21^\dagger$ & $3{,}3937\cdot10^{-5}$ & $3{,}4416\cdot10^{-6}$ & $0{,}455$ & $6{,}435\cdot10^{-5}$, $10$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1141,14 +1142,22 @@ de la mitad del principal hasta $\eps_{18}^*=1{,}0744\cdot10^{-6}$. Para $n=15$ 
 Teorema~\ref{teo:principal} usa el Newton graduado ($4{,}8\cdot10^{-3}$); el radio sin graduar queda como
 comparación.
 
+\paragraph{$n=21$.} Con \scr{serie\_intervalos.py} (opción \texttt{D=10}) y \scr{n18\_intervalos.py}, la hessiana de
+orden $8$ se calcula en la base truncada de $n=21$ ($2081585$ órbitas a $\le10$ saltos, $53$~min, $15$~GB, con los
+operadores construidos de uno en uno). Sus coeficientes coinciden con los de $n=18$ hasta $10^{-15}$ relativo, muy por
+debajo de los radios: la serie de $n=18$ era ya la universal, aunque el Corolario~\ref{cor:universal} solo lo
+garantiza desde $n=21$. Con el polidisco $\eps_a=0{,}014$ para la cola de $\hat J$, $\chi_W\ge1{,}877\cdot10^{-3}\eps^4$;
+con los parámetros de \scr{z23\_kantorovich.py} ($\eps_a=1{,}5152\cdot10^{-2}$, $t'=4{,}762\cdot10^{-3}$) y
+$4|b_0|\ge99128{,}05$ (\scr{b0\_flotante.py 21}), Kantorovich vale en $(0,3{,}3937\cdot10^{-5}]$, con $h_{\rm K}=0{,}455$
+en el borde, y el déficit queda por debajo de la mitad del principal hasta $\eps_{21}^*=3{,}4416\cdot10^{-6}$. (F) en
+$n=21$ se certifica por series con intervalos (\scr{radio\_F\_intervalos.py 21 10 4 k}): $\eps_F(21)=6{,}435\cdot10^{-5}$.
+
 \begin{observacion}
-La misma vía da, para $n=21$, $24$ y $30$, los radios $2{,}8\cdot10^{-5}$, $2{,}1\cdot10^{-5}$ y
-$1{,}3\cdot10^{-5}$ para Newton--Kantorovich. No los incluimos en el Teorema~\ref{teo:principal} por tres
-razones. (a) Usan la serie de $\chi$ de orden $8$ calculada en $n=18$. El Corolario~\ref{cor:universal} prueba
-que los coeficientes son los mismos para todo $n\ge21$, pero no que coincidan con los de $n=18$, y calcularlos
-en $n=21$ no cabe en memoria. (b) (F) en esos $n$ solo está, por ahora, en el cuaderno (9.34, al nivel de Z17), con radio uniforme
-$1{,}19\cdot10^{-4}$: cubre los tres radios, pero no está en el artículo. (c) En esos bordes la cota del déficit supera al
-término principal ($2\cdot10^{-80}$ frente a $\sim10^{-92}$ en $n=21$, con $4|b_0|$ extrapolado), como en $n=18$.
+Como los coeficientes de la hessiana de $n=21$ son universales para $n\ge21$ (Corolario~\ref{cor:universal}), la
+misma cuenta con el polidisco de cada $n$ ($\eps_a=0{,}29/n$) da, con intervalos, los radios de Kantorovich
+$\eps_{24}=4{,}7600\cdot10^{-5}$ y $\eps_{30}=3{,}3601\cdot10^{-5}$ ($\chi_W\ge1{,}45\cdot10^{-4}\eps^4$ y
+$4{,}4\cdot10^{-5}\eps^4$). No los incluimos en el Teorema~\ref{teo:principal} porque faltan (F) por series en esos $n$
+(en el cuaderno, 9.34, vale con radio uniforme $1{,}19\cdot10^{-4}$, al nivel de Z17) y $4|b_0|$, que fija $\eps_n^*$.
 \end{observacion}
 
 \subsection{Qué limita los radios}\label{sec:limites}
@@ -1407,13 +1416,13 @@ Demostrados.\\
 Valores de $p$, $\ploc$, $\pE$, $p_{\rm pieza}$ & Numéricos (SDP por punto interior, tolerancias
 $10^{-8}$--$10^{-12}$).\\
 (F): fundamental en momento $0$ & Demostrado para $\eps$ pequeño y todo $n\in3\mathbb Z$
-(Proposición~\ref{prop:tunel}). Radio $\eps_F(n)>\eps_n$ para $n=6,\dots,18$: certificado asistido por
+(Proposición~\ref{prop:tunel}). Radio $\eps_F(n)>\eps_n$ para $n=6,\dots,21$: certificado asistido por
 ordenador con aritmética de intervalos. ED hasta $\eps=0{,}15$ ($n\le15$).\\
 Positividad graduada de $K_1$ y $\chi$ en orden $\eps^4$ & Exacta (Sylvester en racionales).\\
 $\chi\ge1{,}98\cdot10^{-3}\eps^4$ ($n=18$) & Certificado asistido por ordenador con aritmética de intervalos
 (Sección~\ref{sec:sin_graduar}).\\
 Lemas~\ref{lem:bf}, \ref{lem:soporte}, \ref{lem:corrientes}; Newton--Kantorovich y el déficit & Demostrados.\\
-Radios del Teorema~\ref{teo:principal} ($n=18$) & Certificado asistido por ordenador con aritmética de intervalos, con las cotas de la Sección~\ref{sec:sin_graduar}. En $n=18$, el término principal domina a $\delta_n$ solo para $\eps\le1{,}07\cdot10^{-6}$.\\
+Radios del Teorema~\ref{teo:principal} ($n=18,21$) & Certificado asistido por ordenador con aritmética de intervalos, con las cotas de la Sección~\ref{sec:sin_graduar}. En $n=18$, el término principal domina a $\delta_n$ solo para $\eps\le1{,}07\cdot10^{-6}$.\\
 Radios del Teorema~\ref{teo:principal} ($n=6,9,12,15$) & Certificado asistido por ordenador con aritmética de
 intervalos: coeficientes de serie con radios rigurosos de redondeo, cotas con redondeo dirigido,
 $\lambda_{\min}$ por $LDL^{\mathsf T}$ exacto (Sección~\ref{sec:intervalos}).\\
@@ -1435,8 +1444,8 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     certificada con intervalos, con radio $\approx8\cdot10^{-3}$ uniforme en $n$. Con ella,
     Newton--Kantorovich sin graduar vale para todo $n\ge21$ hasta $\eps\approx1{,}2\cdot10^{-5}$, que es el
     radio de positividad de $\chi$: el desplazamiento $D\sim\nu^{n-2}$ mejora con $n$. No la incluimos aquí;
-  \item \emph{universalidad de $\chi$}: demostrada entre los $n\ge21$ (Corolario~\ref{cor:universal}). Falta
-    enlazarla con una serie calculable (la de $n=18$ en orden $8$, o la de orden $8$ en $n=21$);
+  \item \emph{universalidad de $\chi$}: demostrada entre los $n\ge21$ (Corolario~\ref{cor:universal}) y enlazada con
+    la serie de orden $8$ calculada en $n=21$, que da los radios de $n=21$ (en el Teorema), $24$ y $30$;
   \item \emph{(F) uniforme: resuelto en el cuaderno} (9.33--9.34), al nivel de rigor de Z17. Por series,
     $\eps_F(n)$ baja despacio: $4{,}3\cdot10^{-2}$ en $n=6$ y $7{,}4\cdot10^{-3}$ en $n=18$. Un radio uniforme sale
     de tres pasos.
