@@ -6130,6 +6130,40 @@ excursiones +1 en enlaces consecutivos queda W = 2: **las excursiones pueden bor
 uniforme pasaría de 1,19·10⁻⁴ (9.34) a min(8,2·10⁻³, 6,6·10⁻³) = 6,6·10⁻³. La vía (b) parece la más directa,
 porque no necesita esqueletos.
 
+*La vía (b) en detalle* (2026-11-30).
+
+**La identidad.** Un camino de Feshbach c₀ → c₁ en Q, con m saltos y z = −n − δ, pesa
+(2|ε|)^m ∫ e^{−∫(W+δ)dt}. En alturas, la historia son trayectorias h_j(t) en [0, D] con h_j(D) − h_j(0) =
+F⁰_j + w, y W = Σ_j [h_{j−1}+h_j+h_{j+1} ≢ 0 (mod 3)]. Con D fijo, el peso es un producto de factores locales,
+de modo que la suma es Tr 𝒯_{w,D}^N, con 𝒯 el operador de celda sobre trayectorias de tres enlaces. Hay dos
+restricciones globales:
+- **Anclaje.** Hay saltos en 0 y en D: se integra en D.
+- **No pasar por un patrón en (0, D).** Es lo que hace finito el resolvente de Q en z = λ₀.
+
+**Lo que habría que demostrar.**
+1. Una supersolución v > 0 con 𝒯_{1,D}v ≤ μ₁(D)v y una subsolución u con 𝒯_{0,D}u ≥ μ₀(D)u, tales que
+   μ₁/μ₀ ≤ 0,685ε·e^{cε²} por celda, uniformemente en D. En ε → 0 son las cadenas de 9.35 y del Lema T.
+2. El paso de autovalores a trazas con las dos restricciones globales, con prefactores polinómicos en n.
+3. El margen uniforme de QHQ en z = λ₀. Z17 da el hueco γ′ de todo H, no el de QHQ. Por entrelazamiento, de
+   λ₃(H) ≥ λ₀ + γ′ se sigue λ₁(QHQ) ≥ λ₁(H), lo que no basta. Hay que sacarlo de Z17 aplicado a H con los
+   patrones quitados.
+
+**Por qué es difícil.**
+- **El vestido no se cancela gratis.** 𝒯_{1,D} y 𝒯_{0,D} contienen las fluctuaciones del vacío en los n
+  enlaces durante D. Las duraciones típicas son D ~ √n (la cadena de Laplace es un paseo), así que un error de
+  orden ε⁴ por enlace y tiempo en el vestido de uno de los dos lados da e^{ε⁴n^{3/2}}, no uniforme. Las
+  cotas 1 tienen que tratar el vestido de 𝒯₁ y 𝒯₀ con el mismo desarrollo, no por separado.
+- **La familia de baja energía no es la cadena mínima.** El ejemplo de la cancelación (W 4 → 2) es una
+  configuración con un dominio de otra fase: un evento con vuelta pasa por configuraciones de tipo túnel.
+  Una v buena tiene que reflejar el gas de paredes de dominio que se mueven, y no solo el esqueleto.
+- **v vive en un espacio de trayectorias.** Es una supersolución en dimensión infinita, como la de 9.13 d) pero
+  con estructura temporal. Una forma candidata: v = (peso de la cadena mínima) × Π_excursiones (ε² × factor de
+  duración), con las excursiones agrupadas en dominios.
+
+**Valoración.** La vía (b) es correcta en principio y no necesita esqueletos. Es un proyecto del tamaño de
+9.12–9.13 (Z15c–Z17 en tiempo continuo), no un paso. El orden razonable es: 3 (margen), luego 1 en el
+régimen de vacío puro (D grande, sin vuelta), luego 1 con la vuelta, y 2 al final.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
