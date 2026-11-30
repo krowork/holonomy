@@ -5789,7 +5789,8 @@ Signo de W_{±1}: negativo solo con n = 9 y 15 (n impar, ε > 0), como predice e
 - **ε ≤ 0,2: el criterio vale con mucho margen, y mejora con n.**
   - R_n cae de forma geométrica: R_n ≈ C ρ(ε)^n, con ρ/ε^{1/3} = 0,88 (ε = 0,1) y 0,93 (ε = 0,2). Es lo
     esperado: cociente entre caminos de n saltos y caminos de 2n/3 saltos.
-  - El margen ℓ_Q − z_s converge en n: ≈ 1,66 y ≈ 0,8.
+  - El margen ℓ_Q − z_s parece converger en n (≈ 1,66 y ≈ 0,8), pero **no es uniforme**: cuando n ≫ 1/ε²
+    se cierra (9.36, «El margen de QHQ»).
 - **ε = 0,3: R_n sigue bajando a la mitad cada 3 sitios, pero el margen se cierra.**
   - El margen va como ≈ 27/n². Un ajuste m_∞ + c/n² con n = 12 y 15 da m_∞ ≈ 0.
   - Las paredes entre patrones se abaratan cerca del radio de convergencia de λ₀(ε) (≈ 0,3, Sección de
@@ -6163,6 +6164,36 @@ restricciones globales:
 **Valoración.** La vía (b) es correcta en principio y no necesita esqueletos. Es un proyecto del tamaño de
 9.12–9.13 (Z15c–Z17 en tiempo continuo), no un paso. El orden razonable es: 3 (margen), luego 1 en el
 régimen de vacío puro (D grande, sin vuelta), luego 1 con la vuelta, y 2 al final.
+
+**El margen de QHQ no es uniforme** (2026-11-30). Sea ψ₀ el fundamental (momento 0, flujo estocástico), a
+su amplitud sobre el estado de patrones y δ = −n − λ₀. Como (H − λ₀)ψ₀ = 0 y P H P = −n,
+
+    ⟨Qψ₀|(H − λ₀)|Qψ₀⟩ = ⟨Pψ₀|(H − λ₀)|Pψ₀⟩ = δ|a|² ,
+
+y por tanto ℓ_Q − λ₀ ≤ δ|a|²/(1 − |a|²) (cota variacional exacta). Por ED:
+
+| ε | n | \|a\|² | δ | cota | margen real |
+|---|---|---|---|---|---|
+| 0,1 | 6 / 15 | 0,969 / 0,931 | 0,084 / 0,203 | 2,62 / 2,75 | 1,713 / 1,662 |
+| 0,2 | 6 / 15 | 0,812 / 0,687 | 0,396 / 0,867 | 1,71 / 1,90 | 1,129 / 0,817 |
+| 0,3 | 6 / 9 / 12 / 15 | 0,471 / 0,290 / 0,170 / 0,096 | 1,10 / 1,52 / 1,98 / 2,45 | 0,98 / 0,62 / 0,41 / 0,26 | 0,712 / 0,358 / 0,202 / 0,120 |
+
+- **El peso del patrón desnudo decae exponencialmente en n.** Por el vestido, |a|² ≈ e^{−c n ε²}.
+- **δ crece linealmente.** δ ≈ (4/3)nε².
+- **Por tanto la cota, y con ella el margen, tienden a 0 cuando n ≫ 1/ε².** Con ε = 0,3 ya se ve en n ≤ 15.
+  Con ε = 0,1, |a|² ≈ e^{−0,0044n}, y la cota baja de 0,1 hacia n ~ 1500.
+
+*Consecuencias.*
+- **Feshbach sobre los patrones desnudos (9.33) no puede dar nada uniforme en n.** Su criterio necesita
+  ℓ_Q > λ₀ con margen, y el resolvente de Q en z = λ₀ se hace singular. La lectura de 9.33 («el margen converge
+  en n») solo vale para n ≪ 1/ε².
+- **La vía (b) tal como estaba planteada no sirve.** La suma de caminos de Feshbach en Q en z = λ₀ hereda el
+  mismo problema.
+- **Z17 no lo tiene.** Allí los eventos se miden respecto del vacío vestido (contornos conexos, gas de racimos)
+  y el hueco γ′ es el de todo H, uniforme. El Lema D tiene que plantearse dentro de Z17: sobre eventos que son
+  contornos conexos, sin vacío lejano.
+- La evidencia numérica del Lema D (c ≈ 1,6, tabla de arriba) sigue en pie para n ≪ 1/ε²: es la que dan los
+  W_w de Feshbach en ese régimen. Para n grande, la pregunta correcta es la de Z17.
 
 #### Balance para la carga entera
 
