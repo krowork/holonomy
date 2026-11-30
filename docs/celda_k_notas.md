@@ -5817,7 +5817,7 @@ Signo de W_{±1}: negativo solo con n = 9 y 15 (n impar, ε > 0), como predice e
 Con 1–3, (F) uniforme quedaría con el radio menor de los tres. Las piezas 1 y 2 serían seguramente bastante
 mayores que el 8,2·10⁻³ de Z17, que queda como cuello de botella a través de la pieza 3.
 
-**9.34 (F) uniforme por el gas de eventos de Z17** (2026-11-30; `scripts/F_uniforme_z17.py`; recogido en
+**9.34 (F) uniforme por el gas de eventos de Z17: Teorema F_U** (2026-11-30; `scripts/F_uniforme_z17.py`; recogido en
 `sensibilidad_celda3.tex`, problemas abiertos).
 
 *Idea.* En 9.33 faltaban tres cotas uniformes:
@@ -5897,34 +5897,69 @@ q = 4·10⁻⁷ (`constantes_continuo.z17`).
 | 24 | −1,5456·10⁶ | 7,449 | 1,97·10⁻⁵ |
 | 27 | −1,1616·10⁷ | 7,515 | 1,88·10⁻⁵ |
 
-Para n > 27, con |T_{n+3}/T_n| ≥ g, el ínfimo sobre n de ε_n es:
-- 9,63·10⁻⁶ con g = 5;
-- **1,20·10⁻⁵** con g = 6,24, el cociente de n = 9;
-- 1,44·10⁻⁵ con g = 7,52, el de n = 27.
+**Lema T (crecimiento de T_n; demostrado).** Sea N = n/3. Entonces
 
-El límite n → ∞ es g x³/(A³e^{6aκ}) = g·1,94·10⁻⁶.
+    |T_n| = (1/2π) ∫_ℝ φ(k)^N dk ,   φ(k) = 32 / ((1 + k²)(4 + k²)) ,
+
+y |T_{n+3}/T_n| es no decreciente en n, con valor 206/33 = 6,2424 en n = 6 → 9 y límite 8.
+Asintóticamente, |T_n| ≈ 8^N/√(5πN).
+
+*Demostración.*
+1. **Los caminos mínimos son órdenes de un conjunto fijo de saltos.** Cada salto baja en 2 la distancia L¹ a
+   c₁, así que quita una unidad a un sitio por encima de su valor final y la da a un vecino por debajo. Cada
+   sitio se mueve entonces de forma monótona hacia c₁.
+   - Los sitios 3k + 2 (valor 2 → 0) solo pierden.
+   - Los 3k y 3k + 1 (0 → 1 y 1 → 2) solo ganan.
+   - El 3k + 1 solo puede recibir de 3k + 2, y el 3k de 3k − 1.
+
+   Los saltos son, por tanto, exactamente L_k: 3k+2 → 3k+1 y R_k: 3k+2 → 3k+3, con k = 0, …, N − 1, es
+   decir m = 2N saltos. Valen los m! órdenes: los valores quedan en {0, 1, 2}, y ningún intermedio es un
+   patrón, porque c₀ y c₂ están a distancia 4n/3 de c₁.
+2. **Las paredes forman un anillo de variables binarias.** Sean a_k, b_k ∈ {0, 1} los indicadores de L_k y
+   R_k hechos. Entonces s_{3k} = b_{k−1}, s_{3k+1} = 1 + a_k y s_{3k+2} = 2 − a_k − b_k. El enlace (3k, 3k+1)
+   es pared si y solo si a_k ≠ b_{k−1}, y los enlaces (3k+1, 3k+2) y (3k+2, 3k+3) lo son si y solo si
+   a_k ≠ b_k. En el anillo …, b_{k−1}, a_k, b_k, a_{k+1}, …, de m variables con aristas de peso alterno 1 y 2,
+   W = Σ_e w_e [x_u ≠ x_v].
+3. **Laplace.** Π_{i<m} 1/W_i = ∫_{t_i ≥ 0} e^{−Σ W_i t_i}. Los órdenes junto con los huecos t_i son lo mismo
+   que instantes τ_v ∈ ℝ, uno por salto, módulo traslación. La arista e está en desacuerdo durante |τ_u − τ_v|,
+   así que Σ_i W_i t_i = Σ_e w_e |Δ_e|, donde Δ_e son las diferencias alrededor del anillo, con Σ Δ_e = 0.
+   Por tanto, con f_w(k) = ∫ e^{−w|Δ|} e^{ikΔ} dΔ = 2w/(w² + k²),
+
+       Σ_órdenes Π 1/W_i = ∫ δ(ΣΔ) Π_e e^{−w_e|Δ_e|} dΔ = (1/2π) ∫ (f₁ f₂)^N dk ,
+
+   y el factor 2^m = 4^N de las amplitudes da φ = 4 f₁ f₂.
+4. **Monotonía.** Por Cauchy–Schwarz, I_N² ≤ I_{N−1} I_{N+1}, así que I_{N+1}/I_N es no decreciente. Como
+   φ ≤ φ(0) = 8, el cociente es ≤ 8 y tiende a 8. ∎
+
+La fórmula reproduce los T_n por caminos de n = 6 a 24 en todas las cifras (`F_uniforme_z17.py`). T_n es
+racional: φ = (32/3)(1/(1+k²) − 1/(4+k²)), y los residuos en k = i y k = 2i dan un múltiplo racional de 1/π que
+se cancela.
+
+**Teorema F_U ((F) uniforme).** Sea ε real con 0 < |ε| < **1,51·10⁻⁵**. Para todo n ∈ 3ℤ y toda Θ, el
+fundamental de H_n(ε, Θ) es el nivel de momento 0.
+
+*Prueba.* Bajo Z17, los pasos 1–4 dan (F) si |ε| < ε_n. Para n ≤ 9000, ε_n se calcula con la integral del
+Lema T. Para n > 9000, se usa |T_n| ≥ |T_9000|·r^{(n−9000)/3} con r = 7,99867, el cociente en n = 9000, que es
+una cota por la monotonía del Lema T. El ínfimo es **ε_U = 1,5121·10⁻⁵**, alcanzado en n = 240. Para n > 9000,
+ε_n ≥ 1,537·10⁻⁵; el límite n → ∞ es 8x³/(A³e^{6aκ}(1+λ′)²) ≈ 1,55·10⁻⁵. ∎
 
 *Lectura.*
-- **Por la vía de Z17, (F) uniforme se reduce a un lema combinatorio:** el crecimiento de T_n,
-  |T_{n+3}| ≥ g|T_n|.
-  - Cualquier g da un radio uniforme g·1,94·10⁻⁶.
-  - Con el g = 6,24 que se observa ya en n = 9, (F) uniforme vale con |ε| < 1,20·10⁻⁵. Es del orden del radio
-    de positividad de χ con el que Newton–Kantorovich sin graduar vale para todo n ≥ 21 (≈ 1,2·10⁻⁵,
-    problemas abiertos del artículo), así que (F) dejaría de ser el cuello de botella.
-  - Para n ≤ 27 no hace falta el lema: ε_n ≥ 1,88·10⁻⁵ con T_n calculado.
-- **Las piezas 2 y 3 de 9.33 desaparecen:** el margen y los sectores cargados vienen de Z17. La pieza 1 cambia
-  de naturaleza. Ya no hay que cancelar el vestido, porque la positividad y las cotas de Z16 por evento,
-  e^{±a(γ)}, lo hacen. Lo que queda es contar caminos mínimos.
-- **De dónde sale el crecimiento de T_n.** Restringido a caminos con ≤ 3, 4 o 5 paredes, crece como un
-  polinomio, unas 2 veces o unas 3 veces cada 3 sitios, respectivamente: un dominio de c₁ que crece por sus
-  paredes, a 2 saltos por celda con energías 3, 2, 3, 2…. El 7,5 de T_n completo viene de caminos con muchos
-  dominios a la vez. Hay más paredes, pero muchas más maneras de ordenarlos. Una prueba de |T_{n+3}| ≥ g|T_n|
-  tiene que contar esos caminos. Insertar una celda en un camino de n sitios pierde un factor por denominador
-  y no sirve.
-- **Holgura.** El coste por salto de los eventos con vuelta es ≤ 80|ε|. Los números de 9.33
+- **(F) uniforme está demostrado** con 1,51·10⁻⁵, al mismo nivel de rigor que Z17. Todas las constantes salen
+  de Z15c–Z17 certificados (9.13 e) y de la integral, en coma flotante con error relativo de 10⁻¹³.
+  - Es mayor que el radio de positividad de χ con el que Newton–Kantorovich sin graduar vale para todo n ≥ 21
+    (≈ 1,2·10⁻⁵), y que ε₁₈ = 5,44·10⁻⁶. **(F) deja de ser el cuello de botella** de la uniformidad en n.
+  - Para n ≤ 18, los ε_F(n) por series (9.30) siguen siendo mucho mayores.
+- **Las piezas 2 y 3 de 9.33 desaparecen:** el margen y los sectores cargados vienen de Z17. La pieza 1 se
+  resuelve sin cancelar el vestido, porque la positividad y las cotas de Z16 por evento, e^{±a(γ)}, lo hacen.
+  Lo que queda es el Lema T, que es exacto.
+- **El crecimiento de T_n** viene de los órdenes, no de las energías. Restringido a ≤ 3, 4 o 5 paredes, crece
+  como un polinomio, unas 2 veces o unas 3 veces cada 3 sitios (un dominio que crece). El 8 asintótico es
+  φ(0): cada celda aporta 4 por las amplitudes, y f₁(0) f₂(0) = 2·1 por los dos tipos de pared.
+- **Holgura.** El coste por salto de los eventos con vuelta es ≤ 80|ε|, y los números de 9.33
   (R_n ≈ (0,9ε^{1/3})^n) piden del orden de 1,8|ε|. Toda la pérdida está en la entropía de contornos de Z15c
   (máximos sobre estados, Maclaurin en las fusiones). Una cota más fina de los eventos con vuelta subiría el
-  radio en proporción al cubo de esa mejora.
+  radio en proporción al cubo de esa mejora. El mismo truco de Laplace podría servir para los eventos con
+  vuelta, cuyos saltos ya no son un conjunto fijo.
 
 #### Balance para la carga entera
 

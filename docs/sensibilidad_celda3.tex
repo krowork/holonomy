@@ -1146,8 +1146,9 @@ La misma vía da, para $n=21$, $24$ y $30$, los radios $2{,}8\cdot10^{-5}$, $2{,
 $1{,}3\cdot10^{-5}$ para Newton--Kantorovich. No los incluimos en el Teorema~\ref{teo:principal} por tres
 razones. (a) Usan la serie de $\chi$ de orden $8$ calculada en $n=18$. El Corolario~\ref{cor:universal} prueba
 que los coeficientes son los mismos para todo $n\ge21$, pero no que coincidan con los de $n=18$, y calcularlos
-en $n=21$ no cabe en memoria. (b) Falta el radio $\eps_F(n)$ de (F) para esos $n$; baja despacio con $n$
-($1{,}13\cdot10^{-2}$ en $n=15$, $7{,}4\cdot10^{-3}$ en $n=18$, con $j=24$), pero hay que certificarlo en cada uno. (c) En esos bordes la cota del déficit supera al
+en $n=21$ no cabe en memoria. (b) (F) en esos $n$ solo está, por ahora, en el cuaderno (9.34, al nivel de Z17): vale con
+$|\eps|<2{,}10\cdot10^{-5}$, $1{,}97\cdot10^{-5}$ y $1{,}81\cdot10^{-5}$ en $n=21$, $24$ y $30$. Eso cubre el radio de
+$n=30$, pero no los de $n=21$ y $24$. (c) En esos bordes la cota del déficit supera al
 término principal ($2\cdot10^{-80}$ frente a $\sim10^{-92}$ en $n=21$, con $4|b_0|$ extrapolado), como en $n=18$.
 \end{observacion}
 
@@ -1437,42 +1438,36 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     radio de positividad de $\chi$: el desplazamiento $D\sim\nu^{n-2}$ mejora con $n$. No la incluimos aquí;
   \item \emph{universalidad de $\chi$}: demostrada entre los $n\ge21$ (Corolario~\ref{cor:universal}). Falta
     enlazarla con una serie calculable (la de $n=18$ en orden $8$, o la de orden $8$ en $n=21$);
-  \item \emph{(F) uniforme.} Es la pieza que falta de verdad. Con $j$ suficiente, $\eps_F(n)$ baja despacio
-    ($4{,}3\cdot10^{-2}$ en $n=6$, $7{,}4\cdot10^{-3}$ en $n=18$; $n\eps_F$ pasa de $0{,}26$ a $0{,}13$, todos aún
-    limitados por $j$), y es de
-    esperar: las correcciones relativas al túnel son de orden $n\eps^2$ (un par de saltos de ida y vuelta
-    en cualquiera de los $n$ enlaces).
-
-    En el cuaderno (9.33) hay dos pasos hacia un radio uniforme.
+  \item \emph{(F) uniforme: resuelto en el cuaderno} (9.33--9.34), al nivel de rigor de Z17. Por series,
+    $\eps_F(n)$ baja despacio: $4{,}3\cdot10^{-2}$ en $n=6$ y $7{,}4\cdot10^{-3}$ en $n=18$. Un radio uniforme sale
+    de tres pasos.
 
     \emph{Perron--Frobenius.} En el flujo estocástico, (F) vale para todo $n$ y todo $\eps$ real. Ese flujo es
     $\Theta_s=\pi$ si $\eps>0$ y $n$ es impar, y $\Theta_s=0$ en el resto de casos. El gauge
-    $e^{-i\alpha\sum_j js_j}$, con $\alpha=0$, $\pi$ o $\pi/n+\pi$, hace estocástico el hamiltoniano y conmuta
-    con la traslación. Por eso el fundamental del sector de carga $0$ es único, positivo y de momento $0$.
+    $e^{-i\alpha\sum_j js_j}$, con $\alpha=0$, $\pi$ o $\pi/n+\pi$, hace estocástico el hamiltoniano y conmuta con
+    la traslación.
 
-    \emph{Reducción de Feshbach.} Sobre los tres patrones, la reducción da
-    \[a_1(z,\Theta)=-\sum_wW_w(z)e^{iw\Theta},\]
-    donde $w$ es el número de vueltas de la carga y los $W_w$ son sumas positivas de caminos. Para toda $\Theta$, (F) se sigue de dos condiciones:
+    \emph{Gas de eventos de Z17.} Con $|\eps|<8{,}2\cdot10^{-3}$, los tres niveles más bajos de todo $H$ son
+    $nf_n+t_p$. En el marco estocástico, las actividades de los eventos de túnel son $\ge0$ y dependen de $\Theta$
+    solo por la vuelta $w$ de la carga. Así, (F) se sigue de $S_w<\frac{\sqrt3}{2}(1-\eta)S_0$:
     \begin{itemize}
-    \item que el bloque fuera de los patrones tenga margen positivo;
-    \item que $\sum_{w\ne0}|W_w|<\frac{\sqrt3}{2}W_0$.
+    \item $S_0\ge2|T_n|\eps^{2n/3}$, por los caminos mínimos, salvo factores $1+O(10^{-3})$ por salto;
+    \item $S_w\le nG(0{,}05)(80{,}2\,\eps)^n$, por la recurrencia de Z15c con al menos $n$ saltos.
     \end{itemize}
-    Por ED con $n=6$--$15$, el cociente cae como $\rho(\eps)^n$, con $\rho\approx0{,}9\,\eps^{1/3}$ si $\eps\le0{,}2$,
-    y el margen converge en $n$. Con $\eps=0{,}3$ el margen se cierra como $n^{-2}$, y con $\eps\ge0{,}4$ falla
-    el criterio. El radio uniforme que sugieren los números está entre $0{,}2$ y $0{,}3$.
 
-    \emph{Gas de eventos de Z17} (cuaderno, 9.34). Con $|\eps|<8{,}2\cdot10^{-3}$, Z17 ya da el margen y los
-    sectores de carga $\ne0$: los tres niveles más bajos de todo $H$ son $nf_n+t_p$. También factoriza el vestido.
-    En el marco estocástico las actividades de los eventos de túnel son $\ge0$, así que (F) se sigue de
-    $S_w<\frac{\sqrt3}{2}(1-\eta)S_0$, donde $S_0$ y $S_w$ suman los eventos sin vuelta y con vuelta.
-    \begin{itemize}
-    \item Abajo, por los caminos mínimos: $S_0\ge2|T_n|\eps^{2n/3}$, salvo factores $1+O(10^{-3})$ por salto.
-    \item Arriba, por la recurrencia de Z15c con al menos $n$ saltos: $S_w\le nG(0{,}05)(80{,}2\,\eps)^n$.
-    \end{itemize}
-    Con $T_n$ calculado, (F) vale para $|\eps|<\eps_n$, con $\eps_n\ge1{,}88\cdot10^{-5}$ en $n\le27$. Para todo
-    $n$ basta un lema combinatorio, $|T_{n+3}|\ge g|T_n|$, que da $|\eps|<g\cdot1{,}94\cdot10^{-6}$. El cociente
-    observado crece de $6{,}24$ ($n=9$) a $7{,}52$ ($n=27$), y con $g=6{,}24$ el radio es $1{,}20\cdot10^{-5}$, del
-    orden del de positividad de $\chi$ para $n\ge21$. Lo que falta es demostrar ese lema.
+    \emph{El coeficiente del túnel en forma cerrada.} Los caminos mínimos son los $(2n/3)!$ órdenes de un
+    conjunto fijo de saltos, y las paredes forman un anillo de variables binarias con pesos alternos $1$, $2$.
+    Por la representación de Laplace de $\prod1/W_i$,
+    \[
+      |T_n|=\frac1{2\pi}\int_{\mathbb R}\Bigl(\frac{32}{(1+k^2)(4+k^2)}\Bigr)^{n/3}dk .
+    \]
+    Por Cauchy--Schwarz, $|T_{n+3}/T_n|$ es no decreciente, de $206/33$ a $8$.
+
+    Con todo ello, (F) vale para todo $n\in3\mathbb Z$ y toda $\Theta$ si $0<|\eps|<1{,}51\cdot10^{-5}$ (el mínimo
+    sobre $n$ está en $n=240$). Este radio supera el de positividad de $\chi$ para $n\ge21$, así que (F) ya no
+    limita la uniformidad. Por ED, el cociente de 9.33 sugiere un radio real entre $0{,}2$ y $0{,}3$. La pérdida
+    está en la entropía de contornos de Z15c: unos $80\eps$ por salto, frente a los $\sim1{,}8\eps$ que indican
+    los números.
   \end{itemize}
   Además, sin graduar, la cota del déficit ($\propto\eps^{2n-8}$) solo queda por debajo del término
   principal ($\propto\eps^n$) en una fracción del rango de Kantorovich: en $n=18$, hasta $1{,}07\cdot10^{-6}$ de

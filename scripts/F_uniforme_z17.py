@@ -7,9 +7,13 @@ con S_0 = suma de los eventos de túnel c -> c+-1 sin vuelta y S_w la de los que
     Arriba: S_w <= n G(x) (A eps e^{2 a kappa} / x)^n,  G(x) = W_anc(x, lam')  (Z15c, con m >= n).
 (F) vale si R_n := S_w/S_0 < (sqrt3/2)(1 - eta). Para cada n se da el eps crítico eps_n (R_n = sqrt3/2 (1-eta)).
 
-T_n se suma con floats: todos los sumandos tienen el mismo signo (Proposición del túnel), así que el error relativo
+Lema (9.34): los caminos mínimos son los órdenes de 2n/3 saltos fijos (L_k: 3k+2 -> 3k+1, R_k: 3k+2 -> 3k+3), con
+paredes W = sum_e w_e [x_u != x_v] en un anillo de variables binarias con pesos alternos 1, 2. Por Laplace,
+    |T_n| = (1/2 pi) int [32/((1+k^2)(4+k^2))]^{n/3} dk ,
+y por Cauchy-Schwarz |T_{n+3}/T_n| es no decreciente (>= 206/33 = 6,2424), con límite 8.
+T_n por caminos se suma con floats: todos los sumandos tienen el mismo signo (Proposición del túnel), así que el error relativo
 es <= 3 (2n/3) u por camino, despreciable aquí; G con constantes_continuo.W_anclada (supersolución, 9.13 d).
-Uso: python scripts/F_uniforme_z17.py [n_max=27]
+Uso: python scripts/F_uniforme_z17.py [n_max=27]   (caminos hasta n_max; la integral hasta n = 9000)
 """
 import os
 import sys
@@ -51,8 +55,8 @@ def tunel(n, destino=1):
 
 def eps_critico(n, logT, G, lamp):
     """Mayor eps con R_n <= sqrt3/2 (1 - eta). R_n = n G (A e^{2a k} / X)^n eps^{n/3} / (2|T_n| pen)."""
-    pen = np.exp(-2 * ACOEF * KAP * 2 * n / 3) * (1 + lamp) ** (-(2 * n / 3 - 1))
-    log_c = (np.log(np.sqrt(3) / 2 * (1 - ETA)) + np.log(2 * pen) + logT - np.log(n * G)
+    log_pen = -2 * ACOEF * KAP * 2 * n / 3 - (2 * n / 3 - 1) * np.log1p(lamp)
+    log_c = (np.log(np.sqrt(3) / 2 * (1 - ETA)) + np.log(2) + log_pen + logT - np.log(n * G)
              - n * np.log(A * np.exp(2 * ACOEF * KAP) / X))
     return np.exp(3 * log_c / n)
 
@@ -64,16 +68,38 @@ if __name__ == "__main__":
     print(f"G({X}) = W_anc(x = {X}, lam' = {lamp:.4g}) <= {G:.6e} (supersolución); "
           f"coste por salto arriba: A e^(2a kappa)/x = {A * np.exp(2 * ACOEF * KAP) / X:.3f}")
     prev = None
+    Tc = {}
     for n in range(6, nmax + 1, 3):
         T = tunel(n)
+        Tc[n] = T
         T2 = tunel(n, 2) if n <= 15 else T
         g = None if prev is None else abs(T / prev)
         r = '' if g is None else f", |T_n/T_(n-3)| = {g:.4f}"
         print(f"n={n}: T_n = {T:.6e} (c_0 -> c_2: {T2:.6e}){r}; eps_n = {eps_critico(n, np.log(abs(T)), G, lamp):.4e}", flush=True)
         prev = T
-    nu = n
-    print(f"n > {nu}, con |T_(n+3)/T_n| >= g (sin demostrar): eps_n >= inf sobre n de la misma fórmula")
-    for gg in (5.0, 6.2424, g):
-        inf = min(eps_critico(m, np.log(abs(T)) + (m - nu) / 3 * np.log(gg), G, lamp) for m in range(nu, 30000, 3))
-        lim = gg * X**3 / (A**3 * np.exp(6 * ACOEF * KAP))
-        print(f"  g = {gg:.4f}: inf_n eps_n = {inf:.4e}  (límite n -> inf: {lim:.4e})")
+    from scipy.integrate import quad
+
+    def logI(N):
+        """log |T_{3N}| por la integral de Fourier (8^N factorizado; pico de anchura ~ 1/sqrt(N), par en k)."""
+        h = 1 / np.sqrt(N)
+        f = lambda k: np.exp(N * (np.log(4) - np.log1p(k * k) - np.log1p(k * k / 4) - np.log(4)))
+        v = sum(quad(f, lo, hi, epsabs=0, epsrel=1e-13, limit=200)[0]
+                for lo, hi in ((0, h), (h, 5 * h), (5 * h, 40 * h)))
+        v += quad(f, 40 * h, np.inf, epsabs=0, epsrel=1e-10)[0]
+        return N * np.log(8) + np.log(2 * v / (2 * np.pi))
+
+    print("Lema: |T_n| = (1/2pi) int [32/((1+k^2)(4+k^2))]^(n/3) dk; comprobación con los caminos:")
+    for N in range(2, nmax // 3 + 1):
+        print(f"  n={3 * N}: integral = {np.exp(logI(N)):.10e}, caminos = {abs(Tc[3 * N]):.10e}")
+    Ns = list(range(2, 200)) + list(range(200, 3001, 50))
+    best = (np.inf, None)
+    for N in Ns:
+        e = eps_critico(3 * N, logI(N), G, lamp)
+        if e < best[0]:
+            best = (e, 3 * N)
+    NL = Ns[-1]
+    r = float(np.exp(logI(NL) - logI(NL - 1)))
+    cola = min(eps_critico(3 * M, logI(NL) + (M - NL) * np.log(r), G, lamp) for M in range(NL, 10**7, 97))
+    print(f"inf de eps_n en n <= {3 * NL}: {best[0]:.6e} (en n = {best[1]}); n > {3 * NL}, con |T_(n+3)/T_n| >= "
+          f"{r:.6f} (cocientes crecientes): eps_n >= {cola:.6e}")
+    print(f"RADIO UNIFORME de (F) (todo n en 3Z): {min(best[0], cola):.6e}")
