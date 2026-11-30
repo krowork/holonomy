@@ -1146,9 +1146,8 @@ La misma vía da, para $n=21$, $24$ y $30$, los radios $2{,}8\cdot10^{-5}$, $2{,
 $1{,}3\cdot10^{-5}$ para Newton--Kantorovich. No los incluimos en el Teorema~\ref{teo:principal} por tres
 razones. (a) Usan la serie de $\chi$ de orden $8$ calculada en $n=18$. El Corolario~\ref{cor:universal} prueba
 que los coeficientes son los mismos para todo $n\ge21$, pero no que coincidan con los de $n=18$, y calcularlos
-en $n=21$ no cabe en memoria. (b) (F) en esos $n$ solo está, por ahora, en el cuaderno (9.34, al nivel de Z17): vale con
-$|\eps|<2{,}10\cdot10^{-5}$, $1{,}97\cdot10^{-5}$ y $1{,}81\cdot10^{-5}$ en $n=21$, $24$ y $30$. Eso cubre el radio de
-$n=30$, pero no los de $n=21$ y $24$. (c) En esos bordes la cota del déficit supera al
+en $n=21$ no cabe en memoria. (b) (F) en esos $n$ solo está, por ahora, en el cuaderno (9.34, al nivel de Z17), con radio uniforme
+$1{,}19\cdot10^{-4}$: cubre los tres radios, pero no está en el artículo. (c) En esos bordes la cota del déficit supera al
 término principal ($2\cdot10^{-80}$ frente a $\sim10^{-92}$ en $n=21$, con $4|b_0|$ extrapolado), como en $n=18$.
 \end{observacion}
 
@@ -1452,7 +1451,8 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     solo por la vuelta $w$ de la carga. Así, (F) se sigue de $S_w<\frac{\sqrt3}{2}(1-\eta)S_0$:
     \begin{itemize}
     \item $S_0\ge2|T_n|\eps^{2n/3}$, por los caminos mínimos, salvo factores $1+O(10^{-3})$ por salto;
-    \item $S_w\le nG(0{,}05)(80{,}2\,\eps)^n$, por la recurrencia de Z15c con al menos $n$ saltos.
+    \item $S_w\le2nG(0{,}05)e^{-\eta n}$, con $4\cosh\eta\,|\eps|=0{,}05$ (salvo $e^{2a\kappa}$): un evento con vuelta
+      tiene corriente neta $|J|\ge n$, así que basta la recurrencia de Z15c con amplitudes inclinadas $e^{\pm\eta}$.
     \end{itemize}
 
     \emph{El coeficiente del túnel en forma cerrada.} Los caminos mínimos son los $(2n/3)!$ órdenes de un
@@ -1463,11 +1463,11 @@ Uniformidad en $n$ del Teorema~\ref{teo:principal} & No cubierta aquí (véase a
     \]
     Por Cauchy--Schwarz, $|T_{n+3}/T_n|$ es no decreciente, de $206/33$ a $8$.
 
-    Con todo ello, (F) vale para todo $n\in3\mathbb Z$ y toda $\Theta$ si $0<|\eps|<1{,}51\cdot10^{-5}$ (el mínimo
-    sobre $n$ está en $n=240$). Este radio supera el de positividad de $\chi$ para $n\ge21$, así que (F) ya no
-    limita la uniformidad. Por ED, el cociente de 9.33 sugiere un radio real entre $0{,}2$ y $0{,}3$. La pérdida
-    está en la entropía de contornos de Z15c: unos $80\eps$ por salto, frente a los $\sim1{,}8\eps$ que indican
-    los números.
+    Con todo ello, (F) vale para todo $n\in3\mathbb Z$ y toda $\Theta$ si $0<|\eps|<1{,}19\cdot10^{-4}$ (el mínimo
+    sobre $n$ está en $n=150$). Este radio es unas diez veces el de positividad de $\chi$ para $n\ge21$, así que (F)
+    ya no limita la uniformidad. Por ED, el cociente de 9.33 sugiere un radio real entre $0{,}2$ y $0{,}3$. La
+    pérdida está en la entropía de contornos de Z15c: unos $40\eps$ por salto, frente a los $\sim1{,}8\eps$ que
+    indican los números.
   \end{itemize}
   Además, sin graduar, la cota del déficit ($\propto\eps^{2n-8}$) solo queda por debajo del término
   principal ($\propto\eps^n$) en una fracción del rango de Kantorovich: en $n=18$, hasta $1{,}07\cdot10^{-6}$ de

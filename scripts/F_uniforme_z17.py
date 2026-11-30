@@ -4,7 +4,9 @@ Con eps real, |eps| < 8,2e-3 (Z17) y en el marco estocástico (9.33), las activi
     t_{+-1} - t_0 >= (3/2) S_0 - sqrt3 S_w - 2 Corr,
 con S_0 = suma de los eventos de túnel c -> c+-1 sin vuelta y S_w la de los que dan vuelta (w != 0, >= n saltos).
     Abajo:  S_0 >= 2 |T_n| eps^{2n/3} e^{-2 a kappa (2n/3)} (1 + lam')^{-(2n/3 - 1)}   (los caminos mínimos).
-    Arriba: S_w <= n G(x) (A eps e^{2 a kappa} / x)^n,  G(x) = W_anc(x, lam')  (Z15c, con m >= n).
+    Arriba: S_w <= n G(x) (A eps e^{2 a kappa} / x)^n,  G(x) = W_anc(x, lam')  (Z15c, con m >= n)   [modo saltos]
+            S_w <= 2 n G(x) e^{-eta_J n},  4 cosh(eta_J) eps e^{2 a kappa} = x   [modo corriente: |J| >= n e
+            inclinación e^{eta_J J}; la suma inclinada es Z15c con A = 2 e^{eta_J} + 2 e^{-eta_J}].
 (F) vale si R_n := S_w/S_0 < (sqrt3/2)(1 - eta). Para cada n se da el eps crítico eps_n (R_n = sqrt3/2 (1-eta)).
 
 Lema (9.34): los caminos mínimos son los órdenes de 2n/3 saltos fijos (L_k: 3k+2 -> 3k+1, R_k: 3k+2 -> 3k+3), con
@@ -61,9 +63,25 @@ def eps_critico(n, logT, G, lamp):
     return np.exp(3 * log_c / n)
 
 
+def eps_corriente(ns, logT, G, lamp, lo=1e-8, hi=5e-3, it=60):
+    """Modo corriente, vectorizado en n: mayor eps con R_n <= sqrt3/2 (1 - eta) (bisección en log eps;
+    R_n es creciente en eps). R_n = 2 n G e^{-eta_J n} / (2 |T_n| eps^{2n/3} pen)."""
+    ns = np.asarray(ns, float); logT = np.asarray(logT, float)
+    log_pen = -2 * ACOEF * KAP * 2 * ns / 3 - (2 * ns / 3 - 1) * np.log1p(lamp)
+    obj = np.log(np.sqrt(3) / 2 * (1 - ETA))
+    a, b = np.full(ns.shape, np.log(lo)), np.full(ns.shape, np.log(hi))
+    for _ in range(it):
+        m = (a + b) / 2
+        eta = np.arccosh(X / (4 * np.exp(m) * np.exp(2 * ACOEF * KAP)))
+        logR = np.log(2 * ns * G) - eta * ns - (np.log(2) + log_pen + logT + 2 * ns / 3 * m)
+        ok = logR <= obj
+        a, b = np.where(ok, m, a), np.where(ok, b, m)
+    return np.exp(a)
+
+
 if __name__ == "__main__":
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 27
-    lamp = 2 * ACOEF + 3 * 1e-8                     # lam' = 2a + 3 W_anc(eps ~ 1e-5)
+    lamp = 2 * ACOEF + 3 * 3e-7                     # lam' = 2a + 3 W_anc (W_anc <= 2,2e-7 en eps <= 2e-4)
     G = CC.W_anclada(X, lamp, riguroso=True)
     print(f"G({X}) = W_anc(x = {X}, lam' = {lamp:.4g}) <= {G:.6e} (supersolución); "
           f"coste por salto arriba: A e^(2a kappa)/x = {A * np.exp(2 * ACOEF * KAP) / X:.3f}")
@@ -102,4 +120,15 @@ if __name__ == "__main__":
     cola = min(eps_critico(3 * M, logI(NL) + (M - NL) * np.log(r), G, lamp) for M in range(NL, 10**7, 97))
     print(f"inf de eps_n en n <= {3 * NL}: {best[0]:.6e} (en n = {best[1]}); n > {3 * NL}, con |T_(n+3)/T_n| >= "
           f"{r:.6f} (cocientes crecientes): eps_n >= {cola:.6e}")
-    print(f"RADIO UNIFORME de (F) (todo n en 3Z): {min(best[0], cola):.6e}")
+    print(f"RADIO UNIFORME de (F), modo saltos (todo n en 3Z): {min(best[0], cola):.6e}")
+    # modo corriente
+    lT = np.array([logI(N) for N in Ns])
+    ec = eps_corriente(3 * np.array(Ns), lT, G, lamp)
+    i = int(np.argmin(ec))
+    Ms = np.arange(NL, 10**7, 97)
+    ecola = eps_corriente(3 * Ms, logI(NL) + (Ms - NL) * np.log(r), G, lamp).min()
+    for N in (2, 3, 5, 9, 20, 80, 400, 3000):
+        print(f"  corriente n={3 * N}: eps_n = {ec[Ns.index(N)]:.4e}")
+    print(f"modo corriente: inf en n <= {3 * NL}: {ec[i]:.6e} (en n = {3 * Ns[i]}); n > {3 * NL}: >= {ecola:.6e}")
+    print(f"RADIO UNIFORME de (F), modo corriente (todo n en 3Z): {min(ec[i], ecola):.6e} "
+          f"(límite n -> inf: x^3/(e^(6 a kappa)(1+lam')^2) = {X**3 / (np.exp(6 * ACOEF * KAP) * (1 + lamp)**2):.4e})")

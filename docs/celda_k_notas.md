@@ -5935,7 +5935,7 @@ La fórmula reproduce los T_n por caminos de n = 6 a 24 en todas las cifras (`F_
 racional: φ = (32/3)(1/(1+k²) − 1/(4+k²)), y los residuos en k = i y k = 2i dan un múltiplo racional de 1/π que
 se cancela.
 
-**Teorema F_U ((F) uniforme).** Sea ε real con 0 < |ε| < **1,51·10⁻⁵**. Para todo n ∈ 3ℤ y toda Θ, el
+**Teorema F_U ((F) uniforme).** Sea ε real con 0 < |ε| < **1,19·10⁻⁴** (1,51·10⁻⁵ con la cota del paso 4; 1,19·10⁻⁴ con la inclinación por la corriente, más abajo). Para todo n ∈ 3ℤ y toda Θ, el
 fundamental de H_n(ε, Θ) es el nivel de momento 0.
 
 *Prueba.* Bajo Z17, los pasos 1–4 dan (F) si |ε| < ε_n. Para n ≤ 9000, ε_n se calcula con la integral del
@@ -5944,7 +5944,8 @@ una cota por la monotonía del Lema T. El ínfimo es **ε_U = 1,5121·10⁻⁵**
 ε_n ≥ 1,537·10⁻⁵; el límite n → ∞ es 8x³/(A³e^{6aκ}(1+λ′)²) ≈ 1,55·10⁻⁵. ∎
 
 *Lectura.*
-- **(F) uniforme está demostrado** con 1,51·10⁻⁵, al mismo nivel de rigor que Z17. Todas las constantes salen
+- **(F) uniforme está demostrado** con 1,51·10⁻⁵, al mismo nivel de rigor que Z17. Con la inclinación por la
+  corriente (más abajo), el radio sube a 1,19·10⁻⁴. Todas las constantes salen
   de Z15c–Z17 certificados (9.13 e) y de la integral, en coma flotante con error relativo de 10⁻¹³.
   - Es mayor que el radio de positividad de χ con el que Newton–Kantorovich sin graduar vale para todo n ≥ 21
     (≈ 1,2·10⁻⁵), y que ε₁₈ = 5,44·10⁻⁶. **(F) deja de ser el cuello de botella** de la uniformidad en n.
@@ -5960,6 +5961,48 @@ una cota por la monotonía del Lema T. El ínfimo es **ε_U = 1,5121·10⁻⁵**
   (máximos sobre estados, Maclaurin en las fusiones). Una cota más fina de los eventos con vuelta subiría el
   radio en proporción al cubo de esa mejora. El mismo truco de Laplace podría servir para los eventos con
   vuelta, cuyos saltos ya no son un conjunto fijo.
+- **Hasta dónde llega esta cota** (medido el 2026-11-30).
+  - **La recurrencia V sin cola diverge entre x = 0,09 y 0,1**, igual con E_max = 40 que con 80. Su coste
+    mínimo por salto es ≈ 42|ε|: certificando la cola hasta x = 0,09, ε_U subiría como x³, a ≈ 8,8·10⁻⁵.
+  - **La cola no mejora con un retoque.** La restricción φ = g/E ≤ x = r/E deja S = 19,46. El supremo está en
+    x = 1 y lo fija el par nacimiento (ρ³D) – fusión ((1 + 4x)²M/2D), con P = E + 4r posiciones.
+  - **Techo de la estrategia.** S_w se acota por *todos* los contornos con m ≥ n saltos, incluidos los túneles
+    gordos (d = 1, w = 0) y los espaciales de d = 0. El radio es ≈ 8/C³, con C el coste por salto de un contorno
+    genérico. Aun con C exacto para contornos genéricos (del orden de 10–20|ε|), quedaría en 10⁻³–10⁻². Para
+    acercarse al ≈ 0,2 de la ED hay que contar específicamente los eventos con vuelta: la corriente neta cambia
+    en +1 en todos los enlaces respecto del túnel.
+
+**Inclinación por la corriente (mejora del paso 4).** Un evento con vuelta tiene |J| ≥ n, así que
+e^{η(J−n)} + e^{−η(J+n)} ≥ 1 en él. Por tanto
+
+    S_w ≤ e^{−ηn} Σ_γ K(γ) (e^{ηJ} + e^{−ηJ}) .
+
+|W(γ)| e^{ηJ} es el peso con amplitudes 2|ε|e^{η} a la derecha y 2|ε|e^{−η} a la izquierda. Z15c solo usa la
+suma de las amplitudes en una posición, así que vale con A = 4 cosh η en lugar de 4:
+
+    S_w ≤ 2 n G(x) e^{−ηn} ,   4 cosh η · |ε| e^{2aκ} = x = 0,05 .
+
+Con la cota del paso 4, e^{σ(m−n)} con m ≥ |J|, también se pagaba e^{σ} por cada salto hacia la izquierda.
+Ahora esos saltos pesan e^{−η}, y el coste por salto de la parte que da la vuelta baja de A/x = 80 a 2/x = 40
+(e^{−η} ≈ 2|ε|/x).
+- **El radio por celda.** El cociente por cada 3 sitios es (2ε/x)³/(8ε²) = ε/x³, de modo que el límite
+  n → ∞ es x³/(e^{6aκ}(1+λ′)²) = 1,24·10⁻⁴, frente al 1,55·10⁻⁵ de antes: un factor 8.
+- **Constantes.** Z17 da a = 10⁻³ y κ = 1 en todo |ε| ≤ 2·10⁻⁴ (q ≤ 4·10⁻⁵), con W_anc ≤ 2,2·10⁻⁷ y
+  λ′ = 2a + 9·10⁻⁷.
+- **Resultado.** ε_n vale 6,95·10⁻⁴ en n = 6, 3,14·10⁻⁴ en n = 9, 1,84·10⁻⁴ en n = 15, 1,39·10⁻⁴ en n = 27 y
+  1,23·10⁻⁴ en n = 60. El mínimo es **1,1963·10⁻⁴, en n = 150**. Para n > 9000, con la monotonía del Lema T,
+  ε_n ≥ 1,229·10⁻⁴.
+
+**Teorema F_U, versión final: (F) vale para todo n ∈ 3ℤ y toda Θ si 0 < |ε| < 1,19·10⁻⁴.** Es diez veces el
+radio de positividad de χ para n ≥ 21 y unas 22 veces ε₁₈.
+
+*Qué queda.*
+- **La cola.** El coste por salto de la parte que da la vuelta es ahora 2/x. Certificar la cola de V hasta
+  x ≈ 0,09, donde diverge la recurrencia, daría x³ ≈ 7·10⁻⁴.
+- **El conteo de fondo.** Más allá, el conteo de Z15c es el de un contorno genérico, unas 10 posiciones por
+  unidad de energía. La ED pide del orden de 1,8|ε| por salto. Lo que pesa la inclinación es justo una vuelta
+  completa de la carga, n saltos netos en una dirección. Un conteo que separe esa vuelta del resto del
+  contorno (el túnel más la vuelta, con la representación de alturas) es el paso siguiente.
 
 #### Balance para la carga entera
 
