@@ -6004,6 +6004,69 @@ radio de positividad de χ para n ≥ 21 y unas 22 veces ε₁₈.
   completa de la carga, n saltos netos en una dirección. Un conteo que separe esa vuelta del resto del
   contorno (el túnel más la vuelta, con la representación de alturas) es el paso siguiente.
 
+**9.35 La vuelta mínima y el lema que falta** (2026-11-30; `scripts/vuelta_minima.py`).
+
+*Objetivo.* Separar, en la cota de S_w de 9.34, la vuelta de la carga del resto del contorno.
+
+*La vuelta mínima es otra cadena de Laplace.* Un evento c₀ → c₁ con J = +n tiene al menos n saltos.
+- **Los de n saltos van todos hacia la derecha**, y por capacidad sus saltos son fijos: uno en cada enlace
+  3k → 3k+1 (A_k) y dos en cada 3k+2 → 3k+3 (C_k). En el enlace 3k+1 → 3k+2 no hay ninguno. Son los flujos
+  (1, 0, 2) por celda, el túnel (0, −1, 1) más una unidad en cada enlace.
+- **Las paredes.** Con las alturas h_j (corriente neta por el enlace j), el enlace j es pared si y solo si
+  h_{j−1} + h_j + h_{j+1} ≢ 0 (mod 3). Como h ≡ 0 en los enlaces 3k+1, queda otra vez un anillo alterno de
+  pesos 1 y 2 sobre (…, C_{k−1}, A_k, C_k, …):
+  - (A_k, C_k), peso 1: pared en [min(a, c), max(a, d)];
+  - (C_k, A_{k+1}), peso 2: pared en [c, max(d, a′)].
+
+  Aquí a es el instante de A_k y c < d los de C_k. La única restricción de orden es a′ > c: el sitio 3k + 3
+  necesita la carga de C_k.
+- **Laplace.** U_n := Σ_órdenes 2^n Π 1/W_i = 8^N (1/2π) ∫ Tr K(k)^N dk, con un núcleo positivo K(g → g′, s) en
+  g = d − c y s = c′ − c.
+
+Resultados:
+
+| n | 6 | 9 | 12 | 15 |
+|---|---|---|---|---|
+| U_n (caminos) | −5,7284 | 23,690 | −106,46 | 498,81 |
+| \|U_n/U_{n−3}\| | — | 4,136 | 4,494 | 4,685 |
+
+- U_n tiene el signo (−1)^{n−1}, el de W_{±1} en 9.33.
+- **Comprobación.** El núcleo discretizado (h = 0,04) da U₆ = 5,72802, frente a 5,72840 por caminos.
+- **Límite.** El autovalor de Perron de K(0) es **Λ = 0,6851**, así que |U_{n+3}/U_n| → 8Λ = 5,481. Para el
+  túnel el límite es 8.
+
+*Lo que dice.* El cociente vuelta/túnel por celda en orden mínimo es (8Λε³)/(8ε²) = **0,685ε**. 9.33 medía
+ρ³ ≈ 0,73ε por ED, y la diferencia es el vestido. Por ejemplo, con n = 9 y ε = 0,05:
+- la vuelta mínima da W₁/W₀ ≈ (U₉/T₉)ε³ = 3,64·10⁻⁵;
+- Feshbach da 3,76·10⁻⁵, un factor 1,03.
+
+Con n = 15 y ε = 0,2 el factor es 2,7 (ε²n = 0,6). **El coste real de una vuelta es 5,48ε³ por celda, no los
+(2/x)³ε³ = 6,4·10⁴ε³ de Z15c inclinado.** Toda la holgura de 9.34 está en tratar los saltos del evento como
+los de un contorno genérico.
+
+*El lema que falta (Lema D, abierto).* Se busca algo de la forma
+
+    S_w ≤ C n · 4|U_n| |ε|^n · e^{c|ε|²n} ,   |ε| < ε_2 ,
+
+con c y C uniformes. Es decir, los eventos con vuelta no mínimos solo añaden un vestido de fluctuaciones
+pegadas, de coste O(ε²) por unidad de pared y tiempo. Con el Lema D, R_n ≤ C′(0,685ε e^{3cε²})^{n/3}, y (F)
+uniforme valdría hasta el radio de Z17 (8,2·10⁻³). En n = 6 ya sobra: U₆/T₆·ε² ≈ 3·10⁻⁵.
+
+*Por qué no sale de lo que hay.*
+- **La inclinación y Z15c no lo dan.** En la medida inclinada un par extra derecha–izquierda pesa
+  rl = 4ε², que no depende de η, pero Z15c lo cuenta como x². Más importante: los n saltos base se cuentan con
+  la entropía de un contorno genérico, unas 10 posiciones por unidad de energía, en lugar de la cadena exacta.
+  Por eso el radio asintótico queda en x³ por mucho que se afine x.
+- **Separar el esqueleto mínimo de las fluctuaciones no es directo.**
+  1. No hay un esqueleto canónico: un evento no mínimo puede repartir sus saltos de muchas maneras.
+  2. Las paredes son una condición módulo 3. Al insertar una fluctuación, una pared puede desaparecer, así que
+     el peso no es monótono al añadir saltos. El argumento de "insertar y comparar denominadores" del Lema T no
+     sirve tal cual.
+- **Vía posible.** Tratar el esqueleto como un polímero de Z16 y las fluctuaciones como contornos contraíbles
+  del gas, incompatibles con él. KP da Σ_{X≁γ}|φ(X)| ≤ a(γ), que es justo un vestido e^{a·|γ|}. Habría que
+  definir los eventos de Z17 con esa granularidad (esqueleto de vuelta mínima + gas alrededor) en lugar de como
+  componentes conexas, y rehacer Z17 c) con esa partición. Es el mismo trabajo que Z17 con un defecto móvil.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
