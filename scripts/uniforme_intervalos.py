@@ -98,11 +98,42 @@ def radio(S, ea, tp, W, q, n=N0):
         el = er
 
 
+def b4_inf(n):
+    """Cota inferior de 4|b0(n)|. n = 21: b0_flotante.py (99128,05). n >= 24: los sumandos de b0 tienen todos el
+    signo (-1)^(n-1) (Corolario de b0), así que |b0| >= |B(c0 -> c1)| >= N (8/3) 3^{-N}: el barrido A_k, C_k, C_k
+    celda a celda (paredes 3, 3, (2, 4, 3)...) tiene peso (8/3) 3^{-N}, y sus N rotaciones por celdas son caminos
+    distintos (9.42)."""
+    if n == 21:
+        return mp.mpf('99128.05')
+    N = n // 3
+    return 4 * N * mp.mpf(8) / 3 * mp.mpf(3) ** (-N) * (1 - mp.mpf(10) ** -15)
+
+
+def eps_estrella(S, ea, tp, W, q, n, e_max):
+    """Mayor eps <= e_max con deficit < principal/2 en todos los intervalos de (1e-30, eps]."""
+    Ae = W + q / n
+    Mchi = (2 * W + 2 * q / n) / tp ** 2
+    B4 = b4_inf(n)
+    el = 1e-30
+    while el < e_max:
+        er = min(el * 1.01, e_max)
+        kap = kappa_unif(S, el, er, ea, Mchi)
+        ok, info = (False, None) if kap <= 0 else newton_unif(ea, tp, Ae, el, er, kap, n)
+        if not ok:
+            return el
+        princ2 = B4 * mp.mpf(el) ** n / (2 * n * (mp.mpf(2) / 3 + 2 * mp.mpf(S['c2']) * mp.mpf(er) ** 2))
+        if not info[1] < princ2:
+            return el
+        el = er
+    return e_max
+
+
 if __name__ == "__main__":
     S = NI.carga(sys.argv[1])
     print(f"hessiana universal (n = 21), K = {S['K']}", flush=True)
+    estrella = 'estrella' in sys.argv
     best = None
-    for ea, tp, W, q in PARAMS:
+    for ea, tp, W, q in (PARAMS[:1] if estrella else PARAMS):
         e, kmin, ult = radio(S, ea, tp, W, q)
         print(f"  eps_a = {ea:g}, t' = {tp:g}: A_e(21) <= {W + q / 21:.4e}, M_chi(21) <= {(2*W + 2*q/21)/tp**2:.2f}; "
               f"vale en [1e-30, {e:.4e}], kappa >= {float(kmin):.4e}, h en el borde = {float(ult[0]) if ult else float('nan'):.3f}",
@@ -111,3 +142,11 @@ if __name__ == "__main__":
             best = (e, ea, tp)
     print(f"RIGUROSO (n >= 21, por monotonía en n): el Teorema principal vale para 0 < eps <= {best[0]:.4e} "
           f"(eps_a = {best[1]:g}, t' = {best[2]:g})")
+    if estrella:
+        # Para n >= 24 y eps <= eps_U, el déficit de n + 3 es <= r^6 el de n y el principal gana el^3/3; como
+        # er^6/el^3 <= eps_a^6/3, la condición déficit < principal/2 se hereda de n a n + 3: basta n = 21 y 24.
+        ea, tp, W, q = PARAMS[0]
+        eU = best[0]
+        assert (mp.mpf(eU) * mp.mpf(1.01) ** 2) ** 3 <= mp.mpf(ea) ** 6 / 3   # er^6 / el^3 <= ea^6 / 3
+        for n in (21, 24, 27, 30, 45, 60, 120):
+            print(f"  n={n}: eps* >= {eps_estrella(S, ea, tp, W, q, n, eU):.4e}  (4|b0| >= {float(b4_inf(n)):.3e})", flush=True)

@@ -6463,13 +6463,58 @@ Las tablas de estado y de guiones pasan a `longtable`.
   Las demás parejas dan 1,22, 1,16, 0,93 y 0,71·10⁻⁵.
 
 **Teorema principal para todo n ∈ 3ℤ con n ≥ 21 y 0 < ε ≤ ε_U = 1,23·10⁻⁵**, con (F) del Teorema F_U (1,19·10⁻⁴).
-No se afirma un ε* uniforme: hace falta una cota inferior de |b₀| para todo n.
+(El ε* uniforme, que aquí faltaba, está en 9.42.)
 
 *Qué es riguroso.*
 - **Certificado con intervalos:** las constantes de Z15c–Z17 y Z26, y el teorema uniforme.
 - **Asistido en coma flotante:** el Teorema F_U (G(0,05) y la integral del Lema T), con margen ≈ 10 frente a lo
   que usa el teorema uniforme.
 - **Condensado en el artículo:** las pruebas de Z15c–Z17. El detalle completo está en 9.12–9.13.
+
+**9.42 ε* uniforme por el barrido; apéndice de contornos** (2026-12-01; `scripts/barrido.py`,
+`scripts/uniforme_intervalos.py data/ichi21.npz estrella`; artículo: Lema del barrido, Corolario de la sensibilidad
+identificada uniforme, Apéndice «Contornos en tiempo continuo: detalle»).
+
+*Cota inferior de |b₀|.* Todos los sumandos de b₀ tienen el signo (−1)^{n−1} (Corolario de b₀), así que basta una
+familia explícita de caminos. Sean A_k el salto directo en el enlace (3k, 3k+1) y C_k el del (3k+2, 3k+3). El barrido
+    C₀ C₀ · A₁ C₁ C₁ · … · A_{N−1} C_{N−1} · A₀ · C_{N−1}
+lleva c₀ a c₁, respeta la capacidad (el sitio 3k recibe las dos unidades de C_{k−1} antes de A_k) y sus intermedios
+tienen W = 3, 3, (2, 4, 3)^{N−1} paredes. Pesa 2^{3N}/(9·24^{N−1}) = (8/3)·3^{−N}, exacto en fracciones. Sus N
+rotaciones por celdas son distintas, así que |b₀| ≥ N(8/3)3^{−N}. Para n ≤ 15 es el camino de mayor peso (programación
+dinámica). La cota es pobre: 4|b₀| ≥ 0,034 en n = 21, frente a 99128. Pero el déficit va como ε^{2n−8}, y la pérdida
+por celda, 3^{−1/3}, la compensa ε.
+
+*ε* uniforme, con intervalos.* Mismos intervalos (razón 1,01 desde 10⁻³⁰) y parámetros (7·10⁻³, 3·10⁻³) que el
+teorema uniforme; condición: déficit < principal/2, con el principal en el extremo inferior del intervalo.
+
+| n | 4|b₀| ≥ | ε*_n ≥ |
+|---|---|---|
+| 21 | 99128,05 (b0_flotante) | 6,2778·10⁻⁷ |
+| 24 | 1,301·10⁻² (barrido) | 5,2483·10⁻⁷ |
+| 27 | 4,877·10⁻³ | 1,0222·10⁻⁶ |
+| 30 | 1,806·10⁻³ | 1,6481·10⁻⁶ |
+| 45 | 1,115·10⁻⁵ | 5,6041·10⁻⁶ |
+| 60 | 6,118·10⁻⁸ | 9,4020·10⁻⁶ |
+| 120 | 3,509·10⁻¹⁷ | 1,2300·10⁻⁵ = ε_U |
+
+*Herencia de n a n + 3 (n ≥ 24).* En cada intervalo [ε_l, ε_r], con r = ε_r/ε_a, D_W y |p_E − 1| ganan r³, y β,
+L y A_e no crecen. Si F_n(d) ≤ d, entonces F_{n+3}(r³d) ≤ r³F_n(d) ≤ r³d, y el déficit de n + 3 es ≤ r⁶ veces el de
+n. El principal con el barrido va como 3^{−N}ε_l^n, porque N/n = 1/3, y gana ε_l³/3. Como
+ε_r⁶/ε_l³ ≤ (1,01²ε_U)³ ≤ ε_a⁶/3, la condición se hereda.
+
+**Corolario (sensibilidad identificada uniforme).** Para todo n ≥ 21 y 0 < ε ≤ ε*_U = 5,24·10⁻⁷, el déficit es menor
+que la mitad del término principal 4|b₀|εⁿ/(n(ē − e_R)). Lo fija n = 24, donde la cota del barrido sustituye a la
+exacta. ε*_n crece con n ≥ 24 y llega a ε_U.
+
+*Apéndice.* Las pruebas de los Lemas de Peierls, KP continuo, multiplete y χ uniforme (Z15c–Z17, Z26) pasan
+completas a un apéndice del artículo:
+- la capa de borde;
+- la recurrencia V(E, r, f) con la cola S ≤ 19,47 y el certificado;
+- KP continuo con inducción por anchura;
+- los cinco pasos de Z17;
+- H + tO.
+
+El artículo ya no depende del cuaderno para esas pruebas.
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0

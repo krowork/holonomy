@@ -111,7 +111,9 @@ orden de $\eps$ ve $p$ la holonomía, y con qué coeficiente.
   jacobiano es la susceptibilidad estática, con direcciones blandas de orden $\eps^4$, y la prueba
   necesita una versión graduada, con pesos $(1,\eps,\eps^2)$, apoyada en un lema de soporte ponderado.
   Las constantes se certifican para $n=6,9,12,15,18,21$ con radios explícitos, y, con un desarrollo en
-  contornos uniforme en $n$ (Sección~\ref{sec:uniforme}), para todo $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$.
+  contornos uniforme en $n$ (Sección~\ref{sec:uniforme}), para todo $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$. Con
+  una cota inferior explícita de $|b_0|$ (Lema~\ref{lem:barrido}), la sensibilidad queda identificada para todo
+  $n\ge21$ con $\eps\le5{,}24\cdot10^{-7}$ (Corolario~\ref{cor:estrella}).
 \end{enumerate}
 
 \paragraph{Qué es analítico y qué es numérico.} La Sección~\ref{sec:estado} lo resume en una tabla.
@@ -756,7 +758,8 @@ $b_0\ne0$ del Teorema~\ref{teo:enrollamiento} y el Corolario~\ref{cor:b0}.
 
 \noindent
 La cota superior es la Proposición~\ref{prop:energia}. La inferior se prueba en la
-Sección~\ref{sec:prueba}. Para todo $n\ge21$, el Teorema~\ref{teo:uniforme} da lo mismo con $\eps\le1{,}23\cdot10^{-5}$. La naturaleza de los radios es la de un certificado asistido por ordenador
+Sección~\ref{sec:prueba}. Para todo $n\ge21$, el Teorema~\ref{teo:uniforme} da lo mismo con $\eps\le1{,}23\cdot10^{-5}$, y el
+Corolario~\ref{cor:estrella} identifica la sensibilidad con $\eps\le5{,}24\cdot10^{-7}$. La naturaleza de los radios es la de un certificado asistido por ordenador
 (Sección~\ref{sec:estado}).
 
 \paragraph{Dónde se ve el término principal.} El teorema encierra $p$ en $[\pE-\delta_n,\pE]$, así que la
@@ -1405,9 +1408,10 @@ Las constantes de las secciones anteriores vienen de Bauer--Fike con $n$ fijo (L
 decrece como $1/n$. Esta sección da cotas que no dependen de $n$. Primero, un desarrollo en contornos en el
 espacio-tiempo, en tiempo continuo, para el multiplete y para $H+tO$
 (Lemas~\ref{lem:peierls}--\ref{lem:chiunif}). Después, (F) con radio uniforme (Teorema~\ref{teo:Funif}). Con
-ellos, el Teorema~\ref{teo:principal} vale para todo $n\ge21$ (Teorema~\ref{teo:uniforme}). Las pruebas
-están condensadas; el recuento completo de constantes está en el cuaderno de trabajo
-(\texttt{celda\_k\_notas.md}, 9.5--9.6, 9.12--9.13, 9.22 y 9.33--9.34). Todas las constantes se certifican
+ellos, el Teorema~\ref{teo:principal} vale para todo $n\ge21$ (Teorema~\ref{teo:uniforme}), y, con una cota
+explícita de $|b_0|$, la sensibilidad queda identificada uniformemente (Corolario~\ref{cor:estrella}). Aquí se dan los
+enunciados y los esbozos; las pruebas completas de los Lemas~\ref{lem:peierls}--\ref{lem:chiunif} están en el
+Apéndice~\ref{sec:ap_contornos}. Todas las constantes se certifican
 con aritmética de intervalos (\scr{certifica\_continuo.py}, \scr{certifica\_tO.py}, \scr{uniforme\_intervalos.py}).
 
 \subsection{Contornos en el espacio-tiempo}
@@ -1620,8 +1624,56 @@ Teorema~\ref{teo:Funif}.
 
 \noindent
 El radio uniforme es menor que los de $n=21$ ($3{,}39\cdot10^{-5}$), $24$ y $30$, que usan Bauer--Fike en cada $n$: el
-polidisco de Bauer--Fike ($\eps_a\sim1/(2\sqrt2n)$) gana al de los contornos ($7\cdot10^{-3}$) mientras $n\lesssim50$. No
-se afirma un $\eps_n^*$ uniforme: hace falta una cota inferior de $|b_0|$ para todo $n$.
+polidisco de Bauer--Fike ($\eps_a\sim1/(2\sqrt2n)$) gana al de los contornos ($7\cdot10^{-3}$) mientras $n\lesssim50$.
+
+\subsection{La sensibilidad identificada para todo $n\ge21$}
+
+Para identificar la sensibilidad hace falta que el déficit quede por debajo del término principal, que es
+proporcional a $|b_0|$. El Corolario~\ref{cor:b0} da $b_0\ne0$, y basta un camino explícito para acotarlo.
+
+\begin{lema}[el barrido]\label{lem:barrido}
+Para todo $n=3N\ge6$, $|b_0|\ge|B(c_0\to c_1)|\ge N\cdot\frac83\,3^{-N}$.
+\end{lema}
+
+\begin{proof}
+Por el Corolario~\ref{cor:b0}, todos los sumandos de $b_0$ tienen el signo $(-1)^{n-1}$, así que $|b_0|$ es mayor que
+la suma de los valores absolutos de cualquier familia de caminos distintos. El peso absoluto de un camino de $n$
+saltos directos es $2^n\prod_m1/W_m$, con $W_m=-n-E_{\rm cl}(m)$ el número de enlaces no ascendentes del estado
+intermedio $m$ (Lema~\ref{lem:clasico}). Sea $A_k$ el salto directo en el enlace $(3k,3k+1)$ y $C_k$ el del enlace
+$(3k+2,3k+3)$. El barrido
+\[
+  C_0\,C_0\;A_1\,C_1\,C_1\;A_2\,C_2\,C_2\;\cdots\;A_{N-1}\,C_{N-1}\;A_0\;C_{N-1}
+\]
+lleva $c_0$ a $c_1$. Cada salto encuentra carga en el sitio de salida y capacidad en el de llegada: el sitio
+$3k$, vacío en $c_0$, recibe las dos unidades de $C_{k-1}$ antes de que $A_k$ use una. Ninguno de sus estados intermedios es
+un patrón, y sus números de enlaces no ascendentes son $3,3$ y luego $(2,4,3)$ en cada una de las $N-1$ celdas
+siguientes. Su peso es, pues, $2^{3N}/(9\cdot24^{N-1})=\frac83\,3^{-N}$. Sus $N$ rotaciones por celdas son caminos
+distintos de $c_0$ a $c_1$, porque empiezan por enlaces distintos. Para $n\le15$, el barrido es el camino de mayor peso
+entre los de $c_0$ a $c_1$ (\scr{barrido.py}).
+\end{proof}
+
+\noindent
+La cota es pobre ($4N\frac83 3^{-N}=0{,}034$ en $n=21$, frente a $4|b_0|=99128$), pero basta.
+
+\begin{corolario}[sensibilidad identificada uniforme]\label{cor:estrella}
+Para todo $n\in3\mathbb Z$ con $n\ge21$ y $0<\eps\le\eps^*_U=5{,}24\cdot10^{-7}$, el déficit $\delta_n$ del
+Teorema~\ref{teo:uniforme} es menor que la mitad del término principal $4|b_0|\eps^n/(n(\bar e-e_R))$. Así, el rango de
+$p$ en $\Theta$ es al menos la mitad del de $\pE$ y es de orden exactamente $\eps^n$. Además, $\eps_n^*$ crece con
+$n\ge24$ y alcanza $\eps_U$: $\eps^*_{30}\ge1{,}64\cdot10^{-6}$, $\eps^*_{60}\ge9{,}40\cdot10^{-6}$ y
+$\eps^*_{120}=\eps_U$.
+\end{corolario}
+
+\begin{proof}
+En $n=21$ se usa $4|b_0|\ge99128{,}05$, y en $n\ge24$ el Lema~\ref{lem:barrido}. Con los intervalos de la prueba del
+Teorema~\ref{teo:uniforme} y el término principal con su extremo inferior, la condición vale en $(0,6{,}27\cdot10^{-7}]$ en
+$n=21$ y en $(0,5{,}24\cdot10^{-7}]$ en $n=24$ (\scr{uniforme\_intervalos.py \dots{} estrella}). Para pasar de $n$ a $n+3$
+($n\ge24$), en cada intervalo $[\eps_l,\eps_r]$ se toma $r=\eps_r/\eps_a$. $D_W$ y $|\pE-1|$ ganan un factor $r^3$, y
+$\beta$, $L$ y $A_e$ no crecen. Por eso, si $d$ cumple $F_n(d)\le d$, también $F_{n+3}(r^3d)\le r^3F_n(d)\le r^3d$:
+los términos cuadrático y cúbico ganan $r^6$ y $r^9$. Así, el déficit de $n+3$ es a lo sumo $r^6$ veces el de $n$.
+El término principal con la cota del barrido es proporcional a $3^{-N}\eps_l^n$ (el factor $N/n=1/3$ no depende de
+$n$), y gana $\eps_l^3/3$. Como $\eps_r^6/\eps_l^3\le(1{,}01^2\eps_U)^3\le\eps_a^6/3$, la condición se hereda de
+$n$ a $n+3$.
+\end{proof}
 
 %=====================================================================
 \section{Estado de las afirmaciones}\label{sec:estado}
@@ -1656,9 +1708,9 @@ $\lambda_{\min}$ por $LDL^{\mathsf T}$ exacto (Sección~\ref{sec:intervalos}).\\
 Lema~\ref{lem:testigo} & Demostrado, bajo (F$_x$).\\
 (F$_x$) & Certificado asistido por ordenador en todos los rangos de la Sección~\ref{sec:datos_ext} (complemento de Schur con mayorante); ED para $n=9$, $\eps=0{,}05$--$0{,}12$.\\
 Datos $\sigma_N$, $\sigma_\infty$ (Sección~\ref{sec:datos_ext}) & Horquilla y sensibilidad en ventanas: certificado asistido por ordenador, como en $n\le12$. $\sigma_\infty$: además, Z26 del cuaderno.\\
-Lemas~\ref{lem:peierls}--\ref{lem:chiunif} (contornos en tiempo continuo) & Demostrados, con las constantes
-($\eps_2=1{,}033\cdot10^{-2}$, $8{,}198\cdot10^{-3}$, $\bar W$, $q$) certificadas por ordenador con intervalos; las pruebas
-del texto están condensadas (detalle en el cuaderno, 9.12--9.13 y 9.22).\\
+Lemas~\ref{lem:peierls}--\ref{lem:chiunif} (contornos en tiempo continuo) & Demostrados
+(Apéndice~\ref{sec:ap_contornos}), con las constantes ($\eps_2=1{,}033\cdot10^{-2}$, $8{,}198\cdot10^{-3}$, $\bar W$, $q$)
+certificadas por ordenador con intervalos.\\
 Lemas~\ref{lem:pf} y~\ref{lem:T} & Demostrados.\\
 Teorema~\ref{teo:Funif} ((F) uniforme) & Asistido por ordenador: $G(0{,}05)$ por la supersolución de
 Lema~\ref{lem:peierls} y la integral del Lema~\ref{lem:T}, en coma flotante, con margen $\approx10$ frente a lo que
@@ -1666,6 +1718,8 @@ usa el Teorema~\ref{teo:uniforme}.\\
 Teorema~\ref{teo:uniforme} ($n\ge21$, $\eps\le1{,}23\cdot10^{-5}$) & Certificado asistido por ordenador con
 intervalos (\scr{uniforme\_intervalos.py}), sobre los Lemas~\ref{lem:chiunif} y~\ref{lem:T} y el
 Teorema~\ref{teo:Funif}.\\
+Lema~\ref{lem:barrido}, Corolario~\ref{cor:estrella} ($\eps\le5{,}24\cdot10^{-7}$) & El lema, demostrado (peso exacto
+en fracciones, \scr{barrido.py}); el corolario, certificado con intervalos en $n=21,24$ y heredado en $n$.\\
 \bottomrule
 \end{longtable}
 
@@ -1674,12 +1728,11 @@ Teorema~\ref{teo:Funif}.\\
 \item \emph{Uniformidad en $n$: el resto.} La Sección~\ref{sec:uniforme} da el Teorema~\ref{teo:principal} para todo
   $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$, y (F) uniforme con $1{,}19\cdot10^{-4}$. Quedan:
   \begin{itemize}
-  \item \emph{la sensibilidad identificada uniforme}, $\eps_n^*$ para todo $n$. Sin graduar, la cota del déficit
-    ($\propto\eps^{2n-8}$) solo queda por debajo de la mitad del término principal ($\propto\eps^n$) en una fracción del
-    rango: en $n=18$ hasta $1{,}07\cdot10^{-6}$ de $5{,}4\cdot10^{-6}$, en $n=21$ hasta $3{,}44\cdot10^{-6}$ de
-    $3{,}39\cdot10^{-5}$. Haría falta una cota inferior de $|b_0|$ para todo $n$ (es una suma positiva de caminos de
-    $n$ saltos, como la del Lema~\ref{lem:T}) y, para mejorar el rango, el Newton graduado, cuyos vectores de
-    respuesta en $n\ge18$ ($\sim17$~GB con $K=30$) no caben en memoria tal cual;
+  \item \emph{una sensibilidad identificada uniforme con mejor rango.} El Corolario~\ref{cor:estrella} la da para
+    $\eps\le5{,}24\cdot10^{-7}$, una fracción del rango del Teorema~\ref{teo:uniforme}, y en $n=18$ el rango es
+    $1{,}07\cdot10^{-6}$ de $5{,}4\cdot10^{-6}$. El límite está en la cota del déficit sin graduar ($\propto\eps^{2n-8}$)
+    y en $n=21,24$, no en $|b_0|$. Mejorarla pide el Newton graduado, cuyos vectores de respuesta en $n\ge18$
+    ($\sim17$~GB con $K=30$) no caben en memoria tal cual;
   \item \emph{un radio uniforme mayor.} El de la Sección~\ref{sec:uniforme} lo fija la positividad de $\chi$ con la
     cota $M_\chi$ de los contornos. En (F), la pérdida está en la entropía de contornos del Lema~\ref{lem:peierls}:
     unos $40\eps$ por salto en los eventos con vuelta, frente a los $\sim1{,}8\eps$ que indica la ED; la vuelta mínima
@@ -1744,6 +1797,7 @@ Guion & Qué hace\\
 \texttt{serie\_respuesta.py} & Series en $\eps$ de $E$, gradiente, hessiana, cúbica y cuártica, para $M$ valores de $\Theta$ (opción \texttt{k0}: sector de momento $0$).\\
 \texttt{kantorovich\_series.py} & Certificación con series y colas de Cauchy (Teorema~\ref{teo:principal}, $n=6,9,12,15$).\\
 \texttt{b0\_flotante.py} & $B(c_0\to c_d)$ y $4|b_0|$ en coma flotante ($n=18$).\\
+\texttt{barrido.py} & El barrido del Lema~\ref{lem:barrido}: capacidad, intermedios y peso exacto; camino de mayor peso para $n\le15$.\\
 \texttt{marginal\_tamano.py} & Corrección de tamaño finito $\sigma_n-\sigma_{n'}$ de la marginal por ED (problema abierto 3).\\
 \texttt{radio\_convergencia.py} & Radio de convergencia de la serie de $\lambda_0(\eps)$ por el test de la raíz (problema abierto 2).\\
 \texttt{serie\_datos.py} & Serie de los datos $\sigma_N$ (energía y marginal) sin vectores de respuesta; cabe $N=15$.\\
@@ -1810,5 +1864,171 @@ python scripts/n18_intervalos.py ichi18.npz
 Cada certificación imprime los ceros graduados violados, el ruido fuera de la regla de corrientes, el
 óptimo de la rejilla gruesa y el rango certificado con $h$, $\lambda_{\min}$, $\eta$ y el déficit en el
 borde. Con la serie cuártica, la búsqueda en la rejilla gruesa tarda varias horas.
+
+%=====================================================================
+\section{Contornos en tiempo continuo: detalle}\label{sec:ap_contornos}
+%=====================================================================
+
+Este apéndice da las pruebas de los Lemas~\ref{lem:peierls}--\ref{lem:chiunif} con todas las piezas. Las
+constantes numéricas se certifican con \scr{certifica\_continuo.py} y \scr{certifica\_tO.py}.
+
+\subsection{Geometría de los contornos}
+
+A cada enlace $i$ se le asigna la franja $[i-\frac12,i+\frac12]\times\mathbb R$. A cada pared viva en un intervalo
+de tiempo se le asigna el rectángulo correspondiente, y a cada salto en el enlace $j$ en el instante $t_v$, el
+segmento $[j-\frac32,j+\frac32]\times\{t_v\}$. Sea $\hat X$ la unión de estos conjuntos.
+
+\begin{lema}[capa de borde]\label{lem:capa}
+\begin{enumerate}
+\item $\hat X$ es cerrado y, en una región acotada, una unión finita de piezas convexas cerradas. Las uniones de
+  la definición de contorno son exactamente intersecciones de piezas, así que los contornos son las componentes
+  conexas de $\hat X$.
+\item En el complemento abierto $\hat Y=\mathbb R^2\setminus\hat X$ la fase es localmente constante.
+\item Sea $U$ una componente de $\mathbb R^2\setminus\hat\gamma$ y $U_\delta=\{p\in U:d(p,\hat\gamma)<\delta\}$. Para $\delta$
+  pequeño, $U_\delta\subset\hat Y$ y $U_\delta$ es conexo; su fase es la etiqueta $c_U$.
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+Una pared del enlace $i$ aparece o desaparece en un salto en $i-1$, $i$ o $i+1$, que marca $i$ en ese instante:
+los intervalos de pared son cerrados. Dentro de una franja, la fase de un enlace solo cambia con un salto que lo
+marca; sobre la recta $x=i+\frac12$, los enlaces $i$ e $i+1$ no son pared y comparten el sitio $i+1$, así que tienen
+la misma fase. Para 3: los demás contornos son cerrados, disjuntos de $\hat\gamma$ y localmente finitos, así que
+distan de $\hat\gamma$ algo positivo; y $\partial U\subset\hat\gamma$ es conexo (en la esfera, cada componente del
+complemento de un compacto conexo tiene frontera conexa) y poligonal, así que $U_\delta$ es la franja que sigue a un
+camino cerrado que recorre $\partial U$ dejando $U$ a un lado, incluidos los puntos de pellizco.
+\end{proof}
+
+Así, la etiqueta exterior y las interiores de un contorno están bien definidas. Una racha cuyos dos vecinos están
+en la misma componente suma $0$; una que separa dos componentes de fases $c$ y $c'$ suma $c'-c$ y puede tener una
+sola pared.
+
+\subsection{Peierls por denominadores: la recurrencia}
+
+\emph{Marcos.} Un salto en el enlace $j$ cambia los incrementos de $j-1,j,j+1$ en $(+1,-2,+1)$. Antes del salto,
+toda pared de esos enlaces pertenece a uno de los marcos que el salto toca, porque una pared de otro contorno
+quedaría unida a sus marcas. Por inducción en el tiempo, cada marco suma $0$ módulo $3$; como las desviaciones de
+las paredes no son nulas, cada marco tiene al menos $2$ paredes. Un nacimiento desde el patrón deja exactamente
+$(+1,-2,+1)\equiv(1,1,1)$, tres paredes en una racha, y un marco que muere en un salto tenía exactamente esas tres.
+
+\emph{Posiciones.} Un salto que toca un marco $A$ cae en el entorno $[j-2,j+2]$ de alguna racha de $A$, es decir en
+a lo sumo $P_A=E_A+4r_A$ enlaces. Cambia $E$ en $[-3,3]$ y $r$ en $[-2,2]$ (un comienzo de racha en $i$ depende de
+los enlaces $i-1$ e $i$, así que solo cambian los comienzos en $j-1,\dots,j+2$, y caben a lo sumo dos). Un salto toca a
+lo sumo tres marcos, porque las paredes de marcos distintos distan $\ge2$.
+
+\emph{Clases de ventana.} Sea $w$ el número de paredes del marco en la ventana $[j-1,j+1]$ del salto. Entonces
+$\Delta E\in[3-2w,3-w]$. Las posiciones con $w=0$ (crecimiento, $\Delta E=+3$) están junto a los extremos de las rachas:
+$n_0\le2r$; las de $w\ge1$ cumplen $n_1+n_2+n_3\le E+2r$ y $n_1+2n_2+3n_3=3E$ (cada pared está en tres ventanas).
+
+\emph{Fusiones.} Un salto que toca dos marcos $A,B$ fija su posición relativa a $A$ ($P_A$ elecciones) y el
+desplazamiento de $B$ ($P_B$). Por Maclaurin,
+\[
+  \sum_{A<B}P_AP_B\le\binom f2\Big(\frac Pf\Big)^2=:e_2,\qquad\sum_{A<B<C}P_AP_BP_C\le\binom f3\Big(\frac Pf\Big)^3=:e_3,
+\]
+con $P=E+4r$ y $f$ el número de marcos vivos. Un salto que no toca
+ningún marco es un nacimiento separado, y su posición se difiere.
+
+\emph{La recurrencia.} Integrando cada intervalo entre saltos consecutivos con el peso $e^{\lambda\int E}$ se obtiene
+$1/((1-\lambda)E)$. La suma anclada cumple $W_{\rm anc}\le b'V(3,1,1)$, con $V$ el menor punto fijo de
+\begin{multline*}
+  V(E,r,f)=\frac{b'}{(1-\lambda)E}\Big[1_{(E,r,f)=(3,1,1)}+\mathrm{crec}(E,r,f)+V(E{+}3,r{+}1,f{+}1)\\
+   +e_2\max V(\cdot,\cdot,f{-}1)+e_3\max V(\cdot,\cdot,f{-}2)\Big],
+\end{multline*}
+donde $\mathrm{crec}=2r\max V(E{+}3,\cdot)+\max_{n_1,n_2,n_3}\sum_wn_wb_w$ es el programa lineal de las clases de ventana,
+con $b_w=\max_{\Delta E\in[3-2w,3-w]}V(E+\Delta E,\cdot)$, y los máximos sobre los estados alcanzables
+($E'\in[E-3,E+3]$, $r'\in[r-2,r+2]$, $2f\le E$, $f\le r\le E$). Se usa el máximo y no la suma porque cada posición fija el
+estado siguiente.
+
+\emph{La cola.} Para $E>E_{\max}$ se toma $U=K\rho^E(DE)^f$. Con $(E'/E)^g\le e^{(E'-E)g/E}$ ($g\le f\le E/2$),
+$x=r/E\le1$, $P=E(1+4x)$, $e_2\le P^2/2$ y $e_3\le P^3/6$,
+$T(U)/U\le b'S/(1-\lambda)$, con
+\begin{multline*}
+  S=\sup_{\varphi\le1/2,\,x\le1}\Big[2xq^3+L(q,x)+\rho^3D\big(1+\tfrac3{E_1}\big)e^{3\varphi}\\
+  +\frac{(1+4x)^2M}{2D}+\frac{(1+4x)^3M}{6D^2}\Big],
+\end{multline*}
+con $q=\rho e^\varphi$, $M=\max(q^3,q^{-3},\rho^{-3})$ y $L$ el programa lineal por unidad de $E$. Con $\rho=0{,}46$, $D=20{,}25$ se
+tiene $S\le19{,}47$ (en intervalos, en $4000$ trozos de $\varphi$). Si $b'S/(1-\lambda)\le1$ y $T(U)\le U$ en la
+costura $E_{\max}<E\le E_{\max}+3$ (comprobado estado a estado), $U$ es supersolución y $V\le U$, porque
+$V=\lim T^k(0)\le U$ ($T$ es monótono).
+
+\emph{El certificado.} En $E\le E_{\max}=40$, $U$ es el punto fijo numérico de $(1+10^{-9})T$; cada suma y producto va
+seguido de un redondeo hacia arriba, así que basta comprobar $T_{\sup}(U)\le U$. Los escalares ($b'$, $1-\lambda$, las
+condiciones de KP y de Z17) se acotan con \texttt{mpmath.iv}. Con los parámetros fijos, todo es monótono en $|\eps|$,
+así que el certificado en un $\eps$ vale por debajo.
+
+\subsection{Kotecký--Preiss continuo e inducción por anchura}
+
+Se usa la versión de Kotecký--Preiss para polímeros con medida (Ueltschi, 2004): si
+\[
+  \int d\mu(\gamma')\,|z(\gamma')|\,e^{a(\gamma')+d(\gamma')}\,1\{\gamma'\not\sim\gamma\}\le a(\gamma)\quad\text{para todo }\gamma,
+\]
+el desarrollo en racimos converge, $\sum_{X\not\sim\gamma}|\phi(X)|e^{d(X)}\le a(\gamma)$ y
+$\sum_{X\ni\gamma}|\phi(X)|\le|z(\gamma)|e^{a(\gamma)}$.
+
+\emph{La cota de prueba.} Si $\gamma'\not\sim\gamma$, el primer instante en que $\hat\gamma'$ y $\hat\gamma$ se cortan es un
+salto de uno de los dos, con una pared viva del otro a distancia $\le2$. La medida de las traslaciones de un
+$\gamma'$ anclado que ponen una pared viva en $(i,t)$ es $\int E_{\gamma'}$, y la de las que ponen un salto en $(j,t)$ es
+$m$. Con $a(\gamma)=a(\int E_\gamma+\kappa m)$, la condición se cumple si $5M_1\le a\kappa$ y $5M_2\le a$, con
+$M_1=\sum_{\rm anc}|W|e^{3a(\gamma)}\int E$ y $M_2=\sum_{\rm anc}|W|e^{3a(\gamma)}m$; por $x\le e^{sx}/(es)$,
+$M_1\le W_{\rm anc}(\lambda+s)/(es)$ y $M_2\le W_{\rm anc}(b'e^s)/(es)$, con $\lambda=3a$.
+
+\emph{Inducción por anchura.} Sea $w(\gamma)$ la anchura espacial de $\hat\gamma$. Si $\gamma'$ está en un interior de
+$\gamma$, $w(\gamma')\le w(\gamma)-2$: la recta horizontal por cualquier punto de $\gamma'$ sale del interior por $\hat\gamma$
+a los dos lados, y $\gamma'$ no es adyacente a $\gamma$. Hipótesis $H(N)$: $|z(\gamma)|\le|W(\gamma)|e^{2a(\gamma)}$ si
+$w(\gamma)\le N$. Sea $f^{(N)}$ la densidad de los racimos de contornos de anchura $\le N$, que no depende de la fase
+porque $T$ permuta las fases. Para $\gamma$ de anchura $N+1$, sus interiores solo contienen contornos de anchura
+$\le N-1$, y
+\[
+  \log Z_c(I)+f^{(N)}|I|=-\sum_{X\cap I\ne\emptyset,\ X\not\subset I}\phi(X)\,\frac{|\hat X\cap I|}{|\hat X|} .
+\]
+Todo $X$ de la suma corta $\hat\gamma$ o es adyacente a $\gamma$, así que $X\not\sim\gamma$; sumando sobre los interiores,
+el total es $\le a(\gamma)$ para cada fase, lo que da $H(N+1)$.
+
+\emph{Constantes.} $\eps_2=1{,}033\cdot10^{-2}$ con $a=0{,}01737$, $\kappa=1$, $s=0{,}1$: $5M_1=0{,}0150\le a\kappa$ y
+$5M_2=0{,}0164\le a$.
+
+\subsection{Del cilindro al multiplete}
+
+\begin{enumerate}
+\item \emph{Topología.} En el toro $\mathbb Z_n\times[0,\beta)$, cerrado con $T^m$, un contorno espacial tiene una marca de
+  salto en cada enlace, así que $m\ge\lceil n/3\rceil$. Un contorno temporal tiene $E_\gamma\ge1$ casi siempre, y su peso
+  total es $\le C(n)e^{-s\beta}$. Los espaciales son disjuntos y separan el cilindro, así que se ordenan cíclicamente.
+\item \emph{El anillo.} Entre dos eventos consecutivos hay una región $A_i$ de una sola fase en su capa de borde
+  (Lema~\ref{lem:capa}), y $\log Z_c(A_i)=-f|A_i|+b_c(\gamma_i^+)+b_c(\gamma_{i+1}^-)+u(A_i)$, con $|b_c(\gamma^\pm)|\le a(\gamma)$.
+  Pidiendo KP con $\lambda=3a+c$ (es decir, $d(\gamma)=c\int E_\gamma$), un racimo que cubre un tiempo $h$ tiene $d\ge2ch$,
+  y $|u(A_i)|\le a(\gamma_i)e^{-2ch_i}$.
+\item \emph{Los eventos.} $K(\gamma)_{c'c}=W(\gamma)e^{b_c(\gamma^-)+b_{c'}(\gamma^+)}e^{-f|N(\gamma)|}$, con $|N(\gamma)|\le3\int E_\gamma$ lo
+  que $\gamma$ quita a los anillos; así $\|K(\gamma)\|\le|W(\gamma)|e^{2a(\gamma)+3W_{\rm anc}\int E_\gamma}$. Trasladar $\gamma$ un
+  sitio permuta las etiquetas, de modo que las sumas sobre traslaciones son circulantes, conmutan con la permutación
+  de $T$, y el gas es escalar en cada sector $p$.
+\item \emph{El gas de eventos.} Sus polímeros son cadenas de eventos unidas por $u_i=e^{u(A_i)}-1$. Con
+  $\mu=c$, $\nu'=c/2$, $\nu=3W_{\rm anc}+\mu/2+\nu'$ y $\tilde B=e^{-1}(1/(e(2c-\mu))+1/(2e\nu'))$, la actividad por unidad de
+  tiempo es $\le q:=\max(1,\tilde B)\max_n ne^{-\sigma\lceil n/3\rceil}W_{\rm anc}(A|\eps|e^{4a\kappa+\sigma},4a+\nu)$, y KP en
+  una dimensión con $a(C)=\frac\mu2(1+\ell(C))$ pide $q/(1-q)\le e\mu^2e^{-\mu/2}/4$. Entonces $|\tau_p|\le q$ y las cadenas
+  que dan la vuelta en tiempo pesan $\le e^{-\mu\beta/2}$.
+\item \emph{De las trazas a los autovalores.} Promediando en $m$,
+  \[
+    \tr(\Pi_qe^{-\beta H})=e^{-\beta nf_n}\big[\delta_{q\in(n/3)\mathbb Z}e^{-\beta\tau_{p(q)}}+G_q(\beta)\big],\qquad|G_q|\le Ce^{-\gamma'\beta}.
+  \] Como $H$
+  es finita, $\tr(\Pi_qe^{-\beta H})=\sum_Em_Ee^{-\beta E}$ con multiplicidades algebraicas enteras (la traza de un
+  bloque de Jordan no tiene términos polinómicos). La diferencia
+  $\Delta(\beta)=\sum_{\mathrm{Re}E<s}m_Ee^{-\beta E}-\delta e^{-\beta\lambda_p}$ es $O(e^{-\beta s})$ y es una suma finita de
+  exponenciales con partes reales $<s$; si algún coeficiente no fuera nulo, la parte de menor parte real sería casi
+  periódica por $e^{-\beta\,\mathrm{Re}E_{\min}}$, que no es $O(e^{-\beta s})$.
+\end{enumerate}
+
+\emph{Constantes.} $8{,}198\cdot10^{-3}$ con $c=0{,}2$, $a=0{,}01244$, $\kappa=1$, $s=\sigma=0{,}1$: $q=0{,}0106$ y
+$q/(1-q)\le0{,}0246$.
+
+\subsection{$H+tO$}
+
+La parte diagonal de $o$ se trata con un gauge telescópico: sea $\bar o$ su media sobre los pares ascendentes; las
+desviaciones suman $0$, así que hay $g$ con $g(a+1)-g(a)=o_d(a,a+1)-\bar o$, y $o'_d=o_d-\bar o-(g(y)-g(x))$ se anula en
+los pares ascendentes, con $O=O'+n\bar o$ en el anillo. En las paredes $|o'_d|\le\sqrt2\|c\|$, así que cada pared cuesta
+$\mathrm{Re}\ge1-\sqrt2|t|$. Los saltos de $O$ mueven $\delta=1$ o $2$ unidades y cambian los incrementos en
+$(+\delta,-2\delta,+\delta)$: marcos de suma $0$, nacimiento y muerte con $3$ paredes y las mismas clases de ventana. La suma
+de amplitudes por posición es $\le4|\eps|+\sqrt2|t|$ (las dos entradas de una columna usan coordenadas disjuntas de $c$).
+Todo lo anterior vale con $A|\eps|\to4\eps_{\rm ef}$ y $\lambda\to\lambda+\sqrt2t'$, y el certificado pasa en la rejilla con
+$\eps_{\rm ef}\le8{,}06\cdot10^{-3}$.
 
 \end{document}
