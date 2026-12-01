@@ -16,6 +16,7 @@
 \newtheorem{proposicion}[teorema]{Proposición}
 \newtheorem{corolario}[teorema]{Corolario}
 \newtheorem{conjetura}[teorema]{Conjetura}
+\newtheorem{hipotesis}[teorema]{Hipótesis}
 \theoremstyle{remark}
 \newtheorem*{observacion}{Observación}
 
@@ -43,8 +44,14 @@ Datta y Kennedy \cite{dk-kink,dk-quasi}. Juntas resuelven, para $\Delta$ grande,
 deja abierto el trabajo sobre la robustez del pegado frente a la holonomía \cite{robustez}: los
 datos de Néel con parámetro $\kappa$ pequeño, que no son marginales de ningún estado producto de
 matrices, tienen sensibilidad a la holonomía exponencialmente pequeña con $n$ par, para
-$\kappa<4{,}3\times10^{-3}$. El caso de $n$ impar, con una pared de dominio de carga $\tfrac12$ frente al
-flujo, queda como problema abierto.
+$\kappa<4{,}3\times10^{-3}$. Con $n$ impar, en que una pared de dominio de carga $\tfrac12$ ve la mitad
+del flujo, se construyen exactamente los $n$ niveles de la banda de la pared, por una ecuación de
+Bloch--Kirkwood--Thomas, se demuestra que, con $\Delta>2000$, el resto del espectro está al menos $0{,}96\,\Delta$ por encima, y
+que, para todo flujo y $\Delta>3{,}8\times10^4$, la energía fundamental es la de la cadena infinita más la dispersión
+de la pared en el momento cuantizado con la mitad del flujo, salvo $O(n\,(2000/\Delta)^{(n-1)/2})$. De ahí, para
+$\kappa<2{,}6\times10^{-5}$ y $n$ impar, la caída de los datos de Néel entre flujo $\pi$ y flujo $0$ cumple
+$n^3[v(n,\pi)-v(n,0)]\to c_{\rm imp}(\kappa)\approx2\pi^2\kappa$, y, para $n$ impar grande, el mínimo en el flujo está en $0$, así que esa es la
+sensibilidad: polinómica, como predice el Bethe ansatz.
 \end{abstract}
 
 %=====================================================================
@@ -89,12 +96,25 @@ degenerado para trabajo futuro.
   de Taylor y el lema de Schwarz.
 \item \emph{Estado de prueba retorcido} (Teorema~\ref{teo:prueba}): para todo flujo por enlace
   $|\phi|\le\pi/n$, que basta, un estado del anillo con las marginales de la cadena infinita giradas,
-  salvo $C\,(M/\Delta)^{n/2-1}$, con $\Delta>M\ge232$.
+  salvo $C\,(M/\Delta)^{n/2-1}$, con $\Delta>M\ge232$. Por una restricción de paridad sobre los enlaces
+  del desarrollo, el exponente sube a $n-1$ (Teorema~\ref{teo:refinamiento}), que es el que se observa.
 \item \emph{Robustez} (Corolario~\ref{cor:robustez}): para $0<\kappa<4{,}3\times10^{-3}$ y $n$ par, la sensibilidad a la holonomía de los datos de Néel de
   \cite{robustez} es $O(e^{-n/\xi_0})$.
 \end{enumerate}
-Con $n$ impar las condiciones periódicas fuerzan una pared de dominio, que ve la mitad del flujo; ese
-caso queda abierto (Sección~\ref{sec:impar}).
+Con $n$ impar las condiciones periódicas fuerzan una pared de dominio, que ve la mitad del flujo
+(Sección~\ref{sec:impar}). El mínimo en $\Phi$ está en $\Phi=\pi$ (Proposición~\ref{prop:marshallimpar}). Una ecuación de
+Bloch para la pared vestida, que extiende \cite[Teorema~2]{dk-kink} con flujo, da los $n$ niveles de su
+banda como autovalores exactos, a distancia $O(n\,(M/\Delta)^{(n-1)/2})$ de la energía de la cadena infinita
+más la dispersión de la pared. Un argumento de Gershgorin sobre el hamiltoniano conjugado por la
+función de Kirkwood--Thomas separa esa banda del resto del espectro (Proposición~\ref{prop:separacion}), así
+que la energía fundamental es, para todo $\Phi$ y $\Delta>2000$, la de la cadena infinita más el mínimo de la
+banda en los momentos permitidos, y, con $\Delta>3{,}8\times10^4$, más la banda en el momento $\theta_n(\Phi)$, por los dos
+lados (Teorema~\ref{teo:impar}). Con $\kappa<2{,}6\times10^{-5}$, eso da la caída de los datos de Néel con $n$
+impar entre $\Theta=\pi$ y $\Theta=0$: $n^3[v(n,\pi)-v(n,0)]\to c_{\rm imp}(\kappa)$, con la constante explícita en términos
+de la banda (Corolario~\ref{cor:impar}). Para $n$ impar grande, el mínimo en $\Theta$ está en $\Theta=0$ (Teorema~\ref{teo:minimo}), porque, por el
+lado dual, la energía fundamental del anillo impar es máxima en flujo $0$ para $\Delta$ grande, y el resto de $\Delta$ se descarta con la cota de tamaño finito; así la sensibilidad, supremo en
+$\Theta$, cumple $n^3\mathcal S\to c_{\rm imp}$. Queda abierta la identificación de la banda con
+la fórmula elíptica del Bethe ansatz (Conjetura~\ref{conj:impar}).
 La observación que hace posible el punto 2 es que en el gauge uniforme el anillo con flujo $\Phi$
 es, localmente, la cadena infinita con flujo $\phi=\Phi/n$ por enlace, que es un gauge puro. No hace
 falta controlar el fundamental del anillo retorcido, cuyo flujo rompe la simetría de inversión de
@@ -452,9 +472,9 @@ con $C_k$ los números de Catalan. En las unidades de $\widetilde H$ son $-4,-6,
 $-31{,}5$ veces $\epsilon^{n/2}$ para $n=4,\dots,12$, y los cocientes medidos con $\epsilon=1/160$
 ($n\le10$) y $1/80$ ($n=12$) coinciden a menos de un $0{,}1$\,\%. Con
 $C_k\sim4^k/(\sqrt\pi k^{3/2})$ da $-(2\sqrt\pi\,\epsilon)^{-1}(n/2)^{-1/2}(2\epsilon)^{n/2}$: la
-tasa $2/\Delta$ y el prefactor $n^{-1/2}$ de la Sección~\ref{sec:numeros}. Los números de Catalan
-deberían contar los caminos de $n/2$ inversiones de pares que llevan de un estado de Néel al otro sin
-volver; no se ha demostrado.
+tasa $2/\Delta$ y el prefactor $n^{-1/2}$ de la Sección~\ref{sec:numeros}. Los números de Catalan cuentan los caminos
+de $n/2$ inversiones de pares que llevan de un estado de Néel al otro, pesados por sus denominadores de energía; la
+fórmula se demuestra en la Proposición~\ref{prop:catalan}.
 \end{observacion}
 
 %=====================================================================
@@ -843,8 +863,9 @@ Los coeficientes de $g$ que usa la demostración son de orden $\le m\le n/2-2$, 
 Lema~\ref{lem:periodizacionflujo}. En la demostración, el orden lo limita la arista de $O$, que añade un
 enlace a la ventana. El orden $n/2-2$ basta para el Teorema~\ref{teo:prueba} y no se afirma que sea
 óptimo: numéricamente, con $n\le10$, los coeficientes de la marginal media coinciden con los de anillos
-mayores hasta órdenes más altos, probablemente por cancelaciones entre los dos sectores que el lema
-no usa.
+mayores hasta órdenes más altos. El Teorema~\ref{teo:refinamiento}, más abajo, lleva el orden hasta
+$n-2$, usando la paridad de los enlaces: con flujo nulo, eso equivale a que $\ev{\sigma(\Lambda)}\sim\epsilon^{n/2}$ multiplica
+a $\bar\rho_+-\bar\rho_-\sim\epsilon^{n/2-1}$.
 
 \paragraph{Anillos auxiliares.} La identificación del límite usa anillos de $N$ sitios con flujo total
 $N\phi\in2\pi\mathbb Z$, en los que $|\phi|$ no es $O(1/N)$ y el factor $N|\sin\phi|$ del
@@ -999,29 +1020,1503 @@ $\kappa<4{,}3\times10^{-3}$ (la parte dual, del Teorema~\ref{teo:energia}, para
 $\kappa<0{,}0222$).
 \end{observacion}
 
+\paragraph{Refinamiento: el exponente $n-1$.} Numéricamente, el estado de prueba se aparta de la marginal
+girada en $O(\epsilon^{n-1})$, y no en $O(\epsilon^{n/2-1})$ (Sección~\ref{sec:numeros}). La causa es una
+restricción de paridad sobre los términos del desarrollo que el Lema~\ref{lem:localidad} no usa.
+
+\emph{Multiconjuntos de enlaces.} Al desarrollar la recurrencia~\eqref{eq:recurrenciaflujo} hasta el
+final, $g^{(m)}(X)$ es una suma de términos indexados por árboles de términos de la recurrencia. Cada
+término lleva $m$ factores $\epsilon$, y cada uno está asociado a un enlace: el $b_j$ de la fuente y de
+los términos de $\cos\phi$, o el $b_k$ de los de $\sin\phi$. Sean $\mathfrak b$ el multiconjunto de esos
+$m$ enlaces, $S(\mathfrak b)$ el conjunto de los enlaces distintos y $\partial\mathfrak b$ la suma módulo
+$2$ de los enlaces de $\mathfrak b$ vistos como conjuntos de sitios. Por inducción en el árbol:
+\begin{enumerate}
+\item[(i)] $X=\partial\mathfrak b$. En la fuente, $X=b_j$; los términos de $\cos\phi$ y de $\sin\phi$ dan
+  $b\triangle\triangle_iX_i$ y suman $b$ a $\mathfrak b$; los no lineales dan $\triangle_iX_i$ y no suman nada.
+\item[(ii)] $S(\mathfrak b)$ es un conjunto conexo de enlaces que cubre $X$. Se rehace la inducción con
+  $S(\mathfrak b)=\bigcup_iS(\mathfrak b_i)$, más el enlace propio en los términos de $\epsilon$. Cada
+  $S(\mathfrak b_i)$ cubre un $X_i$ que contiene un extremo del ancla. Por tanto contiene $b_{j-1}$, $b_j$ o
+  $b_{j+1}$ (o, en los de $\sin\phi$, $b_{k-1}$ o $b_k$, o bien $b_k$ o $b_{k+1}$), y esos enlaces son
+  vecinos dos a dos.
+\item[(iii)] Si $|S(\mathfrak b)|\le n/2-1$, el término, con su ancla, cabe en $2|S(\mathfrak b)|+1\le n-1$
+  sitios consecutivos. Sin esa condición, un conjunto conexo de enlaces puede dar la vuelta al anillo.
+\end{enumerate}
+Repetida término a término, con $|S|\le n/2-1$ en lugar de $m\le n/2-1$, la demostración del
+Lema~\ref{lem:periodizacionflujo} da lo siguiente. Los términos del anillo con $|S|\le n/2-1$ están en
+biyección, con los mismos pesos, con las clases módulo $n\mathbb Z$ de los términos de $\mathbb Z$ con
+$|S|\le n/2-1$, y cada uno cabe en una ventana de como mucho $n-1$ sitios, en la que $\pi$ es inyectiva.
+Los pasos son los mismos:
+\begin{itemize}
+\item $S$ abarca como mucho $n-2$ sitios, así que se levanta de forma única salvo traslaciones, y el
+  levantamiento anclado de cada hijo es único.
+\item La unión de los $S_i$ levantados no contiene a la vez $b$ y $b+n$; si los contuviera, el $S$ del
+  anillo cubriría el anillo.
+\item En cada nodo, $|\partial Y|=|\partial X|$ por la ventana.
+\item Ningún nodo produce $\Lambda$, que necesita al menos $n/2$ enlaces.
+\end{itemize}
+Lo mismo vale para $\tilde g$, cuyos coeficientes son los conjugados.
+
+\begin{lema}[paridad]\label{lem:paridad}
+Sean $n\ge4$ par, $\phi$ real y $A$ una arista del anillo.
+\begin{enumerate}
+\item[(i)] Todo término de $\widehat{\mathcal N_\phi}(\emptyset)$ de orden $m\le n-1$ tiene $|S|\le n/2-1$.
+\item[(ii)] Todo término de orden $m\le n-2$ del desarrollo de $L$ (antes del Lema~\ref{lem:localidad}) en
+  el anillo tiene $|S|\le n/2-1$. Su soporte, junto con $A$, cabe en una ventana de como mucho $n-1$
+  sitios consecutivos.
+\end{enumerate}
+Aquí $\mathfrak b$ es la unión de los multiconjuntos de todos los factores $g$ y $\tilde g$ del término,
+incluidos los de las potencias de $\tanh$ y de $\log\cosh$.
+\end{lema}
+
+\begin{proof}
+En el anillo, la aplicación $\partial$, de los conjuntos de enlaces en los de sitios y módulo $2$, tiene
+núcleo $\{\emptyset,\text{todos los enlaces}\}$: un conjunto de enlaces sin borde es vacío o es el ciclo
+entero. Así, la reducción módulo $2$ de $\mathfrak b$ queda determinada por $\partial\mathfrak b$ salvo
+el ciclo entero.
+
+(i) Un término de la energía tiene $\triangle_iX_i=\emptyset$, luego $\partial\mathfrak b=\emptyset$. O
+bien todos los enlaces del anillo tienen multiplicidad impar, y entonces $m\ge n$; o bien todos la
+tienen par, y entonces $m\ge2|S|$ y $|S|\le(n-1)/2$, es decir, $|S|\le n/2-1$.
+
+(ii) Llamamos $A''\subset A$ al subconjunto que se invierte en el Paso~4 del Lema~\ref{lem:polimeros}, para
+no confundirlo con el levantamiento $A'$ de $A$. Cada polímero tiene $\triangle\gamma=\emptyset$ contando el
+conjunto $B$, que no lleva $\epsilon$. La modificación $-g\,1_{|X\cap A''|\ \rm impar}$ no cambia los
+conjuntos, y $h(X)^k$ aporta $k$ multiconjuntos, cada uno con borde $X$.
+
+Hay dos casos. En los términos de orden $\lambda^0$, $B$ no aparece y $\partial\mathfrak b=\emptyset$. En los de
+orden $\lambda^1$, el conjunto $B$ aparece una vez, con el factor $\partial_\lambda\tanh(\lambda+h(B))$ en $\lambda=0$, es decir,
+$1-h(B)^2+\dots$; sus potencias de $h(B)$ aportan multiconjuntos de borde $B$ en número par, y por tanto
+$\partial\mathfrak b=B$. En los dos casos $\partial\mathfrak b\subset A$. Como $|\partial\mathfrak b|$ es par (cada enlace
+tiene dos sitios), $\partial\mathfrak b\in\{\emptyset,A\}$; un $B$ de un solo sitio no contribuye. Así, la
+reducción módulo $2$ de $\mathfrak b$ es una de estas cuatro:
+\begin{itemize}
+\item el ciclo entero o el ciclo menos $b_A$: hacen falta al menos $n-1$ enlaces de multiplicidad
+  impar, así que $m\ge n-1$;
+\item $\{b_A\}$: entonces $b_A\in S$, $m\ge2|S|-1$ y $|S|\le n/2-1$;
+\item $\emptyset$: entonces $|S|\le m/2\le n/2-1$.
+\end{itemize}
+Queda la ventana. Los conjuntos distintos de $B$ son bordes de partes de $\mathfrak b$, así que están
+dentro de los sitios de $S$; y $B$ también, porque $\triangle\gamma=\emptyset$ obliga a los demás conjuntos de su
+polímero a cubrir $B$. Cada conjunto está cubierto por la parte de $S$ que le corresponde, y dos
+conjuntos que se cortan tienen recubrimientos con un sitio común, es decir, enlaces vecinos.
+\begin{itemize}
+\item En los términos de orden $\lambda^0$, todos los conjuntos llevan enlaces y forman un grafo de cortes
+  conexo, así que $S$ es conexo. Algún conjunto corta a $A$, y entonces $b_A$ comparte un sitio con $S$ y
+  añade como mucho uno.
+\item En los de orden $\lambda^1$, el conjunto $B$, que no lleva enlaces, puede desconectar el grafo; por
+  ejemplo, $\{B=A,\ X_1\ni j,\ X_2\ni j+1\}$ con $X_1\cap X_2=\emptyset$. Pero entonces $B=A$, $b_A$ tiene
+  multiplicidad impar y está en $S$, y cada componente de $S$ contiene un conjunto que corta a $A$, luego
+  uno de los enlaces $b_{j-1}$, $b_j$ o $b_{j+1}$, que son vecinos de $b_A$. Así $S$ es conexo y contiene
+  $b_A$.
+\end{itemize}
+En los dos casos $S\cup\{b_A\}$ es conexo y abarca como mucho $2|S|+1\le n-1$ sitios.
+\end{proof}
+
+\begin{teorema}[refinamiento]\label{teo:refinamiento}
+En las condiciones del Teorema~\ref{teo:prueba}, el mismo estado $\omega_{n,\phi}$ cumple
+\[
+  \big\|\rho^{(n)}_\phi-(1\otimes V_\phi)\,\rho_\infty\,(1\otimes V_\phi)^\dagger\big\|_1\ \le\ C\,(M\epsilon)^{n-1},
+\]
+con la misma $C$. Además, sin flujo, el centro del doblete de Néel reproduce la cadena infinita hasta
+el orden $n-1$:
+\[
+  \Big|\tfrac12\big(E_+(n)+E_-(n)\big)-n\,e^{\rm KT}\Big|\le Bn\,(M\epsilon)^{n},
+\]
+y, en las unidades de $H_n$, $E_0(n,0)+n\,e_\infty=-\tfrac\Delta8|E_+-E_-|+O\big(n\,(M\epsilon)^{n-1}\big)$, con
+$M\ge45$ en esta parte.
+\end{teorema}
+
+\begin{proof}
+\emph{La marginal.} Se repite la demostración del Lema~\ref{lem:localidad} con los términos de orden
+$m\le n-2$. Por el Lema~\ref{lem:paridad}(ii), cada uno cabe, junto con $A$, en una ventana de como mucho
+$n-1$ sitios, y sus factores $g$ y $\tilde g$ son términos con $|S|\le n/2-1$, que se corresponden con los
+de $\mathbb Z$ por la versión término a término del Lema~\ref{lem:periodizacionflujo}. En esa ventana,
+$\pi$ es inyectiva. Por eso los cortes, las diferencias simétricas, la condición $|X\cap A|$ impar, el
+conjunto $B$, los polímeros y sus coeficientes de Ursell coinciden en los dos lados. Esto da una biyección
+entre los términos del anillo y las clases de los de $\mathbb Z$ anclados en $A'$, con los mismos pesos.
+
+Recíprocamente, un término de $\mathbb Z$ de orden $m\le n-2$ también tiene $|S|\le n/2-1$: en $\mathbb Z$, el
+núcleo de $\partial$ es trivial, así que $\mathfrak b$ se reduce a $\emptyset$ o a $\{b_{A'}\}$. Por tanto
+cabe en una ventana de como mucho $n-1$ sitios y se proyecta.
+
+No hace falta comparar coeficientes conjunto a conjunto. Los productos de términos de distintos
+levantamientos de un mismo $X$ (en $t_X$ frente a $\sum t_Y$, y en $\log\cosh$), que el Lema~\ref{lem:localidad}
+descartaba por su orden, son aquí términos con $|S|\ge n/2$, de orden $\ge n-1$. En efecto, un término de
+$X$ con $|S|\le n/2-1$ es un arco cuyo complementario está dentro de un hueco de $X$, y ese hueco fija su
+clase de levantamiento. Dos términos de clases distintas dejan fuera huecos distintos, así que la unión
+de sus $S$ cubre los $n$ sitios y tiene al menos $n/2$ enlaces. Por el Lema~\ref{lem:paridad}(ii), el
+término tiene entonces orden $\ge n-1$.
+
+Así, los coeficientes de $\bar m_O$ de orden $\le n-2$ son los $\rho^{(m)}_{\infty,\phi}$. Por los
+Lemas~\ref{lem:covariancia} y~\ref{lem:rhoinf}(ii), que valen en todos los órdenes, son los de
+$\rho_\infty$ girada. La función $f$ de la demostración del Teorema~\ref{teo:prueba} tiene entonces un
+cero de orden $\ge n-1$, y el lema de Schwarz da la cota.
+
+\emph{La energía.} Por~\eqref{eq:Epm}, $\tfrac12(E_++E_-)=-n+\widehat{\mathcal N}(\emptyset)$. Por el
+Lema~\ref{lem:paridad}(i) y la biyección término a término, sus coeficientes de orden $\le n-1$ son los
+de $n\,e^{\rm KT}$, como en el Lema~\ref{lem:periodizacion}. La función
+$\tfrac12(E_++E_-)/n-e^{\rm KT}$ está acotada por $B$ en $D$ (Lema~\ref{lem:analitico}) y tiene un cero de
+orden $\ge n$, así que el lema de Schwarz da la cota. Por último, $E_0(\widetilde H_n)=\min(E_+,E_-)$ y
+$E_0(H_n)=\tfrac\Delta4E_0(\widetilde H_n)$.
+\end{proof}
+
+\begin{observacion}[alcance del refinamiento]
+El orden del Lema~\ref{lem:periodizacionflujo} sigue siendo óptimo coeficiente a coeficiente, como
+muestra la Observación que lo sigue. Lo que crece con $n$ hasta $n-1$ es el orden de las combinaciones
+\emph{cerradas}, en las que cada enlace aparece un número par de veces, salvo quizá $b_A$. Son las únicas
+de orden $<n-1$ que entran en la marginal y en el centro del doblete.
+
+La mitad $\tfrac12|E_+-E_-|$ del desdoblamiento, de orden $\epsilon^{n/2}$, es en cambio real: es el
+túnel entre los dos estados de Néel. Por eso el refinamiento no mejora el Teorema~\ref{teo:energia} ni,
+por tanto, el Corolario~\ref{cor:robustez}, cuya tasa la fija la parte dual. Lo que muestra es que el
+error primal es de segundo orden en el túnel.
+\end{observacion}
+
+\paragraph{El doblete con flujo.} El túnel depende del flujo. Un proceso que lleva un estado de Néel al
+otro desplaza cada espín un sitio, es decir, transporta media unidad de carga alrededor del anillo, y
+recoge la fase $e^{\pm i\Theta/2}$. Por eso el desdoblamiento debe ir como $|\cos(\Theta/2)|$. El enunciado
+riguroso se hace sobre el espectro, para $n$ fijo y $\epsilon$ pequeño, y no sobre el cuasi-modo.
+
+\begin{teorema}[doblete con flujo]\label{teo:doblete}
+Sean $n\ge4$ par y $0<\epsilon\le1/(16n)$. Sean $E_1(\Theta)\le E_2(\Theta)$ los dos autovalores más bajos de
+$\widetilde H_n(\Theta)$, con $\Theta=n\phi$ real, y sean $D=(E_2-E_1)^2$ y $s=E_1+E_2$.
+\begin{enumerate}
+\item[(i)] $E_1(\pi)=E_2(\pi)$.
+\item[(ii)] $\big|D(\Theta)-D(0)\cos^2(\Theta/2)\big|\le64\,(8n\epsilon)^{2n}$ y
+  $|s(\Theta)-s(0)|\le16\,(8n\epsilon)^{n}$, para todo $\Theta$.
+\item[(iii)] Si además $\epsilon<1/M$ con $M\ge45$, entonces $D(0)=4r(0)^2$, con $r$ el resto del cuasi-modo
+  con flujo nulo, y
+  \[
+    \Big|E_1(\Theta)-n\,e^{\rm KT}+|r(0)|\,\big|\cos\tfrac\Theta2\big|\Big|\le Bn\,(M\epsilon)^n+12\,(8n\epsilon)^n .
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Se extiende $\widetilde H_n$ a $\Theta$ complejo, $\Theta=\Theta_r+iy$, con $\widetilde H_n=H_0+\epsilon V(\Theta)$, donde
+$H_0=\sum_j\sigma^z_j\sigma^z_{j+1}$ y $V=2\sum_j(e^{i\phi}\sigma^+_j\sigma^-_{j+1}+e^{-i\phi}\sigma^-_j\sigma^+_{j+1})$. Así
+$\|V\|\le4n\,e^{|y|/n}$. $H_0$ es autoadjunto, con fundamental $-n$ doble (los dos Néel) y el resto del espectro
+$\ge-n+4$. Si $\epsilon\|V\|\le\tfrac12$, el espectro de $\widetilde H_n$ está a distancia $\le\tfrac12$ del de $H_0$, y el
+proyector de Riesz $P$ sobre el círculo $|z+n|=2$ tiene rango $2$ y es analítico en $(\epsilon,\Theta)$. Entonces $s=\tr(P\widetilde H_n)$
+y $D=2\tr\big((P\widetilde H_n)^2\big)-s^2$ son analíticas, con $|s+2n|\le1$ y $|D|\le1$. Con
+$y_0=n\log\frac1{8n\epsilon}$ se tiene $4n\epsilon\,e^{y_0/n}=\tfrac12$, así que todo esto vale en la banda $|y|\le y_0$, y
+$y_0\ge n\log2>0$ con $\epsilon\le1/(16n)$.
+
+\emph{Simetrías.} Con $G=\prod_je^{-2\pi ijS^z_j/n}$ se tiene $GS^+_jS^-_{j+1}G^\dagger=e^{2\pi i/n}S^+_jS^-_{j+1}$ en todos los
+enlaces, también en $\langle n,1\rangle$, porque $e^{-2\pi i}=1$; así $G\widetilde H_n(\Theta)G^\dagger=\widetilde H_n(\Theta+2\pi)$, como identidad
+entre familias analíticas. La inversión global de espín $F=\prod_j\sigma^x_j$ cumple $F\widetilde H_n(\Theta)F=\widetilde H_n(-\Theta)$. Por
+tanto $s$ y $D$ tienen periodo $2\pi$ y son pares en $\Theta$. Con la traslación $T$, que conmuta con $\widetilde H_n(\Theta)$
+en el gauge uniforme y con $F$, y como $e^{-2\pi iS^z}=-1$ en espín $\tfrac12$,
+\[
+  TGT^{-1}=-G\,e^{2\pi iS^z_{\rm tot}/n}.
+\]
+
+(i) $GF$ es unitario y conmuta con $\widetilde H_n(\pi)$, porque $GF\widetilde H_n(\pi)FG^\dagger=G\widetilde H_n(-\pi)G^\dagger=\widetilde H_n(\pi)$. El rango de
+$P$ está en $S^z_{\rm tot}=0$: lo está en $\epsilon=0$ y $S^z_{\rm tot}$ se conserva. Allí $T(GF)T^{-1}=-GF$. Si
+$E_1(\pi)<E_2(\pi)$, el autovector $v_1$ sería autovector de $T$, con autovalor $\lambda$, y $GFv_1$ sería un
+autovector de la misma energía con autovalor $-\lambda$ de $T$, independiente de $v_1$. Contradicción.
+
+(ii) Para $\epsilon>0$ real, los coeficientes de Fourier $D_k$ de $D(\cdot)$ cumplen, desplazando el contorno a
+$\operatorname{Im}\Theta=\mp y_0$, la cota $|D_k|\le e^{-|k|y_0}=(8n\epsilon)^{|k|n}$, y lo mismo $|s_k|\le(8n\epsilon)^{|k|n}$ con $k\ne0$. Por
+(i), $D(\pi)=0$, es decir, $D_0=-2\sum_{k\ge1}(-1)^kD_k$. Sustituyendo,
+\[
+  D(\Theta)-\tfrac12D(0)(1+\cos\Theta)=\sum_{k\ge2}D_k\Big[2\cos k\Theta-2(-1)^k-(1+\cos\Theta)\big(1-(-1)^k\big)\Big],
+\]
+cuyos corchetes están acotados por $8$; con $(8n\epsilon)^n\le2^{-n}$, la suma es $\le64(8n\epsilon)^{2n}$. Del mismo modo,
+$|s(\Theta)-s(0)|\le2\sum_{k\ge1}2|s_k|\le16(8n\epsilon)^n$.
+
+(iii) Con $\Theta=0$, los dos niveles más bajos son los $E_\pm$ de~\eqref{eq:Epm}, y $E_+-E_-=2r$. Por (ii) y
+$|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$, se tiene $\big|E_2-E_1-2|r(0)||\cos\tfrac\Theta2|\big|\le8(8n\epsilon)^n$. Además
+$E_1=\tfrac12s-\tfrac12(E_2-E_1)$, $\tfrac12s(0)=\tfrac12(E_++E_-)$, y el Teorema~\ref{teo:refinamiento} da el resto.
+\end{proof}
+
+En las unidades de $H_n$, y con $R_n=E_0(n,\pi)-E_0(n,0)=\tfrac\Delta4|r(0)|+O(\epsilon^{n-1})$, el teorema da
+\[
+  E_0(n,\Theta)+n\,e_\infty=-R_n\,\big|\cos\tfrac\Theta2\big|+O_n(\epsilon^{n-1}).
+\]
+Esto explica los rasgos (ii) y (iii) de la tabla de la Sección~\ref{sec:numeros}: con $\Theta=0$ la corrección
+es $-R_n$, y con $\Theta=\pi$ es de segundo orden en $R_n$. Las constantes dependen de $n$ a través del umbral
+$\epsilon\le1/(16n)$, porque la banda en $\Theta$ se obtiene con la norma de todo $V$. Una versión uniforme en $n$
+necesitaría el control de Kirkwood--Thomas con flujo complejo, como en el Lema~\ref{lem:flujocomplejo} para la
+pared.
+
+\begin{observacion}[el resto del cuasi-modo]
+El $r(\Theta)$ del cuasi-modo no sigue la ley exacta del doblete. Numéricamente,
+$r(\Theta)=r(0)\cos(\Theta/2)\big(1+\epsilon^2\Theta^2/(2n)+\dots\big)$: el marco girado no es diagonal en la carga, y el
+flujo por enlace deja una dependencia local en $\cos\phi$. Lo que sí comparte con el doblete es el cero:
+$r(\pi)=0$, que el teorema siguiente demuestra.
+\end{observacion}
+
+\begin{teorema}[el cuasi-modo con flujo $\pi$]\label{teo:rpi}
+Sean $n\ge4$ par, $\phi=\pi/n$ y $M\ge M_1$. Para $|\epsilon|<1/M$, el resto del cuasi-modo~\eqref{eq:cuasimodo} es
+$r=0$: el cuasi-modo $\psi$ es un autovector exacto de $\widetilde H_n(\pi)$, con autovalor $E$.
+\end{teorema}
+
+\begin{proof}
+La idea es que, con flujo $\pi$, el doblete es degenerado, así que en su espacio propio hay libertad para
+elegir un autovector cuyo logaritmo no tenga componente en $\sigma(\Lambda)$. Ese autovector resuelve el
+problema de punto fijo con resto nulo, y por unicidad es el cuasi-modo.
+
+\emph{Paso 1: el espacio propio.} Sea $0<\epsilon_n\le1/(16n)$, y sea $P(\epsilon)$ el proyector de Riesz de la
+demostración del Teorema~\ref{teo:doblete}, en el marco de~\eqref{eq:H}, para $|\epsilon|<\epsilon_n$. Es analítico y de
+rango $2$, y $s=\tr(P\widetilde H_n)$ también. Para $\epsilon$ real, el Teorema~\ref{teo:doblete}(i) y la hermiticidad dan
+$\widetilde H_nP=\tfrac s2P$. La función $\widetilde H_nP-\tfrac s2P$ es analítica y se anula en un segmento real, así que
+se anula en todo el disco: todo $w$ del rango de $P$ cumple $\widetilde H_nw=\tfrac s2w$.
+
+\emph{Paso 2: el autovector de forma Kirkwood--Thomas.} En $\epsilon=0$ el rango de $P$ es
+$\operatorname{span}\{1,\sigma(\Lambda)\}$. Sea $w(\epsilon,t)=P(\epsilon)\big(1+t\sigma(\Lambda)\big)$, analítica en $(\epsilon,t)$. En $\epsilon=0$ vale
+$1+t\sigma(\Lambda)$, que no se anula si $|t|<1$. Para $|\epsilon|$ y $|t|$ pequeños, $\log w$ está, pues, bien
+definido y es analítico, con $\log w(0,0)=0$. Sea $c(\epsilon,t)$ el coeficiente de $\sigma(\Lambda)$ en $\log w$.
+Como $\sigma(\Lambda)=\pm1$, se tiene $c(0,t)=\tfrac12\log\frac{1+t}{1-t}$, y $\partial_tc(0,0)=1$. Por el teorema de la
+función implícita, hay $t(\epsilon)$ analítica, con $t(0)=0$ y $c(\epsilon,t(\epsilon))=0$.
+
+\emph{Paso 3: el punto fijo.} Sea $\hat g(X)=-2[\log w(\epsilon,t(\epsilon))]^\wedge(X)$ para $X\ne\emptyset,\Lambda$. Entonces
+$w=C\exp[-\tfrac12\sum_{X\ne\emptyset,\Lambda}\hat g(X)\sigma(X)]$, con $\hat g$ analítica y $\hat g(0)=0$. La
+identidad~\eqref{eq:kt} vale para cualquier $g$. Con $\widetilde H_nw/w=\tfrac s2$ constante, iguala los coeficientes:
+$\widehat{\mathcal N_\phi(\hat g)}(X)=|\partial X|\,\hat g(X)$ si $X\ne\emptyset,\Lambda$, y $\widehat{\mathcal N_\phi(\hat g)}(\Lambda)=0$. Es decir, $\hat g=F_{n,\phi}(\hat g)$,
+con resto nulo.
+
+\emph{Paso 4: unicidad.} Los coeficientes de Taylor de cualquier punto fijo analítico y nulo en $\epsilon=0$
+están determinados por la recurrencia~\eqref{eq:recurrenciaflujo}, porque $|\partial X|\ge2$ (Lema~\ref{lem:auxiliar}(i)).
+Por tanto $\hat g$ es el punto fijo $g_{n,\phi}$ del Lema~\ref{lem:dkflujo} cerca de $\epsilon=0$, y
+$r=\widehat{\mathcal N_\phi(g_{n,\phi})}(\Lambda)=0$ allí. Como $r$ es analítico en $|\epsilon|<1/M$ (Lema~\ref{lem:dkflujo}, que
+admite $|\phi|=\pi/n$), $r\equiv0$.
+\end{proof}
+
+El argumento usa la degeneración, no una simetría del desarrollo. Con $\Theta\ne\pi$, los dos autovectores
+del doblete están fijados. El coeficiente de $\sigma(\Lambda)$ en sus logaritmos no tiene por qué anularse, y
+el cuasi-modo no es autovector. Como subproducto, $G K\psi\propto\psi$ con flujo $\pi$, donde $G$ es la
+transformación gauge de periodo $2\pi$ y $K$ la conjugación compleja, como se observa numéricamente: $GK$
+conserva el espacio propio, y en él hay un único autovector de forma Kirkwood--Thomas.
+
+\begin{lema}[los dos canales del túnel]\label{lem:canales}
+Sean $n\ge4$ par, $\epsilon$ real y $O$ y $O'$ los conjuntos de los enlaces $b_k$ con $k$ impar y con $k$ par. Sea
+$A(\phi)$ la suma de los términos de $r=\widehat{\mathcal N_\phi}(\Lambda)$ cuyo multiconjunto $\mathfrak b$ se reduce módulo $2$ a
+$O$, y $A'(\phi)$ la de los que se reducen a $O'$. Entonces $r=A+A'$, $A'(\phi)=A(-\phi)=\overline{A(\phi)}$, y, por tanto,
+$r=2\operatorname{Re}A$ es real y par en $\phi$.
+\end{lema}
+
+\begin{proof}
+Un término de $r$ tiene $\partial\mathfrak b=\Lambda$. Como el núcleo de $\partial$ es $\{\emptyset,\text{ciclo}\}$ (demostración del
+Lema~\ref{lem:paridad}) y $\partial O=\partial O'=\Lambda$, $\mathfrak b$ se reduce a $O$ o a $O'$. La traslación de un sitio lleva $O$
+a $O'$ y cambia el signo de los $s_k$, que solo aparecen en la forma $s_k\sin\phi$ y en la fuente $e^{-is_k\phi}$. Por
+tanto lleva los términos del canal $O$ con flujo $\phi$ a los del canal $O'$ con flujo $-\phi$, y $A'(\phi)=A(-\phi)$. En la
+recurrencia~\eqref{eq:recurrenciaflujo}, la única unidad imaginaria acompaña a $\sin\phi$, y la fuente es $e^{-is_k\phi}$.
+Así, con $\epsilon$ real, conjugar un término equivale a cambiar $\phi$ por $-\phi$, sin mover los enlaces: $A(-\phi)=\overline{A(\phi)}$.
+\end{proof}
+
+\paragraph{Giros por enlace.} Para comparar los canales conviene dar a cada enlace su propio giro $\phi_k$, con
+$z_k=e^{i\phi_k}$ y $Z=\prod_kz_k$. Cada coeficiente $r^{(m)}$ es un polinomio de Laurent en los $z_k$, con coeficientes reales para $\epsilon$
+real: cada factor $\epsilon$ del enlace $k$ aporta $z_k^{\pm1}$ (la fuente, $z_k^{-s_k}$; los factores de $\cos\phi_k$ y $\sin\phi_k$, combinaciones de $z_k$
+y $z_k^{-1}$). Sea $L(a)=\sum_ka_k$ el grado total de un monomio $z^a$. Por el Lema~\ref{lem:paridad}, los exponentes de un monomio de
+$A^{(m)}$ son impares en $O$ y pares en $O'$ (clase $O$), y los de $A'^{(m)}$, al revés (clase $O'$). La clase de un producto es la suma
+de las clases, y multiplicar por $Z$ intercambia $O$ y $O'$.
+
+\begin{lema}[divisibilidad]\label{lem:reduccion}
+Sea $n\ge4$ par. Entonces $r^{(m)}=(1+Z)\,\rho^{(m)}$, con $\rho^{(m)}=\rho^{(m)}_O+\rho^{(m)}_{O'}$ (por clases), y
+$A'^{(m)}-Z\,A^{(m)}=(1-Z^2)\,\rho^{(m)}_{O'}$.
+\end{lema}
+
+\begin{proof}
+Una configuración de giros con $Z=-1$ es equivalente por gauge a la uniforme con $\Theta=\pi$, así que su doblete es
+degenerado. La demostración del Teorema~\ref{teo:rpi} vale entonces sin cambios para $n$ fijo y $\epsilon$ pequeño, con el
+punto fijo del Lema~\ref{lem:auxiliar}, y da $r=0$. Así $r^{(m)}$ se anula en $\{|z_k|=1,\ Z=-1\}$, que es Zariski-denso en la
+hipersuperficie irreducible $\{Z=-1\}$, y es divisible por $1+Z$. Como $r$ solo tiene las clases $O$ y $O'$, una componente
+de $\rho$ de otra clase $p$ daría en $(1+Z)\rho$ las clases $p$ y $p+\mathbf 1$, que no son $O$ ni $O'$; así que se anula. Entonces
+$r_O=\rho_O+Z\rho_{O'}$ y $r_{O'}=\rho_{O'}+Z\rho_O$, de donde sale la identidad.
+\end{proof}
+
+\paragraph{El resto y el hamiltoniano efectivo del doblete.} La idea es comparar $r$ con un objeto exactamente
+covariante: el hamiltoniano efectivo del doblete en la base de los dos Néel proyectados. Se trabaja en los ejes
+originales y en la base de $S^z$, con $n$ fijo, giros reales $\phi_k$ arbitrarios ($z_k=e^{i\phi_k}$) y $\epsilon$ pequeño, de modo
+que todo es analítico en $\epsilon$. Sea $\widetilde H=H_0+\epsilon V(z)$, con $H_0=\sum_k\sigma^z_k\sigma^z_{k+1}$ y
+$V=2\sum_k\big(z_k\sigma^+_k\sigma^-_{k+1}+z_k^{-1}\sigma^-_k\sigma^+_{k+1}\big)$. En estos ejes, el cuasi-modo $\Psi$ cumple $(\widetilde H-E)\Psi=rF\Psi$, con $F$
+la inversión global de espín, porque $M$ es $F$. Sean $N$ y $\bar N=FN$ los dos estados de Néel, con $\Psi=N+O(\epsilon)$, y
+sea $\eta_j=2S^z_j(N)$.
+
+Sea $P$ el proyector espectral (de Riesz) sobre los dos niveles más bajos, y sean $e_1=PN$ y $e_2=P\bar N$, base del rango
+$W$ de $P$. Se definen $h$ y $m$ por $\widetilde He_j=\sum_ih_{ij}e_i$ y $PFe_j=\sum_im_{ij}e_i$. Desarrollando $P$ en $\epsilon$, cada
+coeficiente de Taylor de un elemento de matriz entre estados de la base de $S^z$ es una suma sobre sucesiones de
+saltos: cada salto por el enlace $k$ aporta $z_k^{\pm1}$, y los resolventes de $H_0$ no dependen de $z$. Así, el coeficiente de
+orden $m$ es un polinomio de Laurent con norma $\ell^1$ de los exponentes $\le m$, y la paridad del exponente de $z_k$ es la del
+número de saltos por el enlace $k$, es decir, la del flujo neto por él. Lo mismo vale para las coordenadas en la base
+$(e_1,e_2)$, que salen de invertir la matriz $\big(\langle X_i|e_j\rangle\big)$, con $X_1=N$ y $X_2=\bar N$, que vale $1$ en $\epsilon=0$.
+
+Dos recuentos se usan varias veces. (T) Un salto cambia dos sitios, así que pasar de una configuración cercana a $N$
+a una cercana a $\bar N$ (un túnel) exige al menos $n/2$ saltos. (C) Una sucesión cerrada de saltos, de $N$ a $N$ o de $\bar N$ a
+$\bar N$, tiene flujo neto constante $c$ en todos los enlaces, porque la divergencia del flujo es nula. Por tanto, o todos
+los exponentes son pares, o $c$ es impar y la sucesión da una vuelta, con al menos $n$ saltos. Una inserción de $F$, que
+lleva una configuración $\sigma$ cercana a $N$ a la $F\sigma$ cercana a $\bar N$ con el mismo conjunto de sitios cambiados, no cambia
+este recuento. Si $f$ es el flujo de ida de $N$ a $\sigma$, el de $\bar N$ a $F\sigma$ es $-f$ salvo una constante, porque las cargas
+cambiadas tienen el signo opuesto; así, el de vuelta, de $F\sigma$ a $\bar N$, es $f$ salvo una constante. El flujo total, $2f$ más una
+constante, tiene la misma paridad en todos los enlaces.
+
+\begin{teorema}[los dos canales]\label{teo:canales}
+Sea $n\ge4$ par, con giros reales arbitrarios. Para todo $m<3n/2$:
+\begin{enumerate}
+\item[(i)] $A'^{(m)}=Z\,A^{(m)}$;
+\item[(ii)] los dos canales se transforman con el mismo factor bajo cualquier cambio de gauge;
+\item[(iii)] los monomios de $A^{(m)}$ tienen grado total $L\le m-n$: cada término del canal $O$ lleva al menos $n/2$
+  factores $z_k^{-1}$;
+\item[(iv)] con giro uniforme, $e^{i\Theta/2}A$ es real salvo $O(\epsilon^n)$ relativo.
+\end{enumerate}
+Además,
+\[
+  r=\tau(\epsilon)\,z^{f^0}\,\frac{1+Z}{m_{21}}+O(\epsilon^{3n/2}),\qquad f^0=-\mathbf 1_O,
+\]
+donde $\tau$ no depende de los giros y $m_{21}=1+O(\epsilon)$ solo tiene exponentes pares por debajo del orden $n$.
+\end{teorema}
+
+\begin{proof}
+\emph{1. Covariancia.} Sea $G=\prod_je^{-i\theta_jS^z_j}$, con $\theta$ real. Lleva $\widetilde H(z)$ a $\widetilde H(z')$, con
+$z'_k=z_ke^{i(\theta_{k+1}-\theta_k)}$, y multiplica $N$ y $\bar N$ por fases opuestas $e^{\pm i\alpha}$, con $2\alpha=-\sum_j\theta_j\eta_j$. Como
+$P(z')=GP(z)G^{-1}$ y $G^{-1}N=e^{-i\alpha}N$, se tiene $e_1(z')=e^{-i\alpha}Ge_1(z)$ y $e_2(z')=e^{i\alpha}Ge_2(z)$, y por tanto
+$h_{11}(z')=h_{11}(z)$ y $h_{21}(z')=e^{-2i\alpha}h_{21}(z)$. Orden a orden, un monomio $z^a$ se multiplica por $\prod_je^{i\theta_j(a_{j-1}-a_j)}$,
+así que los monomios de $h_{21}$ cumplen $a_{j-1}-a_j=\eta_j$ para todo $j$, y los de $h_{11}$, $a_{j-1}=a_j$. Las soluciones de la primera
+condición difieren en múltiplos de $\mathbf 1$. Así, $h_{21}=z^{f^0}\sum_k\tau_kZ^k$ y $h_{11}=\sum_kc_kZ^k$, con $\tau_k$ y $c_k$ series en $\epsilon$ que no
+dependen de $z$, y con $f^0$ una solución particular. Como $N$ tiene el espín arriba en los sitios impares (es $\psi\equiv1$
+devuelto a los ejes originales), $f^0=-\mathbf 1_O$ lo es: es el flujo del túnel dominante, el de $A^{(n/2)}\propto\prod_{k\in O}z_k^{-1}$.
+
+\emph{2. Grado.} La norma $\ell^1$ de $f^0+k\mathbf 1$ es $\tfrac n2(|k-1|+|k|)$, que vale $n/2$ si $k\in\{0,1\}$ y es $\ge3n/2$ en otro caso; la
+de $k\mathbf 1$ es $n|k|$. Como los resolventes de $H_0$ no dependen de $z$, la norma $\ell^1$ de los exponentes de orden $m$ es $\le m$ en
+los elementos de $P$. Esto se conserva en los productos y en la inversa de $\big(\langle X_i|e_j\rangle\big)=1+O(\epsilon)$, que es una serie de
+Neumann, y también en $E$ y en $R$. Así, $h_{21}=z^{f^0}(\tau_0+\tau_1Z)+O(\epsilon^{3n/2})$ y $h_{11}=c_0+O(\epsilon^n)$.
+
+\emph{3. Degeneración.} Si $Z=-1$, la configuración de giros es equivalente por gauge a la uniforme con $\Theta=\pi$, y
+el doblete es degenerado (Teorema~\ref{teo:doblete}, para $\epsilon$ real, y luego por analiticidad). Como $\widetilde H$ es hermítico,
+$\widetilde HP=E_dP$ y $h_{21}=0$. Así, $z^{f^0}(\tau_0-\tau_1)+O(\epsilon^{3n/2})=0$ en $\{Z=-1\}$, y $\tau_0^{(m)}=\tau_1^{(m)}$ para todo $m<3n/2$. Sea $\tau=\tau_0$.
+Es un túnel, de orden $\ge n/2$.
+
+\emph{4. Reducción.} Sean $Q=1-P$ y $\Psi=\alpha e_1+\beta e_2+v$, con $v=Q\Psi$. Proyectando la ecuación del cuasi-modo con $Q$, $v=rRF\Psi$,
+con $R=Q(\widetilde H-E)^{-1}Q$, que existe porque $E=-n+O(\epsilon)$ está lejos del resto del espectro. Proyectando con $P$ y
+tomando coordenadas,
+\begin{align*}
+  \alpha h_{21}+\beta(h_{22}-E)&=r(\alpha m_{21}+\beta m_{22})+r^2y_2,\\
+  \alpha(h_{11}-E)+\beta h_{12}&=r(\alpha m_{11}+\beta m_{12})+r^2y_1,
+\end{align*}
+con $y$ las coordenadas de $PFRF\Psi$ y $\alpha$ una constante de normalización, $\alpha=c+O(\epsilon)$ con $c\ne0$. Son de orden $\ge n/2$:
+\begin{itemize}
+\item $r$, y $\beta/\alpha$, la coordenada de $\Psi$ en $\bar N$. Para $\Psi$, que es un objeto de Kirkwood--Thomas, (T) se lee así: cada
+  término de orden $m$ de $\langle\sigma|\Psi\rangle$ lleva un multiconjunto de $m$ enlaces cuyo borde es el conjunto de sitios cambiados
+  (Lema~\ref{lem:paridad}). Junto con los saltos de $\langle\bar N|P|\sigma\rangle$, el borde total es $\Lambda$, que exige al menos $n/2$
+  enlaces; la mezcla con la inversa de $\big(\langle X_i|e_j\rangle\big)$ no cambia el recuento;
+\item $h_{12}$ y $h_{21}$;
+\item $m_{11}$ y $m_{22}$, porque $Fe_1$ está cerca de $\bar N$ y $Fe_2$ cerca de $N$;
+\item $y_2$: dos inserciones de $F$ devuelven cerca de $N$, y la coordenada en $e_2$ exige otro túnel.
+\end{itemize}
+La conjugación por $F$ lleva $\widetilde H(z)$ a $\widetilde H(1/z)$ y $e_1(z)$ a $e_2(1/z)$, así que $h_{22}(z)=h_{11}(1/z)$. Por el paso 2,
+$h_{22}-h_{11}=O(\epsilon^n)$, y por la segunda ecuación $h_{11}-E=O(\epsilon^n)$. La primera ecuación, dividida por $\alpha$, da entonces
+\[
+  r\,m_{21}=h_{21}+O(\epsilon^{3n/2}),
+\]
+con $m_{21}=1+O(\epsilon)$, porque $PFe_1=\bar N+O(\epsilon)$.
+
+\emph{5. Paridad de $m_{21}$.} $m_{21}$ se obtiene de $\langle\bar N|PFPN\rangle$ y $\langle N|PFPN\rangle$ con la inversa de la matriz $\big(\langle X_i|e_j\rangle\big)$. Los
+elementos $\langle\bar N|PFPN\rangle$, $\langle N|e_1\rangle$ y $\langle\bar N|e_2\rangle$ son sucesiones cerradas en el sentido de (C), con a lo sumo una inserción de $F$;
+por debajo del orden $n$ solo tienen exponentes pares. Los elementos $\langle N|PFPN\rangle$, $\langle\bar N|e_1\rangle$ y $\langle N|e_2\rangle$ son túneles, de orden
+$\ge n/2$, y aparecen en $m_{21}=\big(X_{11}b_2-X_{21}b_1\big)/\det X$ (con $X=\big(\langle X_i|e_j\rangle\big)$ y $b_i=\langle X_i|PFPN\rangle$) multiplicados entre sí.
+Esos productos no son una sola sucesión cerrada, pero su flujo total tiene paridad uniforme. Por ejemplo, en
+$X_{21}\langle N|PFPN\rangle$ sean $f$ el flujo de $N$ a $\sigma$, $g$ el de $F\sigma$ a $N$ y $h$ el de $N$ a $\bar N$; entonces
+$\operatorname{div}(f+g+h)=2\operatorname{div}f$, así que $f+g+h=2f+c\mathbf 1$. Lo mismo vale para $X_{12}X_{21}$ en $\det X$. Así, $m_{21}$ y $1/m_{21}$
+solo tienen exponentes pares, salvo una parte $\mu$ con todos los exponentes impares, de orden $\ge n$.
+
+\emph{6. Los canales.} Por los pasos 2 a 5, $r=\tau z^{f^0}(1+Z)/m_{21}+O(\epsilon^{3n/2})$. La clase de un producto es la suma de las
+clases. Como $z^{f^0}$ es de clase $O$, $Zz^{f^0}$ de clase $O'$ y $1/m_{21}$ es de clase par salvo la parte $\mu$, los términos de clase
+$O$ de $r$ por debajo del orden $3n/2$ son $A=\tau z^{f^0}/m_{21}$, y los de clase $O'$ son $A'=Z\,A$. La parte $\mu$ solo añade
+$A'-ZA=(1-Z^2)\,\tau z^{f^0}\mu$, que es de orden $\ge n/2+n$ porque $\tau$ es un túnel. Esto es (i).
+
+\emph{7. Consecuencias.} (ii): $Z$ es invariante gauge, así que $A$ y $A'=ZA$ cambian por el mismo factor. (iii): por el
+Lema~\ref{lem:reduccion}, (i) es $\rho_{O'}=0$, así que $r=(1+Z)\rho_O$ y $A=\rho_O$. La capa de grado $L$ máximo de $(1+Z)\rho_O$ es $Z$ por la de
+$\rho_O$, y los monomios de $r^{(m)}$ tienen $L\le m$, así que los de $A^{(m)}$ tienen $L\le m-n$. (iv): con giro uniforme, $A'=\bar A$ por el
+Lema~\ref{lem:canales}, y con (i), $\bar A=e^{i\Theta}A$ salvo $O(\epsilon^{3n/2})$.
+\end{proof}
+
+El Teorema~\ref{teo:canales} se demuestra con $n$ fijo, porque usa el proyector espectral exacto, cuyo radio de analiticidad
+es del orden de $1/n$. Pero lo que afirma, (i), es una igualdad entre coeficientes de Taylor, y eso da una versión uniforme
+en $n$ por el mismo camino que el Teorema~\ref{teo:prueba}.
+
+\begin{teorema}[los dos canales, versión uniforme]\label{teo:canalesunif}
+Sean $n\ge4$ par, $M\ge M_1$, $|\epsilon|<1/M$ y giros reales con $|\sin\phi_k|\le\pi/n$ para todo $k$, por ejemplo un giro uniforme con
+$|\Theta|\le\pi$. Sean $k_0\in O'$ y $\tilde z$ la configuración $z$ con $z_{k_0}$ cambiado de signo, es decir, con $\phi_{k_0}+\pi$. Entonces $A=\tfrac12\big(r(z)+r(\tilde z)\big)$
+y $A'=\tfrac12\big(r(z)-r(\tilde z)\big)$ son analíticas en $\epsilon$, y
+\[
+  \big|A'(\epsilon)-Z\,A(\epsilon)\big|\le2n\,b_M\,(M|\epsilon|)^{3n/2},\qquad b_M=\Big(e^{8/M}-1-\tfrac8M\Big)+\frac{1+e^{8/M}}M+\frac{\pi}{2M}e^{4/M},
+\]
+con $b_{54}\le0{,}083$. Con giro uniforme, en particular, $\big|\operatorname{Im}\big(e^{i\Theta/2}A\big)\big|\le n\,b_M\,(M|\epsilon|)^{3n/2}$.
+\end{teorema}
+
+\begin{proof}
+Los monomios de clase $O$ tienen exponente par en $z_{k_0}$ y los de clase $O'$, impar, así que $A$ y $A'$ son las dos partes de $r$
+por clases, como series formales; por el Lema~\ref{lem:paridad}, $r$ no tiene otras. La demostración del
+Lema~\ref{lem:dkflujo} solo usa, enlace a enlace, $|\cos\phi_k|\le1$, $|\epsilon\sin\phi_k|\le|\epsilon|\pi/n$ y $|e^{-is_k\phi_k}|=1$. Todo eso vale para $z$ y para $\tilde z$,
+así que los dos puntos fijos existen y son analíticos en $|\epsilon|<1/M$, con $\|g\|_\sharp\le8/M$. Como en el
+Lema~\ref{lem:analitico}, $r=\widehat{\mathcal N_\phi}(\Lambda)$ está acotado por la suma de los módulos de todos los coeficientes de las
+contribuciones de los $n$ enlaces. Con $\sum_{X:\,b}|g(X)|\le\|g\|_\sharp\le8/M$ y $\sum_{X\ni k}|g(X)|\le4/M$, cada enlace aporta como mucho:
+\begin{itemize}
+\item $e^{8/M}-1-8/M$, del término no lineal;
+\item $(1+e^{8/M})/M$, del de $\cos\phi_k$;
+\item $2\cdot\frac\pi{nM}e^{4/M}\le\frac\pi{2M}e^{4/M}$, del de $\sin\phi_k$, con $n\ge4$.
+\end{itemize}
+Así $|r|\le nb_M$, y $D=A'-ZA$ cumple $|D|\le2nb_M$. Sus coeficientes de Taylor son los de la recurrencia, por la unicidad del
+Lema~\ref{lem:auxiliar}(i), y por el Teorema~\ref{teo:canales}(i) se anulan hasta el orden $3n/2-1$. El lema de Schwarz da la cota. Con giro
+uniforme, $A'=\bar A$ (Lema~\ref{lem:canales}), así que $2i\operatorname{Im}(e^{i\Theta/2}A)=e^{-i\Theta/2}(ZA-A')$.
+\end{proof}
+
+La cota es absoluta. Una versión relativa, dividiendo por $|A|$, no sale por esta vía: Schwarz solo da
+$|A|\le nb_M(M|\epsilon|)^{n/2}$, con un factor $M^{n/2}$, mientras que el tamaño real de $A$ es de tipo $(2\epsilon)^{n/2}$, de modo que la cota
+de $|A|$ por abajo que haría falta no es uniforme. El término principal sí se conoce exactamente.
+
+\begin{lema}[recuento de Catalan]\label{lem:catalan}
+Sea $k\ge1$. Para una permutación $\pi$ de $\mathbb Z_k$ y $1\le t\le k-1$, sea $b_t(\pi)$ el número de bloques (arcos maximales) del
+conjunto $\{\pi(1),\dots,\pi(t)\}$ en el ciclo $\mathbb Z_k$. Entonces
+\[
+  \sum_\pi\prod_{t=1}^{k-1}\frac1{b_t(\pi)}=k\,C_{k-1}=\binom{2k-2}{k-1}.
+\]
+\end{lema}
+
+\begin{proof}
+Para un subconjunto propio y no vacío del ciclo, el número de bloques es el de huecos (arcos vacíos maximales). Por la
+simetría de rotación, $\pi(1)$ aporta el factor $k$, y queda un hueco de longitud $k-1$. Cada elección siguiente toma un sitio de
+un hueco y lo parte en dos huecos (vacíos o no). Así, una sucesión de elecciones es un par $(T,\lambda)$: $T$ es un árbol de
+particiones (para un hueco de longitud $\ell$, se elige un sitio $j$ y árboles para los huecos de longitudes $j-1$ y $\ell-j$), y $\lambda$ es
+un orden de las particiones compatible con $T$ (cada hueco se parte después de crearse). Para $T$ fijo, $\sum_\lambda\prod_t1/b_t=1$: es la
+probabilidad total del proceso que, en cada paso, elige al azar y con la misma probabilidad uno de los $b_t$ huecos no vacíos y
+lo parte como dice $T$, porque cada orden $\lambda$ tiene probabilidad $\prod_t1/b_t$. Así, la suma es $k$ veces el número $N(k-1)$ de
+árboles, con $N(\ell)=\sum_{j=1}^\ell N(j-1)N(\ell-j)$ y $N(0)=1$, es decir, $N(\ell)=C_\ell$.
+\end{proof}
+
+\begin{proposicion}[el término principal del túnel]\label{prop:catalan}
+Sean $n=2k\ge4$ y giros reales arbitrarios. Entonces
+\[
+  r^{(k)}=(-1)^{k-1}\,4k\,C_{k-1}\,2^{-k}\,z^{f^0}(1+Z).
+\]
+En particular, con flujo nulo y en las unidades de $H_n$,
+$E_0(n,0)+n\,e_\infty(\Delta)=-n\,C_{n/2-1}\,2^{-n/2}\,\epsilon^{n/2-1}\big(1+O(\epsilon)\big)$.
+\end{proposicion}
+
+\begin{proof}
+Por el paso 4 de la demostración del Teorema~\ref{teo:canales}, $r^{(k)}=h_{21}^{(k)}$. Como $\langle N|e_2\rangle$ y $\langle\bar N|e_1\rangle$ son túneles y
+$h_{11}=-n+O(\epsilon)$, se tiene $h_{21}^{(k)}=\langle\bar N|(\widetilde H+n)PN\rangle^{(k)}=\langle\bar N|V\,P^{(k-1)}N\rangle$, porque $\bar N$ es autovector de $H_0$ con
+autovalor $-n$. En el desarrollo de Kato de $P^{(k-1)}N$, la componente sobre las configuraciones a $k-1$ saltos de $N$ solo
+recibe el término $(R_0V)^{k-1}P_0$, con $R_0=Q_0(-n-H_0)^{-1}$. Los demás términos tienen una proyección $P_0$ o una potencia
+$R_0^p$, con $p\ge2$, en medio, y no llegan a esa distancia con $k-1$ saltos.
+
+Los caminos de $k$ saltos de $N$ a $\bar N$ usan una vez cada enlace de una de las dos clases, porque el borde del
+multiconjunto debe ser $\Lambda$ (Lema~\ref{lem:paridad}). Todos los órdenes son posibles, porque los pares son disjuntos.
+Cada salto vale $2z_k^{\pm1}$, y tras $t$ saltos la energía es $-n+4b_t$, con $b_t$ el número de bloques de pares invertidos: cada
+bloque tiene dos paredes, y cada una cuesta $2$. El canal $O$ da $z^{f^0}2^k(-\tfrac14)^{k-1}\sum_\pi\prod_t1/b_t$, y el $O'$ lo mismo por $Z$. El
+Lema~\ref{lem:catalan} da el valor.
+
+Con flujo nulo, $|E_+-E_-|=2|r|$, y por el Teorema~\ref{teo:refinamiento},
+$E_0(H_n)+n\,e_\infty=-\tfrac\Delta4|r|+O\big(n(M\epsilon)^{n-1}\big)$, con $|r|=8kC_{k-1}2^{-k}\epsilon^k(1+O(\epsilon^2))$.
+\end{proof}
+
+La proposición fija el tamaño del túnel en el orden principal: es de tipo $(2\epsilon)^{n/2}n^{-1/2}$. Para tener una cota inferior uniforme
+de $|r|$, y con ella las versiones relativas del Teorema~\ref{teo:canalesunif} y uniforme del Teorema~\ref{teo:doblete}, faltaría
+controlar el resto con el mismo ritmo $2^m$. Haría falta, por ejemplo, un desarrollo en clústeres de $\log r$ con una cota
+extensiva, en un disco de radio de orden $\tfrac12$. El lema de Schwarz en el disco $|\epsilon|<1/M$ solo da un factor $M^{n/2}$.
+
+\begin{observacion}[números y estructura]
+Por debajo del orden $3n/2$ el teorema es exacto, y en ese orden deja de valer. Con los coeficientes formales y giros
+por enlace aleatorios ($n=4$ y $6$), $A'^{(m)}=ZA^{(m)}$ y la cota $L\le m-n$ se cumplen para $m<3n/2$ y fallan en $m=3n/2$, donde
+aparecen monomios de clase $O$ con $L=+m$: la vuelta y media en sentido contrario. Con giro uniforme, eso da
+$\operatorname{Im}(e^{i\Theta/2}A)/|A|=\kappa_n(\Theta)\,\epsilon^n$, con $\kappa_4(\pi/2)\approx-1{,}2$ y $\kappa_6(\pi/2)\approx7{,}3$, que se anula en $\Theta=0$ y en $\Theta=\pi$; en $\pi$ la
+anulación de $r$ es exacta (Teorema~\ref{teo:rpi}). Numéricamente, $|r\,m_{21}/h_{21}-1|$ es $O(\epsilon^n)$ ($7\times10^{-7}$ con $n=4$ y $4\times10^{-9}$
+con $n=6$, $\Delta=32$), y los canales de $h_{21}$ están en razón $Z$ salvo $O(\epsilon^n)$.
+
+\end{observacion}
+
+El vestido de $r$, es decir, su dependencia en los giros más allá del monomio $z^{f^0}(1+Z)$, es el de $1/m_{21}$, y $m_{21}$ tiene una
+forma cerrada.
+
+\begin{proposicion}[el vestido]\label{prop:vestido}
+Sean $a_\sigma=\langle\sigma|P|\bar N\rangle$ con giros nulos, que es real para $\epsilon$ real, y $f(\sigma)$ el flujo neto de $\bar N$ a la
+configuración $\sigma$ (el que tienen todos los caminos de menos de $n$ saltos). Por debajo del orden $n$,
+\[
+  m_{21}=\frac1{a_{\bar N}}\sum_\sigma a_\sigma^2\,z^{-2f(\sigma)}+O(\epsilon^n).
+\]
+\end{proposicion}
+
+\begin{proof}
+Por el paso 5 de la demostración del Teorema~\ref{teo:canales}, $m_{21}=b_2/X_{22}+O(\epsilon^n)$, con $b_2=\langle\bar N|PFPN\rangle$ y $X_{22}=\langle\bar N|P|\bar N\rangle$;
+los otros términos son productos de dos túneles. Como $FP(z)F=P(1/z)$ y $FN=\bar N$, se tiene $b_2=\langle\bar N|P(z)P(1/z)|\bar N\rangle$, y se inserta
+$\sum_\sigma|\sigma\rangle\langle\sigma|$. Dos caminos de $\bar N$ a $\sigma$ con flujos distintos difieren en una constante no nula, y juntos dan la vuelta al
+anillo, con al menos $n$ saltos. Por tanto, por debajo del orden $n$, $\langle\sigma|P(1/z)|\bar N\rangle=z^{-f(\sigma)}a_\sigma$ y $\langle\bar N|P(z)|\sigma\rangle=z^{-f(\sigma)}a_\sigma$
+(el flujo de vuelta es $-f$, y $P$ es simétrico con giros nulos). Lo mismo da $X_{22}=a_{\bar N}$, sin dependencia en $z$.
+\end{proof}
+
+Un salto desde $\bar N$ por el enlace $k$ va en el sentido natural $-d_k$ de $\bar N$ ($d_k=-s_k$), y aporta $z^{-2f}=w_k:=z_k^{2d_k}$ con
+$a_\sigma=-\epsilon/2$ (un salto $2\epsilon$ sobre una energía $4$). Así $1/m_{21}=1-\tfrac14\epsilon^2\sum_kw_k+O(\epsilon^4)$, y en efecto, con giros arbitrarios,
+\[
+  r^{(n/2+2)}=r^{(n/2)}\Big(\alpha_n-\tfrac14\sum_kw_k\Big),\qquad \alpha_4=-1,\ \alpha_6=-\tfrac32,\ \alpha_8=-1{,}9,
+\]
+a precisión de máquina. Hasta dos saltos, toda excursión lleva el flujo en el sentido natural de cada enlace que
+cruza, de modo que, por debajo de ese orden, $r$ es el monomio dominante por una serie en los $w_k$ con exponentes no
+negativos; en el orden siguiente ($n=8$), su dependencia en los $w_k$ es la de una exponencial de clústeres de alcance $\le2$.
+
+\begin{corolario}[la regla de signo falla]\label{cor:signo}
+Sea $d_k=-s_k$. Para $m<\min(3n/2,\,n/2+6)$, todo monomio $z^a$ de $r^{(m)}$ cumple $d_ka_k\ge0$ en cada enlace. Si $n\ge8$, en el
+orden $m=n/2+6<3n/2$ hay monomios con $d_ka_k<0$.
+\end{corolario}
+
+\begin{proof}
+Por la Proposición~\ref{prop:vestido}, los exponentes de $1/m_{21}$ por debajo del orden $n$ son sumas de los $-2f(\sigma)$ de las excursiones.
+Con uno o dos saltos (dos saltos independientes, o uno y su vuelta), $-d_kf_k(\sigma)\ge0$ en todo enlace, y la regla vale para
+$A=\tau z^{f^0}/m_{21}$ y $A'=ZA$, como en el paso 6. Con tres saltos se puede llevar un espín tres sitios, como en
+$\uparrow\downarrow\uparrow\downarrow\to\downarrow\downarrow\uparrow\uparrow$ ($\bar N$ local). En el enlace central, el flujo va contra el sentido natural, y $z^{-2f}$ lleva $w_k^{-1}$. Su
+coeficiente en $m_{21}$ es una suma de $a_\sigma^2>0$. En $1/m_{21}$ aparece en el orden $6$ con el signo opuesto, porque los productos de
+monomios de órdenes menores, que cumplen la regla, no pueden darlo. Multiplicado por $\tau z^{f^0}$, con $\tau^{(n/2)}\ne0$, da un monomio de
+$A^{(n/2+6)}$ que viola la regla. Este orden es menor que $3n/2$ si $n\ge8$.
+\end{proof}
+
+Numéricamente, con $n=8$ y giros aleatorios, el exponente $-2$ de $z_k$ en un enlace de $O'$ aparece en $r$ con peso relativo
+$5{,}9\times10^{-8}$ con $\Delta=8$ y $5{,}2\times10^{-9}$ con $\Delta=12$, es decir, como $\epsilon^6$ (pendiente $5{,}98$), en el orden $n/2+6=10<12$. Con
+$n\le6$ la regla no fallaba en los datos porque $n/2+6\ge3n/2$. La cota de grado (iii) del Teorema~\ref{teo:canales} sí vale para
+todo $n$: es más débil que la regla.
+
 %=====================================================================
-\section{Anillos impares: un problema abierto}\label{sec:impar}
+\section{Anillos impares}\label{sec:impar}
 %=====================================================================
 
 Con $n$ impar, $U$ deja un enlace con signo cambiado ($J_n=-1$ en \cite[ec.~(125)]{dk-kink}) y las
-condiciones periódicas fuerzan una pared de dominio. Sin flujo, \cite[Teorema~2]{dk-kink} da su
-dispersión, $E(k)=n\,e_0+\sum_s\varepsilon_se^{iks}$ con $|\varepsilon_s|\le(c\epsilon)^{\lceil|s|/2\rceil}$. La
-derivación de \cite[Sec.~6, $n$ impar]{robustez} sugiere lo siguiente.
+condiciones periódicas fuerzan una pared de dominio. La derivación de \cite[Obs.~``derivación con
+$n$ impar'']{robustez}, por el Bethe ansatz y sin rigor, da
+\begin{equation}\label{eq:imparbethe}
+  E_0(n,\Phi)=-n\,e_\infty(\Delta)+E_{\rm sp}\big(\theta_n(\Phi)\big)+O\big(n^{-1/2}e^{-n/\xi}\big),\qquad
+  \theta_n(\Phi)=\frac{\operatorname{dist}(\Phi-\pi,2\pi\mathbb Z)}{2n},
+\end{equation}
+con $E_{\rm sp}(\theta)=\pi^{-1}\sinh\gamma\,K(k)\sqrt{1-k^2\cos^2\theta}$ la dispersión del espinón
+\cite{des-cloizeaux-gaudin,jkm} ($\Delta=\cosh\gamma$, $k$ el módulo de nomo $e^{-\gamma}$): la pared
+tiene $S^z=\pm\tfrac12$ y ve la mitad del flujo. Esta sección demuestra el mínimo en $\Phi=\pi$
+(Proposición~\ref{prop:marshallimpar}), construye los niveles de la banda de la pared como
+autovalores exactos, los separa del resto del espectro (Proposición~\ref{prop:separacion}) y demuestra
+así~\eqref{eq:imparbethe} para $\Delta$ grande, con la $E_{\rm sp}$ del desarrollo y un error
+$O(n\,(M/\Delta)^{(n-1)/2})$ (Teorema~\ref{teo:impar}). Queda abierto que esa $E_{\rm sp}$ sea la fórmula
+elíptica (Conjetura~\ref{conj:impar}).
+
+\paragraph{El límite de Ising.} Con $\epsilon=0$, el fundamental de $\sum_j\Delta S^z_jS^z_{j+1}$ en el sector
+$S^z=\tfrac12$ es de dimensión $n$: las configuraciones de Néel con un solo enlace frustrado
+$\uparrow\uparrow$, que cuestan $\Delta/2$ por encima de $-n\Delta/4$. Un salto en un enlace contiguo a la
+pared, $\uparrow\uparrow\downarrow\to\uparrow\downarrow\uparrow$, la desplaza dos sitios sin cambiar la
+energía de Ising, con amplitud $\tfrac12e^{\pm i\phi}$. Con $T$ la traslación de un sitio, el
+desplazamiento de dos sitios es $T^{\pm2}$ y, en orden cero, la banda es $\Delta/2+\cos2k$ en el sector de
+momento $k$. Si $\theta=k-\pi/2$, es $\Delta/2-\cos2\theta$, el orden principal de $E_{\rm sp}$
+(\texttt{scripts/xxz\_impar\_ising.py}: $\Delta|E_{\rm sp}-\Delta/2+\cos2\theta|\le1{,}25$ con $\Delta=25$ y $40$).
+Los estados con tres paredes cuestan $\Delta$ más. La dificultad es que la pared se mueve ya en orden
+cero, así que su movimiento alrededor del anillo no es una corrección pequeña: solo lo es la nube de
+fluctuaciones que la acompaña.
+
+\paragraph{Cuantización por covariancia gauge.} En el gauge uniforme $T$ conmuta con $H_n(\Phi)$ y
+$T^n=1$, así que los momentos son $k\in2\pi\mathbb Z/n$. En la cadena infinita, el flujo $\phi$ por enlace
+es un gauge puro, $G=\prod_je^{ij\phi S^z_j}$, y $TGT^{-1}=G\,e^{-i\phi\sum_jS^z_j}$. Entre dos
+configuraciones con una pared que difieren en un desplazamiento de $2s$ sitios, $\sum_jjS^z_j$ cambia en
+$\pm s$: la pared tiene carga $\tfrac12$ respecto a la traslación, y la banda con flujo es la de flujo
+nulo desplazada, $\omega_\phi(k)=\omega_0(k\mp\phi/2)$. En el anillo, con $k=2\pi m/n$ y $\phi=\Phi/n$,
+$\theta=k\mp\phi/2-\pi/2$ recorre, módulo $\pi$ y con $n$ impar, el conjunto
+\[
+  \Theta_n(\Phi)=\Big\{\pm\frac{2\pi j-(\Phi-\pi)}{2n}:\ j\in\mathbb Z\Big\},
+\]
+porque $2m-\tfrac{n-1}2$ recorre todos los restos módulo $n$. Como $E_{\rm sp}$ es par y de periodo $\pi$,
+el valor permitido más cercano al mínimo es $\theta_n(\Phi)$, y el signo de la carga no importa. Este
+argumento es heurístico; su versión rigurosa, orden a orden en $\epsilon$, es el
+Lema~\ref{lem:covpared}, y que el anillo reproduzca los objetos de la cadena infinita es el
+Lema~\ref{lem:localpared}.
+
+\begin{proposicion}[el mínimo en $\Phi=\pi$]\label{prop:marshallimpar}
+Sea $n\ge3$ impar y $\Delta\in\mathbb R$. Sean $G$ la transformación gauge que concentra el flujo en el
+enlace $\langle n,1\rangle$ y $V=\prod_{j\ \rm impar}e^{i\pi S^z_j}\,G$. Entonces, en cada sector de $S^z$,
+$-VH_n(\Delta,\pi)V^\dagger$ tiene los elementos fuera de la diagonal no negativos y es irreducible en la
+base producto, su fundamental es único y, tras $V$, de coordenadas positivas, y
+$E_0(n,\Phi)\ge E_0(n,\pi)$ para todo $\Phi$.
+\end{proposicion}
+
+\begin{proof}
+Con $G=\prod_je^{ij\phi S^z_j}$, $GS^+_jS^-_{j+1}G^\dagger=e^{-i\phi}S^+_jS^-_{j+1}$, así que $G$ quita la fase de
+los enlaces $\langle j,j{+}1\rangle$ con $j<n$ y deja $e^{i\Phi}$ en $\langle n,1\rangle$. El giro de Marshall
+cambia el signo de los saltos con exactamente un extremo impar, que son todos salvo
+$\langle n,1\rangle$, cuyos dos extremos son impares; con $\Phi=\pi$ ese enlace ya lleva el signo $-1$. Así,
+todos los saltos de $VH_n(\pi)V^\dagger$ son $-\tfrac12(S^+_jS^-_{j+1}+{\rm h.c.})$. El grafo de los saltos
+en un sector de $S^z$ (intercambios de espines vecinos antiparalelos en el anillo) es conexo, y
+Perron--Frobenius da la unicidad y la positividad. Para $\Phi$ arbitrario, $VH_n(\Phi)V^\dagger$ tiene la
+misma diagonal y saltos de módulo $\tfrac12$, y el argumento del Lema~\ref{lem:flujoA} con el vector
+de los módulos da $E_0(n,\Phi)\ge E_0(n,\pi)$ en cada sector, y por tanto en el total.
+\end{proof}
+
+\paragraph{La pared en el marco girado.} Se trabaja con $\widetilde H_n$, en las unidades de la
+Sección~\ref{sec:planteamiento}. Tras $R$, sea $U_0=\prod_{j\ \rm impar}\sigma^z_j$, con $j\in\{1,\dots,n\}$.
+Con $n$ impar, todo enlace salvo $b_0:=\langle n,1\rangle$ tiene exactamente un extremo impar, así que
+$H=U_0R\widetilde H_nR^{-1}U_0^{-1}$ actúa como~\eqref{eq:H} en los enlaces $b\ne b_0$, con un signo $s_b=\pm1$ en
+el término de $\sin\phi$, mientras que en $b_0$, cuyos dos extremos son impares,
+\[
+  (h_{b_0}\psi)(\sigma)=+\psi(\sigma^{(b_0)})+\epsilon\cos\phi\,\sigma(b_0)\big[\psi(\sigma)-\psi(\sigma^{(b_0)})\big]
+  +i\epsilon\sin\phi\,\sigma(b_0)\big[\psi(\sigma^{(1)})-\psi(\sigma^{(n)})\big].
+\]
+Todos los términos llevan caracteres $\sigma(X)$ a
+combinaciones de caracteres $\sigma(Y)$ con $|Y|\equiv|X|$ módulo $2$. La inversión global
+$\psi\mapsto\psi(\sigma^{(\Lambda)})$, que da $(-1)^{|X|}$ en $\sigma(X)$, es $\pm\prod_j\sigma^z_j$ en los ejes originales,
+que es constante en cada sector de $S^z$: las funciones pares son la suma de los sectores con
+$S^z\in\tfrac12+2\mathbb Z$, y $\psi\equiv1$ es el Néel con $\uparrow$ en los sitios impares, de $S^z=\tfrac12$. Con $\epsilon=0$, el carácter $\sigma(X)$ es autofunción con autovalor $-n+2+2D(X)$, con
+\[
+  D(X)=|\partial X|-2\cdot1_{b_0\in\partial X}.
+\]
+Entre los $X$ de cardinal par, $D(X)=0$ solo para $X=\emptyset$ y para los $n-1$ segmentos pares
+\[
+  A_y=\{1,\dots,y\}\ (y\ \text{par}),\qquad A_y=\{y{+}1,\dots,n\}\ (y\ \text{impar}),\qquad 1\le y\le n-1,
+\]
+con $\partial A_y=\{b_0,b_y\}$ y $b_y=\langle y,y{+}1\rangle$: el segmento impar con el mismo borde es el
+complementario, y $\Lambda$, de cardinal impar, no aparece. Son las $n$ posiciones de la pared ($\emptyset$ es la
+pared en $b_0$). Para los demás $X$ pares no vacíos, $D(X)\ge2$ y $D(X)\ge|\partial X|/2$: si
+$b_0\in\partial X$ y $|\partial X|=2$, $X$ sería un $A_y$. La traslación, en este marco, es
+$T'=U_0TU_0^{-1}$, que conmuta con $H$ en el gauge uniforme, y
+\begin{equation}\label{eq:Tprima}
+  T'^yf=\sigma(A_y)\,(\tau^yf),\qquad (\tau^yf)(\sigma)=f(\sigma_{\cdot+y}),\qquad 0\le y\le n-1,
+\end{equation}
+porque $T'=\sigma(\Lambda\setminus\{1\})\,\tau$ y la diferencia simétrica de $\Lambda\setminus\{1\},\dots,\Lambda\setminus\{y\}$
+es $A_y$. En los coeficientes, $\tau^y\exp[-\tfrac12\sum g(X)\sigma(X)]=\exp[-\tfrac12\sum(\tau^yg)(X)\sigma(X)]$, con
+$(\tau^yg)(X)=g(X-y)$.
+
+En $\mathbb Z$ se usa el levantamiento de este gauge, que invierte los impares $j\ge1$ y los pares $j\le0$: el
+enlace $b_0=\langle0,1\rangle$ es el defecto, $D$ se define igual, las posiciones de la pared son los
+$y\in2\mathbb Z\setminus\{0\}$, con $A_y=\{1,\dots,y\}$ o $\{y{+}1,\dots,0\}$, y $T'^y=\sigma(A_y)\tau^y$ para $y$ par.
+
+\paragraph{La ecuación de Bloch.} Se busca una función $W_0=\exp[-\tfrac12\sum_Xg(X)\sigma(X)]$, con $g$
+soportada en el conjunto $\mathcal X$ de los $X$ pares, no vacíos y distintos de los $A_y$, cuyas
+trasladadas $W_y=T'^yW_0$ generen un subespacio invariante:
+\begin{equation}\label{eq:bloch}
+  \frac{HW_0}{W_0}=E+\sum_yt_y\,R_y(g),\qquad R_y(g)=\frac{W_y}{W_0}=\sigma(A_y)\,
+  \exp\Big[-\tfrac12\sum_X\Delta_y(X)\sigma(X)\Big],\quad\Delta_y=\tau^yg-g,
+\end{equation}
+con $1\le y\le n-1$ en el anillo e $y\in2\mathbb Z\setminus\{0\}$ en $\mathbb Z$. El primer miembro se desarrolla
+como en~\eqref{eq:kt0}: es $-(n-2)-\sum_XD(X)g(X)\sigma(X)+\mathcal N_0(g)$, con $\mathcal N_0$ el análogo de
+$\mathcal N_\phi$ (Lema~\ref{lem:dkflujo}) con el enlace $b_0$ de signo cambiado. Igualando coeficientes,
+\eqref{eq:bloch} es el punto fijo $(g,t)=\Phi(g,t)$ de
+\begin{equation}\label{eq:blochfijo}
+  g'(X)=\frac{\big[\mathcal N_0(g)-\sum_yt_yR_y(g)\big]^\wedge(X)}{D(X)}\ (X\in\mathcal X),\qquad
+  t'_y=\widehat{\mathcal N_0(g)}(A_y)-\sum_{y'}t_{y'}\big(\widehat{R_{y'}(g)}(A_y)-\delta_{yy'}\big),
+\end{equation}
+y $E=-(n-2)+\widehat{\mathcal N_0(g)}(\emptyset)-\sum_yt_y\widehat{R_y(g)}(\emptyset)$. Los coeficientes de
+$\sigma(A_y)$ fijan los saltos $t_y$ en lugar de $g(A_y)$, que se toma nulo (es la normalización intermedia
+de Bloch), y en el anillo no queda ningún coeficiente sin ecuación: el de $\sigma(\Lambda)$ no aparece por
+paridad. Es la diferencia con el caso par, donde $\sigma(\Lambda)$ daba el cuasi-modo~\eqref{eq:cuasimodo}.
+
+\begin{lema}[autovectores exactos]\label{lem:blochpared}
+Si $(g,t,E)$ resuelve~\eqref{eq:bloch} en el anillo y sus coordenadas son analíticas en $\epsilon$ en un
+entorno conexo de un intervalo $(0,\epsilon_0)$ y nulas en $\epsilon=0$, entonces, para cada $k\in2\pi\mathbb Z/n$,
+\[
+  \lambda_n(k)=E+\sum_{y=1}^{n-1}t_y\,e^{-iky}
+\]
+es un autovalor de $\widetilde H_n(\phi)$ en el sector $S^z=\tfrac12$, para todo $\epsilon$ de ese entorno, con
+autovector $\Psi_k=\sum_ye^{iky}W_y$, de momento $T'\Psi_k=e^{-ik}\Psi_k$.
+\end{lema}
+
+\begin{proof}
+Como $T'$ conmuta con $H$, $HW_y=T'^yHW_0=EW_y+\sum_{y'}t_{y'}W_{y+y'}$, con los índices módulo $n$, y
+sumando con los pesos $e^{iky}$ sale $H\Psi_k=\lambda_n(k)\Psi_k$. Falta ver que la componente de $\Psi_k$ en
+$S^z=\tfrac12$ no es nula. Es analítica en $\epsilon$, y en $\epsilon=0$ vale $\sum_ye^{iky}\sigma(A_y)$ (con
+$A_0=\emptyset$), que no es nula porque los caracteres son independientes y es una combinación de
+estados con una pared de $S^z=\tfrac12$. Así se anula como mucho en un conjunto discreto, fuera de él
+$\lambda_n(k)$ es autovalor en ese sector, y por continuidad del espectro también en él.
+\end{proof}
+
+Para las cotas se usan, además de $\|\cdot\|_\sharp$, una norma para los saltos y otra para las diferencias
+$\Delta_y$, que no son pequeñas solo cerca de los extremos de $A_y$: con flujo, $\tau^y$ cambia el signo
+de los términos de $\sin\phi$ en los sitios de $A_y$ (es la conjugación por $\sigma(A_y)$
+en~\eqref{eq:Tprima}), y $\Delta_y$ tiene una parte de tamaño $|\epsilon\sin\phi|$ a lo largo de toda la cuerda.
+Sean $q=M|\epsilon|\le1$, $W(X)=q^{-w(X)}$, $C_y$ el recubrimiento de $A_y$ por los enlaces alternos (conexo, de
+$|A_y|/2$ enlaces, que es el mínimo, así que $w(A_y)=|A_y|/2$), $w_y(X)$ el menor cardinal de un conjunto
+conexo de enlaces $B$ que cubre $X$ y tal que $B\cup C_y$ es conexo, $\varpi_y=q^{-w_y}\ge W$, y
+\[
+  \|t\|=\sum_y|t_y|\,q^{-|A_y|/2},\qquad
+  \|h\|_{\flat,y}=\sum_X|h(X)|\,|\partial X|\,\varpi_y(X),\qquad
+  \|\Delta(g)\|_\flat=\sup_y\|\tau^yg-g\|_{\flat,y}.
+\]
+Como $|\partial X|\ge2$, $\sum_X|h(X)|\varpi_y(X)\le\tfrac12\|h\|_{\flat,y}$. Las cuerdas $C_{y'}$ y $\tau^yC_{y'}$ son vecinas de $C_y$
+(las primeras en $b_0$, las segundas en $b_y$), y todo enlace que contiene un sitio de $A_y$, o un extremo de
+$b_0$ o de $b_y$, es vecino de $C_y$.
+
+\begin{lema}[contracción de la pared]\label{lem:contrpared}
+Sean $M\ge M_3:=2000$, $\delta=30/M$, $T=6{,}2/M$, $D_\flat=128/M$, $\epsilon\in\mathbb C$ con $M|\epsilon|\le1$, $n\ge5$ impar y
+$|\phi|\le\pi/n$. El sistema~\eqref{eq:blochfijo} lleva
+\[
+  \mathcal B=\big\{\|g\|_\sharp\le\delta,\ \|\Delta(g)\|_\flat\le D_\flat,\ \|t\|\le T\big\}
+\]
+en sí mismo y es una contracción de constante $\tfrac12$ en él, con la norma
+$\max(\|g\|_\sharp/\delta,\|\Delta(g)\|_\flat/D_\flat,\|t\|/T)$. Lo mismo en $\mathbb Z$ con $\phi=0$. Las coordenadas del punto
+fijo son analíticas en $|\epsilon|<1/M$ y nulas en $\epsilon=0$, $\sum_y|t_y|\le T$ y $|E+n-2|\le C_E\,n$, con
+\[
+  C_E=(e^\delta-1-\delta)+\frac{e^\delta-1}M+\frac{2\pi(e^{\delta/2}-1)}{5M}+\frac{Te^{D_\flat/4}}5\le8\times10^{-4}.
+\]
+\end{lema}
+
+\begin{proof}
+\emph{Los términos.} Con $G_b=\sum_{X:\,b}g(X)\sigma(X)$ y $G_{\{k\}}=\sum_{X\ni k}g(X)\sigma(X)$,
+$\mathcal N_0=\mathcal A_0+\mathcal S_0+\mathcal B_c+\mathcal B_s$, donde, enlace a enlace, $\mathcal A_0$ es
+$\mp(e^{G_b}-1-G_b)$ (signo $+$ en $b_0$), $\mathcal B_c$ es $\epsilon\cos\phi\,\sigma(b)(e^{G_b}-1)$ (con el signo
+opuesto en $b_0$), $\mathcal B_s$ son los términos de $\sin\phi$ sin su parte constante, y
+$\mathcal S_0=2\epsilon\sum_{b\ne b_0}e^{-is_b\phi}\sigma(b)$: el enlace $b_0$ no tiene fuente, porque
+$\cos\phi\,\sigma(b_0)(1-1)$ y $\sin\phi\,\sigma(b_0)(1-1)$ se anulan. Los módulos de los coeficientes son, enlace a
+enlace, los del Lema~\ref{lem:dkflujo}, así que valen sus estimaciones: con $\|g\|_\sharp,\|\hat g\|_\sharp\le\delta$ y
+$u=g-\hat g$,
+\begin{equation}\label{eq:Kprima}
+  \sup_s\sum_{Y\ni s}\big|\widehat{\mathcal N_0(g)}(Y)-\widehat{\mathcal N_0(\hat g)}(Y)\big|W(Y)\le K'\|u\|_\sharp,\qquad
+  K'=e^\delta-1+\delta e^\delta+\frac{(3+\delta)e^\delta}M+\frac\pi M\Big(\frac32+\frac\delta2\Big)e^{\delta/2}.
+\end{equation}
+Las mismas cuentas, sumadas en todos los conjuntos en lugar de en los que contienen un sitio, con el
+factor diferenciado medido en $\|\cdot\|_{\flat,y}$ y los demás en $\|\cdot\|_\sharp$, dan
+\begin{equation}\label{eq:Lbemol}
+  \sum_Y\big|\widehat{\mathcal N_0(g)}(Y)-\widehat{\mathcal N_0(\hat g)}(Y)\big|\varpi_y(Y)\le L_\flat\|u\|_{\flat,y},\qquad
+  L_\flat=e^\delta-1+\frac{e^\delta}M+\frac\pi Me^{\delta/2}.
+\end{equation}
+En efecto, al desarrollar la diferencia de productos (factor $p$, sin el factor $p$ de colocar un sitio
+de \eqref{eq:Kprima}), la suma de $|u(X_1)|\varpi_y(X_1)$ en los $X_1$ con $b\in\partial X_1$ y en los enlaces $b$ es
+$\|u\|_{\flat,y}$, y los demás factores dan $\sum_{X:\,b}|g|W\le\delta$: $\sum_{p\ge2}p\delta^{p-1}/p!=e^\delta-1$ en $\mathcal A_0$ y
+$e^\delta/M$ en $\mathcal B_c$. En $\mathcal B_s$, la suma en los sitios $k\in X_1$ da $\sum_X|u(X)||X|\varpi_y\le\tfrac n2\|u\|_{\flat,y}$, los
+demás factores $\sum_{X\ni k}|g|W\le\delta/2$, y con dos series por sitio y $|\epsilon\sin\phi|q^{-1}\le\pi/(nM)$ queda
+$\frac\pi{nM}\cdot2\cdot\frac n2\,e^{\delta/2}$. Los pesos están bien: la unión de un recubrimiento anclado a $C_y$ con
+recubrimientos que comparten un enlace o un sitio con él sigue anclada. Con dos factores diferenciados,
+uno en $\|\cdot\|_{\flat,y}$ y otro en $\|\cdot\|_\sharp$, la misma cuenta da la constante de segundo orden
+\[
+  L_2=e^\delta\Big(1+\frac1M\Big)+\frac\pi{2M}e^{\delta/2}.
+\]
+
+\emph{Los saltos.} Sea $E_y=\exp[-\tfrac12\sum_X\Delta_y(X)\sigma(X)]$, con $\|\Delta_y\|_{\flat,y}\le D_\flat$. Si $U=\triangle_iX_i$ sale de
+su desarrollo, la unión de $C_y$ con recubrimientos anclados de los $X_i$ es conexa y cubre $A_y\triangle U$, así
+que $W(A_y\triangle U)\le q^{-|A_y|/2}\prod_i\varpi_y(X_i)$, y
+\[
+  \sum_U\big|\widehat{E_y}(U)-\delta_{U\emptyset}\big|\prod_i\varpi_y(X_i)\le e^{D_\flat/4}-1,\qquad
+  \sum_U|\widehat{E_y}(U)-\widehat{\hat E_y}(U)|\prod_i\varpi_y(X_i)\le\tfrac14e^{D_\flat/4}\|\Delta_y-\hat\Delta_y\|_{\flat,y}.
+\]
+Con $|\partial Z|/D(Z)\le2$ en $\mathcal X$, la parte de salto de $g'$ cumple
+$\big\|\sum_yt_yR_y/D\big\|_\sharp\le2\sum_Z\big|\sum_yt_y\widehat{E_y}(Z\triangle A_y)\big|W(Z)\le2Te^{D_\flat/4}$.
+
+\emph{$g'$.} La fuente cae en los $b\ne b_0$ con $D(b)=|\partial b|=2$, salvo $b_1=A_2$ y $b_{n-1}=A_{n-2}$, que van a los
+saltos, así que su contribución a $\|g'\|_\sharp$ es $\le2\cdot2|\epsilon|q^{-1}=4/M$. Por~\eqref{eq:Kprima} con $\hat g=0$ y el
+factor $2$ de $|\partial Y|/D(Y)$,
+\[
+  \|g'\|_\sharp\le\frac4M+2K'\delta+2Te^{D_\flat/4},\qquad
+  \|g'-\hat g'\|_\sharp\le2K'\|u\|_\sharp+\tfrac T2e^{D_\flat/4}\|\Delta(u)\|_\flat+2e^{D_\flat/4}\|t-\hat t\|.
+\]
+
+\emph{$t'$.} Todo $A_y$ contiene el sitio $1$ o el $n$, y $q^{-|A_y|/2}=W(A_y)$; la fuente da $t'_2$ y $t'_{n-2}$, con
+$2\cdot2|\epsilon|q^{-1}=4/M$ en total, y el resto de $\widehat{\mathcal N_0}$, por~\eqref{eq:Kprima} en los sitios $1$ y $n$,
+$2K'\delta$. En el término cruzado, $A_y=A_{y'}\triangle U$ con $U$ del desarrollo de $E_{y'}$, y
+$W(A_y)\le q^{-|A_{y'}|/2}\prod_i\varpi_{y'}(X_i)$. Así
+\[
+  \|t'\|\le\frac4M+2K'\delta+T(e^{D_\flat/4}-1),\qquad
+  \|t'-\hat t'\|\le2K'\|u\|_\sharp+\tfrac T4e^{D_\flat/4}\|\Delta(u)\|_\flat+(e^{D_\flat/4}-1)\|t-\hat t\|.
+\]
+
+\emph{$\Delta(g')$.} Sean $H^{(y)}=\tau^yH\tau^{-y}=\sigma(A_y)H\sigma(A_y)$ (por~\eqref{eq:Tprima}), $\mathcal N^{(y)}$, $D^{(y)}(X)=D(X-y)$ y
+$\mathcal X^{(y)}=\mathcal X+y$ los objetos del defecto en $b_y$. Por la covariancia de la construcción,
+$(\tau^yg')(X)=1_{\mathcal X^{(y)}}(X)\big[\mathcal N^{(y)}(\tau^yg)-\tau^y\!\sum_{y'}t_{y'}R_{y'}\big]^\wedge(X)/D^{(y)}(X)$, y
+$\tau^yg'-g'=\mathrm I+\mathrm{II}+\mathrm{III}$, con
+\[
+  \mathrm I=\frac{1_{\mathcal X^{(y)}}}{D^{(y)}}\big[\mathcal N^{(y)}(\tau^yg)-\mathcal N^{(y)}(g)\big]^\wedge,\quad
+  \mathrm{II}=\frac{1_{\mathcal X^{(y)}}}{D^{(y)}}\widehat{\mathcal N^{(y)}(g)}-\frac{1_{\mathcal X}}D\widehat{\mathcal N_0(g)},\quad
+  \mathrm{III}=\frac{1_{\mathcal X}}D\Big[\sum_{y'}t_{y'}R_{y'}\Big]^\wedge-\frac{1_{\mathcal X^{(y)}}}{D^{(y)}}\Big[\tau^y\sum_{y'}t_{y'}R_{y'}\Big]^\wedge.
+\]
+(I) Como $g$ y $\tau^yg$ están en la bola de $\|\cdot\|_\sharp$ y difieren en $\Delta_y$, \eqref{eq:Lbemol} da
+$\|\mathrm I\|_{\flat,y}\le2L_\flat\|\Delta_y\|_{\flat,y}$. Para la diferencia entre $(g,t)$ y $(\hat g,\hat t)$, se escribe
+$\mathcal N(g+\Delta)-\mathcal N(g)=\int_0^1D\mathcal N(g+s\Delta)[\Delta]\,ds$; los puntos $g+s\Delta_y$ siguen en la bola, y su
+diferencia con $\hat g+s\hat\Delta_y$, que es $(1-s)u+s\tau^yu$, tiene $\|\cdot\|_\sharp\le\|u\|_\sharp$ (se usa la cota más
+holgada $3\|u\|_\sharp$), así que
+$\|\mathrm I-\hat{\mathrm I}\|_{\flat,y}\le2L_\flat\|\Delta(u)\|_\flat+6L_2D_\flat\|u\|_\sharp$.
+(II) Si $b_0,b_y\notin\partial X$, $D(X)=D^{(y)}(X)=|\partial X|$ y $X\in\mathcal X$ si y solo si $X\in\mathcal X^{(y)}$, así que
+$\mathrm{II}(X)=\widehat{(\mathcal N^{(y)}-\mathcal N_0)(g)}(X)/|\partial X|$. $H^{(y)}$ y $H$ difieren en los enlaces $b_0$ y $b_y$, y en el
+signo de las inversiones de un sitio en $A_y$. Los términos de los enlaces $b_0$ y $b_y$, de los dos
+funcionales, suman como mucho $4[(e^\delta-1-\delta)+(e^\delta-1)/M+2\pi(e^{\delta/2}-1)/(nM)]+4/M$ (con las fuentes de
+los dos enlaces normales). Cada inversión de un sitio $k\in A_y$ en un enlace $b\ni k$ aporta, con su parte
+constante, $\le\frac\pi{nM}e^{\delta/2}$, y cambia de signo, así que las $2|A_y|\le2n$ suman
+$\le4\pi e^{\delta/2}/M$. Si $b_0\in\partial X$ o $b_y\in\partial X$, $X$ contiene un extremo de $b_0$ o de $b_y$, $\varpi_y(X)=W(X)$, y
+se acotan los dos sumandos de $\mathrm{II}$ por separado, con $|\partial X|/D\le2$: cuatro sitios, dos funcionales y
+$\sup_s\sum_{X\ni s}|\widehat{\mathcal N}|W\le4/M+K'\delta$ dan $16(4/M+K'\delta)$. En total
+\[
+  \|\mathrm{II}\|_{\flat,y}\le Q_{\rm II}:=16\Big(\frac4M+K'\delta\Big)+4(e^\delta-1-\delta)+\frac{4(e^\delta-1)}M
+  +\frac{8\pi(e^{\delta/2}-1)}{5M}+\frac4M+\frac{4\pi e^{\delta/2}}M,
+\]
+y, por las mismas cuentas con un factor diferenciado,
+$\|\mathrm{II}-\hat{\mathrm{II}}\|_{\flat,y}\le L_{\rm II}\|u\|_\sharp$, con
+$L_{\rm II}=16K'+4(e^\delta-1+e^\delta/M+\pi e^{\delta/2}/(5M))+2\pi e^{\delta/2}/M$.
+(III) Los dos sumandos se acotan por separado, como la parte de salto de $g'$, con $\varpi_y$ en lugar de $W$,
+lo que se puede porque las cuerdas $C_{y'}$ y $\tau^yC_{y'}$ son vecinas de $C_y$:
+$\|\mathrm{III}\|_{\flat,y}\le4Te^{D_\flat/4}$ y
+$\|\mathrm{III}-\hat{\mathrm{III}}\|_{\flat,y}\le4e^{D_\flat/4}\|t-\hat t\|+Te^{D_\flat/4}\|\Delta(u)\|_\flat$.
+
+\emph{Las constantes.} La bola es invariante si
+\[
+  \frac4M+2K'\delta+2Te^{D_\flat/4}\le\delta,\qquad\frac4M+2K'\delta+T(e^{D_\flat/4}-1)\le T,\qquad
+  2L_\flat D_\flat+Q_{\rm II}+4Te^{D_\flat/4}\le D_\flat,
+\]
+y, en la norma $\max(\|u\|_\sharp/\delta,\|\Delta(u)\|_\flat/D_\flat,\|t-\hat t\|/T)$, la constante de Lipschitz es el máximo de
+\[
+  2K'+\frac{TD_\flat}{2\delta}e^{D_\flat/4}+\frac{2T}\delta e^{D_\flat/4},\qquad
+  \frac{2K'\delta}T+\frac{D_\flat}4e^{D_\flat/4}+e^{D_\flat/4}-1,\qquad
+  \frac{(6L_2D_\flat+L_{\rm II})\delta}{D_\flat}+2L_\flat+Te^{D_\flat/4}+\frac{4T}{D_\flat}e^{D_\flat/4}.
+\]
+Con $M\delta=30$, $MT=6{,}2$ y $MD_\flat=128$ fijos, todo decrece con $M$, y en $M=2000$ las tres condiciones se
+cumplen y las tres constantes son $0{,}495$, $0{,}364$ y $0{,}470$ ($K'=0{,}034$, $L_\flat=0{,}017$,
+$MQ_{\rm II}=98{,}1$; \texttt{scripts/xxz\_impar\_ising.py}). En $\mathbb Z$ con $\phi=0$ no hay términos de $\sin\phi$ y
+todas las cotas mejoran.
+
+\emph{Analiticidad y energía.} Las coordenadas de las iteradas son analíticas y convergen
+uniformemente, como en el Lema~\ref{lem:analitico}. Para $E=-(n-2)+\widehat{\mathcal N_0}(\emptyset)-\sum_yt_y\widehat{E_y}(A_y)$:
+con $\sum_{X:\,b}|g(X)|\le\delta$, el coeficiente de $\emptyset$ de cada enlace es $\le(e^\delta-1-\delta)+|\epsilon|(e^\delta-1)+
+\frac{2\pi|\epsilon|}n(e^{\delta/2}-1)$ (la fuente no tiene parte constante), y los saltos dan
+$\le e^{D_\flat/4}\sum_y|t_y|\le Te^{D_\flat/4}$. Con $n\ge5$ sale $C_E$.
+\end{proof}
+
+\paragraph{La energía de la pared en $\mathbb Z$.} Con flujo, la energía del vacío por enlace depende de la
+paridad del enlace: con $e_\pm(\phi)=-1+\widehat{\mathcal N}_b(\emptyset)$ para un enlace de signo $s_b=\pm1$ en el
+vacío de $\mathbb Z$ (como serie formal), ya en orden $\epsilon^2$ hay una parte imaginaria proporcional a
+$s_b\sin2\phi$, que alterna de un enlace al siguiente. Se define $e^{\rm KT}(\phi)=\tfrac12(e_++e_-)$, que con $\phi=0$ es la del
+Lema~\ref{lem:analitico}, y
+\[
+  E_{\rm p}=1+\widehat{\mathcal N}_{b_0}(\emptyset)-e^{\rm KT}+\sum_{b\ne b_0}\big[\widehat{\mathcal N}_b(\emptyset)-1-e_{s_b}\big]
+  -\sum_yt_y\widehat{R_y}(\emptyset),\qquad
+  \omega(k)=E_{\rm p}+\sum_{y\in2\mathbb Z\setminus\{0\}}t_ye^{-iky},
+\]
+restando a cada enlace la energía del vacío de su paridad. Orden a orden, la suma en $b$ es finita,
+porque los términos de orden $m$ anclados en $b_0$ no pasan de distancia $2m$. Con $\phi=0$ además converge
+absolutamente, y para verlo basta que $\|g-v\|_{\flat,0}$ sea finito, con $v$ el vacío que se define a
+continuación. Sean $v$ el vacío de $\mathbb Z$ (el punto fijo del Lema~\ref{lem:dkflujo} con $\phi=0$, cuya demostración vale igual en $\mathbb Z$, con
+$\|v\|_\sharp\le8/M\le\delta$) y $c=g-v$, con la norma anclada en $b_0$, $\|c\|_{\flat,0}=\sum_X|c(X)||\partial X|\varpi_0(X)$, con $\varpi_0$
+el peso de los recubrimientos vecinos de $b_0$. En $\mathcal X$,
+$D\,c=[\mathcal N_0(g)-\mathcal N_0(v)]^\wedge+[\mathcal N_0(v)-\mathcal N_F(v)]^\wedge+2\cdot1_{b_0\in\partial X}v-\big[\sum_yt_yR_y\big]^\wedge$, con
+$\mathcal N_F$ el funcional sin defecto, y en los $A_y$, $c=-v$. Por~\eqref{eq:Lbemol} y las cotas de los términos
+de $b_0$,
+\[
+  \|c\|_{\flat,0}\le C_c:=\frac{2\big[2(e^\delta-1-\delta)+2(e^\delta-1)/M+2/M\big]+6\delta+2Te^{D_\flat/4}}{1-2L_\flat}\le0{,}103.
+\]
+La desigualdad se despeja porque $\|c\|_{\flat,0}<\infty$: se itera $\Phi$ desde $(g_0,t_0)=(v\,1_{\mathcal X},0)$, que está en
+$\mathcal B$ ($\|v\|_\sharp\le\delta$, y $\tau^y(v1_{\mathcal X})-v1_{\mathcal X}$ vive en los $A_{y'}$ y $A_{y'}+y$, que contienen un
+extremo de $b_0$ o de $b_y$, así que su norma $\flat$ es $\le4\|v\|_\sharp\le D_\flat$). Para las iteradas,
+$c_k=g_k-v$ cumple la misma ecuación con $g_k$ en el segundo miembro (porque $v$ es punto fijo de
+$\mathcal N_F$), así que $\|c_{k+1}\|_{\flat,0}\le2L_\flat\|c_k\|_{\flat,0}+(1-2L_\flat)C_c$, con
+$\|c_0\|_{\flat,0}\le2\|v\|_\sharp<\infty$; por inducción $\|c_k\|_{\flat,0}\le C_c$, y la cota pasa al límite por el lema
+de Fatou, porque las iteradas convergen coordenada a coordenada.
+La contribución de un enlace $b\ne b_0$ al coeficiente de $\emptyset$ es lipschitziana en $\sum_{X:\,b}|c(X)|$ con
+constante $e^\delta-1+e^\delta/M$, y la suma en $b$ de esas sumas es $\le\|c\|_{\flat,0}$. Con $|e^{\rm KT}+1|\le B/2$,
+\[
+  |\omega|\le B_\omega:=2+\frac B2+(e^\delta-1-\delta)+\frac{e^\delta-1}M+\Big(e^\delta-1+\frac{e^\delta}M\Big)C_c+Te^{D_\flat/4}+T\le2{,}01,
+\]
+y $E_{\rm p}$ y $\omega$ son analíticas en $|\epsilon|<1/M$.
+$\omega$ tiene periodo
+$\pi$ en $k$, y es par: la reflexión $j\mapsto1-j$ fija $b_0$ y el gauge, y lleva $A_y$ a $A_{-y}$, así que,
+por la unicidad del punto fijo, $t_{-y}=t_y$. Se define
+\[
+  E_{\rm sp}(\theta)=\frac1{4\epsilon}\,\omega\big(\theta+\tfrac\pi2\big),
+\]
+par y de periodo $\pi$ en $\theta$, con $\epsilon E_{\rm sp}$ analítica. En orden cero, $E_{\rm p}=2$ y $t_{\pm2}=2\epsilon$
+(la fuente $2\epsilon\,\sigma(b_1)$ de~\eqref{eq:H}, con $b_1=A_2$; es el salto $\tfrac12$ de $H_n$), así
+que $E_{\rm sp}=\Delta/2-\cos2\theta+O(1/\Delta)$, como en el límite de Ising.
+
+\begin{lema}[localidad de la pared]\label{lem:localpared}
+Sea $n\ge5$ impar y $\phi$ cualquiera. Los coeficientes de Taylor en $\epsilon$, definidos por la
+recurrencia de~\eqref{eq:blochfijo} en el anillo y en $\mathbb Z$ con el mismo $\phi$, cumplen, para
+$m\le(n-1)/2$,
+\[
+  g_n^{(m)}(X)=\sum_{[Y]}g_{\rm vac}^{(m)}(Y)+\sum_Yc^{(m)}(Y),\qquad c=g_{\mathbb Z}-g_{\rm vac},
+\]
+con la primera suma sobre las clases de levantamientos módulo $n\mathbb Z$, como en el
+Lema~\ref{lem:periodizacion}, la segunda sobre todos los levantamientos (solo un número finito dan
+$c^{(m)}\ne0$), y $g_{\rm vac}$ el vacío de $\mathbb Z$ con el signo $s_b$ de cada lado de $b_0$ (nulo en los
+conjuntos que tocan los dos lados). Y para cada $k\in2\pi\mathbb Z/n$,
+\[
+  \lambda_n^{(m)}(k;\phi)=n\,e^{{\rm KT},(m)}(\phi)+\omega^{(m)}(k;\phi),
+\]
+con $e^{\rm KT}(\phi)$ y $\omega(\cdot;\phi)$ los de $\mathbb Z$ con flujo $\phi$, como series formales. Además, $t^{(m)}_y$ del anillo es el
+$t^{(m)}_{\tilde y}$ de $\mathbb Z$, con $\tilde y\in\{y,y-n\}$ el representante par.
+\end{lema}
+
+\begin{proof}
+La recurrencia está bien fundada: $t_y^{(m)}$ entra en el coeficiente de $A_y$, que no está en $\mathcal X$, y en
+los demás multiplicado por $R_y-\sigma(A_y)$, de orden $\ge1$. Desarrollando la recurrencia, cada coeficiente
+de orden $m$ es una suma de términos indexados por árboles de términos de la recurrencia; el soporte de
+cada uno (la unión de los recubrimientos de sus factores, de los enlaces $b_j$ de los términos de
+$\epsilon$ y de las cuerdas $C_y$ de los saltos) es un conjunto conexo de como mucho $m$ enlaces. Su resultado
+$\triangle_iY_i$ abarca como mucho $2m\le n-1$ sitios; con el enlace $b_j$ de un término no lineal sin
+$\epsilon$, que no es uno de los $m$, el término abarca $2m+1\le n$, y cada $Y_i\cup b_j$ abarca
+$\le2m_i+1\le n-2$, lo que basta para la unicidad de los levantamientos y para $|\partial Y|=|\partial\pi(Y)|$, como
+en el Lema~\ref{lem:periodizacion}. Un soporte que rodee el anillo necesita al menos $(n+1)/2$ enlaces;
+esa es la cota $m\le(n-1)/2$.
+
+Se clasifican los términos del anillo por su soporte. Los que no contienen $b_0$ (ni, por tanto, ninguna
+cuerda, que toca a $b_0$) son términos del vacío: se levantan como en el Lema~\ref{lem:periodizacion}, y el
+gauge levantado coincide localmente con el del anillo (los signos $s_b$ de la izquierda de $b_0$ son los
+de la derecha trasladados en $n$, que es impar), así que dan $\sum_{[Y]}g_{\rm vac}^{(m)}(Y)$. Los que contienen
+$b_0$ tienen un único levantamiento con $b_0$ en $\langle0,1\rangle$, porque su soporte abarca $\le n-1$ sitios, y
+son, uno a uno, los términos de $\mathbb Z$ anclados en $b_0$, que forman $c^{(m)}$. Un conjunto $X$ lejos de la
+pared puede recibir términos anclados por los dos arcos del anillo; en $\mathbb Z$ son dos levantamientos
+distintos de $X$, y por eso la segunda suma va sobre todos los levantamientos. Ningún término da
+$\sigma(\Lambda)$, que es impar.
+
+Los términos con $\triangle=\emptyset$ dan la energía. Agrupados por el enlace $b$ al que pertenecen, los del
+vacío dan $e_{s_b}^{(m)}$ (en el anillo, $(n-1)/2$ enlaces de cada signo, más el hueco de $b_0$, que se cuenta
+en $E_{\rm p}$ con $-e^{\rm KT}$), y los anclados dan los sumandos de $E_{\rm p}^{(m)}$; un término anclado
+que llega a $b$ por los dos arcos aparece en $\mathbb Z$ en los dos levantamientos de $b$, y el anillo lo cuenta
+una vez por cada arco. Así la energía del anillo es $(n-1)\,e^{\rm KT}+e^{\rm KT}+E_{\rm p}$ salvo los saltos. Los
+de salto, con $\triangle=A_y$, dan $t_y^{(m)}=t_{\tilde y}^{(m)}$, porque una cuerda de longitud $\le2m\le n-1$ que parte
+de $b_0$ se levanta a la única cuerda par de $\mathbb Z$ con el mismo extremo. Como $e^{-iky}=e^{-ik\tilde y}$ para
+$k\in2\pi\mathbb Z/n$, y los saltos de $\mathbb Z$ con $|\tilde y|\ge n$ son de orden $\ge(n+1)/2$, sale la fórmula.
+\end{proof}
+
+\begin{lema}[covariancia de la pared]\label{lem:covpared}
+Orden a orden en $\epsilon$, $e^{{\rm KT},(m)}(\phi)=e^{{\rm KT},(m)}(0)$ y $\omega^{(m)}(k;\phi)=\omega^{(m)}(k+\phi/2;0)$
+para todo $\phi$ y todo $k$, con el convenio $T'\Psi_k=e^{-ik}\Psi_k$.
+\end{lema}
+
+\begin{proof}
+Sea $N$ impar y $l$ entero, con $\phi=2\pi l/N$. La transformación gauge $G=\prod_je^{ij\phi S^z_j}$ lleva
+$H_N(0)$ al anillo de flujo uniforme $-\phi$ por enlace (el enlace que cierra la vuelta recoge
+$e^{2\pi il}=1$), y $TGT^{-1}=(-1)^lG\,e^{-i\phi S^z_{\rm tot}}$, porque $e^{2\pi ilS^z_1}=(-1)^l$. En el sector
+$S^z=\tfrac12$, $G$ lleva el momento $k$ a $k+\phi/2+\pi l$, y $\omega$ tiene periodo $\pi$. Para $N$ fijo y
+$\epsilon$ pequeño (dependiente de $N$ y de $\phi$), la recurrencia converge por el teorema de la función
+implícita, como en el Lema~\ref{lem:auxiliar}: la diferencial de $(g,t)\mapsto(g,t)-\Phi(g,t)$ en $\epsilon=0$, $g=0$,
+$t=0$ es la identidad, porque $\mathcal N_0$ es cuadrático en $g$ salvo términos con $\epsilon$,
+$\widehat{R_y}(X)=0$ para $X\in\mathcal X$ y $\widehat{R_{y'}}(A_y)=\delta_{yy'}$ en $g=0$. Entonces $\lambda_N(k)$ es, por el Lema~\ref{lem:blochpared}, el autovalor de la rama
+que en $\epsilon=0$ sale del único estado con pared de momento $k$; $G$ lleva esa rama a la de momento
+desplazado. Por el Lema~\ref{lem:localpared}, para $m\le(N-1)/2$,
+\[
+  N\,e^{{\rm KT},(m)}(-\phi)+\omega^{(m)}(k;-\phi)=N\,e^{{\rm KT},(m)}(0)+\omega^{(m)}(k-\phi/2;0).
+\]
+Con $3N$ y $3l$, el mismo $\phi$ y el mismo $k$ (que está en $2\pi\mathbb Z/(3N)$), la resta da
+$e^{{\rm KT},(m)}(-\phi)=e^{{\rm KT},(m)}(0)$, y entonces $\omega^{(m)}(k;-\phi)=\omega^{(m)}(k-\phi/2;0)$, que es el
+enunciado con $-\phi$ en lugar de $\phi$. Los
+$\phi=2\pi l/N$ y los $k\in2\pi\mathbb Z/N$ son densos, $e^{{\rm KT},(m)}$ es analítica en $\phi$, y
+$\omega^{(m)}$ es un polinomio trigonométrico en $k$ con coeficientes analíticos en $\phi$; la igualdad vale
+para todo $(k,\phi)$.
+\end{proof}
+
+Falta ver que ningún nivel de fuera de la banda baja por debajo de ella. Con $n$ par eso lo daba
+Perron--Frobenius, pero con $n$ impar el marco girado no es estocástico. Lo da, en cambio, la propia
+transformación de Kirkwood--Thomas: conjugado por $W_0$, el hamiltoniano es casi diagonal en la base de
+caracteres, y el teorema de Gershgorin separa la banda del resto, uniformemente en $n$, gracias a
+$D(X)\ge|\partial X|/2$.
+
+\begin{proposicion}[separación de la banda]\label{prop:separacion}
+Sean $M\ge M_3$, $0<\epsilon<1/M$, $n\ge5$ impar, $|\phi|\le\pi/n$, y $(g,t,E)$ el punto fijo del
+Lema~\ref{lem:contrpared}. El espectro de $\widetilde H_n(\phi)$ está formado por los $n$ niveles $\lambda_n(k)$ del
+Lema~\ref{lem:blochpared}, cada uno en los sectores $S^z=\pm\tfrac12$, que cumplen $|\lambda_n(k)-E|\le T$, y por
+niveles $\ge E+r_+$, con
+\[
+  r_+=4(1-2a)-Te^{D_\flat/4}-\frac{4\pi}Me^{\delta/2}\ge3{,}86,\qquad a=e^\delta-1+\frac{e^\delta}M .
+\]
+En particular, $E_0=\min_k\tfrac\Delta4\lambda_n(k)$ para $|\Phi|\le\pi$ (y, por la periodicidad del espectro en $\Phi$,
+para todo $\Phi$), y el resto del espectro de $H_n$ está al menos
+$\tfrac\Delta4(r_+-T)\ge0{,}96\,\Delta$ por encima de la banda.
+\end{proposicion}
+
+\begin{proof}
+Sea $K=W_0^{-1}HW_0$, es decir, $(Kf)(\sigma)=W_0(\sigma)^{-1}(H(W_0f))(\sigma)$, que tiene el espectro de $H$ porque $W_0$ no
+se anula. Se escribe $H=\sum_{b,A}c_{b,A}F_A$, con $F_A$ la inversión del conjunto $A$ (vacío, un enlace o un
+sitio) y $c_{b,A}$ funciones diagonales. Como $F_A(W_0\sigma(Z))=(-1)^{|A\cap Z|}\sigma(Z)F_AW_0$,
+\[
+  K\sigma(Z)=\sigma(Z)\,m_Z,\qquad m_Z=\frac{HW_0}{W_0}-2\sum_{|A\cap Z|\ \rm impar}c_{b,A}\frac{F_AW_0}{W_0}.
+\]
+Por~\eqref{eq:bloch}, $HW_0/W_0=E+\sum_yt_yR_y$. Los términos con $|A\cap Z|$ impar son las inversiones de los
+enlaces $b\in\partial Z$ y las de un sitio $k\in Z$. Las primeras dan $\pm2e^{G_b}(1-\epsilon\cos\phi\,\sigma(b))$, con el signo
+$+$ en los enlaces normales y $-$ en $b_0$, cuya parte constante suma $2|\partial Z\setminus b_0|-2\cdot1_{b_0\in\partial Z}=2D(Z)$. Así
+\[
+  m_Z=E+2D(Z)+\sum_yt_yR_y+\sum_{b\in\partial Z}\pm2\big[(e^{G_b}-1)-\epsilon\cos\phi\,\sigma(b)e^{G_b}\big]
+  -2\sum_{k\in Z}\sum_{b\ni k}c_{b,k}e^{G_{\{k\}}}.
+\]
+En la base de los caracteres pares, $K$ conserva la paridad y su columna $Z$ tiene los coeficientes de
+$m_Z$ trasladados por $Z$. La suma de los módulos de los coeficientes de $m_Z-E-2D(Z)$ es como mucho
+$Te^{D_\flat/4}$ (saltos, con $\sum_X|\Delta_y(X)|\le\tfrac12\|\Delta_y\|_{\flat,y}$), más $2a$ por cada $b\in\partial Z$ (con
+$\sum_{X:\,b}|g(X)|\le\delta$), más $4|\epsilon\sin\phi|e^{\delta/2}\le\frac{4\pi}{nM}e^{\delta/2}$ por cada $k\in Z$, que con $|Z|\le n$ dan
+$\frac{4\pi}Me^{\delta/2}$. Por el teorema de Gershgorin por columnas, todo autovalor de $K$ en las funciones pares
+está en algún disco
+\[
+  |\lambda-E-2D(Z)|\le\varrho_Z:=Te^{D_\flat/4}+2a|\partial Z|+\frac{4\pi}Me^{\delta/2}.
+\]
+Para $Z\in\{\emptyset\}\cup\{A_y\}$, $D(Z)=0$, $|\partial Z|\le2$ y $\varrho_Z\le\varrho_{\rm b}:=Te^{D_\flat/4}+4a+\frac{4\pi}Me^{\delta/2}\le0{,}072$.
+Para los demás $Z$ pares, $D(Z)\ge2$ y $|\partial Z|\le2D(Z)$, así que $2D(Z)-\varrho_Z\ge2D(Z)(1-2a)-Te^{D_\flat/4}-\frac{4\pi}Me^{\delta/2}\ge r_+$.
+Como $\varrho_{\rm b}<r_+$, la unión de los $n$ discos de la banda es disjunta de la de los demás y contiene
+exactamente $n$ autovalores, contados con multiplicidad (Gershgorin, por continuidad en
+$K_s=\mathrm{diag}\,K+s(K-\mathrm{diag}\,K)$, $0\le s\le1$). $E$ es real, porque $E=\frac1n\sum_k\lambda_n(k)$ (las sumas
+$\sum_ke^{-iky}$ se anulan para $1\le y\le n-1$) es una media de autovalores de un operador hermítico. Los
+$\Psi_k$ no se anulan para ningún $\epsilon$: el coeficiente de $\sigma(A_{y_0})$ en $\Psi_k/W_0$ es
+$\sum_ye^{iky}\widehat{E_y}(A_y\triangle A_{y_0})$, y $\sum_{y_0}e^{-iky_0}$ de esos coeficientes es $n+R$, con
+$|R|\le\sum_y\sum_U|\widehat{E_y}(U)-\delta_{U\emptyset}|\le(n-1)(e^{D_\flat/4}-1)<n$. Tienen momentos distintos, así que son
+independientes, y generan un subespacio invariante por $S^z$ en el que cada momento aparece una vez,
+así que cada $\Psi_k$ es autovector de $S^z$; su componente en $S^z=\tfrac12$ es analítica y no nula en $\epsilon=0$,
+luego $\Psi_k$ está en ese sector para todo $\epsilon$. Así los $\lambda_n(k)$, con $|\lambda_n(k)-E|\le T$, son $n$
+autovalores contados con multiplicidad (aunque coincidan, como pasa por pares con $\phi=0$): son esos
+$n$, y todo otro autovalor en las funciones pares es $\ge E+r_+$. Las funciones pares son la suma de los sectores con
+$S^z\in\tfrac12+2\mathbb Z$, y la inversión de espín compuesta con la conjugación compleja, que conserva $H_n(\Phi)$,
+lleva su espectro al de los sectores con $S^z\in-\tfrac12+2\mathbb Z$, que son las impares. Los valores numéricos
+son los de $M=2000$; al crecer $M$, $\varrho_{\rm b}$ decrece y $r_+$ crece (\texttt{scripts/xxz\_impar\_ising.py}).
+\end{proof}
+
+La proposición demuestra la antigua hipótesis del sector y da algo más: el fundamental es, para
+todo $\Phi$, el mínimo de la banda. Falta saber dónde está ese mínimo, para lo que basta que $E_{\rm sp}$ crezca
+con $|\theta|$.
+
+\begin{lema}[monotonía de la banda]\label{lem:monotonia}
+Si $\Delta>19M_3$, $E_{\rm sp}$ es estrictamente creciente en $\theta\in[0,\pi/2]$, y, siendo par y de periodo $\pi$, su
+mínimo en $\Theta_n(\Phi)$ está en $\pm\theta_n(\Phi)$.
+\end{lema}
+
+\begin{proof}
+Sean $M=M_3$ y $0<\epsilon<1/(19M)$, y $x=M\epsilon$. En $\mathbb Z$ con $\phi=0$, los saltos son reales y $t_{-y}=t_y$, así que
+$4\epsilon E_{\rm sp}(\theta)=E_{\rm p}+2\sum_{s\ge1}(-1)^st_{2s}\cos2s\theta$ y, con $|\sin2s\theta|\le s\sin2\theta$ en $[0,\pi/2]$,
+\[
+  4\epsilon\,\frac{dE_{\rm sp}}{d\theta}\ge4\sin2\theta\Big[t_2-\sum_{s\ge2}s^2|t_{2s}|\Big].
+\]
+Por el Lema~\ref{lem:contrpared}, $|t_{2s}|\le Tq^s$ en el disco $|\epsilon|<1/M$, así que $\sum_{s\ge2}s^2|t_{2s}|\le
+T x^2S(x)$, con $S(x)=\sum_{s\ge2}s^2x^{s-2}$. Y $t_2-2\epsilon$ es analítica, con un cero de orden $\ge2$ en $0$ (en primer orden
+solo contribuye la fuente $2\epsilon\,\sigma(b_1)$) y $|t_2-2\epsilon|\le T+2/M$ en el disco, así que, por el lema de
+Schwarz, $t_2\ge2\epsilon-(T+\tfrac2M)x^2$. Con $MT=6{,}2$, el corchete es positivo si $2>x\,(8{,}2+6{,}2\,S(x))$, que
+se cumple con $x<1/19$ ($1{,}91$ en $x=1/19$).
+\end{proof}
+
+\begin{teorema}[anillo impar]\label{teo:impar}
+Sean $M\ge M_3=2000$, $n\ge5$ impar, $\Delta>M$, $\Phi\in\mathbb R$ y
+$\rho_n=\tfrac M4\big[(C_E+\tfrac B2)n+2+T+B_\omega\big](M/\Delta)^{(n-1)/2}\le\tfrac M4(0{,}002\,n+4{,}02)(M/\Delta)^{(n-1)/2}$, con las
+constantes del Lema~\ref{lem:contrpared}, del Lema~\ref{lem:analitico} y de $\omega$.
+\begin{enumerate}
+\item[(o)] Para cada $\theta\in\Theta_n(\Phi)$, $H_n(\Delta,\Phi)$ tiene un autovalor en el sector $S^z=\tfrac12$ a
+  distancia $\le\rho_n$ de $-n\,e_\infty(\Delta)+E_{\rm sp}(\theta)$; son los $n$ niveles de la banda, y el resto del
+  espectro está al menos $0{,}96\,\Delta$ por encima.
+\item[(i)] $\big|E_0(n,\Phi)+n\,e_\infty(\Delta)-\min_{\theta\in\Theta_n(\Phi)}E_{\rm sp}(\theta)\big|\le\rho_n$.
+\item[(ii)] Si además $\Delta>19M_3$, $\big|E_0(n,\Phi)+n\,e_\infty(\Delta)-E_{\rm sp}\big(\theta_n(\Phi)\big)\big|\le\rho_n$.
+\item[(iii)] Si $\Delta>19M_3$, $R_n:=E_0(n,0)-E_0(n,\pi)$ cumple
+  $\big|R_n-E_{\rm sp}\big(\tfrac\pi{2n}\big)+E_{\rm sp}(0)\big|\le2\rho_n$, y $R_n\ge0$ para todo $\Delta$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+El espectro de $H_n(\Phi)$ tiene periodo $2\pi$ en $\Phi$ para todo $n$: la transformación gauge
+$\prod_je^{-2\pi ijS^z_j/n}$ lleva el gauge uniforme de $\Phi+2\pi$ al de $\Phi$ (el enlace que cierra la vuelta recoge
+la fase $e^{-2\pi i}=1$). Basta, pues, $|\Phi|\le\pi$, es decir, $|\phi|\le\pi/n$. Sea $k\in2\pi\mathbb Z/n$ y
+\[
+  f(\epsilon)=\lambda_n(k)-n\,e^{\rm KT}(\epsilon)-\omega\big(k+\phi/2\big),
+\]
+con $\lambda_n$ del Lema~\ref{lem:blochpared} para el punto fijo del Lema~\ref{lem:contrpared} y $e^{\rm KT}$, $\omega$ de flujo nulo. Es analítica en $|\epsilon|<1/M$, con
+$|f|\le|E+n-2|+2+\sum_y|t_y|+|n\,e^{\rm KT}+n|+|\omega|\le(C_E+\tfrac B2)n+2+T+B_\omega$, y por los Lemas~\ref{lem:localpared}
+y~\ref{lem:covpared} tiene un cero de orden al menos $(n+1)/2$. Por el lema de Schwarz,
+$|f(\epsilon)|\le\big[(C_E+\tfrac B2)n+2+T+B_\omega\big](M\epsilon)^{(n+1)/2}$. Al pasar a $H_n=\tfrac\Delta4\widetilde H_n$,
+con $e^{\rm KT}=-4\epsilon\,e_\infty$ (Sección~\ref{sec:energia}), $\tfrac\Delta4\lambda_n(k)$ está a distancia
+$\le\rho_n$ de $-n\,e_\infty+E_{\rm sp}(\theta)$, con $\theta=k+\phi/2-\pi/2$, que recorre $\Theta_n(\Phi)$
+(párrafo de la cuantización). Con los Lemas~\ref{lem:blochpared} y la Proposición~\ref{prop:separacion}, eso es (o).
+(i) sale de (o) y de $E_0=\min_k\tfrac\Delta4\lambda_n(k)$ (Proposición~\ref{prop:separacion}), y (ii), de (i) y del
+Lema~\ref{lem:monotonia}. (iii): la diferencia de (ii) con $\Phi=0$, donde $\theta_n(0)=\pi/(2n)$, y $\Phi=\pi$, donde
+$\theta_n(\pi)=0$; $R_n\ge0$ es la Proposición~\ref{prop:marshallimpar}.
+\end{proof}
+
+\begin{observacion}[los saltos]
+Numéricamente (y, en orden principal, por el Teorema~\ref{teo:saltos}), los saltos de la pared en las unidades de $H_n$ son
+$|t_s|=C_{s-1}\,2^{-s}\Delta^{1-s}(1+O(1/\Delta))$ para un desplazamiento de $2s$ sitios, con $C_s$ los números
+de Catalan ($\tfrac12,\tfrac14,\tfrac14,\tfrac5{16}$ con $s\le4$, al $0{,}1$\,\% con $n=11$ y $\Delta=80$), y los
+anillos de $9$ y $11$ sitios coinciden en ellos hasta el orden del Lema~\ref{lem:localpared} y difieren
+en el siguiente. Son los mismos números que el coeficiente principal de la Observación de la
+Sección~\ref{sec:energia}: el túnel del caso par es el salto de una pared virtual alrededor del anillo.
+\end{observacion}
+
+Los saltos en orden principal se reducen a un problema combinatorio cerrado. Sea la pared en el enlace $0$ y sean
+$P_1,\dots,P_s$ los pares de sitios que tiene delante, en el sentido en que avanza. Invertir $P_1$ la desplaza dos sitios sin
+coste; invertir un conjunto $S$ de pares cuesta $4c(S)$ en las unidades de $\widetilde H_n$, con $c(S)$ el número de bloques de $S$ que no contienen
+a $P_1$, porque cada uno tiene dos paredes. Los estados con $S=\{P_1,\dots,P_j\}$ son la pared desplazada, degenerados con el de
+partida. Para una permutación $\pi$ de $\{1,\dots,s\}$, sea $c_t=c(\{P_{\pi(1)},\dots,P_{\pi(t)}\})$, y sea
+\[
+  A_s(\nu)=\sum_{\pi\ \text{irreducible}}\ \prod_{t=1}^{s-1}\frac1{\nu-4c_t},
+\]
+donde $\pi$ es irreducible si ningún $c_t$ con $t<s$ se anula, es decir, si no pasa por la pared desplazada.
+
+\begin{proposicion}[los saltos en orden principal]\label{prop:saltos}
+Sea $n$ impar y $1\le s\le(n-1)/2$. El coeficiente de orden $\epsilon^s$ del salto $t_{2s}$ de la banda de la pared (en $\widetilde H_n$) es el
+coeficiente de $u^s$ de la única solución formal $\nu_+(u)=2u+O(u^2)$ de
+\[
+  \nu=\sum_{s'\ge1}(2u)^{s'}A_{s'}(\nu).
+\]
+\end{proposicion}
+
+\begin{proof}
+Por el Lema~\ref{lem:blochpared}, los $\lambda_n(k)$ son autovalores exactos, y los $t_y$ son los coeficientes de Fourier de la banda. En la
+base de $S^z$, la ecuación de Brillouin--Wigner para la variedad de las $n$ posiciones de la pared da
+$\lambda=E_0+\sum_ye^{-iky}\beta_y(\lambda)$, con $\beta_y(\lambda)=\sum\,\epsilon^m\langle y|V(R_0(\lambda)V)^{m-1}|0\rangle$ sobre los caminos cuyos estados intermedios no son
+posiciones de la pared, y $R_0(\lambda)=Q_0(\lambda-H_0)^{-1}$. Para cada $k$, la rama de Brillouin--Wigner próxima a $E_0$ es única, y es
+$\lambda_n(k)$. Se trabaja en $\mathbb C[z,z^{-1}][[\epsilon]]$, con $z$ una variable formal en lugar de $e^{-2ik}$, donde el coeficiente de $\epsilon^m$ tiene
+potencias $z^p$ con $|p|\le m$, y se gradúa cada término por $m-p\ge0$. Un desplazamiento de $2s$ exige al menos $s$ saltos, y los
+caminos de $s$ saltos son exactamente las $s!$ maneras de invertir $P_1,\dots,P_s$, con salto $2\epsilon$ y denominadores $\lambda-E_0-4c_t$. Todo lo demás
+(caminos más largos, $\beta_0$, desplazamientos hacia atrás) tiene grado positivo. Con $\nu=\lambda-E_0$ y $u=\epsilon z$, la parte de grado cero de
+la ecuación es la del enunciado, y su solución formal con $\nu=2u+O(u^2)$ es única porque $A_1=1$. Al volver a $z=e^{-2ik}$, el
+coeficiente de $\epsilon^sz^s$ es el coeficiente de Fourier $t_{2s}^{(s)}$, porque $2p\equiv2s$ módulo $n$ con $|p|\le s<n/2$ obliga a $p=s$; aquí se usa
+$s\le(n-1)/2$. Con flujo, cada salto lleva además una fase $e^{\pm i\phi}$, que se absorbe en $u$ (o en $k$) y no cambia $|t_{2s}|$; el
+enunciado del teorema siguiente es, en rigor, con flujo nulo.
+\end{proof}
+
+\begin{teorema}[los saltos son de Catalan]\label{teo:saltos}
+La solución formal de la Proposición~\ref{prop:saltos} es $\nu_+(u)=2\big(\sqrt{1+2u}-1\big)=4\sum_{s\ge1}(-1)^{s-1}C_{s-1}(u/2)^s$. Así, en orden principal,
+el salto de $2s$ sitios vale $4(-1)^{s-1}C_{s-1}2^{-s}\epsilon^s$ en $\widetilde H_n$, es decir, $|t_s|=C_{s-1}2^{-s}\Delta^{1-s}\big(1+O(1/\Delta)\big)$ en $H_n$.
+\end{teorema}
+
+\begin{proof}
+Sean $F(u,\nu)=\sum_s(2u)^sA_s(\nu)$, la serie de los caminos irreducibles, y $\mathcal G(u,\nu)=\sum_s(2u)^sG_s(\nu)$, la de todos los caminos, con
+$G_s(\nu)=\sum_\pi\prod_{t=1}^{s-1}(\nu-4c_t)^{-1}$; los estados degenerados ($c_t=0$) llevan el peso $1/\nu$.
+
+\emph{1. Renovación.} Un camino se corta de forma única en sus visitas a la pared desplazada, y lo que queda tras una de
+ellas es el mismo problema con los pares restantes. Así $\mathcal G=F+F\,\mathcal G/\nu$, es decir, $\mathcal G\,(\nu-F)=\nu F$, como series formales en $u$.
+
+\emph{2. $F$ es analítica.} Sea $g_t$ el número de huecos (tramos maximales de pares sin invertir) tras $t$ pasos. Se tiene
+$c_t=g_t$ si $P_s$ está invertido y $c_t=g_t-1$ si no, y en un camino irreducible $c_t\ge1$; así $c_t\ge g_t/2$. Con $|\nu|\le1$,
+$|\nu-4c_t|\ge3c_t$, y $|A_s(\nu)|\le(2/3)^{s-1}\sum_\pi\prod_t1/g_t$. Por el argumento del Lema~\ref{lem:catalan}, aplicado a un hueco de longitud $s$,
+esa suma es $C_s\le4^s$. Así $F$ converge absolutamente y es analítica en $|u|<1/8$, $|\nu|\le1$, con $F=2u+O(u^2)$.
+
+\emph{3. Representación de Laplace.} Sea $\nu<0$. Con $1/(\nu-4c)=-\int_0^\infty e^{(\nu-4c)\tau}d\tau$ en cada estado intermedio, y pasando de los
+tiempos de estancia a los tiempos de inversión $T_1,\dots,T_s$ de los pares (el primero en $0$), la suma sobre los órdenes es
+una integral. El número $c$ cuenta los $j$ con $P_j$ sin invertir y $P_{j+1}$ invertido, así que $\int c\,d\tau=\sum_j(T_j-T_{j+1})_+$. Se obtiene
+$G_s=(-1)^{s-1}\int_0^\infty e^{\nu\sigma}\rho_s(\sigma)\,d\sigma$, con $\rho_s$ la densidad de la anchura $\max T-\min T$ con el peso
+$w(T)=\exp\big(-4\sum_j(T_j-T_{j+1})_+\big)$. Como $w$ es invariante por traslaciones, $J_s(h):=\int_{[0,h]^s}w=\int_0^h(h-\sigma)\rho_s(\sigma)d\sigma$, e integrando por partes,
+\[
+  G_s(\nu)=(-1)^{s-1}\nu^2\int_0^\infty e^{\nu h}J_s(h)\,dh .
+\]
+
+\emph{4. La suma en $s$.} Sea $u\in(-\tfrac18,0)$, con $x=-2u\in(0,\tfrac14)$, $r=\sqrt{1-x}$ y $m_\pm=2(1\pm r)$. Como $(2u)^s(-1)^{s-1}=-x^s$ y $J_s\ge0$, todos
+los términos de $\mathcal G$ tienen el mismo signo, y $\mathcal G=-x\nu^2\int_0^\infty e^{\nu h}\Phi(h)\,dh$, con $\Phi(h)=\sum_sx^{s-1}J_s(h)=\int_0^hF_h(b)\,db$. Aquí $F_h$ es
+la suma de Neumann de $F_h=1+xK_hF_h$, con $K_h$ el operador de núcleo $k(a,b)=e^{-4(a-b)_+}$ en $[0,h]$. Derivando dos veces, la
+ecuación integral equivale a $F''-4F'+4xF=0$, con $F'(h)=0$ y $F(0)=1+F'(0)/4$. Su solución es
+\[
+  F_h(b)=\alpha\Big(e^{m_-b}-\frac{m_-}{m_+}e^{m_-h}e^{m_+(b-h)}\Big),\qquad \alpha=\frac{2(1+r)}{(1+r)^2-(1-r)^2e^{-4rh}},
+\]
+que es positiva. La suma de Neumann converge a ella. Sus sumas parciales $S_N$ cumplen $S_N\le F_h$ por inducción
+($S_{N+1}=1+xK_hS_N\le1+xK_hF_h=F_h$), así que crecen hacia una solución $S\le F_h$. La diferencia $D=F_h-S\ge0$ cumple $D=xK_hD$. Si $D\ne0$, sea
+$\theta=\sup\{t:tD\le F_h\}<\infty$; entonces $F_h-\theta D=1+xK_h(F_h-\theta D)\ge1$, y $F_h-\theta D\ge1$ contradice la maximalidad de $\theta$ porque $D$ está acotada.
+Así $D=0$, y
+$\Phi(h)=\alpha e^{m_-h}\big(\tfrac1{m_-}-\tfrac{m_-}{m_+^2}\big)+O(1)$, con un coeficiente positivo. Por tanto, para $\nu<\nu^*:=-m_-=2(\sqrt{1+2u}-1)<0$ la serie de $\mathcal G$
+converge absolutamente, y $|\mathcal G|\to\infty$ cuando $\nu\uparrow\nu^*$.
+
+\emph{5. Conclusión.} Con $x<\tfrac14$, $\nu^*>-0{,}27$, dentro del dominio del paso 2. Para $\nu\in(-1,\nu^*)$ las series de $\mathcal G$ y $F$ convergen absolutamente, y la identidad del paso 1 vale
+numéricamente (producto de Cauchy). Como $\nu F$ está acotada y $|\mathcal G|\to\infty$, se tiene $F(u,\nu^*)=\nu^*$. Así $F(u,\nu^*(u))=\nu^*(u)$ para
+$u\in(-\delta,0)$, con $\delta\le\tfrac18$, y, siendo los dos lados analíticos en $u$, para $|u|<\delta$. Como $\partial_\nu(F-\nu)=-1+O(u)$, la solución analítica de $F=\nu$ con
+$\nu(0)=0$ es única, y su serie de Taylor es la solución formal: $\nu_+=\nu^*$. La última forma sale de
+$\sqrt{1+4z}=1+2\sum_{s\ge1}(-1)^{s-1}C_{s-1}z^s$, con $z=u/2$.
+\end{proof}
+
+La demostración explica el plegado: las sumas irreducibles solas dan $1,1,3,\dots$, y la dependencia de $A_s$ en $\nu$, a través
+de los estados degenerados, lo corrige a $C_0,C_1,C_2,\dots$. La ecuación característica $m^2-4m+4x=0$ es la de una cadena de pasos
+libres al subir y con peso $e^{-4|y|}$ al bajar. Su raíz pequeña, $m_-=2(1-\sqrt{1-x})$, es la generatriz de Catalan, y la grande, $m_+$,
+solo aporta una capa límite. Numéricamente, la solución de la ecuación integral coincide con la de la ecuación diferencial a
+$3\times10^{-15}$, y la representación de Laplace reproduce $G_2$ y $G_3$ a $10^{-4}$.
+
+Con $E_{\rm sp}=\Delta/2-\cos2\theta+O(1/\Delta)$, (iii) da $R_n=\pi^2/(2n^2)\,(1+O(1/\Delta))+O(n^{-4})+O(\rho_n)$: la
+energía de giro es polinómica, y no exponencial como con $n$ par. Es la energía de giro $c/n^2$ de
+\cite{robustez}, con $c=\tfrac{\pi^2}8E_{\rm sp}''(0)$, ahora con las dos cotas.
+
+\paragraph{La sensibilidad con $n$ impar.} Con $n$ impar, el máximo de $v(n,\cdot)$ está en $\Theta=\pi$
+(Corolario~\ref{cor:paridadA}), y se estudia la caída entre los dos flujos especiales,
+$s(n)=v(n,\pi)-v(n,0)\ge0$. La sensibilidad de \cite{robustez}, $\sup_{\Theta,\Theta'}|v(n,\Theta)-v(n,\Theta')|$, es $\ge s(n)$, y
+el Teorema~\ref{teo:supremo}, más abajo, la acota por arriba con un estado de prueba para cada $\Theta$. Por el Lema~\ref{lem:reduccionA}, en $\Theta\in\{0,\pi\}$,
+\[
+  v(n,\Theta)=\min\Big\{\inf_{\Delta>-2\kappa}F_{n,\Theta}(\Delta),\ v_I\Big\},\qquad F_{n,\Theta}(\Delta)=\frac{4e_n(\Delta,\Theta)}{\Delta+2\kappa},
+  \qquad v_I=\frac{n-2}n,
+\]
+y, con $F_\infty(\Delta)=4e_\infty(\Delta)/(\Delta+2\kappa)$, $v_\infty=F_\infty(\Delta_\infty)<1$ es su mínimo, único
+(Proposición~\ref{prop:limiteA}); además $F_\infty$ es continua y tiende a $1$ en $\infty$, porque
+$\Delta/4\le e_\infty\le\Delta/4+\tfrac12$. Sea $\kappa_1=2{,}63157\times10^{-5}$, por debajo del $\kappa$ con $\Delta_\infty=19M_3=3{,}8\times10^4$,
+que es $2{,}6315789\times10^{-5}$ (por la condición de estacionariedad con la fórmula de Yang--Yang;
+$\Delta_\infty\kappa=1+3{,}5\times10^{-10}$ allí). Por la
+Proposición~\ref{prop:limiteA}(v), $\Delta_\infty>19M_3$ si $\kappa<\kappa_1$.
+
+\begin{corolario}[sensibilidad con $n$ impar]\label{cor:impar}
+Sean $0<\kappa<\kappa_1$, $D_1=\tfrac12(19M_3+\Delta_\infty)$ y
+\[
+  n_0(\kappa)=\max\Big\{\frac2{1-v_\infty},\ \frac{2{,}24}{F_\infty(D_1)-v_\infty}\Big\}.
+\]
+Para $n>n_0$ impar, los ínfimos del Lema~\ref{lem:reduccionA} en $\Theta=0$ y $\Theta=\pi$ son menores que $v_I$ y los alcanzan
+testigos XXZ en puntos $\Delta^\ast_0,\Delta^\ast_\pi>D_1$ con $F_\infty(\Delta^\ast_\Theta)\le v_\infty+2{,}24/n$, y
+\[
+  K(\Delta^\ast_\pi)\le s(n)\le K(\Delta^\ast_0),\qquad K(\Delta)=\frac{4R_n(\Delta)}{n(\Delta+2\kappa)},
+\]
+con $R_n(\Delta)=E_0(n,0)-E_0(n,\pi)$ en $\Delta$. En consecuencia,
+\[
+  \lim_{n\to\infty,\ n\ \rm impar}n^3s(n)=c_{\rm imp}(\kappa):=\frac{\pi^2}2\,\frac{E_{\rm sp}''(0)}{\Delta_\infty+2\kappa}>0,
+\]
+con $E_{\rm sp}$ en $\Delta_\infty$; cuando $\kappa\to0$, $c_{\rm imp}=2\pi^2\kappa\,(1+O(\kappa))$.
+\end{corolario}
+
+\begin{proof}
+Todo $\Delta\ge D_1$ está en la región del Teorema~\ref{teo:impar}(ii), así que
+$e_n(\Delta,\Theta)=e_\infty(\Delta)-\mathcal E_\Theta(\Delta)/n$, con $|\mathcal E_\Theta-E_{\rm sp}(\theta_n(\Theta))|\le\rho_n$, y
+\[
+  F_{n,\Theta}(\Delta)=F_\infty(\Delta)-\frac4n\,g_\Theta(\Delta),\qquad g_\Theta=\frac{\mathcal E_\Theta}{\Delta+2\kappa}.
+\]
+Cota de $g$: con $M=M_3$ y $x=M\epsilon\le1/19$, $\omega-2$ es analítica en el disco del
+Lema~\ref{lem:contrpared}, nula en $\epsilon=0$ y acotada por $B_\omega+2\le4{,}01$, así que, por el lema de Schwarz,
+$|\omega-2|\le4{,}01\,x\le0{,}212$ y $0{,}44\,\Delta\le E_{\rm sp}=\omega/(4\epsilon)\le0{,}553\,\Delta$. Como $\rho_n\le6\ll E_{\rm sp}$,
+$0\le g_\Theta\le0{,}56$ para $\Delta\ge D_1$.
+
+\emph{Gana el testigo XXZ.} $F_{n,\Theta}(\Delta_\infty)\le v_\infty<1-2/n=v_I$ si $n>2/(1-v_\infty)$. Como $F_{n,\Theta}\to+\infty$ en
+$-2\kappa$ y $\to v_I$ en $\infty$, el ínfimo, menor que $v_I$, se alcanza.
+
+\emph{Dónde está el mínimo.} $F_{n,\Theta}$ es cuasiconvexa, porque sus subniveles
+$\{e_n(\cdot,\Theta)-\tfrac c4(\cdot+2\kappa)\le0\}$ son convexos ($e_n$ es convexa, máximo de funciones
+afines). Y $F_{n,\Theta}(D_1)-F_{n,\Theta}(\Delta_\infty)\ge F_\infty(D_1)-v_\infty-\tfrac4n\,0{,}56>0$ si
+$n>2{,}24/(F_\infty(D_1)-v_\infty)$, que es positivo porque $D_1<\Delta_\infty$ y el mínimo de $F_\infty$ es único. Si un
+punto de mínimo $\Delta^\ast$ cumpliera $\Delta^\ast\le D_1$, la cuasiconvexidad daría
+$F_{n,\Theta}(D_1)\le\max\{F_{n,\Theta}(\Delta^\ast),F_{n,\Theta}(\Delta_\infty)\}=F_{n,\Theta}(\Delta_\infty)$. Así todos los puntos de
+mínimo están en $(D_1,\infty)$, y en ellos $F_\infty(\Delta^\ast)-v_\infty\le F_{n,\Theta}(\Delta^\ast)+\tfrac4ng-F_{n,\Theta}(\Delta_\infty)\le2{,}24/n$.
+
+\emph{La cota de Kohn por los dos lados.} Como $F_{n,\pi}(\Delta)-F_{n,0}(\Delta)=K(\Delta)$,
+$s=F_{n,\pi}(\Delta^\ast_\pi)-F_{n,0}(\Delta^\ast_0)$ está entre $F_{n,\pi}(\Delta^\ast_\pi)-F_{n,0}(\Delta^\ast_\pi)=K(\Delta^\ast_\pi)$ y
+$F_{n,\pi}(\Delta^\ast_0)-F_{n,0}(\Delta^\ast_0)=K(\Delta^\ast_0)$, por la minimalidad de cada $\Delta^\ast$.
+
+\emph{El límite.} Como $F_\infty$ es continua, tiende a $1>v_\infty$ en $\infty$ y tiene un único mínimo,
+$F_\infty(\Delta^\ast_\Theta)\le v_\infty+2{,}24/n$ da $\Delta^\ast_\Theta\to\Delta_\infty$. Por el Teorema~\ref{teo:impar}(iii),
+$|R_n-E_{\rm sp}(\tfrac\pi{2n})+E_{\rm sp}(0)|\le2\rho_n$, y $E_{\rm sp}$ es par y analítica en $\theta$ (sus coeficientes de
+Fourier, los $t_{2s}$, decaen como $19^{-s}$) y en $\epsilon$, así que
+$n^2[E_{\rm sp}(\tfrac\pi{2n})-E_{\rm sp}(0)]\to\tfrac{\pi^2}8E_{\rm sp}''(0)$ uniformemente en un entorno compacto de $\Delta_\infty$
+dentro de $(19M_3,\infty)$, y $n^2\rho_n\to0$ también. Así $n^3K(\Delta^\ast_\Theta)\to c_{\rm imp}$, y $n^3s$ queda entre
+los dos. Por último, de $4\epsilon E_{\rm sp}=E_{\rm p}+2\sum_{s\ge1}(-1)^st_{2s}\cos2s\theta$,
+$E_{\rm sp}''(0)=2\Delta t_2-2\Delta\sum_{s\ge2}(-1)^ss^2t_{2s}$, y las cotas de la demostración del Lema~\ref{lem:monotonia}
+dan $|E_{\rm sp}''(0)-4|\le2x\,(8{,}2+6{,}2\,S(x))$, con $x=M_3/\Delta$: es $\le3{,}81$ con $x\le1/19$, así que $E_{\rm sp}''(0)\ge0{,}19>0$,
+y es $O(1/\Delta)$. Con $\Delta_\infty\kappa=1+O(\kappa^2)$ (Proposición~\ref{prop:limiteA}(vi)) sale $c_{\rm imp}=2\pi^2\kappa(1+O(\kappa))$.
+\end{proof}
+
+El corolario reproduce, para $\kappa$ pequeño, la ley $n^3s\to c$ de \cite{robustez} (allí,
+$n^3s\to16{,}98$ con $\kappa=0{,}4$, fuera de este régimen) con la constante explícita en términos de la banda,
+y en forma cerrada si se acepta la Conjetura~\ref{conj:impar}: $c_{\rm imp}=4c/(\Delta_\infty+2\kappa)$, con el $c=\tfrac{\pi^2}8E_{\rm sp}''(0)$ de la energía de giro. La sensibilidad con
+$n$ impar no es exponencial sino $\sim2\pi^2\kappa/n^3$. Las constantes son malas: con $\kappa=\kappa_1/2$, $n_0\approx1{,}2\times10^{11}$,
+porque $1-v_\infty\approx\kappa^2$ y $F_\infty(D_1)-v_\infty\approx\kappa^2/9$. Numéricamente, la caída $1/n^3$ empieza tras el
+máximo de $n^2s$ (\cite{robustez}: $n\approx17$ con $\kappa=0{,}4$), pero el límite solo se alcanza con $n$ de cientos o
+miles. El umbral del techo de Ising es real, aunque mucho menor que $n_0$: al orden principal,
+$4e_n\approx\Delta(1-\tfrac2n)+\tfrac4n+\tfrac1\Delta$, y el ínfimo en $\Delta$ de $F_{n,\Theta}-v_I$ es negativo si y solo si
+$n\gtrsim2/\kappa+2$, con $\Delta^\ast$ mucho mayor que $\Delta_\infty$ cerca del umbral. Con $n\lesssim2/\kappa$ gana el testigo de Ising
+en $\Theta=0$, y entonces también en $\Theta=\pi$ (porque $F_{n,0}\le F_{n,\pi}$), $v(n,\pi)=v(n,0)=v_I$ y $s=0$.
+
+\paragraph{El supremo en $\Theta$.} Para acotar $\mathcal S(n)=\sup_{\Theta,\Theta'}|v(n,\Theta)-v(n,\Theta')|$ hace falta una cota
+inferior de $v(n,\Theta)$ con $\Theta$ genérica, es decir, un estado casi factible (Teorema~\ref{teo:puenteA}). En
+$\Theta=\pi$ lo hay exacto: por dualidad fuerte, el óptimo primal está en el autoespacio del testigo XXZ
+óptimo, que es el doblete fundamental de la banda. Con otra $\Theta$, el estado de prueba es una mezcla de
+estados de la banda con momentos $|\theta|\le\pi/n$ y corriente nula (o exponencialmente pequeña), cuyas marginales difieren de las de
+$\Theta=\pi$ en $O(\theta^2/n)=O(n^{-3})$. Las marginales salen de las derivadas de los niveles de la banda en $\epsilon$
+y en $\phi$ (Hellmann--Feynman), y la derivada en $\phi$ pide extender la construcción a $\phi$ complejo.
+
+\begin{lema}[flujo complejo]\label{lem:flujocomplejo}
+Sean $M\ge M_4:=2400$, $\delta=36/M$, $T=7{,}5/M$, $D_\flat=158/M$, $n\ge5$ impar y $\phi\in\mathbb C$ con
+$|{\rm Re}\,\phi|\le(\pi+1)/n$ y $|{\rm Im}\,\phi|\le1/n$. Las conclusiones del Lema~\ref{lem:contrpared} valen con estas
+constantes, con $C_E\le8\times10^{-4}$, y para $\phi$ real el punto fijo es el de ese lema. Para cada
+$k\in2\pi\mathbb Z/n$,
+\[
+  f(\epsilon,\phi)=\lambda_n(k)-n\,e^{\rm KT}(\epsilon)-\omega\big(k+\phi/2;\epsilon\big)
+\]
+(con $e^{\rm KT}$ y $\omega$ de flujo nulo) es analítica en $|\epsilon|<1/(2M)$ y en esa banda de $\phi$, y
+$|f|\le F'_n\,(2M|\epsilon|)^{(n+1)/2}$, con $F'_n=0{,}0016\,n+4{,}02$.
+\end{lema}
+
+\begin{proof}
+En la demostración del Lema~\ref{lem:contrpared}, $\phi$ solo entra por $|\cos\phi|\le1$, $|\epsilon\sin\phi|\le|\epsilon|\pi/n$ y
+$|e^{-is_b\phi}|=1$ (en la fuente). En la banda, $|\cos\phi|\le\cosh\tfrac15\le1{,}0201$, $|\sin\phi|\le4{,}27/n$ y
+$|e^{-is_b\phi}|\le e^{1/5}\le1{,}2215$. Con esos factores en las mismas desigualdades (los términos de $\cos\phi$, los
+de $\sin\phi$ con $4{,}27$ en lugar de $\pi$ y las fuentes), las tres condiciones de invariancia y las tres
+constantes de Lipschitz ($\le0{,}4993$) se cumplen en $M=2400$ y mejoran con $M$
+(\texttt{scripts/xxz\_impar\_ising.py}). Con $\phi$ real, los dos puntos fijos dan la misma serie de potencias,
+la de la recurrencia, así que coinciden. Para $f$: $|\lambda_n+n|\le C_En+2+T$; $|n\,e^{\rm KT}+n|\le Bn/2$; y, con
+$q=M_3|\epsilon|\le5/12$, $|\omega(k+\phi/2)|\le|E_{\rm p}|+\sum_y|t_y|e^{|y||{\rm Im}\,\phi|/2}\le2{,}006+2T_3\sum_{s\ge1}(qe^{1/5})^s\le2{,}013$, con $|E_{\rm p}|\le B_\omega-T_3\le2{,}006$ (de la cota de $B_\omega$) y los
+$t_y$ de $\mathbb Z$ ($|t_{2s}|\le T_3q^s$, $T_3=6{,}2/M_3$). Los coeficientes de Taylor de $f$ en $\epsilon$ son funciones
+enteras de $\phi$ (polinomios en $\cos\phi$, $\sin\phi$ y $e^{\pm i\phi}$, y polinomios trigonométricos en $k+\phi/2$), y
+por los Lemas~\ref{lem:localpared} y~\ref{lem:covpared} se anulan hasta el orden $(n-1)/2$ para $\phi$ real, luego
+para todo $\phi$. El lema de Schwarz en el disco de radio $1/(2M)$ concluye.
+\end{proof}
+
+\begin{lema}[marginales de la banda]\label{lem:margbanda}
+Sean $\phi$ real con $|\phi|\le\pi/n$, $0<\epsilon<1/(4M_4)$ y $\Psi$ el autovector de $\widetilde H_n(\phi)$ de la banda con
+$S^z=\tfrac12$ y momento $k$, con $\theta=k+\phi/2-\pi/2$ y $\Omega(\theta)=\omega(\theta+\tfrac\pi2)$. Su marginal de enlace, la
+misma en todos, tiene $\ev{Z_i}=1/n$ y, con $(XX+YY)_\phi=\cos\phi\,(XX+YY)+\sin\phi\,(XY-YX)$ y
+$(XY-YX)_\phi=\partial_\phi(XX+YY)_\phi$, los términos de~\eqref{eq:H} en el marco girado en $\phi$ por enlace,
+\[
+  \ev{ZZ}=e^{\rm KT}-\epsilon\,\partial_\epsilon e^{\rm KT}+\frac{\Omega-\epsilon\partial_\epsilon\Omega+f-\epsilon\partial_\epsilon f}n,\quad
+  \ev{(XX+YY)_\phi}=\partial_\epsilon e^{\rm KT}+\frac{\partial_\epsilon\Omega+\partial_\epsilon f}n,\quad
+  \ev{(XY-YX)_\phi}=\frac{\tfrac12\partial_\theta\Omega+\partial_\phi f}{\epsilon\,n},
+\]
+con $|\partial_\epsilon f|\le4M_4F'_n(4M_4\epsilon)^{(n-1)/2}$ y $|\partial_\phi f|\le nF'_n(2M_4\epsilon)^{(n+1)/2}$. La imagen de $\Psi$ por la
+inversión de espín compuesta con la conjugación compleja tiene las mismas tres y $\ev{Z_i}=-1/n$.
+\end{lema}
+
+\begin{proof}
+Por la Proposición~\ref{prop:separacion}, $\lambda_n(k)$ es simple en el sector de $S^z=\tfrac12$ y momento $k$, y
+$\Psi=\Psi_k=\sum_ye^{iky}W_y$ es analítico en $(\epsilon,\phi)$ en la banda del Lema~\ref{lem:flujocomplejo}, que contiene a
+$|\phi|\le\pi/n$ en su interior; derivando $\widetilde H_n\Psi=\lambda_n\Psi$ y proyectando sobre $\Psi$ sale Hellmann--Feynman,
+también en $|\phi|=\pi/n$. Con $\widetilde H_n=\sum_b[ZZ+\epsilon(XX+YY)_\phi]$ en los ejes
+originales, $\partial_\epsilon\lambda_n=\sum_b\ev{(XX+YY)_\phi}$, $\lambda_n-\epsilon\partial_\epsilon\lambda_n=\sum_b\ev{ZZ}$ y
+$\partial_\phi\lambda_n=\epsilon\sum_b\ev{(XY-YX)_\phi}$; como $\Psi$ es autovector de la traslación, todos los enlaces dan lo
+mismo, y $\sum_i\ev{Z_i}=2S^z=1$. Se sustituye $\lambda_n=n\,e^{\rm KT}+\Omega(\theta)+f$. Las cotas de las derivadas son las de
+Cauchy: en $\epsilon$, con el círculo de radio $\epsilon$, dentro del disco de radio $1/(2M_4)$ porque $4M_4\epsilon<1$; en $\phi$,
+con el de radio $1/n$, dentro de la banda del Lema~\ref{lem:flujocomplejo}. La antiunitaria conserva
+$\widetilde H_n(\phi)$, fija $ZZ$, $XX+YY$ y $XY-YX$ y cambia el signo de $Z$.
+\end{proof}
+
+\begin{teorema}[supremo con $n$ impar]\label{teo:supremo}
+Sean $0<\kappa<\kappa_1$ y $n>n_0(\kappa)$ impar, como en el Corolario~\ref{cor:impar}. Entonces
+\[
+  s(n)\le\mathcal S(n)\le76\Big[\frac{207}{n^3}+2M_4F'_n\Big(\frac{4M_4}{\Delta^\ast_\pi}\Big)^{(n-1)/2}\Big],
+\]
+con $\Delta^\ast_\pi>D_1>19M_3$. En particular, $c_{\rm imp}\le\liminf n^3\mathcal S(n)\le\limsup n^3\mathcal S(n)\le1{,}6\times10^4$: con $n$ impar la
+sensibilidad es de orden $n^{-3}$ también como supremo en $\Theta$.
+\end{teorema}
+
+\begin{proof}
+Por la periodicidad de $v(n,\cdot)$ (Sección~\ref{sec:prueba}) basta $|\Theta|\le\pi$, y por el
+Corolario~\ref{cor:paridadA}, $\mathcal S(n)=v(n,\pi)-\inf_\Theta v(n,\Theta)$. Se trabaja en $\Delta=\Delta^\ast_\pi$, con $\epsilon=1/\Delta^\ast_\pi$,
+y, en cada $\Theta$, con $\phi=-\Theta/n$, como en la demostración del Corolario~\ref{cor:robustez}: con ese signo, en el marco
+girado en $\phi$ los datos tienen $\ev{(XX+YY)_\phi}=-2\kappa p$ y $\ev{(XY-YX)_\phi}=0$ para toda $\Theta$ (con $\phi=+\Theta/n$
+quedaría una corriente $2\kappa p\sin(2\Theta/n)$).
+
+\emph{El óptimo en $\pi$.} Por el Corolario~\ref{cor:impar}, en $\Theta=\pi$ el valor lo da el testigo XXZ con
+$\Delta^\ast_\pi$, $\sum_eh_e=-4H_n(\Delta^\ast_\pi,\pi)$. Por dualidad fuerte hay un óptimo primal $\chi$ con
+$\tr(\chi\sum_eh_e)=\lambda_{\max}$, es decir, soportado en el fundamental de $H_n(\Delta^\ast_\pi,\pi)$. Por la
+Proposición~\ref{prop:separacion} es un nivel de la banda en cada sector $S^z=\pm\tfrac12$, y es el de $\theta=0$: por la
+demostración del Lema~\ref{lem:monotonia}, $dE_{\rm sp}/d\theta\ge0{,}09\sin2\theta$, así que
+$E_{\rm sp}(\theta)-E_{\rm sp}(0)\ge0{,}09\sin^2(\pi/n)$ para los demás $\theta$ permitidos, que supera $2\rho_n$ (los niveles distan
+$\le\rho_n$ de $-n\,e_\infty+E_{\rm sp}$) para $n\ge11$, y $n_0$ es mucho mayor. Promediado en la $U(1)$ (los datos son
+invariantes), $\chi$ es una mezcla de los dos, y
+$\ev{Z_i}=0$ obliga a pesos $\tfrac12$. Así la mezcla $\tfrac12$--$\tfrac12$ del doblete tiene exactamente las marginales de los
+datos en $\pi$ con $p=v(n,\pi)$; en el marco girado, sus componentes son las del Lema~\ref{lem:margbanda} con
+$\theta=0$, y la corriente es nula.
+
+\emph{El estado en $\Theta$.} Los $\theta$ permitidos con flujo $\Theta$ distan $\pi/n$ entre sí, así que hay
+$\theta_+\in[0,\pi/n]$ y $\theta_-\in[-\pi/n,0)$ permitidos. Por el Lema~\ref{lem:monotonia}, $\partial_\theta\Omega(\theta_+)\ge0\ge\partial_\theta\Omega(\theta_-)$,
+así que las corrientes $J_\pm=\ev{(XY-YX)_\phi}$ de los dos estados cumplen $J_+\ge-\nu$ y $J_-\le\nu$, con
+$\nu=|\partial_\phi f|/(\epsilon n)$. Si $J_+\ge0\ge J_-$, una mezcla $w\,\rho_++(1-w)\,\rho_-$ tiene corriente nula; si no, uno
+de los dos tiene $|J|\le\nu$ y se toma solo ese. Cada $\rho_\pm$ es la mezcla $\tfrac12$--$\tfrac12$ del estado de la banda
+y de su imagen por la antiunitaria, que anula $\ev{Z_i}$. El estado resultante es invariante por
+traslación, con la misma marginal en todas las aristas.
+
+\emph{La distancia.} Una marginal invariante por la $U(1)$ y con $\ev{Z_i}=0$ es
+$\tfrac I4+\tfrac14\big[\ev{ZZ}ZZ+\tfrac12\ev{XX+YY}(XX+YY)+\tfrac12\ev{XY-YX}(XY-YX)\big]$, así que la distancia en norma traza
+entre dos de ellas es como mucho $|\delta\ev{ZZ}|+\tfrac12|\delta\ev{XX+YY}|+\tfrac12|\delta\ev{XY-YX}|$, con los mismos
+ejes girados para las dos. Por el Lema~\ref{lem:margbanda}, las partes de $e^{\rm KT}$ se cancelan, y quedan las
+diferencias de $\Omega-\epsilon\partial_\epsilon\Omega$ y de $\partial_\epsilon\Omega$ entre $\theta_\pm$ y $0$, divididas por $n$, más los términos de
+$f$. Con $|\theta_\pm|\le\pi/n$ y $x=M_3\epsilon\le1/19$, y $\Omega=E_{\rm p}+2\sum_s(-1)^st_{2s}\cos2s\theta$,
+\[
+  |\partial_\theta^2\partial_\epsilon\Omega|\le8\sum_ss^2|\partial_\epsilon t_{2s}|\le8\Big[2+32{,}8x+6{,}2\sum_{s\ge2}s^22^sx^{s-1}\Big]\le83{,}7,\qquad
+  |\partial_\theta^2(\Omega-\epsilon\partial_\epsilon\Omega)|\le\frac{6{,}06}{M_3},
+\]
+por el lema de Cauchy en el círculo de radio $\epsilon$ aplicado a $t_2-2\epsilon$ ($|\cdot|\le8{,}2\,x^2/M_3$ por Schwarz, como en
+el Lema~\ref{lem:monotonia}) y a $t_{2s}$ ($|\cdot|\le T_3(2x)^s$). Así la parte en $\theta$ de la distancia es
+$\le\frac{\pi^2}{2n^3}\big(\tfrac12\,83{,}7+\tfrac{6{,}06}{M_3}\big)\le\frac{207}{n^3}$. Los términos de $f$, de los dos estados y de la
+corriente residual $\nu$, suman como mucho $F'_n(4M_4\epsilon)^{(n-1)/2}\big[\tfrac{16M_4\epsilon+4M_4}n+M_4\big]\le2M_4F'_n(4M_4\epsilon)^{(n-1)/2}$.
+Los datos en $\Theta$ y en $\pi$, con el mismo $p$, son la misma matriz en sus marcos girados, así que el estado
+cumple la hipótesis (P) del Teorema~\ref{teo:puenteA} en $\Theta$ con $p^\ast=v(n,\pi)$ y $\varepsilon_P$ igual a esa suma.
+
+\emph{Conclusión.} El Teorema~\ref{teo:puenteA} da $v(n,\Theta)\ge v(n,\pi)(1-\varepsilon_P/r')\ge v(n,\pi)-76\,\varepsilon_P$, con $1/r'=76$ y
+$v\le1$, para toda $\Theta$. Con $\Delta^\ast_\pi>D_1$, $4M_4/\Delta^\ast_\pi<0{,}26$ y el término exponencial es $o(n^{-3})$; la cota
+inferior $S\ge s$ y el Corolario~\ref{cor:impar} dan el $\liminf$.
+\end{proof}
+
+Las constantes de las dos cotas están lejos: $c_{\rm imp}\approx2\pi^2\kappa\approx5\times10^{-4}$ con $\kappa=\kappa_1$, frente a
+$1{,}6\times10^4$. La de arriba es casi toda del factor $76=1/r'$ de la dilución y de la cota de la derivada
+segunda de la banda. El teorema siguiente las hace coincidir, por el lado dual.
+
+\paragraph{El mínimo en $\Theta=0$.} Con $\Theta$ genérica, el dual de \cite{robustez} es un ínfimo sobre los testigos
+XXZ con flujo y anisotropía libres (Lema~\ref{lem:dualgenA}). Basta, pues, comparar cada uno con el mejor
+testigo en $\Theta=0$, y para eso hace falta que, con $n$ impar, la energía fundamental sea máxima en flujo
+$0$. Para $\Delta$ grande sale de la banda.
+
+\begin{lema}[máximo en $\Phi=0$]\label{lem:maxflujo}
+Sean $n\ge21$ impar y $\Delta>19M_3$. Entonces $E_0(n,\Delta,\Phi)\le E_0(n,\Delta,0)$ para todo $\Phi$.
+\end{lema}
+
+\begin{proof}
+Por la periodicidad de $E_0$ en $\Phi$ y su paridad (la conjugación compleja en la base producto lleva $H_n(\Phi)$ a
+$H_n(-\Phi)$), basta $\Phi\in[0,\pi]$. Por la
+Proposición~\ref{prop:separacion}, $E_0$ es el menor de los niveles $\tfrac\Delta4\lambda_n(k)$, y en las unidades de $H_n$
+cada uno es $-n\,e_\infty+E_{\rm sp}(\theta)+f_H$, con $\theta=k+\Phi/(2n)-\pi/2$ y $f_H=\tfrac\Delta4f$. Con $\Phi=0$ los $\theta$
+permitidos son $\pm\pi/(2n),\pm3\pi/(2n),\dots$; por la demostración del Lema~\ref{lem:monotonia},
+$dE_{\rm sp}/d\theta\ge0{,}09\sin2\theta$ en $[0,\pi/2]$, así que $E_{\rm sp}(\theta)-E_{\rm sp}(\theta')\ge0{,}09(\sin^2\theta-\sin^2\theta')$ si
+$0\le\theta'\le\theta\le\pi/2$, y los dos niveles con $|\theta|=\pi/(2n)$ son los fundamentales: los valores de $E_{\rm sp}$ de los demás están por encima en
+$0{,}09\big(\sin^2\tfrac{3\pi}{2n}-\sin^2\tfrac\pi{2n}\big)$, que supera $2\rho_n$ con $n\ge21$. Con $\Phi=0$ el hamiltoniano es real, y la conjugación compleja, que conmuta con $H_n$ y con la traslación, lleva el momento $k$ a $-k$, es decir, $\theta$ a $-\theta$ módulo $\pi$: los dos niveles con $\theta=\pm\pi/(2n)$ coinciden y son $E_0(0)$. Sea $k_1$ el momento con
+$\theta=-\pi/(2n)$ en $\Phi=0$, y $g(\Phi)$ su nivel; al crecer $\Phi$ hasta $\pi$, su $\theta=(\Phi-\pi)/(2n)$ va de $-\pi/(2n)$ a
+$0$. Por el Lema~\ref{lem:margbanda}, $|\partial_\Phi f_H|\le b:=\tfrac\Delta4F'_n(2M_4/\Delta)^{(n+1)/2}$, así que
+\[
+  g'(\Phi)=\frac{E_{\rm sp}'(\theta)}{2n}+\partial_\Phi f_H\le-\frac{0{,}09}{2n}\sin\frac{\pi-\Phi}n+b
+  \le-\frac{0{,}09}{\pi n^2}(\pi-\Phi)+b,
+\]
+y $g(0)-g(\Phi)\ge\frac{0{,}09}{\pi n^2}(\pi\Phi-\tfrac{\Phi^2}2)-b\Phi\ge\Phi\big(\tfrac{0{,}045}{n^2}-b\big)\ge0$, porque $n^2b$ decrece con $\Delta$ y con
+$n$, y en $\Delta=19M_3$, $n=21$ vale $5\times10^{-6}<0{,}045/21^2=1{,}0\times10^{-4}$. Así
+$E_0(\Phi)\le g(\Phi)\le g(0)=E_0(0)$.
+\end{proof}
+
+\begin{teorema}[el mínimo en $\Theta=0$]\label{teo:minimo}
+Sean $0<\kappa<\kappa_1$, $g_1=F_\infty(D_1)-v_\infty$ y $n$ impar con $n>\max\{2/(1-v_\infty),\,14{,}24/g_1,\,21\}$. Entonces
+$v(n,\Theta)\ge v(n,0)$ para todo $\Theta$, así que $\mathcal S(n)=s(n)$ y
+\[
+  \lim_{n\to\infty,\ n\ \rm impar}n^3\,\mathcal S(n)=c_{\rm imp}(\kappa).
+\]
+\end{teorema}
+
+\begin{proof}
+Por el Lema~\ref{lem:dualgenA}, $v(n,\Theta)$ es el ínfimo de $Q_\Theta(\Delta,\Phi)=4e_n(\Delta,\Phi)/\big(\Delta+2\kappa\cos((\Phi-\Theta)/n)\big)$
+en los $(\Delta,\Phi)$ con denominador positivo, incluido el límite $\Delta\to\infty$, que da $v_I$. Como $e_n>0$ (el
+hamiltoniano no tiene traza) y el denominador está en $(0,\Delta+2\kappa]$, $Q_\Theta(\Delta,\Phi)\ge4e_n(\Delta,\Phi)/(\Delta+2\kappa)$, y
+basta ver que esto es $\ge v(n,0)$, que es $=\min\{F_{n,0}(\Delta^\ast_0),v_I\}\le v_\infty<1$ (Corolario~\ref{cor:impar}). Tres
+regiones de $\Delta$:
+
+\emph{$-2\kappa<\Delta\le1$.} Sea $u=e_\infty-\Delta/4$. Como $e_\infty$ es lipschitziana de constante $\tfrac14$ (es límite de
+máximos de funciones afines de $\Delta$ con pendientes $-\ev{S^z_iS^z_{i+1}}\in[-\tfrac14,\tfrac14]$), $u$ no crece, y
+$u\ge u(1)=\ln2-\tfrac12\ge0{,}193$ \cite{hulthen}. Con el Lema~\ref{lem:tamfinitoA},
+$4e_n(\Delta,\Phi)\ge\Delta+4u-4(1+|\Delta|/2)/n\ge\Delta+0{,}77-6/n>\Delta+2\kappa$, y el cociente es $>1$.
+
+\emph{$1\le\Delta\le D_1$.} Por el Lema~\ref{lem:tamfinitoA}, $|e_n(\Delta,\Phi)-e_n(\Delta,0)|\le(2+\Delta)/n$, así que el cociente es
+$\ge F_{n,0}(\Delta)-4(2+\Delta)/(n\Delta)\ge F_{n,0}(\Delta)-12/n$. Por la demostración del Corolario~\ref{cor:impar}, $F_{n,0}$ es
+cuasiconvexa con sus puntos de mínimo en $(D_1,\infty)$, así que $F_{n,0}(\Delta)\ge F_{n,0}(D_1)\ge F_\infty(D_1)-2{,}24/n$, y
+$v(n,0)\le F_{n,0}(\Delta_\infty)\le v_\infty$. El cociente es, pues, $\ge v(n,0)+g_1-14{,}24/n>v(n,0)$.
+
+\emph{$\Delta>D_1$.} Por el Lema~\ref{lem:maxflujo}, $e_n(\Delta,\Phi)\ge e_n(\Delta,0)$, y el cociente es
+$\ge F_{n,0}(\Delta)\ge\inf F_{n,0}\ge v(n,0)$.
+
+El límite $\Delta\to\infty$ (el testigo de Ising) da $v_I\ge v(n,0)$.
+
+Así $v(n,\Theta)\ge v(n,0)$, y con el Corolario~\ref{cor:paridadA}, $\mathcal S(n)=v(n,\pi)-v(n,0)=s(n)$. El límite es el del
+Corolario~\ref{cor:impar}.
+\end{proof}
+
+Con el Teorema~\ref{teo:minimo}, el Teorema~\ref{teo:supremo} queda superado como cota de $\mathcal S$; lo que aporta
+es el estado de prueba explícito en cada $\Theta$. El argumento dual es el de Marshall al revés: allí, el
+máximo en $\Phi=\pi$ de $e_n$ (Proposición~\ref{prop:marshallimpar}) da el máximo de $v$ en $\Theta=\pi$; aquí, el mínimo de
+$e_n$ en $\Phi=0$ da el mínimo de $v$ en $\Theta=0$, pero solo se demuestra para $\Delta$ grande, con la banda, y por eso
+hacen falta las otras dos regiones.
 
 \begin{conjetura}\label{conj:impar}
-Para $\Delta$ grande y $n$ impar,
-\[
-  E_0(n,\Phi)=-n\,e_\infty(\Delta)+E_{\rm sp}\Big(\frac{\operatorname{dist}(\Phi-\pi,2\pi\mathbb Z)}{2n}\Big)
-  +O\big(n^{-1/2}e^{-n/\xi}\big),
-\]
-con $E_{\rm sp}$ la banda de la pared: la pared tiene $S^z=\pm\tfrac12$ y ve la mitad del flujo.
+La $E_{\rm sp}$ del Teorema~\ref{teo:impar} es la dispersión de \cite{des-cloizeaux-gaudin,jkm},
+$E_{\rm sp}(\theta)=\pi^{-1}\sinh\gamma\,K(k)\sqrt{1-k^2\cos^2\theta}$.
 \end{conjetura}
 
-De ella saldrían la energía de giro $E_0(n,0)-E_0(n,\pi)=c/n^2+O(n^{-4})$ y la sensibilidad $1/n^3$
-de \cite{robustez}. Una demostración debería extender \cite[Teorema~2]{dk-kink} con flujo: en el sector
-de momento $k$, el flujo debería entrar como $k\to k+\Phi/(2n)$ salvo términos que dan la vuelta. El
-argumento de este artículo no basta, porque con una pared no hay un estado de referencia
-invariante por traslación con el que comparar orden a orden.
+Por el Teorema~\ref{teo:impar}(o) y la Proposición~\ref{prop:separacion}, $\tfrac\Delta4\lambda_n(k)$ es el mínimo del
+espectro de $H_n$ en el sector $S^z=\tfrac12$ y momento $k$, y los $\theta$ correspondientes son densos; así, con
+$\Delta>M_3$, $E_{\rm sp}(\theta)$ es el límite de ese mínimo más $n\,e_\infty$ cuando $n\to\infty$ con $\theta_{k_n}\to\theta$, y la
+conjetura es una afirmación sobre el XXZ, sin referencia al desarrollo; la
+apoyan la ecuación~\eqref{eq:imparbethe}, que no es rigurosa, y los números de la tabla siguiente.
+
+\paragraph{Números.} \texttt{scripts/xxz\_impar\_ising.py} compara la diagonalización exacta en el
+sector $S^z=\tfrac12$ con $-n\,e_\infty+E_{\rm sp}(\theta_n(\Phi))$, con la fórmula elíptica. El residuo $r_n$
+va como $\Delta^{-(n-1)/2}$ con $\Phi=0$, $\pi/2$ y $\pi$: el exponente local entre $\Delta=25$ y $40$ está a
+menos de $0{,}11$ de $(n-1)/2$ en $n=5,\dots,13$. Es el exponente $\lceil n/2\rceil-1$ del
+Teorema~\ref{teo:energia}, ahora con $n$ impar.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rccc}
+\toprule
+$n$ & $r_n(0)\,\Delta^{(n-1)/2}$ & $r_n(\pi/2)\,\Delta^{(n-1)/2}$ & $r_n(\pi)\,\Delta^{(n-1)/2}$\\
+\midrule
+5 & $-0{,}25$ & $+0{,}42$ & $+0{,}74$\\
+7 & $-0{,}30$ & $+0{,}76$ & $+1{,}23$\\
+9 & $-0{,}41$ & $+1{,}37$ & $+2{,}15$\\
+11 & $-0{,}60$ & $+2{,}52$ & $+3{,}88$\\
+13 & $-0{,}94$ & $+4{,}68$ & $+7{,}10$\\
+\bottomrule
+\end{tabular}
+\caption{Residuo $r_n=E_0+n\,e_\infty-E_{\rm sp}(\theta_n(\Phi))$, con la $E_{\rm sp}$ elíptica, con $\Delta=40$, en las unidades de $H_n$.}\label{tab:impar}
+\end{table}
+El residuo cambia de signo con $\Phi$ ($r_n(0)<0<r_n(\pi)$ en todos los casos): no es una corrección
+uniforme de la energía de la pared, sino un término que depende del momento, como la nube de la pared
+al dar la vuelta. Los coeficientes casi se duplican cada dos sitios, compatible con la tasa
+$(2/\Delta)^{n/2}$ del caso par. El mismo guion comprueba la Proposición~\ref{prop:marshallimpar}
+($E_0(n,\Phi)\ge E_0(n,\pi)$ con $n=5,\dots,11$, $\Delta=3$ y $10$, y el fundamental de $\Phi=\pi$ positivo tras
+$V$ y único en su sector), que los saltos y la banda tienen la estructura de los Lemas~\ref{lem:blochpared}
+y~\ref{lem:localpared}, que el sector $S^z=\tfrac32$ queda por encima, como da la
+Proposición~\ref{prop:separacion} (el hueco medido es $0{,}95\,\Delta$ con $\Delta=60$), y las constantes de los
+Lemas~\ref{lem:contrpared} y~\ref{lem:monotonia} y de la Proposición~\ref{prop:separacion}.
 
 %=====================================================================
 \section{Comprobaciones numéricas}\label{sec:numeros}
@@ -1073,19 +2568,101 @@ $\Delta$ & $n$ & $\delta_n(0)$ & $\delta_n(\pi/2)$ & $2(2/\Delta)^{n/2}$\\
 \end{center}
 La tasa es $(2/\Delta)^{n/2}$, la misma que la de la energía, y la dependencia en $\Theta$ es menor que
 un $2$\,\%. Con $\Theta=\pi$ la distancia es menor, pero depende de la combinación del doblete
-degenerado que devuelve el diagonalizador.
+degenerado que devuelve el diagonalizador; el estado de prueba, que se construye a continuación, no
+tiene esa ambigüedad.
+
+\paragraph{Los objetos de las demostraciones.} Las tablas anteriores comprueban los enunciados. El
+guion \texttt{scripts/xxz\_kt\_puntofijo.py} (datos en \texttt{data/xxz\_kt\_puntofijo.csv}) construye,
+en anillos de hasta $12$ sitios y con las $2^n$ coordenadas $g(X)$, los puntos fijos que usan las
+demostraciones, y comprueba lo que de ellos afirman los lemas.
+\begin{itemize}
+\item \emph{La ecuación~\eqref{eq:H}.} $UR\widetilde H_nR^{-1}U^{-1}$ coincide elemento a elemento, a
+  $4\times10^{-16}$, con el operador de~\eqref{eq:H} ($n=6$) y con el de~\eqref{eq:H} más $h_{b_0}$
+  ($n=7$, con $U_0$), con flujo nulo y con $\phi=0{,}41$.
+\item \emph{El punto fijo sin flujo} (Lemas~\ref{lem:dk} y~\ref{lem:analitico}). Con $n=4,\dots,12$ y
+  $\Delta=50$, $100$ y $400$, la iteración de $F_n$ desde $0$ converge en $6$--$10$ pasos. Sus $E_\pm$
+  de~\eqref{eq:Epm} son los fundamentales de los dos sectores de paridad a $4\times10^{-14}$. Además,
+  $\|g\|_{45}=0{,}094$ frente a $\delta=0{,}178$, $|g(X)|\le\tfrac14\cdot\tfrac\delta2(45\epsilon)^{w(X)}$ (la
+  igualdad la da la fuente en los enlaces), y la constante de contracción medida en la norma del lema es
+  $\le0{,}11$ frente a $\tfrac12$. Con $\epsilon$ complejo en el círculo $|\epsilon|=0{,}999/45$ ($24$ ángulos,
+  $n\le10$), la iteración converge con la misma norma y $|E_\pm/n+1|\le5\times10^{-4}$, frente a la cota
+  $B/2=0{,}0506$ del Lema~\ref{lem:analitico}. Como orientación sobre las constantes, la iteración
+  converge al fundamental exacto hasta $\Delta=3$ con $n\le10$ (y hasta $\Delta=2$ con $n=6$), muy por
+  debajo de $\Delta>45$.
+\item \emph{El cuasi-modo} (ec.~\eqref{eq:cuasimodo} y Lema~\ref{lem:dkflujo}). Con $\Theta=\pi/2$,
+  $\|(H-E)\psi\|=|r|\,\|\psi\|$ a precisión de máquina, hay un autovalor a distancia $\le|r|$ de $E$,
+  $\|g\|_\sharp=0{,}077$ frente a $8/54=0{,}148$, y el exponente de $|r|$ en $\epsilon$ entre $\Delta=60$ y $120$
+  es $n/2$ a $2\times10^{-3}$ ($n=6,\dots,12$). El resto depende del flujo como
+  $r(\Theta)=r(0)\cos(\Theta/2)\big(1+\epsilon^2\Theta^2/(2n)+\dots\big)$ (la corrección escala como $\epsilon^2$, $\Theta^2$ y $1/n$),
+  y con $\Theta=\pi$ se anula: allí el cuasi-modo es un autovector exacto ($|r|\le3\times10^{-16}$).
+\item \emph{El doblete} (Teorema~\ref{teo:doblete}). Con diagonalización exacta y $\Delta=6$ y $10$ (fuera del
+  umbral $\epsilon\le1/(16n)$ del teorema), $n=6,8,10$ y $\Theta=\pi/3$, $\pi/2$ y $2\pi/3$, el residuo relativo
+  $[D(\Theta)-D(0)\cos^2(\Theta/2)]/D(0)$ es $\le1{,}1\times10^{-4}$, y decrece con $\Delta$ y con $n$. Con $\Theta=\pi$, $D/D(0)\le10^{-20}$:
+  el doblete es degenerado a precisión de máquina.
+\item \emph{El estado de prueba} (Teorema~\ref{teo:prueba}). La distancia $\delta_n^{\rm KT}(\Theta)$ entre la
+  marginal media de $\Psi_{n,\phi}$ y la girada de la cadena infinita es:
+  \begin{center}\small
+  \begin{tabular}{rcccccc}
+  \toprule
+  $n$ & \multicolumn{2}{c}{$\Delta=8$} & \multicolumn{2}{c}{$\Delta=12$} & \multicolumn{2}{c}{$\Delta=30$}\\
+  & $\Theta=0$ & $\Theta=\pi$ & $\Theta=0$ & $\Theta=\pi$ & $\Theta=0$ & $\Theta=\pi$\\
+  \midrule
+  6 & $1{,}40\times10^{-4}$ & $1{,}16\times10^{-4}$ & $1{,}88\times10^{-5}$ & $1{,}55\times10^{-5}$ & $1{,}91\times10^{-7}$ & $1{,}58\times10^{-7}$\\
+  8 & $7{,}23\times10^{-6}$ & $5{,}16\times10^{-6}$ & $4{,}37\times10^{-7}$ & $3{,}11\times10^{-7}$ & $7{,}13\times10^{-10}$ & $5{,}11\times10^{-10}$\\
+  10 & $3{,}91\times10^{-7}$ & $2{,}49\times10^{-7}$ & $1{,}06\times10^{-8}$ & $6{,}75\times10^{-9}$ & $2{,}80\times10^{-12}$ & $1{,}78\times10^{-12}$\\
+  12 & $2{,}16\times10^{-8}$ & $1{,}26\times10^{-8}$ & $2{,}65\times10^{-10}$ & $1{,}53\times10^{-10}$ & $1{,}03\times10^{-14}$ & $5{,}55\times10^{-15}$\\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Cae como $\epsilon^{n-1}$, no como $\epsilon^{n/2-1}$: el exponente local entre $\Delta=12$ y $30$ es $7{,}0$, $9{,}0$ y
+  $11{,}1$ con $n=8$, $10$ y $12$, como predice el Teorema~\ref{teo:refinamiento}. Es mucho mejor que el fundamental de
+  la tabla anterior. Con flujo nulo se ve por qué: la marginal media de $\Psi$ es
+  $\tfrac12(\bar\rho_++\bar\rho_-)+\tfrac12(w_+-w_-)(\bar\rho_+-\bar\rho_-)$, con $w_\pm=\|\Psi_\pm\|^2/\|\Psi\|^2$. El primer
+  sumando sale, por Hellmann--Feynman, del centro del doblete. En el segundo, $w_+-w_-$ es el valor
+  medio de $\sigma(\Lambda)$ con el peso $\psi^2$, de orden $\epsilon^{n/2}$, y $\bar\rho_+-\bar\rho_-$ es de orden
+  $\epsilon^{n/2-1}$. Medidos entre $\Delta=8$ y $16$ con $n=6,8,10$, los exponentes son $n$ (de $5{,}9$ a
+  $9{,}9$) para $\tfrac12(E_++E_-)-n\,e^{\rm KT}$ y $n/2$ (de $2{,}96$ a $4{,}95$) para $w_+-w_-$. Además,
+  $\tfrac12(E_++E_-)-n\,e^{\rm KT}\approx r^2$: el cociente es $1{,}02$ con $n=10$ y $\Delta=16$. La dependencia en
+  $\Theta$ es de hasta un $46$\,\% (la distancia es mínima en $\Theta=\pi$), sin cambiar la tasa.
+\item \emph{El Lema~\ref{lem:polimeros}.} En el círculo $|\epsilon|=0{,}999/232$ ($16$ ángulos, $n=6,8,10$,
+  $\Theta=0$ y $\pi$), el máximo de $|m_O|$ sobre las $16$ unidades matriciales de todas las aristas es
+  $1{,}0000$, frente a $B'=6274$, y $|\sum\tilde\psi\psi|\ge0{,}9999\sum|\tilde\psi\psi|$: el denominador no se acerca
+  a $0$. Casi toda la constante $C\approx10^5$ del Teorema~\ref{teo:prueba} es holgura de la cota.
+\item \emph{La ecuación de Bloch} (Lemas~\ref{lem:blochpared} y~\ref{lem:contrpared}, Proposición~\ref{prop:separacion}).
+  Con $n=5,\dots,11$ impar, $\Delta=60$ y $2500$ y $\Phi=0$, $\pi/2$ y $\pi$, se comprueban en primer lugar los
+  ingredientes combinatorios: $T'^y1=\sigma(A_y)$, como en~\eqref{eq:Tprima}; $D(X)\ge2$ y
+  $D(X)\ge|\partial X|/2$ en $\mathcal X$; y que los coeficientes impares de $\mathcal N_0$ se anulan.
+  La iteración de~\eqref{eq:blochfijo} desde $(0,0)$ converge en $5$--$10$ pasos, y su punto fijo
+  cumple $HW_0=EW_0+\sum_yt_yW_y$ a $2\times10^{-15}$. Los $n$ niveles $\lambda_n(k)$ son reales y coinciden a
+  $4\times10^{-14}$ con los $n$ autovalores más bajos del espacio de las funciones pares: son autovalores
+  exactos, como afirma el Lema~\ref{lem:blochpared}, y no aproximaciones. El siguiente autovalor está a
+  $3{,}85$--$3{,}95$ por encima de $E$ con $\Delta=60$, y a $3{,}996$ con $\Delta=2500$, frente a
+  $r_+-T\ge3{,}857$. Con $\Delta=2500$ y $M=2000$ se tiene $\|g\|_\sharp=0{,}0020$ frente a $\delta=0{,}015$,
+  $\|t\|=0{,}0020$ frente a $T=0{,}0031$ (los saltos son la única constante ajustada) y
+  $|E+n-2|/n\le1{,}2\times10^{-7}$ frente a $C_E=8\times10^{-4}$.
+\end{itemize}
 
 %=====================================================================
 \section{Problemas abiertos}\label{sec:abiertos}
 %=====================================================================
 
 \begin{enumerate}
+\item \emph{El flujo en el túnel.} El Teorema~\ref{teo:doblete} da la ley $|\cos(\Theta/2)|$ del doblete para
+  $n$ fijo y $\epsilon\le1/(16n)$, y el Teorema~\ref{teo:rpi} que, con flujo $\pi$, el cuasi-modo es un autovector
+  exacto; el Teorema~\ref{teo:canales}, que por debajo del orden $3n/2$ los dos canales del resto difieren
+  exactamente en la fase $Z$, con un vestido que da en forma cerrada la Proposición~\ref{prop:vestido}. El segundo
+  vale ya en un disco fijo, y el tercero tiene una versión uniforme absoluta (Teorema~\ref{teo:canalesunif}).
+  Faltan una versión uniforme del primero y una relativa del tercero; las dos necesitarían controlar el
+  tamaño del túnel por abajo, uniformemente en $n$.
 \item \emph{Constantes.} Los teoremas valen con $\Delta>45$ (energía) y $\Delta>232$ (estado de prueba),
   frente a una tasa verdadera $(2/\Delta)^{n/2}$ que sugiere que basta $\Delta$ de orden unidad
   por encima de $1$. Acercarse a ella requiere otra técnica, no un ajuste de estas cotas.
-\item \emph{El coeficiente de Catalan} de la Observación de la Sección~\ref{sec:energia}, como
-  recuento de caminos entre los dos estados de Néel.
-\item \emph{Anillos impares} (Conjetura~\ref{conj:impar}).
+\item \emph{Anillos impares.} La Conjetura~\ref{conj:impar} (que la banda del desarrollo es la fórmula
+  elíptica), constantes razonables en el Lema~\ref{lem:contrpared} y el Teorema~\ref{teo:impar}, cuyos umbrales
+  ($\Delta>2000$ y $\Delta>3{,}8\times10^4$) están muy lejos de la tasa numérica $(2/\Delta)^{n/2}$, una velocidad
+  en el Corolario~\ref{cor:impar}, que solo da el límite de $n^3s$ y un $n_0$ enorme (para ella hace falta
+  $F_\infty''(\Delta_\infty)>0$, que \cite{robustez} no demuestra), y el máximo en flujo $0$ de la energía fundamental del anillo impar (Lema~\ref{lem:maxflujo}) para todo
+  $\Delta$, que daría el Teorema~\ref{teo:minimo} sin las regiones de $\Delta$ pequeño.
 \end{enumerate}
 
 \appendix
@@ -1094,8 +2671,8 @@ degenerado que devuelve el diagonalizador.
 \section{Lo que se usa de \cite{robustez}}\label{ap:robustez}
 %=====================================================================
 
-Este apéndice recoge, con sus hipótesis, los enunciados de \cite{robustez} que usa el
-Corolario~\ref{cor:robustez}. Los que tienen demostración corta la llevan aquí; para la
+Este apéndice recoge, con sus hipótesis, los enunciados de \cite{robustez} que usan el
+Corolario~\ref{cor:robustez} y la Sección~\ref{sec:impar}. Los que tienen demostración corta la llevan aquí; para la
 Proposición~\ref{prop:limiteA}, que necesita la solución exacta, se indica qué se usa.
 
 \paragraph{Marco.} Anillo $\mathbb Z_n$ de qubits ($d=2$), con la carga $Q=S^z$. Sea $\sigma$ un
@@ -1181,6 +2758,46 @@ $|\psi|$ el vector de los módulos. Así
 $\lambda_{\max}(-H_n(\Delta,\Phi))\le\lambda_{\max}(-H_n(\Delta,0))$, y $e_n=\lambda_{\max}(-H_n)/n$.
 \end{proof}
 
+\begin{lema}[reducción, {\cite[Lema~``reducción'']{robustez}}]\label{lem:reduccionA}
+Sean $\kappa>0$, $\Theta_0\in\{0,\pi\}$ y $v_I=1$ si $n$ es par, $v_I=(n-2)/n$ si es impar. Entonces
+$v(n,\Theta_0)=\min\{\inf_{\Delta>-2\kappa}4e_n(\Delta,\Theta_0)/(\Delta+2\kappa),\,v_I\}$, y el valor lo alcanza el testigo XXZ
+alineado, con $\Phi=\Theta_0$ y un $\Delta^\ast$ finito, o el de Ising ($v_I$).
+\end{lema}
+
+La demostración promedia un testigo óptimo sobre las simetrías de los datos (la $U(1)$, la conjugación
+compleja, la inversión de espín y las traslaciones), que lo reducen a $h_e=a\,A_e+c\,C_e$, y descarta la
+rama $a<0$ porque su cociente nunca baja de $v_I$. Se usa en el Corolario~\ref{cor:impar}, junto con el
+siguiente.
+
+\begin{corolario}[paridad, {\cite[Corolario ``paridad'']{robustez}}]\label{cor:paridadA}
+Con $\Theta_0=0$ si $n$ es par y $\Theta_0=\pi$ si es impar, $v(n,\Theta)\le v(n,\Theta_0)$ para toda $\Theta$.
+\end{corolario}
+
+Sale del Lema~\ref{lem:reduccionA} y del argumento de Marshall: el testigo XXZ alineado en $\Theta_0$ es
+estocástico tras un unitario diagonal (con $n$ impar, el de la Proposición~\ref{prop:marshallimpar}), y girarlo
+a otra $\Theta$ no sube su autovalor máximo.
+
+\begin{lema}[dual con $\Theta$ genérica, {\cite[Sec.~``datos de Néel'', párrafo ``Dual'']{robustez}}]\label{lem:dualgenA}
+Para todo $n\ge3$, $\kappa>0$ y $\Theta$,
+\[
+  v(n,\Theta)=\inf_{\Delta,\Phi}\frac{4\,e_n(\Delta,\Phi)}{\Delta+2\kappa\cos\big((\Phi-\Theta)/n\big)},
+\]
+con el ínfimo sobre los $(\Delta,\Phi)$ con denominador positivo y el límite $\Delta\to\infty$, que es el testigo de Ising
+($v_I$); el signo del flujo no importa, porque $e_n$ es par en $\Phi$.
+\end{lema}
+
+Sale de la dualidad fuerte y de promediar un testigo óptimo sobre la $U(1)$, las traslaciones del gauge
+uniforme y la antiunitaria $X^{\otimes n}K$, que fijan los datos: queda $h_e=r(\cos\vartheta\,A_e+\sin\vartheta\,B_e)+c\,C_e$, y con
+$r>0$, $\Delta=c/r$ y $\Phi=n\vartheta$ el cociente es el del enunciado (Observación anterior).
+
+\begin{lema}[tamaño finito, {\cite[Lema ``tamaño finito, uniforme en el flujo'']{robustez}}]\label{lem:tamfinitoA}
+Para todo $n\ge3$, $\Delta$ real y $\Phi$, $|e_n(\Delta,\Phi)-e_\infty(\Delta)|\le(1+|\Delta|/2)/n$.
+\end{lema}
+
+Sale de pegar cadenas abiertas: la energía de un enlace está entre $\pm\|h\|=\pm(\tfrac12+|\Delta|/4)$, y el lema
+de Fekete da $|a_N+Ne_\infty|\le\|h\|$ para la cadena abierta; el anillo retorcido es la cadena abierta más un
+enlace.
+
 \begin{proposicion}[testigo límite, {\cite[Prop.~17]{robustez}}]\label{prop:limiteA}
 Sea $F_\kappa(\Delta)=4e_\infty(\Delta)/(\Delta+2\kappa)$ en $\Delta>-2\kappa$. Para cada $\kappa>0$:
 \begin{enumerate}
@@ -1197,7 +2814,10 @@ máximos de funciones afines de $\Delta$, y la solución de Yang--Yang \cite{yan
 derivabilidad y su serie en $q=e^{-\operatorname{arccosh}\Delta}$ para $\Delta>1$. Aquí se usan (i), para
 identificar $\rho_\infty$ con $\rho_{v_\infty}$ (Lema~\ref{lem:rhoinf}(iii)), y (v), junto con el valor
 $\kappa(232)=4{,}3104\times10^{-3}$ que da la condición de tangencia, para el umbral $\kappa_0$ del
-Corolario~\ref{cor:robustez}; (vi) solo explica ese valor.
+Corolario~\ref{cor:robustez}. El Corolario~\ref{cor:impar} usa (i), (v), con $\kappa(3{,}8\times10^4)=2{,}6315789\times10^{-5}$,
+y (vi), para la asintótica de $c_{\rm imp}$, además de dos hechos de la demostración de \cite{robustez}: que
+$F_\kappa$ es continua (por la convexidad de $e_\infty$) y que tiende a $1$ en $\infty$ (porque
+$\Delta/4\le e_\infty\le\Delta/4+\tfrac12$).
 
 \begin{thebibliography}{99}
 
@@ -1233,6 +2853,18 @@ H.~Watanabe, Insensitivity of bulk properties to the twisted boundary condition,
 \bibitem{yang-yang}
 C.~N. Yang y C.~P. Yang, One-dimensional chain of anisotropic spin-spin interactions. I y II,
 Phys.\ Rev.\ \textbf{150}, 321 y 327 (1966).
+
+\bibitem{des-cloizeaux-gaudin}
+J.~des Cloizeaux y M.~Gaudin, Anisotropic linear magnetic chain, J.\ Math.\ Phys.\ \textbf{7}, 1384
+(1966).
+
+\bibitem{jkm}
+J.~D. Johnson, S.~Krinsky y B.~M. McCoy, Vertical-arrow correlation length in the eight-vertex
+model and the low-lying excitations of the $X$-$Y$-$Z$ Hamiltonian, Phys.\ Rev.\ A \textbf{8}, 2526
+(1973).
+
+\bibitem{hulthen}
+L.~Hulthén, Über das Austauschproblem eines Kristalles, Arkiv Mat.\ Astron.\ Fys.\ \textbf{26A}, no.~11 (1938).
 
 \bibitem{kp}
 R.~Kotecký y D.~Preiss, Cluster expansion for abstract polymer models, Commun.\ Math.\ Phys.\
