@@ -28,6 +28,8 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\T}{\mathsf T}
 \newcommand{\scr}[1]{\texttt{scripts/#1}}
+\newcommand{\pE}{p_E}
+\newcommand{\ploc}{p_{\rm loc}}
 
 \title{Carga, CPT y geometría de la información\\ de una holonomía en anillos cuánticos}
 \author{Alejandro Gama}
@@ -40,23 +42,32 @@
 En un anillo de $n$ sitios con una carga $U(1)$ entera, una holonomía $\Theta$ repartida arista a arista es invisible
 localmente, pero puede cambiar el estado global. Leemos la carga como una carga eléctrica: la conjugación de
 carga C la invierte, y la paridad P y la inversión temporal $\T$ la conservan. Las tres invierten $\Theta$. Los
-resultados son cuatro. (i) Un diccionario: CP$\T$ lleva cada nivel de carga $Q$ y momento $k$ en $\Theta$ al de
+resultados son seis. (i) Un diccionario: CP$\T$ lleva cada nivel de carga $Q$ y momento $k$ en $\Theta$ al de
 carga $-Q$ y momento $k$ en $-\Theta$, y la inversión temporal usual del espín es C$\T$ en el lenguaje de carga. La
 invariancia CPT de unos datos de dos sitios, aunque sean complejos, basta para que el mayor peso con el que se
 pueden pegar en el anillo sea par en $\Theta$. (ii) En el espacio de parámetros $(\Theta,y)$, toda métrica de Fisher
 cuántica monótona es simétrica bajo $\Theta\mapsto-\Theta$ si hay CPT, y un antiunitario que fije los parámetros, C$\T$ o P$\T$,
-anula la curvatura de Berry. Por eso la curvatura exige romper C y P por separado, y la fase de Berry del lazo
+anula la curvatura de Berry y, para estados mezcla, la parte antisimétrica del tensor geométrico de la SLD. Por eso
+la curvatura exige romper C y P por separado, y la fase de Berry del lazo
 en $\Theta$, cerrado con el gauge grande, es un bombeo de carga cuya derivada es la integral de la curvatura.
 (iii) En anillos de qubits con interacción a primeros vecinos invariante por la $U(1)$, P$\T$ es siempre una
 simetría, así que la curvatura es idénticamente nula (incluidos el XXZ con flujo y campo). Con $d\ge3$, la
 quiralidad aparece cuando la parte diagonal antisimétrica del término de arista tiene circulación no nula en
-el grafo de estados locales. (iv) En un modelo quiral de espín $1$, un orden de celda tres perturbado por saltos,
-$-\sum(P_{\rm asc}+\mu P_{\rm desc})+\eps\sum(e^{i\Theta/n}S^+S^-+\text{h.c.})$, el fundamental tiene información de
+el grafo de estados locales. (iv) Si los saltos tienen todos la misma amplitud $t$, un argumento de Marshall
+fija, sin perturbaciones, dónde está el mínimo de la energía y el máximo de la función de partición en $\Theta$:
+en $n(\pi-\arg t)$. (v) En un modelo quiral de espín $1$, un orden de celda tres perturbado por saltos,
+$-\sum(P_{\rm asc}+\mu P_{\rm desc})+\eps\sum(e^{i\Theta/n}S^+S^-+\text{h.c.})$, el multiplete se separa en el orden
+$\eps^{2n/3}$ con signo fijo, así que el fundamental tiene momento $0$, y nota $\Theta$ exactamente en el orden
+$\eps^n$, con un coeficiente que damos en forma cerrada por caminos. El fundamental tiene información de
 Fisher de $\Theta$ igual a $\frac{16}{27}(2/(1-\mu)^2+1)\eps^2/n$ y curvatura de Berry
 $\frac8{27}(2/(1-\mu)^2-1)\eps$ a primer orden: un bombeo intensivo y ciego a $\Theta$. La parte de la curvatura que
-nota la holonomía es, numéricamente, de orden $\eps^{n+1}$, el orden en que la energía nota $\Theta$, que damos
-en forma cerrada por caminos. Separamos lo demostrado de lo numérico y damos los guiones que reproducen cada
-número.
+nota la holonomía es, numéricamente, de orden $\eps^{n+1}$. Con los datos de su propio fundamental, el peso
+pegable sigue a la energía: $p(n,\Theta)$ está entre $p_E(n,\Theta)-O(\eps^{2n-4})$ y $p_E(n,\Theta)$, con $p_E$ afín en la
+energía fundamental, de modo que su sensibilidad es la de la energía, de orden $\eps^n$ (certificado con aritmética
+de intervalos para $n\le18$). (vi) El estado de máxima entropía con marginales dadas es un estado de Gibbs de un
+anillo con flujo; su Fisher de Kubo--Mori de $\Theta$ es $\Lambda-S''$, con $S$ su entropía, el reparto uniforme del
+flujo minimiza toda métrica monótona, y el argumento de Marshall da el signo de la parte de holonomía de la
+entropía. Separamos lo demostrado de lo numérico y damos los guiones que reproducen cada número.
 \end{abstract}
 
 \tableofcontents
@@ -87,24 +98,39 @@ invariancia CPT es una hipótesis sobre los datos.
   el mayor peso con el que se pegan en el anillo es par en $\Theta$. Con $\T$ sola harían falta datos reales.
 \item \emph{Geometría} (Lema~\ref{lem:geo}, Proposición~\ref{prop:bombeo}). La reflexión $\Theta\mapsto-\Theta$ es una
   isometría de toda métrica de Fisher monótona, con $\Theta=0$ y $\Theta=\pi$ totalmente geodésicas. Un antiunitario
-  que fija los parámetros anula la curvatura de Berry; bajo CPT, eso significa que una curvatura no nula exige
+  que fija los parámetros anula la curvatura de Berry, y para estados mezcla la parte antisimétrica del tensor
+  geométrico de la SLD; bajo CPT, eso significa que una curvatura no nula exige
   romper C y P. La fase de Berry del lazo en $\Theta$ es una polarización, y su variación es la integral de la
   curvatura.
 \item \emph{Qué anillos pueden tener curvatura} (Proposiciones~\ref{prop:qubits} y~\ref{prop:circulacion}). Con
   qubits, nunca: P$\T$ es siempre una simetría. Con $d\ge3$, la obstrucción es la circulación de la parte diagonal
   antisimétrica del término de arista en el grafo de los estados locales: un sentido de giro de la carga.
+\item \emph{El signo} (Proposición~\ref{prop:marshall}, Corolario~\ref{cor:marshall_t}). La paridad dice que $\Theta=0$
+  y $\Theta=\pi$ son críticos; cuál es el mínimo de la energía lo decide un argumento de Marshall, sin
+  perturbaciones, cuando los saltos tienen todos la misma amplitud.
 \item \emph{Un modelo quiral} (Sección~\ref{sec:modelo}). Para un orden clásico de periodo $3$ perturbado por
   saltos, se dan el orden y el coeficiente exactos con que cada nivel nota $\Theta$ (Teorema~\ref{teo:enrollamiento}),
+  la separación del multiplete, que hace del nivel de momento $0$ el fundamental (Proposición~\ref{prop:tunel}),
   las simetrías (Proposición~\ref{prop:modelo}) y la métrica y la curvatura del fundamental a primer orden
   (Proposición~\ref{prop:fund}), con su bombeo. La curvatura es intensiva y ciega a $\Theta$; su parte de
   holonomía es de orden $\eps^{n+1}$ (numérico).
+\item \emph{El pegado en el modelo} (Sección~\ref{sec:pegado}). Con los datos del propio fundamental, $p(n,\Theta)$
+  queda encerrado entre una cota de energía y esa cota menos $O(\eps^{2n-4})$ (Teorema~\ref{teo:principal}), así que
+  la paridad de la Proposición~\ref{prop:cpt_p} tiene un tamaño: el término $\eps^n$ de la energía.
+\item \emph{Estados mezcla} (Sección~\ref{sec:maxent}). El estado de máxima entropía con marginales $\rho(p;\Theta)$ es
+  un estado de Gibbs de un anillo con flujo. Su Fisher de Kubo--Mori de $\Theta$ es $\Lambda-S''$, el reparto uniforme
+  la minimiza, y el argumento de Marshall da el signo de la parte de holonomía de la entropía
+  (Proposición~\ref{prop:fisher_me}).
 \end{enumerate}
 
-\paragraph{Qué es analítico y qué es numérico.} Los Lemas~\ref{lem:cpt}, \ref{lem:geo}, \ref{lem:clasico}
-y~\ref{lem:dipolo}, las Proposiciones~\ref{prop:cpt_p}, \ref{prop:bombeo}, \ref{prop:qubits},
-\ref{prop:circulacion} y~\ref{prop:modelo}, el Teorema~\ref{teo:enrollamiento} y el Corolario~\ref{cor:b0} son
+\paragraph{Qué es analítico y qué es numérico.} Los Lemas~\ref{lem:cpt}, \ref{lem:geo}, \ref{lem:clasico},
+\ref{lem:dipolo} y~\ref{lem:testigo}, las Proposiciones~\ref{prop:cpt_p}, \ref{prop:bombeo}, \ref{prop:qubits},
+\ref{prop:circulacion}, \ref{prop:marshall}, \ref{prop:modelo}, \ref{prop:tunel} y~\ref{prop:fisher_me}, el
+Teorema~\ref{teo:enrollamiento} y los Corolarios~\ref{cor:marshall_t}, \ref{cor:b0} y~\ref{cor:fund_global} son
 demostraciones. La Proposición~\ref{prop:fund} está demostrada a primer orden en $\eps$; los restos, la
-convergencia en $n$ y la parte de holonomía de la curvatura son numéricos. La Sección~\ref{sec:estado} lo resume.
+convergencia en $n$ y la parte de holonomía de la curvatura son numéricos. Los radios en $\eps$ del
+Corolario~\ref{cor:fund_global} y del Teorema~\ref{teo:principal} son certificados asistidos por ordenador, con
+aritmética de intervalos. La Sección~\ref{sec:estado} lo resume.
 
 %=====================================================================
 \section{Marco}\label{sec:marco}
@@ -212,6 +238,18 @@ $\Upsilon=C^{\otimes n}\,(-1)^{nS-Q_{\rm tot}}\mathcal K$: el producto C$\T$ sal
 carga. En el lenguaje de carga, la inversión temporal del espín no invierte $\Theta$, lo fija.
 \end{observacion}
 
+\begin{observacion}[Kramers]
+$\Upsilon^2=(e^{-2\pi iS^y})^{\otimes n}=(-1)^{2Sn}$. Si $h$ es invariante por $\Upsilon$, como lo es todo término
+invariante por $SU(2)$, $\Upsilon$ conmuta con $H_n[h](\Theta)$ para toda $\Theta$ y lleva el sector $(Q_{\rm tot},k)$ al
+$(-Q_{\rm tot},-k)$. Con $2Sn$ impar, $\psi$ y $\Upsilon\psi$ son ortogonales y todo nivel del espacio total es al
+menos doble, con la pareja en el sector opuesto ($Q_{\rm tot}$ es entonces semientero y no es $0$). Así, $\Upsilon$ no
+sirve para el Lema~\ref{lem:geo}(2) en un nivel: en el espacio total no hay niveles simples, y en cada sector $\Upsilon$
+no es una simetría. Con $2Sn$ par, $\Upsilon^2=1$, y $\Upsilon$ anula la curvatura de los niveles simples de los
+sectores que fija, $Q_{\rm tot}=0$ y $k\in\{0,\pi\}$. Para estados mezcla del espacio total invariantes por $\Upsilon$, como
+el de máxima entropía de la Sección~\ref{sec:maxent} con datos invariantes por $SU(2)$, el Lema~\ref{lem:geo}(2) se
+aplica sea cual sea la paridad de $2Sn$.
+\end{observacion}
+
 \begin{proposicion}[CPT y el pegado]\label{prop:cpt_p}
 Si $\vartheta_2\sigma\vartheta_2^{-1}=\sigma$, entonces $p(n,\Theta)=p(n,-\Theta)$ para todo $n$.
 \end{proposicion}
@@ -246,7 +284,11 @@ estado puro $\psi$ no degenerado, el tensor geométrico cuántico es
   \mathcal Q_{ab}=\bra{\partial_a\psi}(1-\ket\psi\bra\psi)\ket{\partial_b\psi},
 \]
 con métrica $g=\mathrm{Re}\,\mathcal Q$ (un cuarto de la Fisher cuántica de la SLD) y curvatura de Berry
-$\Omega_{ab}=-2\,\mathrm{Im}\,\mathcal Q_{ab}=\partial_aA_b-\partial_bA_a$, $A_a=i\langle\psi|\partial_a\psi\rangle$.
+$\Omega_{ab}=-2\,\mathrm{Im}\,\mathcal Q_{ab}=\partial_aA_b-\partial_bA_a$, $A_a=i\langle\psi|\partial_a\psi\rangle$. Para un estado
+cualquiera, sean $L_a$ las derivadas logarítmicas simétricas, $\partial_a\rho=\frac12(L_a\rho+\rho L_a)$, con la
+convención $\bra iL_a\ket j=0$ si $p_i=p_j=0$ en una base propia de $\rho$, que las hace únicas. La parte real de
+$\tr(\rho L_aL_b)$ es la Fisher de la SLD, y la imaginaria, que para estados puros es $-2\,\Omega_{ab}$, es, salvo un
+factor, la curvatura media de Uhlmann.
 
 \begin{lema}[geometría y simetrías]\label{lem:geo}
 \begin{enumerate}
@@ -254,9 +296,10 @@ $\Omega_{ab}=-2\,\mathrm{Im}\,\mathcal Q_{ab}=\partial_aA_b-\partial_bA_a$, $A_a
   $(\Theta,y)\mapsto(-\Theta,y)$ es una isometría de toda métrica de Fisher monótona: $g_{\Theta\Theta}$ y $g_{yy}$ son
   pares en $\Theta$ y $g_{\Theta y}$ es impar. Sus puntos fijos, $\Theta=0$ y $\Theta=\pi$ (este último si la familia es
   $2\pi$-periódica salvo un unitario, como con el gauge grande), forman subvariedades totalmente geodésicas, y en
-  ellas $g_{\Theta y}=0$. Para estados puros, además, $\Omega_{\Theta y}$ es par en $\Theta$.
-\item Si un antiunitario fija los parámetros, $\mathfrak S\rho(\Theta,y)\mathfrak S^{-1}=\rho(\Theta,y)$, entonces, para
-  estados puros, $\Omega\equiv0$.
+  ellas $g_{\Theta y}=0$. Además, $\mathrm{Im}\tr(\rho L_\Theta L_y)$ es par en $\Theta$; para estados puros, $\Omega_{\Theta y}$ es
+  par en $\Theta$.
+\item Si un antiunitario fija los parámetros, $\mathfrak S\rho(\Theta,y)\mathfrak S^{-1}=\rho(\Theta,y)$, entonces
+  $\mathrm{Im}\tr(\rho L_aL_b)=0$ para todo par de parámetros; para estados puros, $\Omega\equiv0$.
 \end{enumerate}
 Los antiunitarios que fijan $\Theta$ son C$\T$ y P$\T$. Bajo CPT, C$\T$ equivale a P y P$\T$ a C, así que una
 curvatura de Berry no nula en $(\Theta,y)$ exige romper C y P por separado.
@@ -268,8 +311,13 @@ conjuga las trazas, y los valores de $g$ son reales, así que $g_{\mathfrak T\rh
 Con la regla de la cadena para $\Theta\mapsto-\Theta$ salen las paridades. Una isometría involutiva deja fijo un
 conjunto totalmente geodésico, y en él la componente mixta de un tensor impar se anula. Para estados puros,
 si $\psi(\Theta,y)=e^{i\chi}\mathfrak T\psi(-\Theta,y)$, se tiene $\mathcal Q_{\Theta y}(\Theta)=-\overline{\mathcal Q_{\Theta y}(-\Theta)}$, así que la
-parte real es impar y la imaginaria par. En (2), $\mathcal Q=\overline{\mathcal Q}$ y la parte imaginaria se anula. La última
-frase sale de componer con CP$\T$.
+parte real es impar y la imaginaria par. Para estados cualesquiera, $\mathfrak T$ no depende de los parámetros, así que
+$\mathfrak TL_y(\Theta)\mathfrak T^{-1}$ y $-\mathfrak TL_\Theta(\Theta)\mathfrak T^{-1}$ resuelven las ecuaciones de las
+derivadas de $\rho(-\Theta,y)$ en $y$ y en $\Theta$, con la misma convención en el núcleo; por la unicidad son
+$L_y(-\Theta)$ y $L_\Theta(-\Theta)$, y como $\tr(\mathfrak TX\mathfrak T^{-1})=\overline{\tr X}$,
+$\tr(\rho L_\Theta L_y)(-\Theta)=-\overline{\tr(\rho L_\Theta L_y)(\Theta)}$. En (2), del mismo modo,
+$\mathfrak SL_a\mathfrak S^{-1}=L_a$ y $\tr(\rho L_aL_b)=\overline{\tr(\rho L_aL_b)}$; para estados puros,
+$\mathcal Q=\overline{\mathcal Q}$. La última frase sale de componer con CP$\T$.
 \end{proof}
 
 \begin{proposicion}[bombeo de carga]\label{prop:bombeo}
@@ -362,6 +410,74 @@ E. Espín $1$ bilineal-bicuadrático, $y$ el término bicuadrático & $6$ & $|\O
 \end{tabular}
 \end{center}
 La clase D ilustra el Lema~\ref{lem:geo}(1): CPT no anula la curvatura, pero la hace par en $\Theta$.
+
+%=====================================================================
+\section{El signo de la dependencia en $\Theta$}\label{sec:signo}
+%=====================================================================
+
+Con CPT, cada nivel de momento fijo del sector $Q_{\rm tot}=0$ es par en $\Theta$, y $\Theta=0$ y $\Theta=\pi$ son puntos
+críticos. Cuál es el mínimo no lo dice ninguna simetría. Lo dice, cuando se aplica, un argumento de Marshall: tras
+un unitario diagonal, los elementos fuera de la diagonal tienen signo fijo, y las fases del flujo solo pueden
+subir la energía. Llamamos \emph{grafo de configuraciones} de un hamiltoniano al que tiene por vértices las
+configuraciones y una arista por cada elemento no nulo fuera de la diagonal.
+
+\begin{proposicion}[signo; argumento de Marshall]\label{prop:marshall}
+Sean $n\ge3$, $h$ invariante por la $U(1)$ y $\Theta_0$ tal que hay un unitario $U$, diagonal en la base de
+configuraciones, con todos los elementos fuera de la diagonal de $UH_n[h](\Theta_0)U^\dagger$ reales y $\le0$.
+Entonces, para toda $\Theta$ y todo $\beta\ge0$,
+\[
+  \tr e^{-\beta H_n[h](\Theta)}\le\tr e^{-\beta H_n[h](\Theta_0)},\qquad E_0(\Theta)\ge E_0(\Theta_0),
+\]
+con $E_0$ la energía fundamental en el espacio total.
+\end{proposicion}
+
+\begin{proof}
+Sea $\bra{s'}h_{j,j+1}(\Theta)\ket s$ un elemento fuera de la diagonal. Si $s$ y $s'$ tienen la misma carga en cada sitio,
+la fase de $1\otimes V$ se cancela y el elemento no depende de $\Theta$. Si no, una carga $c\ne0$ pasa de un sitio de la
+arista al otro, $s$ y $s'$ difieren exactamente en los sitios $j$ y $j+1$, y, como $n\ge3$, ninguna otra arista
+contribuye a ese elemento de $H_n$; el cambio de $\Theta_0$ a $\Theta$ lo multiplica por una fase. Así, con
+$\tilde H_\Theta=UH_n[h](\Theta)U^\dagger$, las diagonales de $\tilde H_\Theta$ y $\tilde H_{\Theta_0}$ coinciden, y fuera de la
+diagonal $|(\tilde H_\Theta)_{ab}|=|(\tilde H_{\Theta_0})_{ab}|=-(\tilde H_{\Theta_0})_{ab}$. Con $c$ grande, $B=cI-\beta\tilde H_{\Theta_0}$
+tiene todos sus elementos $\ge0$ y $A=cI-\beta\tilde H_\Theta$ cumple $|A_{ab}|\le B_{ab}$, así que
+$|\tr A^k|\le\tr B^k$ para todo $k$, y $\tr e^{-\beta H_n(\Theta)}=e^{-c}\sum_k\tr A^k/k!\le\tr e^{-\beta H_n(\Theta_0)}$. La
+desigualdad de energías es el límite $-\beta^{-1}\ln\tr e^{-\beta H}\to E_0$ cuando $\beta\to\infty$.
+\end{proof}
+
+El unitario $U$ existe si y solo si, en cada ciclo del grafo de configuraciones de $H_n[h](\Theta_0)$, el producto de
+los $-H_{ab}$ a lo largo del ciclo es real y positivo: se fijan las fases a lo largo de un árbol generador y los
+ciclos dicen si cierran. Para un ciclo, la corriente neta $J$ (unidades de carga que cruzan cada enlace en un
+sentido menos en el otro, sumadas sobre los enlaces) cumple $J\equiv\Delta\mathcal D\equiv0\pmod n$, con $\mathcal D$ el
+dipolo de la Sección~\ref{sec:modelo}, porque el ciclo vuelve a su configuración.
+
+\begin{corolario}[saltos de una sola amplitud]\label{cor:marshall_t}
+Supongamos que los únicos elementos de $h$ fuera de la diagonal que mueven carga son saltos de una unidad, todos con
+la misma amplitud $t\ne0$ para el salto que lleva la carga del sitio $j+1$ al $j$, y que $h$ no tiene otros elementos
+fuera de la diagonal. Entonces la hipótesis de la Proposición~\ref{prop:marshall} vale en
+\[
+  \Theta_0\equiv n(\pi-\arg t)\pmod{2\pi},
+\]
+sea cual sea la parte diagonal. Esto incluye todo anillo de qubits invariante por la $U(1)$.
+\end{corolario}
+
+\begin{proof}
+El elemento de un salto en el sentido de la fase es $te^{i\Theta/n}$, y el del inverso, $\bar te^{-i\Theta/n}$. En un ciclo
+de $\ell$ saltos, $f$ en un sentido y $b$ en el otro, $J=f-b=wn$ con $w$ entero y $\ell\equiv J\pmod2$, así que el
+producto de los $-H_{ab}$ es $(-1)^\ell t^f\bar t^{\,b}e^{iw\Theta}=|t|^\ell e^{iw(\Theta+n\arg t+n\pi)}$, positivo para todo $w$
+si y solo si $\Theta\equiv n(\pi-\arg t)$. Con $d=2$, $h$ invariante por la $U(1)$ es diagonal salvo el salto
+$t\ket{10}\bra{01}+\text{h.c.}$ (prueba de la Proposición~\ref{prop:qubits}).
+\end{proof}
+
+Así, en un anillo de saltos de una sola amplitud la energía fundamental tiene su mínimo, y la función de
+partición su máximo, en el punto de Marshall $n(\pi-\arg t)$: con $t<0$, en $\Theta=0$; con $t>0$, en $0$ si $n$ es
+par y en $\pi$ si es impar. Es un resultado no perturbativo, válido para todo tamaño de los saltos, y en el modelo
+de la Sección~\ref{sec:modelo} fija el signo del coeficiente $b_0$ (Corolario~\ref{cor:b0}). Con varias amplitudes
+o con fases que dependen de la configuración, como en los datos CPT sin $\T$ del final de la
+Sección~\ref{sec:modelo}, los ciclos de corriente nula pueden tener ya fases distintas y el argumento no se aplica.
+
+\paragraph{Comprobación} (\scr{cpt\_marshall.py}). Con $25$ valores de $\Theta$: en el modelo quiral ($n=6,9$;
+$\eps=0{,}05$, $0{,}3$ y $1$; $\mu=-1$, $0$ y $0{,}5$; $\eps<0$), $\min_\Theta E_0-E_0(\Theta_0)\ge-8\cdot10^{-14}$, y con $n=6$
+también $\max_\Theta\ln Z-\ln Z(\Theta_0)\le3\cdot10^{-14}$; en qubits con $h$ aleatorio complejo ($n=7,8$), lo mismo con
+$\Theta_0=n(\pi-\arg t)$.
 
 %=====================================================================
 \section{Un modelo quiral: el orden de celda tres}\label{sec:modelo}
@@ -513,6 +629,118 @@ $18$ & $-404{,}4966$ & $-2396{,}3969$ & $20789{,}16$\\
 Los recuentos de $c_0\to c_1$ y $c_0\to c_{-1}$ dan el mismo valor, como exige el Corolario~\ref{cor:b0}(2). Por
 diagonalización exacta, $\mathcal R_6/\eps^6=62{,}42$ en $\eps=0{,}01$ frente a $62{,}31$.
 
+El signo $(-1)^{n-1}$ de $b_0$ es el que pide el argumento de Marshall: con $t=2\eps>0$, el
+Corolario~\ref{cor:marshall_t} pone el mínimo de $E_0$ en $\Theta=n\pi$, y
+$2\,\mathrm{Re}\big(b_0(e^{i\Theta}-1)\big)=2b_0(\cos\Theta-1)\ge0$ exige $b_0<0$ con $n$ par y, con $n$ impar, que el mínimo esté
+en $\pi$, es decir, $b_0>0$. El Corolario~\ref{cor:marshall_t} lo dice para todo $\eps>0$ y todo $\mu$, no solo en el
+orden $\eps^n$.
+
+\subsection{El túnel y el fundamental}
+
+El Teorema~\ref{teo:enrollamiento} trata cada sector de momento por separado. Falta saber cuál de los tres niveles
+del multiplete es el fundamental. Los tres se separan en el orden en que un patrón llega a otro, y contar carga en
+lugar de sitios da ese orden exacto.
+
+\begin{proposicion}[túnel]\label{prop:tunel}
+Sean $\mu<1$, $n\in3\mathbb Z$ y $\eps$ real.
+\begin{enumerate}
+\item Todo camino de saltos de un patrón a otro distinto tiene al menos $2n/3$ saltos, y hay caminos de $2n/3$ saltos
+  de $c_0$ a $c_{\pm1}$ que no pasan por ningún patrón.
+\item Los coeficientes de Taylor de $\lambda_\kappa(n,\Theta,\eps)$ de orden $<2n/3$ no dependen de $\kappa$, y el de orden
+  $2n/3$ es
+  \[
+    \lambda_\kappa^{(2n/3)}=a'+e^{i\kappa}t_n^++e^{-i\kappa}t_n^-,\qquad
+    t_n^\pm=\sum_{\substack{\text{caminos de }2n/3\text{ saltos}\\ c_0\to c_{\pm1}}}\ \prod_{\text{saltos}}2\
+    \prod_{\text{intermedios }m}\frac1{-n-E_{\rm cl}(m)}<0,
+  \]
+  con $a'$ independiente de $\kappa$, $E_{\rm cl}$ la energía de $-\Pasc-\mu\Pdesc$ y nada de ello dependiente de $\Theta$.
+  Además $t_n^+=t_n^-=:t_n$.
+\item Para $\kappa=\pm2\pi/3$ y uniformemente en $\Theta$,
+  \[
+    \lambda_\kappa(n,\Theta,\eps)-\lambda_0(n,\Theta,\eps)=3|t_n|\,\eps^{2n/3}+O(\eps^{2n/3+1}).
+  \]
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+\emph{Punto 1.} De $c_0$ a $c_1$, los $2n/3$ sitios con $s\in\{0,1\}$ suben en $1$ y los $n/3$ con $s=2$ bajan en $2$,
+así que $\sum_j|s_j-c_0(j)|$ pasa de $0$ a $4n/3$. Un salto cambia dos sitios en una unidad, y esa suma en $2$ como
+mucho: hacen falta al menos $2n/3$ saltos. De $c_0$ a $c_{-1}$ el recuento es el mismo, y entre otros pares se sigue
+por traslación. Para la existencia, en cada celda $(0,1,2)$ se pasa primero una unidad del sitio de valor $2$ a su
+vecino izquierdo, $(0,1,2)\to(0,2,1)$, en todas las celdas, y después, en todas, una unidad del tercer sitio al primero
+de la celda siguiente. Cada celda queda en $(1,2,0)$, es decir, en $c_1$. Los estados intermedios contienen un enlace
+$(0,2)$ o $(1,1)$, no ascendente, así que no son patrones. El camino especular lleva a $c_{-1}$.
+
+\emph{Punto 2.} Como en la prueba del Teorema~\ref{teo:enrollamiento}, el coeficiente de orden $m$ de $\lambda_\kappa$ es una
+suma de productos de tramos entre visitas a $\chi_\kappa$, y cada tramo es $\sum_de^{i\kappa d}\bra{c_0}\cdots\ket{c_d}$, una suma
+de caminos de $c_0$ a $c_d$. Solo los tramos con $d\ne0$ dependen de $\kappa$, y por el punto 1 tienen al menos $2n/3$
+saltos. Así, los órdenes $m<2n/3$ no dependen de $\kappa$, y en $m=2n/3$ la dependencia viene solo del término sin
+retorno $\bra{\chi_\kappa}\mathcal V(R\mathcal V)^{2n/3-1}\ket{\chi_\kappa}$ restringido a los caminos mínimos a $c_{\pm1}$, que no pasan
+por patrones (si lo hicieran tendrían un tramo cerrado más un tramo de túnel, más de $2n/3$ saltos). Es la fórmula del
+enunciado. Cada salto aporta $+2$ y cada denominador $-n-E_{\rm cl}(m)$ es negativo (Lema~\ref{lem:clasico} y el hueco
+$\ge2\min(1,1-\mu)$); con $2n/3$ saltos y $2n/3-1$ intermedios, cada sumando tiene el signo $(-1)^{2n/3-1}=-1$, porque
+$2n/3$ es par, y la suma no es vacía por el punto 1. Un camino entre patrones tiene $J\equiv0\pmod n$
+(Lema~\ref{lem:dipolo}) y $|J|\le2n/3<n$, así que $J=0$ y no hay fase. Por último, CP hace degenerados $\lambda_{2\pi/3}$ y
+$\lambda_{-2\pi/3}$ (Proposición~\ref{prop:modelo}), y eso da $(t_n^+-t_n^-)\sin(2\pi/3)=0$.
+
+\emph{Punto 3.} Por el punto 2, $\lambda_\kappa-\lambda_0=t_n\big(2\cos\kappa-2\big)\eps^{2n/3}+O(\eps^{2n/3+1})=-3t_n\eps^{2n/3}+\dots$
+para $\kappa=\pm2\pi/3$. Las series de Kato convergen en un disco de $\eps$ que no depende de $\Theta$, porque el hueco
+clásico no depende de $\Theta$ y $\|\mathcal V\|$ tampoco, y sus coeficientes son continuos y $2\pi$-periódicos en $\Theta$;
+el resto es uniforme.
+\end{proof}
+
+\begin{corolario}[el fundamental]\label{cor:fund_global}
+Para cada $n\in3\mathbb Z$ hay $\eps_F(n)>0$ tal que, si $0<|\eps|<\eps_F(n)$, el fundamental de $H_n(\eps,\Theta)$ en el
+espacio total es, para toda $\Theta$, el nivel $\lambda_0$, simple, de carga $0$ y momento $0$. En particular
+$E_0(n,\Theta)=\lambda_0(n,\Theta,\eps)$, la Proposición~\ref{prop:fund} trata del fundamental del anillo, y su energía nota
+$\Theta$ exactamente en el orden $\eps^n$ (Teorema~\ref{teo:enrollamiento} y Corolario~\ref{cor:b0}).
+\end{corolario}
+
+\begin{proof}
+Por la Proposición~\ref{prop:tunel}(3), $\lambda_{\pm2\pi/3}>\lambda_0$ para $\eps$ pequeño, uniformemente en $\Theta$. Los demás
+niveles del sector de carga $0$ y los de los sectores cargados, que no tienen patrones, salen de energías clásicas
+$\ge-n+2\min(1,1-\mu)$ (Lema~\ref{lem:clasico}) y quedan por encima del multiplete, que está a distancia $O(n|\eps|)$ de
+$-n$.
+\end{proof}
+
+\paragraph{Coeficientes y radios} (\scr{tunel\_signo.py} en fracciones; \scr{radio\_F.py} y
+\scr{radio\_F\_intervalos.py} para $\eps_F$; $\mu=0$). La tabla da $t_n$ y la comparación con la diagonalización exacta
+en $\eps=0{,}01$ ($n=12$: $\eps=0{,}02$):
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $t_n$ & $3|t_n|$ & $(\lambda_{\pm2\pi/3}-\lambda_0)/\eps^{2n/3}$ (ED)\\
+\midrule
+$6$ & $-352/27$ & $39{,}111$ & $39{,}136$\\
+$9$ & $-6592/81$ & $244{,}15$ & $244{,}39$\\
+$12$ & $-1206016/2187$ & $1654{,}3$ & $1664$\\
+$15$ & $-76647680/19683$ & $11682{,}3$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+El radio $\eps_F(n)$ se certifica así. En cada sector de carga $0$ y momento $\kappa$, $-\Pasc$ es diagonal, con un único
+nivel $-n$ y el resto $\ge-n+2$; por Bauer--Fike, para $|\eps|<\varrho_0=1/(2\sqrt2\,n)$ cada $\lambda_\kappa$ es analítico y
+$|\lambda_\kappa+n|\le2\sqrt2\,n|\eps|$, de modo que $g_\kappa=\lambda_\kappa-\lambda_0$ cumple $|g_\kappa|\le M(\varrho)=4\sqrt2\,n\varrho$ en
+$|\eps|=\varrho$. Los coeficientes de $g_\kappa$ hasta un orden $K$ se calculan por Rayleigh--Schrödinger (los de orden
+$<2n/3$ son exactamente nulos) y la dependencia en $\Theta$ por FFT, y con $\gamma_k$ cotas de $\sup_\Theta|g_\kappa^{(k)}|$ y
+$m=2n/3$,
+\[
+  \frac{g_\kappa(\eps,\Theta)}{\eps^m}\ \ge\ \gamma_m-\sum_{k=m+1}^{K}\gamma_k\eps^{k-m}
+  -\frac{M(\varrho)\,\eps^{K+1-m}}{\varrho^{K+1}(1-\eps/\varrho)},
+\]
+una función decreciente de $\eps$ cuyo primer cero acota $\eps_F$ por debajo. Con radios rigurosos de redondeo:
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
+\midrule
+$\eps_F(n)$ & $4{,}27\cdot10^{-2}$ & $2{,}54\cdot10^{-2}$ & $1{,}53\cdot10^{-2}$ & $1{,}13\cdot10^{-2}$ & $7{,}4\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por diagonalización exacta, el fundamental tiene momento $0$ también muy fuera del régimen perturbativo: en
+$n=6,9,12$ con $\eps=0{,}05$ y $0{,}1$, y en $n=15$ con $\eps=0{,}1$ y $0{,}15$.
+
 \subsection{La geometría del fundamental}\label{sec:fund}
 
 \begin{proposicion}[geometría del fundamental]\label{prop:fund}
@@ -623,6 +851,259 @@ fundamental no degenerado de esos datos, es invariante por $\vartheta_2$, y la P
 paridad de $p$ en $\Theta$ sin $\T$.
 
 %=====================================================================
+\section{El pegado en el modelo}\label{sec:pegado}
+%=====================================================================
+
+La Proposición~\ref{prop:cpt_p} dice que $p(n,\Theta)$ es par en $\Theta$ si los datos son invariantes por CPT, pero no
+dice cuánto varía. En el modelo quiral, con los datos de su propio fundamental, varía exactamente como la energía.
+
+\subsection{Cotas superiores}
+
+\begin{lema}[testigo]\label{lem:testigo}
+Sea $h$ un término de dos sitios invariante por la $U(1)$ con $\tr(h\tau)<0$. Para todos $n$ y $\Theta$,
+\[
+  p(n,\Theta)\le\frac{\tr h/d^2-E_0[h](n,\Theta)/n}{-\tr(h\tau)},
+\]
+con $E_0[h](n,\Theta)$ la energía fundamental de $H_n[h](\Theta)$. Si $h$ alcanza la igualdad en $\Theta_0$ y $H_n[h](\Theta_0)$
+cumple la hipótesis de la Proposición~\ref{prop:marshall}, entonces $p(n,\Theta)\le p(n,\Theta_0)$ para toda $\Theta$.
+\end{lema}
+
+\begin{proof}
+Por la covarianza gauge, $\tr\big(h(\Theta)\rho(p;\Theta)\big)=\tr h/d^2+p\tr(h\tau)$. Un estado $\omega$ con esas marginales
+cumple $n\big(\tr h/d^2+p\tr(h\tau)\big)=\tr\big(\omega H_n[h](\Theta)\big)\ge E_0[h](n,\Theta)$, y se despeja $p$. La cota es
+decreciente en $E_0[h]$, y la Proposición~\ref{prop:marshall} da $E_0[h](n,\Theta)\ge E_0[h](n,\Theta_0)$.
+\end{proof}
+
+Es la mitad fácil de la dualidad del pegado: cada $h$ es un \emph{testigo} cuya respuesta al flujo acota la de $p$.
+La cota local no ve $\Theta$:
+
+\begin{lema}[techo local]\label{lem:local}
+$p(n,\Theta)\le\ploc:=\dfrac{1/d^2}{1/d^2-\lambda_{\min}(\sigma)}$ si $\lambda_{\min}(\sigma)<1/d^2$.
+\end{lema}
+
+\begin{proof}
+$\rho(p;\Theta)$ es unitariamente equivalente a $I/d^2+p\tau$, de autovalor mínimo $1/d^2+p(\lambda_{\min}(\sigma)-1/d^2)$, y una
+marginal es semidefinida positiva.
+\end{proof}
+
+\paragraph{Datos autoconsistentes.} En lo que sigue, $\mu=0$, $0<\eps<\eps_F(n)$, $h=h_0(0)$ es el término de arista
+de~\eqref{eq:h} sin flujo y $\sigma=\sigma_n(\eps)$ es la marginal de arista del fundamental $\psi_0$ de $H_n(\eps,0)$, que
+por el Corolario~\ref{cor:fund_global} es simple, de carga $0$ y momento $0$. Sean
+\[
+  e_R=\tr(h\sigma)=\lambda_0(n,0,\eps)/n,\qquad \bar e=\tr h/9=-\tfrac13,\qquad
+  \pE(n,\Theta)=1+\frac{e_R-E_0(n,\Theta)/n}{\bar e-e_R}.
+\]
+Como $e_R<\bar e$, el Lema~\ref{lem:testigo} da $p(n,\Theta)\le\pE(n,\Theta)$. En $\Theta=0$, $\psi_0$ tiene las marginales
+$\rho(1;0)$, así que $p(n,0)=\pE(n,0)=1$, y el único estado que lo alcanza es $\psi_0$, porque tiene energía mínima y
+el nivel es simple. Los datos son reales e invariantes por $F(C\otimes C)$ (el fundamental es invariante por CP y por
+$\mathcal K$), así que son invariantes por CPT y $p$ es par en $\Theta$. $\pE$ ve $\Theta$ exactamente a través de
+$E_0(n,\Theta)=\lambda_0(n,\Theta,\eps)$, en el orden $\eps^n$, y por el Lema~\ref{lem:testigo} y el
+Corolario~\ref{cor:marshall_t} con $n$ par $p(n,\Theta)\le p(n,0)$: el máximo de $p$ está en $\Theta=0$.
+
+\subsection{La cota inferior}
+
+\begin{teorema}[la sensibilidad de $p$ es la de la energía]\label{teo:principal}
+Con los datos autoconsistentes y $n\in\{6,9,12,15,18\}$, para todo $\eps$ con $0<\eps\le\eps_n$ y toda $\Theta$ real,
+\[
+  \pE(n,\Theta)-\delta_n(\Theta)\ \le\ p(n,\Theta)\ \le\ \pE(n,\Theta),
+\]
+donde $\delta_n\ge0$ tiene una cota explícita que es $O(\eps^{2n-4})$ para $n\le15$ y $O(\eps^{2n-8})$ para $n=18$, y
+\begin{center}\small
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $6$ & $9$ & $12$ & $15$ & $18$\\
+\midrule
+$\eps_n$ & $1{,}07\cdot10^{-4}$ & $1{,}21\cdot10^{-2}$ & $6{,}4\cdot10^{-3}$ & $4{,}8\cdot10^{-3}$ & $5{,}4\cdot10^{-6}$\\
+cota de $\delta_n$ en $\eps_n$ & $4\cdot10^{-27}$ & $8\cdot10^{-21}$ & $9\cdot10^{-25}$ & $9\cdot10^{-26}$ & $4\cdot10^{-85}$\\
+$\eps_n^*$ & $\eps_n$ & $\eps_n$ & $6{,}3\cdot10^{-3}$ & $3{,}39\cdot10^{-3}$ & $1{,}07\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para $\eps\le\eps_n^*$, la cota de $\delta_n$ es menor que la mitad del rango de $\pE$ en $\Theta$, y
+\[
+  p(n,0)-p(n,\Theta)=\frac{E_0(n,\Theta)-E_0(n,0)}{n(\bar e-e_R)}+\delta_n(\Theta)
+  =\frac{2b_0(\cos\Theta-1)}{n(\bar e-e_R)}\,\eps^n+O(\eps^{n+1}),
+\]
+con $b_0\ne0$ el coeficiente del Teorema~\ref{teo:enrollamiento}: la sensibilidad de $p$ en $\Theta$ es exactamente de
+orden $\eps^n$ y, a ese orden, máxima en $\Theta=n\pi$.
+\end{teorema}
+
+\noindent
+La cota superior es la de arriba. La inferior la da un estado puro explícito, y la prueba es la siguiente.
+
+\paragraph{El mecanismo.} El conjunto de las marginales alcanzables es convexo, y $\sigma$ está en su borde con normal
+$h$. Al girar, la marginal del fundamental de $H_n(\Theta)$, deshecho el giro, es $\sigma+D(\Theta)$, con $D$ pequeño. La
+componente de $D$ a lo largo de la normal es lo que mide $\pE$; la tangencial se corrige perturbando el hamiltoniano, y
+solo cuesta en segundo orden. Los operadores de arista hermíticos e invariantes por la $U(1)$ forman un espacio real
+de dimensión $1+4+9+4+1=19$ (los bloques de carga de la arista). En cinco direcciones no hay nada que corregir: la
+identidad, la carga $Q\otimes1+1\otimes Q$ y las dos telescópicas $A\otimes1-1\otimes A$, con $A\in\{Q,Q^2\}$, tienen el mismo
+valor en las marginales de cualquier estado de carga $0$ invariante por traslación y en $\rho(p;\Theta)$, y la de $h$ la
+ajusta $p$. Sea $W$ el complemento, de dimensión $14$, con una base ortonormal $\{o_a\}$, y sean $o_a(\Theta)$ y
+$O_a(\Theta)=\sum_jo_a(\Theta)_{j,j+1}$ sus versiones giradas.
+
+\paragraph{La familia de Hellmann--Feynman.} Para $x\in\mathbb R^{14}$ pequeño, sean $\psi_x$ el nivel de momento $0$ de
+$H_x(\Theta)=H_n(\Theta)+\sum_ax_aO_a(\Theta)$ y $e(x)=\lambda_0(H_x)/n$. $\psi_x$ es invariante por la traslación y por la
+$U(1)$, y, por Hellmann--Feynman, las coordenadas de su marginal, deshecho el giro, son $m_W=\nabla e$ y
+$m_h=e-x\cdot\nabla e$. Así, $p(n,\Theta)\ge p^*$ si hay $x^*$ con
+\[
+  g(x^*):=\nabla e(x^*)-\sigma_W-(p^*-1)\tau_W=0,\qquad e(x^*)-x^*\cdot\nabla e(x^*)=\sigma_h+(p^*-1)\tau_h,
+\]
+$15$ ecuaciones con $15$ incógnitas. La hessiana de $e$ en $0$ es $-2\chi$, con
+$\chi_{ab}=\frac1n\mathrm{Re}\bra{\phi_a}(H-E_0)^{-1}\ket{\phi_b}$ y $\phi_a=(1-\ket{\psi_0}\bra{\psi_0})O_a\psi_0$, la susceptibilidad
+estática; $\tau_h=e_R-\bar e\approx-2/3$, así que $p$ entra por una columna transversal.
+
+\paragraph{El déficit.} Con $\pE^{(0)}$ la cota $\pE$ con $\lambda_0$ en lugar de $E_0$ (son iguales para
+$\eps<\eps_F(n)$), la identidad $e(x)-e(0)-x\cdot\nabla e(x)=-\int_0^1s\,x^{\mathsf T}\mathrm{Hess}\,e(sx)\,x\,ds$ da
+\[
+  0\le\pE^{(0)}-p^*\le\frac{\tfrac12|x^*||g(0)|+0{,}6\,L|x^*|^3}{|\tau_h|},
+\]
+con $L$ una cota de la tercera derivada de $e$ en una bola que contiene a $x^*$.
+
+\paragraph{Newton--Kantorovich.} Sea $G:B(0,r)\subset\mathbb R^m\to\mathbb R^m$ de clase $C^2$ con jacobiano $J$. Si
+$\|J(0)^{-1}\|\le\beta$, $\|J(0)^{-1}G(0)\|\le\eta$, $J$ es $L$-lipschitziano en $B(0,2\eta)\subset B(0,r)$ y $\beta L\eta\le\frac12$,
+entonces $G$ tiene un cero $u^*$ con $\|u^*\|\le2\eta$, único en esa bola. Se aplica a $g$.
+
+\paragraph{Las escalas.} Dos estructuras hacen que $\eta$ sea pequeño y $\beta$ no sea grande.
+\begin{itemize}
+\item \emph{Corrientes.} El coeficiente de orden $\eps^k$ de $e$ o de una de sus derivadas en $x=0$ es un polinomio
+  trigonométrico en $\Theta$ de frecuencias $|w|\le(k+\sum\mathrm{cur})/n$, con $\mathrm{cur}=2$ para la dirección del salto
+  doble $(02\leftrightarrow20)$, $1$ para los demás saltos y $0$ para las direcciones diagonales. Es el argumento del
+  Teorema~\ref{teo:enrollamiento}: un tramo entre patrones con fase $e^{iw\Theta}$ tiene corriente $J=wn$, y cada
+  movimiento transporta a lo sumo $\mathrm{cur}$ unidades. Así, $g(0)=D_W-(\pE^{(0)}-1)\tau_W$ es $O(\eps^{n-2})$.
+\item \emph{Graduación de $\chi$.} En $W$, $\chi$ tiene $8$ direcciones duras de orden $1$ (las coherencias que crean un
+  salto desde un patrón), $2$ intermedias de orden $\eps^2$ y $4$ blandas de orden $\eps^4$ (las que solo distinguen
+  configuraciones a dos saltos de un patrón, como $\ket{00}$ y $\ket{22}$). Las series de $\chi$ en $\eps$ se calculan en
+  fracciones, y todos los menores de Sylvester de los bloques graduados son positivos en aritmética exacta. Con las
+  variables reescaladas $u=\mathrm{diag}(1,\eps,\eps^2)\,y$ sobre los tres bloques, en una base $\mathcal B_0+\eps\mathcal B_1$ de $W$
+  en la que el orden $\eps^2$ de $e$ es exactamente lineal en las coordenadas blandas, el jacobiano es de orden $1$, y
+  todo monomio $\eps^ky_{\rm d}^ay_{\rm i}^by_{\rm b}^c$ de $e$ menos su Taylor de grado $2$ en $y$ tiene peso $k+2a+b\ge4$ (se
+  cuentan los movimientos de un camino cerrado desde el patrón).
+\end{itemize}
+Con ello, $\beta=O(1)$, $|u^*|\le2\eta=O(\eps^{n-2})$ y el déficit es $O(\eps^{2n-4})$. Para $n=18$, sin graduar, $\beta\sim\eps^{-4}$
+y el déficit es $O(\eps^{2n-8})$.
+
+\paragraph{Las constantes.} $e$ es analítica en un polidisco de $(\eps,y)$ por Bauer--Fike: en el sector de carga $0$ y
+momento $0$, la parte diagonal tiene hueco $2$ sobre el estado de los patrones, y el nivel de momento $0$ es el único
+autovalor en $|z+n|<1-R_s$ mientras $\|\mathcal V'\|<1-R_s$, con $\mathcal V'$ la parte no diagonal de la perturbación y $R_s$ el
+radio de las coordenadas blandas. Las derivadas tercera a quinta se acotan por Cauchy en ese polidisco, y $\beta$,
+$\eta$ y $L$ salen de las series en $\eps$ de $e$, su gradiente, su hessiana y sus derivadas tercera y cuarta hasta
+un orden $K$, con colas de Cauchy. Todo se evalúa con aritmética de intervalos, con radios rigurosos de redondeo; la
+prueba es, en este punto, asistida por ordenador, y la tabla del teorema es su resultado.
+
+\paragraph{Dónde se ve el término principal.} El teorema encierra $p$ en $[\pE-\delta_n,\pE]$, así que la variación de $p$
+en $\Theta$ queda determinada por la de $\pE$ solo si $\delta_n$ es menor que el rango de $\pE$,
+$\approx4|b_0|\eps^n/(n(\bar e-e_R))$. En $n=6,9$ eso pasa en todo el rango; en $n=12,15$, hasta $\eps_n^*$; en $n=18$
+la cota de $\delta_n$ va como $\eps^{28}$ y el término principal como $\eps^{18}$, y la sensibilidad queda identificada solo
+hasta $\eps_{18}^*=1{,}07\cdot10^{-6}$. La diagonalización exacta sugiere que la construcción funciona hasta
+$\eps\sim3\cdot10^{-3}$ ($n=6$) y $\sim9\cdot10^{-2}$ ($n=9$): los radios los limitan las cotas de Cauchy, no la física.
+
+%=====================================================================
+\section{El estado de máxima entropía}\label{sec:maxent}
+%=====================================================================
+
+Para $0\le p<p(n,\Theta)$, el conjunto de los estados del anillo con marginales $\rho(p;\Theta)$ contiene uno de rango
+completo: la mezcla $(1-\lambda)I/d^n+\lambda\omega'$, con $\omega'$ admisible para $p(n,\Theta)$ y $\lambda=p/p(n,\Theta)$. El estado de
+máxima entropía $\rho_G(\Theta)$ es entonces único (la entropía es estrictamente cóncava), de rango completo (la derivada
+de la entropía hacia un estado de rango completo diverge en el borde) y, por los multiplicadores de Lagrange, de la
+forma $e^K/\tr e^K$ con $K$ una suma de términos de arista. Por la unicidad, $\rho_G$ es invariante por la traslación y
+por la $U(1)$ global, y, promediando los términos, $K$ se puede tomar invariante por traslación y con un término de
+arista invariante por la $U(1)$. Escrito en los ejes de los datos,
+\[
+  \rho_G(\Theta)=\frac{e^{-H_n[\kappa_\Theta](\Theta)}}{\tr e^{-H_n[\kappa_\Theta](\Theta)}}:
+\]
+el estado de máxima entropía es un estado de Gibbs de un anillo con flujo $\Theta$, cuyo término $\kappa_\Theta$ depende a
+su vez de $\Theta$ porque los multiplicadores se renormalizan. Sea $S(\Theta)$ su entropía.
+
+Para las derivadas conviene fijar los operadores y mover los datos. Sea $\{o_b\}$ una base de los operadores de arista
+hermíticos invariantes por la $U(1)$, con $O_b=\sum_j(o_b)_{j,j+1}$ linealmente independientes módulo la identidad, y
+sea $m_b(\Theta)=\tr\big(\rho(p;\Theta)o_b\big)$. Como $\rho_G$ es invariante por traslación y por la $U(1)$, basta imponer
+$\tr(\omega O_b)=n\,m_b(\Theta)$, y $\rho_G=e^{x\cdot O}/Z(x)$ con $\nabla\ln Z=n\,m$; la hessiana $g$ de $\ln Z$ (la métrica de
+Kubo--Mori de la familia exponencial) es definida positiva, y $x(\Theta)$ es analítica por la función implícita.
+
+\begin{proposicion}[Fisher de la holonomía del estado de máxima entropía]\label{prop:fisher_me}
+Sea $0\le p<p(n,\Theta)$ en un intervalo de $\Theta$.
+\begin{enumerate}
+\item La información de Fisher de Kubo--Mori de la curva $\Theta\mapsto\rho_G(\Theta)$ es
+  \[
+    \mathcal F^{\rm KM}_\Theta=x'\cdot n\,m'=\Lambda-S'',\qquad \Lambda=-n\,x\cdot m''.
+  \]
+\item Entre todos los repartos de $\Theta$ en las aristas (el uniforme seguido de un gauge local
+  $\prod_xe^{-i\theta_x(\Theta)Q_x}$), el uniforme minimiza toda métrica monótona. La Fisher del reparto uniforme solo
+  depende, pues, de la holonomía.
+\item Si los datos son invariantes por CPT, $\vartheta_2\sigma\vartheta_2^{-1}=\sigma$, toda métrica monótona de $\Theta$ es par
+  en $\Theta$. Si son invariantes por un antiunitario que fija $\Theta$, P$\T$ ($F\bar\sigma F=\sigma$) o C$\T$
+  ($(C\otimes C)\bar\sigma(C\otimes C)^{-1}=\sigma$), entonces $\mathrm{Im}\tr(\rho_GL_aL_b)=0$ para todo par de parámetros
+  de los datos.
+\item (\emph{Signo.}) Sea $\kappa_0=\kappa_{\Theta_0}$ el término del estado de máxima entropía en $\Theta_0$. Si
+  $H_n[\kappa_0](\Theta_0)$ cumple la hipótesis de la Proposición~\ref{prop:marshall}, entonces $S(\Theta)\le S(\Theta_0)$
+  para toda $\Theta$ en que $p<p(n,\Theta)$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) Con los operadores fijos, $\partial_\Theta\ln\rho_G=x'\cdot(O-\langle O\rangle)$, y la Fisher de Kubo--Mori es
+$\tr(\partial_\Theta\rho_G\,\partial_\Theta\ln\rho_G)=x'\cdot\partial_\Theta\langle O\rangle=x'\cdot n\,m'$. Por otro lado,
+$S=\ln Z-x\cdot n\,m$, así que $S'=(\nabla\ln Z-n\,m)\cdot x'-n\,x\cdot m'=-n\,x\cdot m'$ y $S''=-x'\cdot n\,m'-n\,x\cdot m''$.
+
+(2) Toda métrica monótona es invariante por unitarios, así que la Fisher del reparto con generador $G_c=\sum_xc_xQ_x$,
+$c_x=\theta_x'$, es $F(c)=\|\partial_\Theta\rho_G+i[G_c,\rho_G]\|^2_{\rho_G}$, una forma cuadrática convexa en $c$. Con el reparto
+uniforme, $\rho_G$ y su tangente son invariantes por la traslación, así que $F(Tc)=F(c)$, y el promedio de un
+minimizador sobre las traslaciones es otro minimizador, con $c_x$ constante. Pero $Q_{\rm tot}$ conmuta con $\rho_G$, y ese
+minimizador da $F(0)$.
+
+(3) Por la prueba de la Proposición~\ref{prop:cpt_p}, $\mathfrak T=PC^{\otimes n}\mathcal K$ lleva los estados con marginales
+$\rho(p;\Theta)$ a los estados con marginales $\rho(p;-\Theta)$ y conserva la entropía; por la unicidad,
+$\mathfrak T\rho_G(\Theta)\mathfrak T^{-1}=\rho_G(-\Theta)$, y se aplica el Lema~\ref{lem:geo}(1). Del mismo modo, con la cuenta de la
+prueba del Lema~\ref{lem:cpt}, $P\mathcal K$ lleva la marginal $\rho(p;\Theta)$ de la arista $(j,j+1)$ a
+$(1\otimes V)F\bar\rho F(1\otimes V)^\dagger$ en la arista $(-j-1,-j)$, y $C^{\otimes n}\mathcal K$ a
+$(1\otimes V)(C\otimes C)\bar\rho(C\otimes C)^{-1}(1\otimes V)^\dagger$ en la misma arista, con $\rho=\rho(p;0)$; con la invariancia de los datos, fijan
+el conjunto factible, y por la unicidad fijan $\rho_G$. Se aplica el Lema~\ref{lem:geo}(2).
+
+(4) Para todo estado $\omega$ con marginales $\rho(p;\Theta)$ y todo término $\kappa$, la positividad de la entropía relativa
+respecto de $e^{-H}/\tr e^{-H}$, con $H=H_n[\kappa](\Theta)$, da
+$S(\omega)\le\ln\tr e^{-H}+\tr(\omega H)=\ln\tr e^{-H_n[\kappa](\Theta)}+n\,\tr(\kappa\,\rho(p;0))$, porque
+$\tr(\kappa(\Theta)\rho(p;\Theta))=\tr(\kappa\rho(p;0))$ no depende de $\Theta$. Con $\kappa=\kappa_0$ hay igualdad en $\Theta_0$ para
+$\omega=\rho_G(\Theta_0)$. Así,
+$S(\Theta)-S(\Theta_0)\le\ln\tr e^{-H_n[\kappa_0](\Theta)}-\ln\tr e^{-H_n[\kappa_0](\Theta_0)}\le0$, por la
+Proposición~\ref{prop:marshall} con $\beta=1$.
+\end{proof}
+
+\begin{corolario}[qubits]\label{cor:qubits_me}
+Con $d=2$, $n$ par y datos reales ($\bar\sigma=\sigma$ en la base de configuraciones), $S(\Theta)\le S(0)$ para toda
+$\Theta$, siempre que $p<p(n,\Theta)$ y $p<p(n,0)$.
+\end{corolario}
+
+\begin{proof}
+Con datos reales, $\mathcal K$ fija el conjunto factible en $\Theta=0$, así que $\rho_G(0)$ y $\kappa_0$ son reales, y la amplitud
+de salto $t$ de $H_n[\kappa_0](0)$ es real. Si $t\ne0$, por el Corolario~\ref{cor:marshall_t} su punto de Marshall es
+$n(\pi-\arg t)\equiv0$ con $n$ par; si $t=0$, $H_n[\kappa_0]$ es diagonal y no depende de $\Theta$. En los dos casos se
+aplica la Proposición~\ref{prop:fisher_me}(4) con $\Theta_0=0$.
+\end{proof}
+
+La Fisher de la holonomía tiene, pues, dos partes. $\Lambda$ es local: viene de que $\Theta=\sum_e\varphi_e$, y un cambio de
+la holonomía reparte un giro $\delta\Theta/n$ en cada arista que ningún gauge local deshace. La dependencia de la métrica
+en $\Theta$, que es lo que la holonomía añade como tal, es la de $-S''$, con el signo de la parte (4).
+
+\paragraph{Comprobación numérica: el anillo de qubits del singlete} (\scr{fisher\_holonomia.py}, $n=4,\dots,16$; unos
+$86$ minutos). Con $d=2$, $\sigma$ el singlete y $p=v$, los datos son invariantes por $SU(2)$, reales e invariantes por
+P$\T$, C$\T$ y CPT, y $\rho_G(0)$ es el estado de Gibbs del antiferromagneto de Heisenberg. Se resuelven los tres
+multiplicadores por Newton en los bloques de magnetización y momento. En $n=6$, la Fisher de la SLD coincide a $10^{-7}$
+con la fidelidad de Uhlmann por diferencias finitas, la parte (1) se cumple a $10^{-10}$, y el mínimo de $\mathcal F^{\rm KM}$
+sobre los gauges locales es el del reparto uniforme a $10^{-10}$. Con $v$ entre $0{,}2$ y $0{,}5$ y $\Theta=0,\pi/2,\pi$, las
+Fisher de Kubo--Mori y de la SLD tienen la forma
+\[
+  \mathcal F_\Theta\approx\frac{c(v)}n+(-1)^nA(v)\cos\Theta\,e^{-n/\xi(v)},\qquad A(v)>0,
+\]
+con la misma longitud de correlación que la entropía, cuya parte de holonomía es
+$S(\Theta)-S(0)\approx S''(0)(1-\cos\Theta)$ con $S''(0)\propto(-1)^{n+1}e^{-n/\xi}$, negativa con $n$ par como pide el
+Corolario~\ref{cor:qubits_me}. De $n=14$ a $16$, el armónico de $\mathcal F^{\rm KM}$ da $\xi=0{,}5955$, $0{,}7854$, $1{,}0467$ y
+$1{,}5436$ para $v=0{,}2$, $0{,}3$, $0{,}4$ y $0{,}5$, y el de $\mathcal F^{\rm SLD}$, $0{,}5956$, $0{,}7847$, $1{,}0426$ y $1{,}5360$. La
+información es mayor sin flujo con $n$ par y con flujo $\pi$ con $n$ impar: en el punto sin frustración. A diferencia del
+fundamental del modelo quiral, la parte de holonomía no es una potencia del acoplamiento sino una exponencial en
+$n/\xi$: el estado térmico no tiene hueco que proteger, y la holonomía solo se ve a distancias menores que su longitud de
+correlación.
+
+%=====================================================================
 \section{Estado de las afirmaciones y problemas abiertos}\label{sec:estado}
 %=====================================================================
 
@@ -634,11 +1115,21 @@ Afirmación & Estado\\
 Lemas~\ref{lem:cpt} y~\ref{lem:geo}, Proposiciones~\ref{prop:cpt_p} y~\ref{prop:bombeo} & Demostrados (CPT como
 hipótesis sobre los datos).\\
 Proposiciones~\ref{prop:qubits} y~\ref{prop:circulacion} & Demostradas; comprobadas por ED en clases aleatorias.\\
+Proposición~\ref{prop:marshall}, Corolario~\ref{cor:marshall_t} & Demostrados; comprobados por ED en el modelo
+($n=6,9$) y en qubits aleatorios ($n=7,8$).\\
 Proposición~\ref{prop:modelo}, Teorema~\ref{teo:enrollamiento}, Corolario~\ref{cor:b0} & Demostrados; simetrías
 comprobadas por ED en $n=6,9$; coeficientes exactos en fracciones ($n\le15$).\\
+Proposición~\ref{prop:tunel}, Corolario~\ref{cor:fund_global} & Demostrados para $\eps$ pequeño; $t_n$ exacto
+($n\le15$); radios $\eps_F(n)$ certificados con intervalos ($n\le18$).\\
 Proposición~\ref{prop:fund} & Demostrada a primer orden en $\eps$; restos y convergencia en $n$, numéricos ($n\le15$).\\
 Bombeo: $d\gamma/d\eps=-\int\Omega$ & Identidad; comprobada hasta $10^{-7}$.\\
 Parte de holonomía de $\Omega$, de orden $\eps^{n+1}$ & Numérica ($n=6,9,12$).\\
+Lemas~\ref{lem:testigo} y~\ref{lem:local}; cota superior del Teorema~\ref{teo:principal} & Demostrados.\\
+Cota inferior del Teorema~\ref{teo:principal} & Certificado asistido por ordenador (Newton--Kantorovich graduado,
+series con colas de Cauchy, aritmética de intervalos), $n\le18$, $\eps\le\eps_n$.\\
+Proposición~\ref{prop:fisher_me}, Corolario~\ref{cor:qubits_me} & Demostrados; (1) y (2) comprobados a $10^{-10}$
+($n=6$).\\
+Forma $c/n+(-1)^nA\cos\Theta\,e^{-n/\xi}$ de la Fisher de máxima entropía (singlete) & Numérica ($n\le16$).\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -649,10 +1140,13 @@ Parte de holonomía de $\Omega$, de orden $\eps^{n+1}$ & Numérica ($n=6,9,12$).
   $\eps^{n+1}$, con signo $(-1)^n$, y dar su coeficiente por caminos, como $b_0$ en el Teorema~\ref{teo:enrollamiento}.
 \item \emph{El punto $\mu=1-\sqrt2$.} Allí la curvatura se anula a primer orden sin simetría. Falta su orden
   siguiente y si hay una curva $\mu(\eps)$ de curvatura nula.
-\item \emph{Estados mezcla.} El Lema~\ref{lem:geo}(1) vale para las métricas monótonas de cualquier familia de
-  estados, en particular para el estado de máxima entropía con marginales $\rho(p;\Theta)$. Queda ver si su Fisher de
-  $\Theta$ se separa, como la del fundamental, en una parte local y una de holonomía del orden del enrollamiento, y
-  qué sustituye a la curvatura de Berry (la de Uhlmann) en los modelos quirales.
+\item \emph{Máxima entropía en el modelo quiral.} En qubits con datos del singlete, la Fisher de $\Theta$ del estado de
+  máxima entropía se separa en una parte local de orden $1/n$ y una de holonomía de orden $e^{-n/\xi}$, y la parte
+  antisimétrica de su tensor geométrico es nula (Sección~\ref{sec:maxent}). Con los datos autoconsistentes del modelo
+  quiral, que violan C y P, esa parte antisimétrica no tiene por qué anularse. Queda calcularla y ver si su parte de
+  holonomía sigue a la del fundamental, de orden $\eps^{n+1}$, cuando $p\to p(n,\Theta)$.
+\item \emph{Uniformidad en $n$.} Los radios $\eps_F(n)$ y $\eps_n$ se certifican tamaño a tamaño. Falta una cota
+  uniforme en $n$, que pide controlar el desarrollo por caminos con un número de caminos que crece con $n$.
 \item \emph{Recíproca de la Proposición~\ref{prop:circulacion}.} ¿Implica la circulación no nula la ausencia de todo
   antiunitario que fije $\Theta$, para $h$ genérico con esa diagonal?
 \end{enumerate}
@@ -672,7 +1166,20 @@ Guion & Qué hace\\
 \texttt{cpt\_berry.py} & C, P, $\T$ y CP$\T$ en el sector $Q=0$ ($n=6,9$); datos CPT sin $\T$; $\Omega$, $g$, fase del lazo y
 polarización de Resta en el sector de momento $0$ ($n\le15$, unos $17$ minutos).\\
 \texttt{cpt\_extensiones.py} & Clases A--E de la Sección~\ref{sec:clases} y la familia $\mu$ (unos segundos).\\
-\texttt{orden\_theta.py}, \texttt{tunel\_signo.py} & Coeficientes $B(c_0\to c_d)$ exactos, en fracciones ($n\le15$).\\
+\texttt{cpt\_marshall.py} & Proposición~\ref{prop:marshall}: mínimo de $E_0$ y máximo de $Z$ en el punto de Marshall,
+en el modelo ($n=6,9$) y en qubits aleatorios ($n=7,8$) (unos dos minutos).\\
+\texttt{orden\_theta.py}, \texttt{tunel\_signo.py} & Coeficientes $B(c_0\to c_d)$ y $t_n$ exactos, en fracciones, signos y
+momento del fundamental por ED ($n\le15$).\\
+\texttt{radio\_F.py}, \texttt{radio\_F\_intervalos.py} & Radio $\eps_F(n)$ del Corolario~\ref{cor:fund_global}: series de
+$\lambda_\kappa-\lambda_0$ por sectores de momento con colas de Cauchy, en coma flotante y con intervalos.\\
+\texttt{k1\_racional.py}, \texttt{k1\_serie\_rapida.py} & Series exactas de $\chi$ y positividad graduada (Sylvester).\\
+\texttt{serie\_respuesta.py}, \texttt{kantorovich\_series.py}, \texttt{optimiza\_principal.py} & Teorema~\ref{teo:principal},
+$n\le15$: series de $e$ y sus derivadas, Newton--Kantorovich graduado y $\eps_n^*$.\\
+\texttt{serie\_intervalos.py}, \texttt{junta\_intervalos.py}, \texttt{kantorovich\_intervalos.py} & Lo mismo con aritmética
+de intervalos.\\
+\texttt{z23\_kantorovich.py}, \texttt{n18\_intervalos.py} & $n=18$, sin graduar.\\
+\texttt{fisher\_holonomia.py} & Sección~\ref{sec:maxent}: máxima entropía del anillo del singlete ($n\le16$),
+$\mathcal F^{\rm KM}$, $\mathcal F^{\rm SLD}$, $\mathcal F^{\rm KM}=\Lambda-S''$ y el mínimo sobre los gauges (unos $86$ minutos).\\
 \texttt{b0\_flotante.py} & $B(c_0\to c_d)$ en coma flotante ($n=18$).\\
 \bottomrule
 \end{tabular}
