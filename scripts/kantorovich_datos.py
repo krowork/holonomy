@@ -15,7 +15,7 @@ y la compara con el término principal 4|b_0| eps^n / (n (ebar - e_R)).
 Modos de datos:
   N              sigma_N por su serie (serie_datos.py N K), colas de Bauer-Fike en el anillo N;
   inf:FICHERO    sigma_inf: los coeficientes universales (los de FICHERO hasta el orden k0 = ceil(N/2) - 2, por el
-                 Corolario de universalidad) y una cola uniforme en N de Z26 (celda_k_notas.md, 9.22):
+                 Corolario de universalidad) y una cola uniforme en N (sensibilidad_celda3.tex, ec. eq:cola_inf):
                  |coef_k(grad_inf)| <= Minf / eu^k, |coef_k(e_inf)| <= Winf / eu^k, k > k0.
 Uso: python scripts/kantorovich_datos.py serie_n.npz datos.npz [inf] [eps_a Rh Rm Rs wm ws]
 """
@@ -31,7 +31,8 @@ import newton_graduado as NG  # noqa: E402
 sys.argv = _argv
 
 B4 = {9: 237.278, 12: 1001.08, 15: 4476.36, 18: 20789.16}     # 4|b_0| (Corolario de b_0)
-# Z26 (9.22): eps_a = 7e-3, t' = 3e-3, Wbar = 4,1e-4 -> |d_t c_inf| <= 2 Wbar / t' ; densidad |c_inf| <= Wbar
+# eq:cola_inf (Lema lem:chiunif): eps_u = 7e-3, t' = 3e-3, Wbar <= 4,131e-4. Cauchy en x da |d_x f_inf| <= Wbar/t',
+# por debajo de 2 * 4,1e-4 / t'. Densidad en x = 0: |f_inf| <= W0bar <= 3,08e-4 <= 4,1e-4 (certifica_tO.py, al final).
 EU, MINF, WINF = 7e-3, 2 * 4.1e-4 / 3e-3, 4.1e-4
 
 

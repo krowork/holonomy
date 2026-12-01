@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{icomma}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{teorema}{Teorema}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{corolario}[teorema]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\theoremstyle{remark}
+\newtheorem*{observacion}{Observación}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\Pasc}{P_{\mathrm{asc}}}
+\newcommand{\Pdesc}{P_{\mathrm{desc}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathsf T}
+\newcommand{\scr}[1]{\texttt{scripts/#1}}
+
+\title{Carga, CPT y geometría de la información\\ de una holonomía en anillos cuánticos}
+\author{Alejandro Gama}
+\date{1 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En un anillo de $n$ sitios con una carga $U(1)$ entera, una holonomía $\Theta$ repartida arista a arista es invisible
+localmente, pero puede cambiar el estado global. Leemos la carga como una carga eléctrica: la conjugación de
+carga C la invierte, y la paridad P y la inversión temporal $\T$ la conservan. Las tres invierten $\Theta$. Los
+resultados son cuatro. (i) Un diccionario: CP$\T$ lleva cada nivel de carga $Q$ y momento $k$ en $\Theta$ al de
+carga $-Q$ y momento $k$ en $-\Theta$, y la inversión temporal usual del espín es C$\T$ en el lenguaje de carga. La
+invariancia CPT de unos datos de dos sitios, aunque sean complejos, basta para que el mayor peso con el que se
+pueden pegar en el anillo sea par en $\Theta$. (ii) En el espacio de parámetros $(\Theta,y)$, toda métrica de Fisher
+cuántica monótona es simétrica bajo $\Theta\mapsto-\Theta$ si hay CPT, y un antiunitario que fije los parámetros, C$\T$ o P$\T$,
+anula la curvatura de Berry. Por eso la curvatura exige romper C y P por separado, y la fase de Berry del lazo
+en $\Theta$, cerrado con el gauge grande, es un bombeo de carga cuya derivada es la integral de la curvatura.
+(iii) En anillos de qubits con interacción a primeros vecinos invariante por la $U(1)$, P$\T$ es siempre una
+simetría, así que la curvatura es idénticamente nula (incluidos el XXZ con flujo y campo). Con $d\ge3$, la
+quiralidad aparece cuando la parte diagonal antisimétrica del término de arista tiene circulación no nula en
+el grafo de estados locales. (iv) En un modelo quiral de espín $1$, un orden de celda tres perturbado por saltos,
+$-\sum(P_{\rm asc}+\mu P_{\rm desc})+\eps\sum(e^{i\Theta/n}S^+S^-+\text{h.c.})$, el fundamental tiene información de
+Fisher de $\Theta$ igual a $\frac{16}{27}(2/(1-\mu)^2+1)\eps^2/n$ y curvatura de Berry
+$\frac8{27}(2/(1-\mu)^2-1)\eps$ a primer orden: un bombeo intensivo y ciego a $\Theta$. La parte de la curvatura que
+nota la holonomía es, numéricamente, de orden $\eps^{n+1}$, el orden en que la energía nota $\Theta$, que damos
+en forma cerrada por caminos. Separamos lo demostrado de lo numérico y damos los guiones que reproducen cada
+número.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Introducción}
+%=====================================================================
+
+Un flujo $\Theta$ que atraviesa un anillo de $n$ sitios se puede repartir como una fase $\Theta/n$ en cada arista.
+Ninguna arista lo ve, porque una fase uniforme se quita con un cambio de base local, pero el anillo entero sí:
+el espectro depende de $\Theta$ con periodo $2\pi$. Esa dependencia es la respuesta a una holonomía, y aparece
+tanto en el espectro de un hamiltoniano como en problemas de compatibilidad de marginales, donde se pregunta si
+unos estados de dos sitios, cada uno en los ejes de su arista, son las marginales de un mismo estado global.
+
+Si la carga que genera la $U(1)$ se lee como una carga eléctrica, las simetrías discretas tienen un significado
+preciso: la conjugación de carga C la invierte, y la paridad P y la inversión temporal $\T$ la conservan. Este
+trabajo estudia qué dicen esas tres operaciones, y el teorema CPT tomado como hipótesis, sobre la dependencia en
+$\Theta$ y sobre la geometría de la información de las familias de estados parametrizadas por $\Theta$ y por los
+demás parámetros. En la red no hay teorema CPT, porque falta la invariancia de Lorentz, así que aquí la
+invariancia CPT es una hipótesis sobre los datos.
+
+\paragraph{Resultados.}
+\begin{enumerate}
+\item \emph{Diccionario} (Lema~\ref{lem:cpt}). C, P y $\T$ invierten $\Theta$, y sus productos dos a dos lo fijan.
+  CP$\T$ lleva el nivel $(Q,k,\Theta)$ a $(-Q,k,-\Theta)$. La inversión temporal del espín,
+  $e^{-i\pi S^y}\mathcal K$ en cada sitio, que invierte $S^z$, es C$\T$, salvo una fase en cada sector de carga.
+\item \emph{CPT y el pegado} (Proposición~\ref{prop:cpt_p}). Si unos datos de dos sitios son invariantes por CPT,
+  el mayor peso con el que se pegan en el anillo es par en $\Theta$. Con $\T$ sola harían falta datos reales.
+\item \emph{Geometría} (Lema~\ref{lem:geo}, Proposición~\ref{prop:bombeo}). La reflexión $\Theta\mapsto-\Theta$ es una
+  isometría de toda métrica de Fisher monótona, con $\Theta=0$ y $\Theta=\pi$ totalmente geodésicas. Un antiunitario
+  que fija los parámetros anula la curvatura de Berry; bajo CPT, eso significa que una curvatura no nula exige
+  romper C y P. La fase de Berry del lazo en $\Theta$ es una polarización, y su variación es la integral de la
+  curvatura.
+\item \emph{Qué anillos pueden tener curvatura} (Proposiciones~\ref{prop:qubits} y~\ref{prop:circulacion}). Con
+  qubits, nunca: P$\T$ es siempre una simetría. Con $d\ge3$, la obstrucción es la circulación de la parte diagonal
+  antisimétrica del término de arista en el grafo de los estados locales: un sentido de giro de la carga.
+\item \emph{Un modelo quiral} (Sección~\ref{sec:modelo}). Para un orden clásico de periodo $3$ perturbado por
+  saltos, se dan el orden y el coeficiente exactos con que cada nivel nota $\Theta$ (Teorema~\ref{teo:enrollamiento}),
+  las simetrías (Proposición~\ref{prop:modelo}) y la métrica y la curvatura del fundamental a primer orden
+  (Proposición~\ref{prop:fund}), con su bombeo. La curvatura es intensiva y ciega a $\Theta$; su parte de
+  holonomía es de orden $\eps^{n+1}$ (numérico).
+\end{enumerate}
+
+\paragraph{Qué es analítico y qué es numérico.} Los Lemas~\ref{lem:cpt}, \ref{lem:geo}, \ref{lem:clasico}
+y~\ref{lem:dipolo}, las Proposiciones~\ref{prop:cpt_p}, \ref{prop:bombeo}, \ref{prop:qubits},
+\ref{prop:circulacion} y~\ref{prop:modelo}, el Teorema~\ref{teo:enrollamiento} y el Corolario~\ref{cor:b0} son
+demostraciones. La Proposición~\ref{prop:fund} está demostrada a primer orden en $\eps$; los restos, la
+convergencia en $n$ y la parte de holonomía de la curvatura son numéricos. La Sección~\ref{sec:estado} lo resume.
+
+%=====================================================================
+\section{Marco}\label{sec:marco}
+%=====================================================================
+
+Anillo $\mathbb Z_n$ con espacio local $\mathbb C^d$, base $\{\ket s\}$ y una carga $Q=\sum_sq_s\ket s\bra s$
+con $q_s$ enteros o semienteros y diferencias enteras. $Q_x$ es la carga del sitio $x$ y
+$Q_{\rm tot}=\sum_xQ_x$. Sea $h$ un término hermítico de dos sitios invariante por la $U(1)$,
+$[h,Q\otimes1+1\otimes Q]=0$. En el \emph{gauge uniforme}, la holonomía se reparte como $\varphi=\Theta/n$ por arista,
+con $V=e^{-i\varphi Q}$, y
+\begin{equation}\label{eq:H}
+  h(\Theta)=(1\otimes V)\,h\,(1\otimes V)^\dagger,\qquad H_n[h](\Theta)=\sum_{j\in\mathbb Z_n}h_{j,j+1}(\Theta).
+\end{equation}
+Un salto que lleva una unidad de carga del sitio $j+1$ al $j$ adquiere la fase $e^{i\Theta/n}$. $H_n$ conmuta con
+$Q_{\rm tot}$ y con la traslación $T$, y los niveles se etiquetan por la carga total y el momento $k$, autovalor
+$e^{ik}$ de $T$.
+
+\paragraph{El gauge grande.} Sea $\Gamma=\prod_xe^{-i(2\pi/n)xQ_x}$, con $x=0,\dots,n-1$. Entonces
+\begin{equation}\label{eq:gamma}
+  \Gamma H_n(\Theta)\Gamma^\dagger=H_n(\Theta+2\pi),\qquad T\Gamma=\Gamma\,e^{i(2\pi/n)Q_{\rm tot}}\,T\ \text{(salvo una fase global)}.
+\end{equation}
+Un término invariante por la $U(1)$ mueve una carga entera $c$ del sitio $j+1$ al $j$, y $\Gamma$ le añade la fase
+$e^{-2\pi ic(j-(j+1))/n}=e^{2\pi ic/n}$; en la arista que cierra el anillo, $j=n-1$, la fase es
+$e^{-2\pi ic(n-1)/n}=e^{2\pi ic/n}e^{-2\pi ic}=e^{2\pi ic/n}$, la misma. En la relación con $T$, el sitio que da la vuelta
+aporta $e^{2\pi iQ_0}$, constante si las cargas locales difieren en enteros. Así, el espectro de cada sector es
+periódico en $\Theta$, y en el sector $Q_{\rm tot}=0$ el gauge grande conserva el momento.
+
+\paragraph{El pegado.} Sea $\sigma$ un estado de dos sitios invariante bajo $e^{-itQ}\otimes e^{-itQ}$ y
+$\tau=\sigma-I/d^2$. La arista $j\to j+1$ lleva
+\begin{equation}\label{eq:rhop}
+  \rho(p;\Theta)=\frac I{d^2}+p\,\tau(\Theta),\qquad \tau(\Theta)=(1\otimes V)\,\tau\,(1\otimes V)^\dagger .
+\end{equation}
+
+\begin{definicion}\label{def:p}
+$p(n,\Theta)$ es el mayor $p$ para el que existe un estado $\omega$ del anillo con
+$\tr_{\Lambda\setminus\{j,j+1\}}\omega=\rho(p;\Theta)$ en todas las aristas $j\to j+1$.
+\end{definicion}
+
+El conjunto de los $p$ admisibles es un intervalo cerrado, por convexidad y compacidad, y $p(n,\Theta)$ es el
+valor de un programa semidefinido. Cada arista ve los datos en sus propios ejes, girados en $\Theta/n$ respecto de
+la anterior, así que ninguna ve $\Theta$; la dependencia de $p$ en $\Theta$ mide cuánto nota el problema global una
+holonomía invisible localmente. Como $\tr\big(h(\Theta)\rho(p;\Theta)\big)$ no depende de $\Theta$, por dualidad esa
+dependencia es la respuesta de un hamiltoniano \emph{testigo} $H_n[h](\Theta)$ al flujo.
+
+%=====================================================================
+\section{C, P y T con la carga como carga eléctrica}\label{sec:cpt}
+%=====================================================================
+
+Supongamos que hay una involución $s\mapsto\bar s$ del espacio local con $q_{\bar s}=-q_s$, y sea $C$ la
+permutación correspondiente. En el anillo, $C^{\otimes n}$ es la conjugación de carga, $P:j\mapsto-j$ la paridad y
+$\mathcal K$, la conjugación compleja en la base de las configuraciones, la inversión temporal $\T$. En dos sitios,
+sean $F$ el intercambio y
+\[
+  \vartheta_2=F\,(C\otimes C)\,\mathcal K .
+\]
+
+\begin{lema}[diccionario]\label{lem:cpt}
+Con $Ch=(C\otimes C)h(C\otimes C)^{-1}$ y $Fh=FhF$,
+\[
+  C^{\otimes n}H_n[h](\Theta)\,C^{\otimes n\,-1}=H_n[Ch](-\Theta),\qquad PH_n[h](\Theta)P^{-1}=H_n[Fh](-\Theta),
+\]
+\[
+  \mathcal KH_n[h](\Theta)\mathcal K=H_n[\bar h](-\Theta).
+\]
+Las tres operaciones invierten $\Theta$, y sobre los sectores actúan así:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+& $Q_{\rm tot}$ & momento $k$ & $\Theta$\\
+\midrule
+C & $-Q_{\rm tot}$ & $k$ & $-\Theta$\\
+P & $Q_{\rm tot}$ & $-k$ & $-\Theta$\\
+$\T$ & $Q_{\rm tot}$ & $-k$ & $-\Theta$\\
+CP, C$\T$, P$\T$ & & & $\Theta$\\
+CP$\T$ & $-Q_{\rm tot}$ & $k$ & $-\Theta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+En particular, si $\vartheta_2h\vartheta_2^{-1}=h$ (datos invariantes por CPT), el operador antiunitario
+$\mathfrak T=P\,C^{\otimes n}\mathcal K$ cumple $\mathfrak TH_n(\Theta)\mathfrak T^{-1}=H_n(-\Theta)$ y
+\[
+  E_{Q,k}(\Theta)=E_{-Q,k}(-\Theta)
+\]
+para cada nivel de carga $Q$ y momento $k$. En el sector $Q=0$, cada nivel de momento fijo es par en $\Theta$.
+\end{lema}
+
+\begin{proof}
+Como $Q$ es diagonal y real, $\mathcal KV\mathcal K=V^{-1}$, y como $CQC^{-1}=-Q$, también $CVC^{-1}=V^{-1}$. Además,
+$F(1\otimes V)F=V\otimes1$, y para un $X$ que conmuta con $V\otimes V$,
+$(V\otimes1)X(V\otimes1)^\dagger=(1\otimes V^{-1})X(1\otimes V^{-1})^\dagger$. Cada operación cambia, pues, $V$ por $V^{-1}$, es
+decir, $\Theta$ por $-\Theta$, y transforma el término como se indica. $P$ lleva la arista $(j,j+1)$ a $(-j-1,-j)$ con
+los sitios intercambiados, y por eso actúa con $F$. La acción sobre los sectores es inmediata: $C$ conmuta con $T$
+e invierte $Q_{\rm tot}$; $PTP^{-1}=T^{-1}$; y $\mathcal K$ conjuga los autovalores $e^{ik}$ de $T$, que es real.
+Un operador antiunitario que lleva $H_n(\Theta)$ a $H_n(-\Theta)$ conserva el espectro, sector a sector.
+\end{proof}
+
+Diremos que una de estas operaciones es una \emph{simetría} de $h$ si deja el término de arista invariante
+($Ch=h$, $Fh=h$, $\bar h=h$, o sus productos), es decir, si lleva $H_n(\Theta)$ a $H_n(\pm\Theta)$, con el signo de la
+tabla.
+
+\begin{observacion}[la inversión temporal del espín]
+Si $Q=S^z$ en una representación de espín $S$, con $\ket s=\ket{m=s-S}$, la inversión temporal usual es
+$\Upsilon=(e^{-i\pi S^y})^{\otimes n}\mathcal K$, que invierte $S^z$. Como $e^{-i\pi S^y}\ket m=(-1)^{S-m}\ket{-m}$, es
+$\Upsilon=C^{\otimes n}\,(-1)^{nS-Q_{\rm tot}}\mathcal K$: el producto C$\T$ salvo una fase constante en cada sector de
+carga. En el lenguaje de carga, la inversión temporal del espín no invierte $\Theta$, lo fija.
+\end{observacion}
+
+\begin{proposicion}[CPT y el pegado]\label{prop:cpt_p}
+Si $\vartheta_2\sigma\vartheta_2^{-1}=\sigma$, entonces $p(n,\Theta)=p(n,-\Theta)$ para todo $n$.
+\end{proposicion}
+
+\begin{proof}
+Sea $\omega$ admisible para $\Theta$ con peso $p$. $\omega'=\mathfrak T\omega\mathfrak T^{-1}$ es un estado. Su marginal en
+la arista $(k,k+1)$, con $k=-j-1$, es $\vartheta_2\rho(p;\Theta)\vartheta_2^{-1}$, porque $P$ lleva los sitios $j,j+1$ a
+$k+1,k$. Por la cuenta de la prueba del Lema~\ref{lem:cpt}, $\vartheta_2(1\otimes V)=(V^{-1}\otimes1)\vartheta_2$, y, como
+$\vartheta_2\tau\vartheta_2^{-1}=\tau$ es invariante por la $U(1)$,
+$\vartheta_2\tau(\Theta)\vartheta_2^{-1}=(1\otimes V^{-1})\tau(1\otimes V^{-1})^\dagger=\tau(-\Theta)$. Así, $\omega'$ es admisible
+para $-\Theta$ con el mismo $p$, y por simetría $p(n,\Theta)=p(n,-\Theta)$.
+\end{proof}
+
+Con $\T$ sola, la misma prueba pide $\bar\sigma=F\sigma F$; con P$\T$ o C$\T$, que fijan $\Theta$, no se obtiene nada. Con
+CPT basta una condición más débil, que admite datos complejos (ejemplo al final de la
+Sección~\ref{sec:modelo}).
+
+%=====================================================================
+\section{Geometría de la información en el plano $(\Theta,y)$}\label{sec:geo}
+%=====================================================================
+
+Sea $\rho(\Theta,y)$ una familia de estados del anillo, con $y$ los demás parámetros: el fundamental de un sector,
+un estado de Gibbs o el de máxima entropía con unas marginales dadas. Las métricas de Fisher cuánticas monótonas
+(de Petz) son
+\[
+  g_\rho(A,B)=\tr\big(A\,\mathbf K_\rho^{-1}(B)\big),
+\]
+con $\mathbf K_\rho=f(L_\rho R_\rho^{-1})R_\rho$, $L_\rho,R_\rho$ las multiplicaciones por $\rho$ a izquierda y derecha y $f$
+una función monótona de operador; incluyen la SLD (la de Cramér--Rao cuántica) y la de Kubo--Mori. Para un
+estado puro $\psi$ no degenerado, el tensor geométrico cuántico es
+\[
+  \mathcal Q_{ab}=\bra{\partial_a\psi}(1-\ket\psi\bra\psi)\ket{\partial_b\psi},
+\]
+con métrica $g=\mathrm{Re}\,\mathcal Q$ (un cuarto de la Fisher cuántica de la SLD) y curvatura de Berry
+$\Omega_{ab}=-2\,\mathrm{Im}\,\mathcal Q_{ab}=\partial_aA_b-\partial_bA_a$, $A_a=i\langle\psi|\partial_a\psi\rangle$.
+
+\begin{lema}[geometría y simetrías]\label{lem:geo}
+\begin{enumerate}
+\item Si un antiunitario $\mathfrak T$ cumple $\mathfrak T\rho(\Theta,y)\mathfrak T^{-1}=\rho(-\Theta,y)$, entonces
+  $(\Theta,y)\mapsto(-\Theta,y)$ es una isometría de toda métrica de Fisher monótona: $g_{\Theta\Theta}$ y $g_{yy}$ son
+  pares en $\Theta$ y $g_{\Theta y}$ es impar. Sus puntos fijos, $\Theta=0$ y $\Theta=\pi$ (este último si la familia es
+  $2\pi$-periódica salvo un unitario, como con el gauge grande), forman subvariedades totalmente geodésicas, y en
+  ellas $g_{\Theta y}=0$. Para estados puros, además, $\Omega_{\Theta y}$ es par en $\Theta$.
+\item Si un antiunitario fija los parámetros, $\mathfrak S\rho(\Theta,y)\mathfrak S^{-1}=\rho(\Theta,y)$, entonces, para
+  estados puros, $\Omega\equiv0$.
+\end{enumerate}
+Los antiunitarios que fijan $\Theta$ son C$\T$ y P$\T$. Bajo CPT, C$\T$ equivale a P y P$\T$ a C, así que una
+curvatura de Berry no nula en $(\Theta,y)$ exige romper C y P por separado.
+\end{lema}
+
+\begin{proof}
+La conjugación por un antiunitario conserva el espectro, conmuta con $L_\rho$ y $R_\rho$ en el sentido obvio y
+conjuga las trazas, y los valores de $g$ son reales, así que $g_{\mathfrak T\rho\mathfrak T^{-1}}(\mathfrak TA\mathfrak T^{-1},\mathfrak TB\mathfrak T^{-1})=g_\rho(A,B)$.
+Con la regla de la cadena para $\Theta\mapsto-\Theta$ salen las paridades. Una isometría involutiva deja fijo un
+conjunto totalmente geodésico, y en él la componente mixta de un tensor impar se anula. Para estados puros,
+si $\psi(\Theta,y)=e^{i\chi}\mathfrak T\psi(-\Theta,y)$, se tiene $\mathcal Q_{\Theta y}(\Theta)=-\overline{\mathcal Q_{\Theta y}(-\Theta)}$, así que la
+parte real es impar y la imaginaria par. En (2), $\mathcal Q=\overline{\mathcal Q}$ y la parte imaginaria se anula. La última
+frase sale de componer con CP$\T$.
+\end{proof}
+
+\begin{proposicion}[bombeo de carga]\label{prop:bombeo}
+Sea $\psi(\Theta,y)$ un nivel no degenerado del sector $Q_{\rm tot}=0$ y momento $k$, regular en $\Theta\in\mathbb R$ e
+$y$ en un intervalo. Por~\eqref{eq:gamma}, $\psi(\Theta+2\pi,y)=e^{i\chi(\Theta,y)}\Gamma\psi(\Theta,y)$, y la fase de Berry
+$\gamma(y)$ del lazo $\Theta:0\to2\pi$ cerrado con $\Gamma$ está bien definida módulo $2\pi$. Entonces
+\[
+  \frac{d\gamma}{dy}=-\int_0^{2\pi}\Omega_{\Theta y}(\Theta,y)\,d\Theta .
+\]
+$\gamma/2\pi$ es la polarización por sitio (en la forma de Ortiz y Martin~\cite{ortiz-martin}; la de
+Resta~\cite{resta}, $-\arg\bra\psi\Gamma\ket\psi/2\pi$, es su versión de un solo eslabón). Si la familia es
+invariante por C o por P, la polarización no depende de $y$.
+\end{proposicion}
+
+\begin{proof}
+$\gamma(y)=\int_0^{2\pi}A_\Theta\,d\Theta$ más la fase de cierre, que no depende de $y$ porque $\Gamma$ no depende de $y$.
+Con $\partial_yA_\Theta=\partial_\Theta A_y-\Omega_{\Theta y}$, el término $\partial_\Theta A_y$ se integra a $A_y(2\pi)-A_y(0)$, que
+se cancela con la derivada de la fase de cierre, porque $A_y$ se transforma por $\Gamma$ con el mismo $\chi$. C y P
+invierten el dipolo $\sum_xxQ_x$ (C la carga, P la posición) y conmutan con la variación en $y$, así que una
+familia invariante por cualquiera de los dos tiene polarización $0$ o $\frac12$, constante. Con más detalle: C y P
+invierten $\Theta$ y llevan $\Gamma$ a $\Gamma^{-1}$ salvo una fase, así que llevan el lazo al mismo lazo recorrido al revés, y
+$\gamma\equiv-\gamma\pmod{2\pi}$.
+\end{proof}
+
+%=====================================================================
+\section{Qué anillos pueden tener curvatura}\label{sec:clases}
+%=====================================================================
+
+Por el Lema~\ref{lem:geo}(2), la pregunta es cuándo $H_n[h](\Theta)$ tiene un antiunitario que fije $\Theta$ y los
+sectores. P$\T$ fija $Q_{\rm tot}$ y $k$, y por el Lema~\ref{lem:cpt}
+\begin{equation}\label{eq:PT}
+  (P\mathcal K)H_n[h](\Theta)(P\mathcal K)^{-1}=H_n[F\bar hF](\Theta).
+\end{equation}
+Dos términos de arista dan el mismo anillo si difieren en $g\otimes1-1\otimes g$ con $g$ diagonal, porque
+$\sum_j(g_j-g_{j+1})=0$.
+
+\begin{proposicion}[qubits]\label{prop:qubits}
+Con $d=2$, todo anillo $H_n[h](\Theta)$ con $h$ invariante por la $U(1)$ es invariante por P$\T$. Por tanto, para todo
+nivel no degenerado de un sector $(Q_{\rm tot},k)$ y toda familia de parámetros $y$ de $h$, la curvatura de Berry
+en $(\Theta,y)$ es idénticamente nula, y $\Theta=0,\pi$ son totalmente geodésicas para toda métrica monótona.
+\end{proposicion}
+
+\begin{proof}
+En la base $\ket{00},\ket{01},\ket{10},\ket{11}$, $h$ es diagonal salvo el bloque de carga intermedia:
+$h=\sum_{ab}a_{ab}\ket{ab}\bra{ab}+t\ket{10}\bra{01}+\bar t\ket{01}\bra{10}$, con $a_{ab}$ reales y $t$ complejo. Entonces
+$\bar h=\sum a_{ab}\ket{ab}\bra{ab}+\bar t\ket{10}\bra{01}+t\ket{01}\bra{10}$, y el intercambio da
+$F\bar hF=\sum a_{ba}\ket{ab}\bra{ab}+t\ket{10}\bra{01}+\bar t\ket{01}\bra{10}$. La diferencia con $h$ es
+$(a_{10}-a_{01})(\ket{01}\bra{01}-\ket{10}\bra{10})=\frac{a_{10}-a_{01}}2(Z\otimes1-1\otimes Z)$, del tipo $g\otimes1-1\otimes g$.
+Con~\eqref{eq:PT}, P$\T$ conmuta con $H_n(\Theta)$, y el Lema~\ref{lem:geo}(2) da el resto.
+\end{proof}
+
+Esto incluye el anillo XXZ con flujo $\Theta$, anisotropía $\Delta$ y campo, y el término de
+Dzyaloshinskii--Moriya uniforme, que solo desplaza $\Theta$. La razón es combinatoria: la parte antisimétrica de la
+diagonal, $A_{ab}=a_{ab}-a_{ba}$, es un flujo en el grafo de los estados locales (vértices $s$, aristas $\{a,b\}$),
+y con $d=2$ el grafo es una sola arista, sin ciclos, así que todo flujo es un gradiente.
+
+\begin{proposicion}[circulación]\label{prop:circulacion}
+Sea $d$ arbitrario, $h=D+O$ con $D$ diagonal, $D=\sum a_{ab}\ket{ab}\bra{ab}$, y $O$ la parte fuera de la diagonal.
+Si $F\bar OF=O$ y el flujo $A_{ab}=a_{ab}-a_{ba}$ es un gradiente, $A_{ab}=g_a-g_b$, entonces $H_n[h](\Theta)$ es
+invariante por P$\T$ y la curvatura de Berry es nula como en la Proposición~\ref{prop:qubits}. $A$ es un gradiente
+si y solo si su circulación $\sum_iA_{s_is_{i+1}}$ es nula en cada ciclo $s_0\to s_1\to\dots\to s_0$ de estados locales.
+\end{proposicion}
+
+\begin{proof}
+$F\bar DF=\sum a_{ba}\ket{ab}\bra{ab}=D-\sum A_{ab}\ket{ab}\bra{ab}=D-(g\otimes1-1\otimes g)$, y se sigue
+de~\eqref{eq:PT}. La caracterización de los gradientes es la discreta habitual.
+\end{proof}
+
+Con $d=3$, el término $-\Pasc$, con $\Pasc=\sum_{s}\ket{s,s+1}\bra{s,s+1}$ el proyector sobre los pares ascendentes
+(índices módulo $3$), tiene circulación $-3$ en el ciclo $0\to1\to2\to0$: es un sentido de giro de la carga, y es el ingrediente del modelo
+quiral de la Sección~\ref{sec:modelo}. La familia $-\Pasc-\mu\Pdesc$, con $\Pdesc=F\Pasc F$, tiene circulación
+$3(\mu-1)$, nula solo en $\mu=1$. La proposición da una condición suficiente: circulación no nula no implica por sí
+sola curvatura no nula, porque podría haber otro antiunitario (y en la Sección~\ref{sec:modelo} se verá un punto,
+$\mu=1-\sqrt2$, en que la curvatura se anula a primer orden sin simetría).
+
+\paragraph{Comprobación} (\scr{cpt\_extensiones.py}). Fundamental del sector de carga $0$ y momento $0$, por
+diagonalización exacta, con $\Omega_{\Theta y}$ por la suma sobre estados, en $\Theta=\pm0{,}4,\pm1{,}3,\pm2{,}5$ y con $y$ una
+dirección aleatoria en el espacio de términos invariantes por la $U(1)$:
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{6.6cm}cl}
+\toprule
+Clase & $n$ & Resultado\\
+\midrule
+A. Qubits, $h$ aleatorio complejo & $8,10$ & $|\Omega|\le5\cdot10^{-11}$\\
+B. $d=3$, $O$ real y simétrico, $A$ gradiente & $6$ & $|\Omega|\le7\cdot10^{-12}$\\
+C. $d=3$, $h$ aleatorio & $6$ & $|\Omega|\sim0{,}1$, $\Omega(\Theta)\ne\Omega(-\Theta)$\\
+D. $d=3$, $h$ aleatorio simetrizado por $\vartheta_2$ (CPT) & $6$ & $|\Omega|\sim0{,}1$, par en $\Theta$ hasta $10^{-11}$\\
+E. Espín $1$ bilineal-bicuadrático, $y$ el término bicuadrático & $6$ & $|\Omega|\le6\cdot10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+La clase D ilustra el Lema~\ref{lem:geo}(1): CPT no anula la curvatura, pero la hace par en $\Theta$.
+
+%=====================================================================
+\section{Un modelo quiral: el orden de celda tres}\label{sec:modelo}
+%=====================================================================
+
+Espín $1$, $s\in\{0,1,2\}$, $Q=s-1$, $d=3$, y $\bar s=2-s$. Sean $\Pasc$ el proyector sobre los pares ascendentes
+$\ket{01},\ket{12},\ket{20}$ y $\Pdesc=F\Pasc F$ el proyector sobre los descendentes. Para $\mu<1$,
+\begin{equation}\label{eq:h}
+  h_\mu(\Theta)=-\Pasc-\mu\Pdesc+\eps\big(e^{i\Theta/n}S^+\otimes S^-+e^{-i\Theta/n}S^-\otimes S^+\big),
+  \qquad H_n(\eps,\Theta)=\sum_{j\in\mathbb Z_n}h_{j,j+1}(\Theta),
+\end{equation}
+con $\eps$ real (o complejo cuando se hable de analiticidad). Cada salto $S^+_jS^-_{j+1}$ tiene amplitud $2$ entre
+configuraciones. Salvo que se diga otra cosa, $\mu=0$: es el modelo quiral. La Sección~\ref{sec:fund} usa $\mu$
+general.
+
+\subsection{El orden clásico y el multiplete}
+
+\begin{lema}[clásico]\label{lem:clasico}
+Las configuraciones con todos los enlaces ascendentes existen si y solo si $3\mid n$. En ese caso son
+exactamente tres, los \emph{patrones} $c_r(j)=(j+r)\bmod3$, $r\in\mathbb Z_3$, y dos patrones distintos
+difieren en todos los sitios. Cualquier otra configuración, de cualquier carga, tiene al menos dos
+enlaces no ascendentes, y con $\mu=0$ su energía clásica es $-n+\#\{\text{enlaces no ascendentes}\}\ge-n+2$.
+\end{lema}
+
+\begin{proof}
+Cada valor tiene un único sucesor ascendente, así que una configuración con todos los enlaces
+ascendentes es $s_j=j+r$, y cierra si y solo si $3\mid n$. Los patrones difieren en todos los sitios
+porque $j+r\not\equiv j+r'$. Para la última afirmación: los incrementos $s_{j+1}-s_j\bmod 3$ suman
+$0\bmod3$; con exactamente una pared (incremento $0$ o $2$) la suma sería $(n-1)+\{0,2\}\not\equiv0$,
+así que hay al menos dos.
+\end{proof}
+
+Los patrones tienen carga $\sum_{s=0}^2(s-1)=0$ por celda, y $Q_{\rm tot}=0$. En lo que sigue, $n\in3\mathbb Z$ y
+$n\ge6$. La traslación permuta cíclicamente los patrones, así que cada sector de carga $0$ y momento
+$\kappa\in\{0,\pm2\pi/3\}$ contiene uno de sus estados de momento,
+$\ket{\chi_\kappa}=3^{-1/2}\sum_r e^{-i\kappa r}\ket{c_r}$, y en ese sector el nivel clásico $-n$ es simple, con el resto a
+distancia $\ge2$. Por la teoría de Kato~\cite{kato}, para $\eps$ complejo pequeño hay un único autovalor
+$\lambda_\kappa(n,\Theta,\eps)$ cerca de $-n$ en cada uno de esos sectores, analítico en $\eps$: es el \emph{multiplete}.
+Los sectores de carga $\ne0$ no tienen patrones y quedan a distancia $\ge2-O(\eps)$. Con $\mu<1$ general, cada enlace
+no ascendente cuesta $1$ o $1-\mu$, así que el hueco clásico es $\ge2\min(1,1-\mu)$ y todo lo anterior se mantiene.
+
+\subsection{Simetrías}
+
+\begin{proposicion}[simetrías del modelo]\label{prop:modelo}
+Con $\mu\ne1$:
+\begin{enumerate}
+\item C y P cambian $\Pasc+\mu\Pdesc$ por $\Pdesc+\mu\Pasc$. No son simetrías, y tampoco C$\T$ ni P$\T$. Sí lo son CP
+  (unitaria, fija $\Theta$), $\T=\mathcal K$ y CP$\T$ (antiunitarias, invierten $\Theta$). El modelo es quiral: viola C y
+  P y conserva CP. Con $\mu=1$ las seis operaciones son simetrías.
+\item Los niveles $\lambda_{\pm2\pi/3}$ del multiplete son degenerados para todo $\Theta$ (por CP), y cada nivel de
+  momento fijo es par en $\Theta$ (por CP$\T$).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+(1) La permutación $s\mapsto2-s$ lleva los pares $(0,1),(1,2),(2,0)$ a $(2,1),(1,0),(0,2)$, que son descendentes,
+y $S^\pm$ a $S^\mp$, con amplitudes reales. $P$ invierte el orden de los dos sitios de cada arista. Con el
+Lema~\ref{lem:cpt}, CP fija $\Pasc$, $\Pdesc$ y $\Theta$, y $\mathcal K$ fija la diagonal (real) e invierte $\Theta$; C$\T$ y
+P$\T$ intercambian $\Pasc$ y $\Pdesc$. (2) CP lleva el momento $\kappa$ a $-\kappa$ con $\Theta$ fijo, y CP$\T$ lleva $\kappa$
+a $\kappa$ y $\Theta$ a $-\Theta$.
+\end{proof}
+
+Por la Proposición~\ref{prop:circulacion}, la quiralidad es la circulación $3(\mu-1)$ de la diagonal.
+
+\subsection{El orden en que cada nivel nota $\Theta$}
+
+Sea $\mathcal D=\sum_{j=0}^{n-1}j\,Q_j$ el dipolo con el corte en el enlace $(n-1,0)$, y para un camino de saltos sea
+$J$ la corriente neta (saltos en un sentido menos en el otro, todos los enlaces). Un salto por un enlace interior
+cambia $\mathcal D$ en lo mismo que $J$; uno por el enlace del corte, en $J\mp n$. Así, para un camino de $a$ a $b$,
+$J\equiv\mathcal D(b)-\mathcal D(a)\pmod n$, y la fase acumulada en el gauge uniforme es $e^{i\Theta J/n}$.
+
+\begin{lema}[dipolo]\label{lem:dipolo}
+Entre dos patrones, $\Delta\mathcal D\equiv0\pmod n$.
+\end{lema}
+
+\begin{proof}
+$c_{r+d}=T^dc_r$, y con el corte fijo
+$\mathcal D(T^da)-\mathcal D(a)=d\,Q_{\rm tot}-n\cdot(\text{carga que cruza el corte})$, con $Q_{\rm tot}=0$.
+\end{proof}
+
+\begin{teorema}[orden del enrollamiento]\label{teo:enrollamiento}
+Sea $\mu=0$, $n\in3\mathbb Z$ y $\kappa$ un momento. Los coeficientes de Taylor de $\lambda_\kappa(n,\Theta,\eps)$ de orden
+$<n$ no dependen de $\Theta$, y el de orden $n$ es
+\[
+  \lambda_\kappa^{(n)}(\Theta)=a_\kappa+e^{i\Theta}b_\kappa+e^{-i\Theta}b'_\kappa,\qquad
+  b_\kappa=\sum_{d\in\mathbb Z_3}e^{i\kappa d}B(c_0\to c_d),
+\]
+\[
+  B(a\to b)=\sum_{\text{caminos}}\ \prod_{\text{saltos}}2\ \prod_{\text{intermedios }m}\frac1{-n-E_{\rm cl}(m)},
+\]
+donde la suma recorre los caminos de $n$ saltos todos en el mismo sentido que van de $a$ a $b$ sin pasar
+por ningún patrón, $E_{\rm cl}$ es la energía de $-\sum\Pasc$ y $a_\kappa$ no depende de $\Theta$. Con $\eps$ real,
+$b'_\kappa=\bar b_\kappa$ y
+\[
+  \lambda_\kappa(n,\Theta,\eps)-\lambda_\kappa(n,\Theta',\eps)=2\,\mathrm{Re}\big(b_\kappa(e^{i\Theta}-e^{i\Theta'})\big)\eps^n+O(\eps^{n+1}).
+\]
+\end{teorema}
+
+\begin{proof}
+En el sector de momento $\kappa$ el espacio degenerado es unidimensional ($\ket{\chi_\kappa}$), y la serie de Kato
+de $\lambda_\kappa$ es $\lambda_\kappa^{(m)}=\sum\pm\frac1m\tr(\mathcal VS^{(k_1)}\cdots\mathcal VS^{(k_m)})$, con $\sum k_i=m-1$,
+$S^{(0)}=-\ket{\chi_\kappa}\bra{\chi_\kappa}$, $S^{(k)}=R^k$ y $\mathcal V$ la parte de saltos, donde $R$ es la resolvente reducida
+de $-\sum\Pasc$ en $-n$, diagonal sobre las configuraciones no patrón (los otros patrones no tienen componente
+de momento $\kappa$ fuera de $\chi_\kappa$). Como todo conmuta con $T$, cada factor
+$\bra{\chi_\kappa}\mathcal VR^{k}\cdots\mathcal V\ket{\chi_\kappa}$ entre dos visitas a $\chi_\kappa$ es
+$\sum_de^{i\kappa d}\bra{c_0}\cdots\ket{c_d}$, una suma sobre tramos de caminos de un patrón a otro. Por el
+Lema~\ref{lem:dipolo}, cada tramo tiene $J\equiv0\pmod n$, y $|J|$ no supera su número de saltos. Si $m<n$, $J=0$
+en cada tramo y no hay fase. Con $m=n$, solo un tramo de $n$ saltos en el mismo sentido tiene $|J|=n$; si
+volviera a un patrón por el camino, un subtramo tendría $0<|J|<n$. Así, el término de $\Theta$ es exactamente el
+término sin retorno $\bra{\chi_\kappa}\mathcal V(R\mathcal V)^{n-1}\ket{\chi_\kappa}$ restringido a esos caminos, que es la fórmula
+del enunciado, con la fase $e^{\pm i\Theta}$ de los $n$ saltos.
+\end{proof}
+
+\begin{corolario}\label{cor:b0}
+Con $\mu=0$ y $n\in3\mathbb Z$:
+\begin{enumerate}
+\item cada $B(c_0\to c_d)$ es nulo o tiene el signo $(-1)^{n-1}$, y $B(c_0\to c_0)\ne0$, así que $b_0\ne0$ y el
+  fundamental de momento $0$ nota $\Theta$ exactamente en el orden $\eps^n$;
+\item $b_\kappa=b'_\kappa$ es real y $b_{2\pi/3}=b_{-2\pi/3}$, es decir, $B(c_0\to c_1)=B(c_0\to c_{-1})$.
+\end{enumerate}
+\end{corolario}
+
+\begin{proof}
+(1) Cada salto aporta $+2$, y cada uno de los $n-1$ denominadores $-n-E_{\rm cl}(m)$ es negativo
+(Lema~\ref{lem:clasico}). Hay al menos un camino de $c_0$ a $c_0$: primero, en cada celda $(0,1,2)$, el salto en el
+enlace $(1,2)$ y luego en el $(0,1)$, $(0,1,2)\to(0,2,1)\to(1,1,1)$; después, el salto en cada enlace entre
+celdas, $(1,1)\to(2,0)$. Cada enlace se usa una vez, en el mismo sentido, todas las celdas vuelven a $(0,1,2)$ y
+los estados intermedios contienen un enlace $(2,1)$ o $(1,1)$, así que no son patrones. (2) La paridad de
+$\lambda_\kappa$ en $\Theta$ (Proposición~\ref{prop:modelo}) da $b_\kappa=b'_\kappa$, y con $\eps$ real $b'_\kappa=\bar b_\kappa$. La
+degeneración da $b_\kappa=b_{-\kappa}$, y con $\kappa=\pm2\pi/3$ eso equivale a la igualdad de los $B$.
+\end{proof}
+
+\paragraph{Coeficientes} (\scr{orden\_theta.py} y \scr{tunel\_signo.py} en fracciones; \scr{b0\_flotante.py}
+para $n=18$). El rango en $\Theta$ del fundamental es $\max_\Theta\lambda_0-\min_\Theta\lambda_0=4|b_0|\eps^n+O(\eps^{n+1})$, con
+$b_0=B(c_0\to c_0)+2B(c_0\to c_{\pm1})$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $B(c_0\to c_0)$ & $B(c_0\to c_{\pm1})$ & $4|b_0|$\\
+\midrule
+$6$ & $-5008/1215$ & $-464/81$ & $62{,}314$\\
+$9$ & $130564/10935$ & $259048/10935$ & $237{,}28$\\
+$12$ & $-6615752/177147$ & $-157162592/1476225$ & $1001{,}08$\\
+$15$ & $2904708353/23914845$ & $59645375032/119574225$ & $4476{,}36$\\
+$18$ & $-404{,}4966$ & $-2396{,}3969$ & $20789{,}16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los recuentos de $c_0\to c_1$ y $c_0\to c_{-1}$ dan el mismo valor, como exige el Corolario~\ref{cor:b0}(2). Por
+diagonalización exacta, $\mathcal R_6/\eps^6=62{,}42$ en $\eps=0{,}01$ frente a $62{,}31$.
+
+\subsection{La geometría del fundamental}\label{sec:fund}
+
+\begin{proposicion}[geometría del fundamental]\label{prop:fund}
+Sea $\mu<1$ y $\psi(\Theta,\eps)$ el fundamental del sector de carga $0$ y momento $0$ de $H_n(\eps,\Theta)$, $n\in3\mathbb Z$,
+$n\ge6$, y sea $r=2/(1-\mu)^2$. Para $n$ fijo y $\eps\to0$, uniformemente en $\Theta$,
+\[
+  g_{\Theta\Theta}=\frac{4(r+1)}{27}\,\frac{\eps^2}n+O(\eps^3),\qquad g_{\Theta\eps}=O(\eps^2),\qquad
+  \Omega_{\Theta\eps}=\frac{8(r-1)}{27}\,\eps+O(\eps^2),
+\]
+y con $n$ par los restos de $g_{\Theta\Theta}$ y $\Omega_{\Theta\eps}$ son $O(\eps^4)$ y $O(\eps^3)$. Con $\mu=0$:
+$g_{\Theta\Theta}=4\eps^2/(9n)$ y $\Omega_{\Theta\eps}=\frac8{27}\eps$. La Fisher cuántica de $\Theta$, $4g_{\Theta\Theta}$, es una
+cantidad local de orden $1/n$, y la curvatura es intensiva.
+\end{proposicion}
+
+\begin{proof}
+Con $\chi_0=(c_0+c_1+c_2)/\sqrt3$, el primer orden es $\psi_1=-\sum_m\bra m\mathcal V\ket{\chi_0}\ket m/\Delta_m$, con $\Delta_m$ la
+energía clásica de $m$ sobre $-n$. Cada patrón tiene exactamente $n$ saltos posibles: en cada celda $(0,1,2)$, el
+que lleva el par $(0,1)$ a $(1,0)$, el que lleva $(1,2)$ a $(2,1)$, y el que lleva el par $(2,0)$ entre celdas a $(1,1)$.
+Los dos primeros, en un sentido ($s_m=+1$), dejan tres enlaces descendentes y $\Delta_m=3-3\mu$; el tercero, en el
+otro ($s_m=-1$), deja tres enlaces $(1,1)$, que no son ni ascendentes ni descendentes, y $\Delta_m=3$. Las imágenes de
+patrones distintos son distintas, porque los patrones difieren en todos los sitios y un salto cambia dos. Con
+$\partial_\Theta H=(i\eps/n)\sum(e^{i\Theta/n}S^+S^--\text{h.c.})$ y $\partial_\eps H=\sum(e^{i\Theta/n}S^+S^-+\text{h.c.})$, las
+componentes de $\partial_\Theta\psi$ y $\partial_\eps\psi$ sobre $m$ son $-2is_m\eps e^{is_m\Theta/n}/(\sqrt3\,n\Delta_m)$ y
+$-2e^{is_m\Theta/n}/(\sqrt3\,\Delta_m)$, más $O(\eps^2)$. Sumando sobre los $3n$ saltos ($2n/3$ en un sentido y $n/3$ en el
+otro por patrón),
+\[
+  \mathcal Q_{\Theta\Theta}=\frac{4\eps^2}{3n^2}\sum_m\frac1{\Delta_m^2}=\frac{4\eps^2}{3n^2}\cdot\frac n9\big(r+1\big),\qquad
+  \mathcal Q_{\Theta\eps}=-\frac{4i\eps}{3n}\sum_m\frac{s_m}{\Delta_m^2}=-\frac{4i\eps}{3n}\cdot\frac n9\big(r-1\big).
+\]
+Las correcciones son de un orden más en $\eps$: $\psi$ es analítica en $\eps$, con el hueco del sector de momento $0$,
+uniformemente en $\Theta$. La transformación unitaria $\prod_je^{i\pi jQ_j}$ cambia el signo de $\eps$ y desplaza
+$\Theta$ en $n\pi$; con $n$ par, el desplazamiento es un múltiplo de $2\pi$, así que $g_{\Theta\Theta}$ es par en $\eps$ y
+$\Omega_{\Theta\eps}$ impar.
+\end{proof}
+
+El factor $r-1$ cuenta la quiralidad: la diferencia entre los saltos virtuales en el sentido del orden, con peso
+$2/(1-\mu)^2$ por celda, y en el contrario, con peso $1$. En $\mu=0$ es un salto neto por celda. Cuando $\mu\to1$, el
+primer orden diverge porque los patrones descendentes bajan hasta $-n$ y el hueco se cierra; en $\mu=1$ la
+curvatura es nula por simetría. En $\mu=1-\sqrt2$, que penaliza los enlaces descendentes, los dos sentidos se
+compensan y la curvatura se anula a primer orden sin que se restaure ninguna simetría.
+
+\paragraph{Bombeo.} Con la Proposición~\ref{prop:bombeo}, la polarización por sitio cambia en
+$-\frac4{27}(r-1)\eps^2+O(\eps^4)$ al encender los saltos: $-\frac4{27}\eps^2$ con $\mu=0$. Coincide con el primer orden
+directo: el peso de cada imagen de un patrón es $4\eps^2/(3\Delta_m^2)$ en $\psi$, y cada salto en el sentido del orden
+cambia el dipolo en $-1$.
+
+\paragraph{Datos} (\scr{cpt\_berry.py}: MINRES en el sector de carga $0$ y momento $0$, en la base de órbitas de la
+traslación; $\Omega$ y $g$ por perturbaciones; $n=15$, $119\,000$ órbitas; unos $17$ minutos en total). Con $\mu=0$ y
+$\eps=0{,}05$:
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $\Omega_{\Theta\eps}(\Theta=0)$ & $ng_{\Theta\Theta}/\eps^2$ & $d\gamma/d\eps$ & $-\int\Omega\,d\Theta$ & Resta/$\gamma$\\
+\midrule
+$6$ & $1{,}460847\cdot10^{-2}$ & $0{,}4582$ & $-0{,}0917879$ & $-0{,}0917879$ & $0{,}829$\\
+$9$ & $1{,}461257\cdot10^{-2}$ & $0{,}4499$ & $-0{,}0918135$ & $-0{,}0918135$ & $0{,}922$\\
+$12$ & $1{,}461268\cdot10^{-2}$ & $0{,}4498$ & $-0{,}0918142$ & $-0{,}0918142$ & $0{,}956$\\
+$15$ & $1{,}461268\cdot10^{-2}$ & $0{,}4497$ & $-0{,}0918142$ & $-0{,}0918142$ & $0{,}971$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Omega$ converge en $n$ exponencialmente y es intensiva, como corresponde a una polarización por sitio:
+$\Omega/\eps=0{,}294852$ en $\eps=0{,}03$, es decir, $\frac8{27}\eps-1{,}6\,\eps^3$. $d\gamma/d\eps$ (lazo discreto de $16$ y $32$
+puntos con extrapolación de Richardson) coincide con $-\int\Omega$ hasta $10^{-7}$ relativo. La polarización de Resta se
+aproxima a la de Berry como $1-6{,}4/n^2$. En $\Theta=0,\pi$, $|g_{\Theta\eps}|<10^{-17}$, y en $\pm\pi/2$ es impar, como dice
+el Lema~\ref{lem:geo}. En la variante no quiral ($\mu=1$), $\Omega$ es nula hasta $10^{-14}$.
+
+Con $\mu\ne0$ (\scr{cpt\_extensiones.py}, $\eps=0{,}004$, $\Theta=0{,}7$):
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$\mu$ & $\Omega/\eps$ ($n=6$; $9$) & $\frac8{27}(r-1)$ & $ng_{\Theta\Theta}/\eps^2$ ($n=6$; $9$) & $\frac4{27}(r+1)$\\
+\midrule
+$-0{,}5$ & $-0{,}032995$; $-0{,}032947$ & $-0{,}032922$ & $0{,}27988$; $0{,}27985$ & $0{,}27984$\\
+$1-\sqrt2$ & $-7{,}1\cdot10^{-5}$; $-2{,}6\cdot10^{-5}$ & $0$ & $0{,}29635$; $0{,}29632$ & $0{,}29630$\\
+$0{,}25$ & $0{,}75730$; $0{,}75717$ & $0{,}75720$ & $0{,}67505$; $0{,}67494$ & $0{,}67490$\\
+$0{,}5$ & $2{,}07469$; $2{,}07385$ & $2{,}07407$ & $1{,}33367$; $1{,}33333$ & $1{,}33333$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{La parte de holonomía.} Por la paridad, $\Omega(\Theta)=\bar\Omega+\Omega_1\cos\Theta+\dots$. Con $\mu=0$, los valores
+de $\Omega(\pi)-\Omega(0)$ son:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$n$ & $\eps=0{,}03$ & $\eps=0{,}05$ & $\eps=0{,}07$\\
+\midrule
+$6$ & $1{,}05\cdot10^{-9}$ & $3{,}92\cdot10^{-8}$ & $4{,}40\cdot10^{-7}$\\
+$9$ & $-1{,}01\cdot10^{-13}$ & $-1{,}81\cdot10^{-11}$ & $-5{,}89\cdot10^{-10}$\\
+$12$ & (redondeo) & $1{,}21\cdot10^{-14}$ & $1{,}10\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los exponentes efectivos son $7{,}1$, $10{,}2$ y $13{,}4$: la parte que nota la holonomía va como $\eps^{n+1}$, con signo
+$(-1)^n$, opuesto al de $b_0$ (Corolario~\ref{cor:b0}), y con $|\Omega(\pi)-\Omega(0)|/\eps^{n+1}\approx47$ ($n=6$) y
+$\approx1{,}6\cdot10^2$ ($n=9$) cuando $\eps\to0$. La geometría del fundamental separa así una parte local, de orden $\eps$ y
+ciega a $\Theta$ (métrica de orden $1/n$, curvatura intensiva, polarización), de una parte de holonomía del orden del
+enrollamiento, como la energía.
+
+\paragraph{Datos CPT sin $\T$.} En el modelo, $\vartheta_2$ empareja el salto desde el par $(0,1)$ con el salto desde el
+$(1,2)$, y deja fijos los saltos desde $(0,2)$ y $(1,1)$. Una fase $e^{i\alpha}$ en los saltos desde $(0,1)$ y $e^{-i\alpha}$ en
+los saltos desde $(1,2)$ da un término invariante por CPT que viola $\T$ y CP, y que no es un gauge, porque la fase
+depende de la configuración. Con $\alpha=0{,}4$ ($n=6,9$; \scr{cpt\_berry.py}), los niveles de momento fijo siguen
+siendo pares en $\Theta$ (hasta $10^{-13}$), pero $\lambda_{2\pi/3}\ne\lambda_{-2\pi/3}$ ya en $\Theta=0$ (diferencia
+$6{,}6\cdot10^{-4}$ en $n=6$). Si $\sigma$ es la marginal de arista de un estado invariante por $\mathfrak T$, como el
+fundamental no degenerado de esos datos, es invariante por $\vartheta_2$, y la Proposición~\ref{prop:cpt_p} da la
+paridad de $p$ en $\Theta$ sin $\T$.
+
+%=====================================================================
+\section{Estado de las afirmaciones y problemas abiertos}\label{sec:estado}
+%=====================================================================
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{6.2cm}>{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+Afirmación & Estado\\
+\midrule
+Lemas~\ref{lem:cpt} y~\ref{lem:geo}, Proposiciones~\ref{prop:cpt_p} y~\ref{prop:bombeo} & Demostrados (CPT como
+hipótesis sobre los datos).\\
+Proposiciones~\ref{prop:qubits} y~\ref{prop:circulacion} & Demostradas; comprobadas por ED en clases aleatorias.\\
+Proposición~\ref{prop:modelo}, Teorema~\ref{teo:enrollamiento}, Corolario~\ref{cor:b0} & Demostrados; simetrías
+comprobadas por ED en $n=6,9$; coeficientes exactos en fracciones ($n\le15$).\\
+Proposición~\ref{prop:fund} & Demostrada a primer orden en $\eps$; restos y convergencia en $n$, numéricos ($n\le15$).\\
+Bombeo: $d\gamma/d\eps=-\int\Omega$ & Identidad; comprobada hasta $10^{-7}$.\\
+Parte de holonomía de $\Omega$, de orden $\eps^{n+1}$ & Numérica ($n=6,9,12$).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Problemas abiertos.}
+\begin{enumerate}
+\item \emph{La parte de holonomía de la curvatura.} Demostrar que $\Omega(\Theta)-\bar\Omega$ es de orden exactamente
+  $\eps^{n+1}$, con signo $(-1)^n$, y dar su coeficiente por caminos, como $b_0$ en el Teorema~\ref{teo:enrollamiento}.
+\item \emph{El punto $\mu=1-\sqrt2$.} Allí la curvatura se anula a primer orden sin simetría. Falta su orden
+  siguiente y si hay una curva $\mu(\eps)$ de curvatura nula.
+\item \emph{Estados mezcla.} El Lema~\ref{lem:geo}(1) vale para las métricas monótonas de cualquier familia de
+  estados, en particular para el estado de máxima entropía con marginales $\rho(p;\Theta)$. Queda ver si su Fisher de
+  $\Theta$ se separa, como la del fundamental, en una parte local y una de holonomía del orden del enrollamiento, y
+  qué sustituye a la curvatura de Berry (la de Uhlmann) en los modelos quirales.
+\item \emph{Recíproca de la Proposición~\ref{prop:circulacion}.} ¿Implica la circulación no nula la ausencia de todo
+  antiunitario que fije $\Theta$, para $h$ genérico con esa diagonal?
+\end{enumerate}
+
+%=====================================================================
+\appendix
+\section{Guiones}\label{sec:guiones}
+%=====================================================================
+
+Todos se ejecutan desde la raíz del proyecto con \texttt{.venv/bin/python}, y cada uno termina con un recuento de
+comprobaciones.
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{3.8cm}>{\raggedright\arraybackslash}p{11cm}}
+\toprule
+Guion & Qué hace\\
+\midrule
+\texttt{cpt\_berry.py} & C, P, $\T$ y CP$\T$ en el sector $Q=0$ ($n=6,9$); datos CPT sin $\T$; $\Omega$, $g$, fase del lazo y
+polarización de Resta en el sector de momento $0$ ($n\le15$, unos $17$ minutos).\\
+\texttt{cpt\_extensiones.py} & Clases A--E de la Sección~\ref{sec:clases} y la familia $\mu$ (unos segundos).\\
+\texttt{orden\_theta.py}, \texttt{tunel\_signo.py} & Coeficientes $B(c_0\to c_d)$ exactos, en fracciones ($n\le15$).\\
+\texttt{b0\_flotante.py} & $B(c_0\to c_d)$ en coma flotante ($n=18$).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{kato} T. Kato, \emph{Perturbation theory for linear operators}, Springer, 1966.
+\bibitem{petz} D. Petz, \emph{Monotone metrics on matrix spaces}, Linear Algebra Appl. \textbf{244} (1996) 81--96.
+\bibitem{provost} J. P. Provost y G. Vallee, \emph{Riemannian structure on manifolds of quantum states}, Commun.
+Math. Phys. \textbf{76} (1980) 289--301.
+\bibitem{thouless} D. J. Thouless, \emph{Quantization of particle transport}, Phys. Rev. B \textbf{27} (1983) 6083.
+\bibitem{resta} R. Resta, \emph{Quantum-mechanical position operator in extended systems}, Phys. Rev. Lett.
+\textbf{80} (1998) 1800.
+\bibitem{ortiz-martin} G. Ortiz y R. M. Martin, \emph{Macroscopic polarization as a geometric quantum phase:
+many-body formulation}, Phys. Rev. B \textbf{49} (1994) 14202.
+\end{thebibliography}
+
+\end{document}

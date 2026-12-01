@@ -21,6 +21,7 @@
 \newtheorem{definicion}[teorema]{Definición}
 \theoremstyle{remark}
 \newtheorem*{observacion}{Observación}
+\newtheorem{observacionN}[teorema]{Observación}
 
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\ket}[1]{|#1\rangle}
@@ -1313,18 +1314,19 @@ $12$ & $\sigma_\infty$ & $\eps\le3{,}11\cdot10^{-8}$ & $\le7{,}1\cdot10^{-42}$ &
 
 \noindent
 ${}^*$Corte por desbordamiento de coma flotante de la cota, no por fallo: el cociente es ahí $\sim10^{-50}$.
-Parámetros, redondeados (los exactos, en las notas, 9.28):
+Parámetros (los que imprime \scr{optimiza\_parametros.py} y que usan los certificados; $w_m$ y $w_s$ son los
+pesos del polidisco):
 
 \begin{center}
 \begin{tabular}{ccllllll}
 \toprule
 $n$ & datos & $\eps_a$ & $R_h$ & $R_m$ & $R_s$ & $w_m$ & $w_s$\\
 \midrule
-$9$ & $\sigma_{12}$ & $0{,}0123$ & $1{,}47\cdot10^{-4}$ & $5{,}76\cdot10^{-3}$ & $0{,}467$ & $1$ & $1$\\
-$9$ & $\sigma_\infty$ & $0{,}0129$ & $9{,}17\cdot10^{-5}$ & $7{,}06\cdot10^{-3}$ & $0{,}439$ & $1$ & $1$\\
-$12$ & $\sigma_{15}$ (A) & $0{,}0203$ & $3{,}16\cdot10^{-4}$ & $4{,}44\cdot10^{-3}$ & $0{,}130$ & $0{,}333$ & $0{,}198$\\
-$12$ & $\sigma_{15}$ (B) & $0{,}0116$ & $8{,}89\cdot10^{-5}$ & $4{,}54\cdot10^{-3}$ & $0{,}381$ & $0{,}887$ & $0{,}863$\\
-$12$ & $\sigma_\infty$ & $0{,}00971$ & $9{,}31\cdot10^{-5}$ & $4{,}58\cdot10^{-3}$ & $0{,}447$ & $0{,}889$ & $0{,}857$\\
+$9$ & $\sigma_{12}$ & $0{,}0123312$ & $1{,}46835\cdot10^{-4}$ & $5{,}75707\cdot10^{-3}$ & $0{,}466993$ & $1{,}00103$ & $1{,}0014$\\
+$9$ & $\sigma_\infty$ & $0{,}01293$ & $9{,}16822\cdot10^{-5}$ & $7{,}06438\cdot10^{-3}$ & $0{,}43884$ & $1{,}00105$ & $1{,}00118$\\
+$12$ & $\sigma_{15}$ (A) & $0{,}020272$ & $3{,}16237\cdot10^{-4}$ & $4{,}4419\cdot10^{-3}$ & $0{,}130081$ & $0{,}333362$ & $0{,}198457$\\
+$12$ & $\sigma_{15}$ (B) & $0{,}0115745$ & $8{,}8928\cdot10^{-5}$ & $4{,}53943\cdot10^{-3}$ & $0{,}381467$ & $0{,}887219$ & $0{,}862924$\\
+$12$ & $\sigma_\infty$ & $0{,}00970663$ & $9{,}31073\cdot10^{-5}$ & $4{,}57737\cdot10^{-3}$ & $0{,}447428$ & $0{,}888949$ & $0{,}857334$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1339,10 +1341,22 @@ dependen bastante de esa elección. Las dos filas usan la serie de $\partial^4$;
 valores de $\Theta$) mejora también $L$, y con ella los bordes de $n=12$ pasan de $1{,}87\cdot10^{-3}$ y
 $7{,}35\cdot10^{-9}$ a $4{,}19\cdot10^{-3}$ y $3{,}11\cdot10^{-8}$. Para $\sigma_\infty$ (con $n=9$ y $12$) se usan los coeficientes de $\sigma_{15}$
 hasta el orden $k_0=\lceil15/2\rceil-2=6$, universales por el Corolario~\ref{cor:universal}, y una cola uniforme
-en $N$ que viene de la analiticidad uniforme del cuaderno de trabajo (Z26, \texttt{celda\_k\_notas.md}, 9.22):
-$|{\rm coef}_k(\nabla e_\infty)|\le(2\bar W/t')\eps_u^{-k}$ y $|{\rm coef}_k(e_\infty)|\le\bar W\eps_u^{-k}$, con
-$\eps_u=7\cdot10^{-3}$, $\bar W=4{,}1\cdot10^{-4}$ y $t'=3\cdot10^{-3}$. Esa cola es tan gruesa que los radios
-son diminutos. Con los de $\sigma_{12}$ ($k_0=4$), $n=9$ no tiene rango.
+en $N$ que viene del Lema~\ref{lem:chiunif}:
+\begin{equation}\label{eq:cola_inf}
+  |{\rm coef}_k(\nabla e_\infty)|\le\frac{2\bar W}{t'}\,\eps_u^{-k},\qquad|{\rm coef}_k(e_\infty)|\le\bar W_0\,\eps_u^{-k}\qquad(k\ge1),
+\end{equation}
+con $\eps_u=7\cdot10^{-3}$, $t'=3\cdot10^{-3}$, $\bar W\le4{,}131\cdot10^{-4}$ y $\bar W_0\le3{,}08\cdot10^{-4}$; el
+certificado usa $2\bar W/t'\to2\cdot4{,}1\cdot10^{-4}/t'$ y $\bar W_0\to4{,}1\cdot10^{-4}$, que siguen siendo cotas
+superiores. \emph{Prueba de~\eqref{eq:cola_inf}.} Por el Lema~\ref{lem:multiplete} aplicado a $H_x$ (como en el
+Lema~\ref{lem:chiunif}), $\lambda_0/N=-1+x\cdot\bar o+f_N(\eps,x)+\tau_0/N$, con $|\tau_0|\le q$ y $f_N$ la densidad de
+racimos del anillo de $N$ enlaces. Los racimos que no dan la vuelta al anillo son los de la recta, y los que la dan
+tienen $\int E_\gamma+m\ge N/3$ y pesan $O(e^{-a N/3})$ por la cota de Kotecký--Preiss; así $f_N\to f_\infty$
+uniformemente en el polidisco $|\eps|\le\eps_u$, $|x|\le t'$, y $e_\infty=\lim\lambda_0/N=-1+x\cdot\bar o+f_\infty$
+es analítica con $|f_\infty|\le\bar W$. Cauchy en $x$ (sobre $f_\infty(\eps,x)-f_\infty(\eps,0)$, de módulo $\le2\bar W$) y
+en $\eps$ da la primera cota, porque $\nabla e_\infty=\bar o+\nabla f_\infty$ y $\bar o$ no depende de $\eps$. Para la segunda
+basta $x=0$: entonces no hay desplazamiento de las paredes ni de la amplitud, y $|f_\infty(\eps,0)|\le\bar W_0=
+W_{\rm anc}(4\eps_ue^{3a\kappa},3a)$, certificado con los mismos parámetros ($a=0{,}01244$, $\kappa=1$) que el
+Lema~\ref{lem:multiplete}. Esa cola es tan gruesa que los radios son diminutos. Con los de $\sigma_{12}$ ($k_0=4$), $n=9$ no tiene rango.
 
 \paragraph{Comprobación por ED} (\scr{newton\_datos\_ed.py}, $n=9$ y datos $\sigma_{12}$; las $15$ ecuaciones,
 resueltas por Newton con ED, residuo $\le10^{-14}$):
@@ -1467,7 +1481,7 @@ Sea $\gamma$ un contorno que no da la vuelta en tiempo.
   exactamente $3$ en una racha y solo muere desde $3$.
 \item Un salto que toca un marco $A$ cae en a lo sumo $E_A+4r_A$ enlaces ($r_A$ el número de rachas de $A$); cambia
   $E$ en $[-3,3]$ y $r$ en $[-2,2]$; y toca a lo sumo tres marcos.
-\item Sea $V(E,r,f)$ el menor punto fijo de la recurrencia de la Sección~9.12 del cuaderno (nacimiento, crecimiento
+\item Sea $V(E,r,f)$ el menor punto fijo de la recurrencia~\eqref{eq:recurrencia} del Apéndice~\ref{sec:ap_rec} (nacimiento, crecimiento
   por clases de ventana, fusiones de dos y tres marcos acotadas por Maclaurin), con prefactor
   $b'/((1-\lambda)E)$ por intervalo. Entonces la suma anclada (primer salto en el enlace $0$, $t\in[0,1)$) cumple
   \[
@@ -1620,6 +1634,84 @@ $\inf_n\eps_n=1{,}1963\cdot10^{-4}$, en $n=150$ (\scr{F\_uniforme\_z17.py}; para
 Lema~\ref{lem:T}).
 \end{proof}
 
+\noindent
+El radio del Teorema~\ref{teo:Funif} está muy por debajo del de los Lemas~\ref{lem:kp}--\ref{lem:multiplete}. La
+pérdida está en $S_w$: la suma inclinada cuenta los saltos de un evento con vuelta con la entropía de un contorno
+genérico. El lema siguiente da el orden mínimo exacto de esos eventos.
+
+\begin{lema}[la vuelta mínima]\label{lem:vuelta}
+Sea $n=3N$. Un evento $c_0\to c_1$ con $J=+n$ tiene al menos $n$ saltos. Los de exactamente $n$ saltos son los órdenes de
+los saltos $A_k$ ($3k\to3k+1$, uno por celda) y $C_k$ ($3k+2\to3k+3$, dos por celda) en que $A_{k+1}$ es posterior al
+primer $C_k$; ninguno de sus estados intermedios es un patrón. Su suma
+$U_n=\sum2^n\prod_m1/W_m$ ($W_m$ las paredes del estado intermedio $m$) es una cadena de Laplace de pesos alternos sobre
+$(\dots,C_{k-1},A_k,C_k,\dots)$: con $a$ el instante de $A_k$ y $c<d$ los de $C_k$, el par $(A_k,C_k)$ es pared, con peso
+$1$, en $[\min(a,c),\max(a,d)]$, y el par $(C_k,A_{k+1})$, con peso $2$, en $[c,\max(d,a')]$. Así
+\[
+  U_n=8^N\frac1{2\pi}\int_{\mathbb R}\tr K(k)^N\,dk ,
+\]
+con $K(k)$ el núcleo positivo de una celda en la variable $g=d-c$, transformado de Fourier en el desplazamiento $c'-c$
+entre celdas. Los valores, con signo $(-1)^{n-1}$ como en el Corolario~\ref{cor:b0}, son
+$|U_n|=5{,}7284$, $23{,}690$, $106{,}46$, $498{,}81$ para $n=6,9,12,15$, y $|U_{n+3}/U_n|\to8\Lambda$, con $\Lambda=0{,}6851$ el
+autovalor de Perron de $K(0)$.
+\end{lema}
+
+\begin{proof}
+Cada salto cambia $J$ en $\pm1$, así que hacen falta $n$ saltos, todos a la derecha. La corriente neta por los enlaces
+$(3k,3k+1,3k+2)$ es la del túnel, $(0,-1,1)$ (Lema~\ref{lem:T}), más una unidad: $(1,0,2)$. Con todos los saltos a la
+derecha, eso fija uno en $3k\to3k+1$, ninguno en $3k+1\to3k+2$ y dos en $3k+2\to3k+3$. En $c_0$ cada celda vale
+$(0,1,2)$, así que la capacidad solo impone que $A_{k+1}$, que vacía el sitio $3k+3$, vaya detrás del primer $C_k$. Sea
+$h_j$ el número de saltos ya hechos en el enlace $j$; el incremento del enlace $j$ cambia en
+$-(h_{j-1}+h_j+h_{j+1})$ módulo $3$, así que $j$ es pared si y solo si $h_{j-1}+h_j+h_{j+1}\not\equiv0$. Como $h\equiv0$ en
+los enlaces $3k+1$, el enlace $3k+1$ es pared si $a_k+c_k\not\equiv0$, y los enlaces $3k+2$ y $3k+3$ lo son si
+$c_k+a_{k+1}\not\equiv0$ ($a_k\in\{0,1\}$, $c_k\in\{0,1,2\}$ los saltos hechos). Las sumas nulas son $(0,0)$ y $(1,2)$, de
+ahí los intervalos; y no hay paredes solo si todas las celdas están a la vez en $(0,0)$ o en $(1,2)$, es decir, en
+$c_0$ o en $c_1$. La representación de Laplace convierte $\prod_m1/W_m$ en la integral sobre los instantes módulo
+traslación de $\prod_ee^{-w_e|I_e|}$, que factoriza por celdas como en el Lema~\ref{lem:T}. Los valores son de
+\scr{vuelta\_minima.py}: $U_n$ por caminos, exacto; $\Lambda$ con el núcleo discretizado (paso $0{,}04$), que reproduce
+$U_6$ a $7\cdot10^{-5}$ relativo.
+\end{proof}
+
+\noindent
+Con el Lema~\ref{lem:T}, el cociente vuelta/túnel por celda en orden mínimo es $8\Lambda\eps^3/(8\eps^2)=0{,}685\,\eps$, y
+la ED (reducción de Feshbach en el sector de momento, \scr{F\_uniforme.py}) da $\approx0{,}73\,\eps$. En la prueba del
+Teorema~\ref{teo:Funif}, en cambio, el coste por celda es $|\eps|/x^3$ con $x=0{,}05$. Lo que falta para
+aprovecharlo es que los eventos con vuelta no mínimos solo añadan un vestido $e^{O(\eps^2n)}$ (problema
+abierto~1).
+
+\begin{observacionN}[el margen de los patrones desnudos]\label{obs:QHQ}
+Otra vía para (F) es la reducción de Feshbach sobre el estado de patrones de momento $0$, $P$: el complemento de Schur
+en $z=\lambda_0$ pide que $\ell_Q=\lambda_{\min}(QHQ)$, $Q=1-P$, esté por encima de $\lambda_0$ con margen uniforme. No
+lo está. Sea $\psi_0$ el fundamental, $a=\langle P|\psi_0\rangle$ y $\delta_v=-\lambda_0>0$ (aquí $PHP=0$). De
+$(H-\lambda_0)\psi_0=0$ sale $\langle Q\psi_0|(H-\lambda_0)|Q\psi_0\rangle=\langle P\psi_0|(H-\lambda_0)|P\psi_0\rangle=\delta_v|a|^2$,
+y por tanto
+\[
+  \ell_Q-\lambda_0\le\frac{\delta_v|a|^2}{1-|a|^2}.
+\]
+Por ED (\scr{margen\_QHQ.py}, flujo estocástico):
+
+\begin{center}
+\begin{tabular}{ccccccccc}
+\toprule
+ & \multicolumn{4}{c}{$\eps=0{,}2$} & \multicolumn{4}{c}{$\eps=0{,}3$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$n$ & $|a|^2$ & $\delta_v$ & cota & margen & $|a|^2$ & $\delta_v$ & cota & margen\\
+\midrule
+$6$ & $0{,}812$ & $0{,}396$ & $1{,}71$ & $1{,}129$ & $0{,}471$ & $1{,}10$ & $0{,}98$ & $0{,}712$\\
+$9$ & $0{,}776$ & $0{,}534$ & $1{,}85$ & $0{,}927$ & $0{,}290$ & $1{,}52$ & $0{,}62$ & $0{,}358$\\
+$12$ & $0{,}733$ & $0{,}697$ & $1{,}92$ & $0{,}849$ & $0{,}170$ & $1{,}98$ & $0{,}41$ & $0{,}202$\\
+$15$ & $0{,}687$ & $0{,}867$ & $1{,}90$ & $0{,}817$ & $0{,}096$ & $2{,}45$ & $0{,}26$ & $0{,}119$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+$\delta_v\approx\frac43n\eps^2$ crece linealmente, y el peso del patrón desnudo decae como $|a|^2\approx e^{-cn\eps^2}$ por el
+vestido, así que la cota, y con ella el margen, tienden a $0$ cuando $n\gg\eps^{-2}$ (con $\eps=0{,}3$ ya en $n\le15$; con
+$\eps=0{,}1$, $|a|^2=0{,}969$ y $0{,}931$ en $n=6$ y $15$). La reducción sobre los patrones desnudos no puede dar nada
+uniforme en $n$. Los Lemas~\ref{lem:kp}--\ref{lem:multiplete} no tienen este problema: miden los eventos respecto del
+vacío vestido, y su hueco $\gamma'$ es el de todo $H$.
+\end{observacionN}
+
 \subsection{El teorema principal para todo $n\ge21$}
 
 \begin{teorema}\label{teo:uniforme}
@@ -1735,11 +1827,13 @@ intervalos: coeficientes de serie con radios rigurosos de redondeo, cotas con re
 $\lambda_{\min}$ por $LDL^{\mathsf T}$ exacto (Sección~\ref{sec:intervalos}).\\
 Lema~\ref{lem:testigo} & Demostrado, bajo (F$_x$).\\
 (F$_x$) & Certificado asistido por ordenador en todos los rangos de la Sección~\ref{sec:datos_ext} (complemento de Schur con mayorante); ED para $n=9$, $\eps=0{,}05$--$0{,}12$.\\
-Datos $\sigma_N$, $\sigma_\infty$ (Sección~\ref{sec:datos_ext}) & Horquilla y sensibilidad en ventanas: certificado asistido por ordenador, como en $n\le12$. $\sigma_\infty$: además, Z26 del cuaderno.\\
+Datos $\sigma_N$, $\sigma_\infty$ (Sección~\ref{sec:datos_ext}) & Horquilla y sensibilidad en ventanas: certificado asistido por ordenador, como en $n\le12$. $\sigma_\infty$: además, la cola uniforme~\eqref{eq:cola_inf}, que se sigue de los Lemas~\ref{lem:multiplete} y~\ref{lem:chiunif}.\\
 Lemas~\ref{lem:peierls}--\ref{lem:chiunif} (contornos en tiempo continuo) & Demostrados
 (Apéndice~\ref{sec:ap_contornos}), con las constantes ($\eps_2=1{,}033\cdot10^{-2}$, $8{,}198\cdot10^{-3}$, $\bar W$, $q$)
 certificadas por ordenador con intervalos.\\
 Lemas~\ref{lem:pf} y~\ref{lem:T} & Demostrados.\\
+Lema~\ref{lem:vuelta} & Demostrado; $\Lambda$ numérico (núcleo discretizado).\\
+Observación~\ref{obs:QHQ} & La cota, exacta; su decaimiento en $n$, por ED ($n\le15$).\\
 Teorema~\ref{teo:Funif} ((F) uniforme) & Asistido por ordenador: $G(0{,}05)$ por la supersolución de
 Lema~\ref{lem:peierls} y la integral del Lema~\ref{lem:T}, en coma flotante, con margen $\approx10$ frente a lo que
 usa el Teorema~\ref{teo:uniforme}.\\
@@ -1765,10 +1859,15 @@ Proposición~\ref{prop:ventana} ($24\le n\le54$) & Certificado asistido por orde
     ($\sim17$~GB con $K=30$) no caben en memoria tal cual;
   \item \emph{un radio uniforme mayor.} El de la Sección~\ref{sec:uniforme} lo fija la positividad de $\chi$ con la
     cota $M_\chi$ de los contornos. En (F), la pérdida está en la entropía de contornos del Lema~\ref{lem:peierls}:
-    unos $40\eps$ por salto en los eventos con vuelta, frente a los $\sim1{,}8\eps$ que indica la ED; la vuelta mínima
-    es otra cadena de Laplace, con coste exacto $0{,}685\,\eps$ por celda frente al túnel (cuaderno, 9.35--9.39). La
-    reducción de Feshbach sobre los patrones desnudos no sirve para esto: el margen fuera de ellos se cierra cuando
-    $n\gg\eps^{-2}$ (cuaderno, 9.36).
+    unos $40\eps$ por salto en los eventos con vuelta, frente a los $\sim1{,}8\eps$ que indica la ED. La vuelta mínima
+    cuesta exactamente $0{,}685\,\eps$ por celda frente al túnel (Lema~\ref{lem:vuelta}); falta un \emph{lema de vestido}:
+    que la suma de los eventos con vuelta sea $\le Cn\,|U_n|\,|\eps|^ne^{c\eps^2n}$ con $C$, $c$ uniformes. La ED lo
+    respalda con $c\approx1{,}6$ para $\eps\le0{,}2$ y $n\le15$, sin tendencia en $n$. Con él, el radio de (F) uniforme
+    pasaría a $\approx6{,}6\cdot10^{-3}$, el que dejan los eventos con $|w|\ge2$ por inclinación. La dificultad es que
+    no hay un esqueleto canónico: una excursión añadida a un camino mínimo puede borrar paredes de él (en $n=12$, de
+    $4$ a $2$), así que el peso no es monótono al añadir saltos; y la reducción de Feshbach sobre los patrones desnudos
+    no sirve, porque su margen se cierra cuando $n\gg\eps^{-2}$ (Observación~\ref{obs:QHQ}). El lema tiene que plantearse
+    sobre los eventos conexos del Lema~\ref{lem:multiplete}.
   \end{itemize}
 \item \emph{Radios realistas.} Cerrar la distancia entre los radios certificados y los que sugiere la
   ED ($\sim3\cdot10^{-3}$ y $\sim9\cdot10^{-2}$ para $n=6,9$). El radio de convergencia de $\lambda_0(\eps)$ es
@@ -1812,7 +1911,9 @@ Guion & Qué hace\\
 \texttt{orden\_theta.py} & Coeficientes exactos $B$, $b_\kappa$ del Teorema~\ref{teo:enrollamiento} y comparación con ED.\\
 \texttt{radio\_F.py} & Radio certificado $\eps_F(n)$ de (F): series de $\lambda_\kappa-\lambda_0$ por sectores de momento (opción \texttt{k}: en la base de órbitas de traslación), con colas de Cauchy de Bauer--Fike.\\
 \texttt{F\_uniforme*.py} & (F) uniforme por Feshbach ($W_w$) y por eventos (Teorema~\ref{teo:Funif}).\\
-\texttt{certifica\_*.py} & Constantes de los Lemas~\ref{lem:peierls}--\ref{lem:chiunif}, con intervalos.\\
+\texttt{certifica\_*.py} & Constantes de los Lemas~\ref{lem:peierls}--\ref{lem:chiunif}, con intervalos; \texttt{certifica\_tO.py} da además $\bar W_0$ de~\eqref{eq:cola_inf}.\\
+\texttt{vuelta\_minima.py} & $U_n$ por caminos y $\Lambda$ por el núcleo discretizado (Lema~\ref{lem:vuelta}).\\
+\texttt{margen\_QHQ.py} & $|a|^2$, $\delta_v$, la cota variacional y el margen de $QHQ$ por ED (Observación~\ref{obs:QHQ}).\\
 \texttt{uniforme\_\allowbreak intervalos.py} & Teorema~\ref{teo:uniforme}: positividad y Kantorovich uniformes en $n\ge21$.\\
 \texttt{tunel\_signo.py} & Coeficiente del túnel $t_n$ y su signo (Proposición~\ref{prop:tunel}), comparación con ED y momento del fundamental; signos de $B$ y $b_0$ hasta $n=15$ (Corolario~\ref{cor:b0}).\\
 \texttt{sdp\_sensibilidad.py} & SDP de $p(6,\Theta)$ por bloques de carga y momento (\texttt{NREF}, \texttt{NTH}, \texttt{SOLVER} en el entorno); con \texttt{NREF=12}, los datos de la Sección~\ref{sec:cotas}; con \texttt{NREF=6}, los autoconsistentes.\\
@@ -1933,7 +2034,7 @@ Así, la etiqueta exterior y las interiores de un contorno están bien definidas
 en la misma componente suma $0$; una que separa dos componentes de fases $c$ y $c'$ suma $c'-c$ y puede tener una
 sola pared.
 
-\subsection{Peierls por denominadores: la recurrencia}
+\subsection{Peierls por denominadores: la recurrencia}\label{sec:ap_rec}
 
 \emph{Marcos.} Un salto en el enlace $j$ cambia los incrementos de $j-1,j,j+1$ en $(+1,-2,+1)$. Antes del salto,
 toda pared de esos enlaces pertenece a uno de los marcos que el salto toca, porque una pared de otro contorno
@@ -1960,10 +2061,10 @@ ningún marco es un nacimiento separado, y su posición se difiere.
 
 \emph{La recurrencia.} Integrando cada intervalo entre saltos consecutivos con el peso $e^{\lambda\int E}$ se obtiene
 $1/((1-\lambda)E)$. La suma anclada cumple $W_{\rm anc}\le b'V(3,1,1)$, con $V$ el menor punto fijo de
-\begin{multline*}
+\begin{multline}\label{eq:recurrencia}
   V(E,r,f)=\frac{b'}{(1-\lambda)E}\Big[1_{(E,r,f)=(3,1,1)}+\mathrm{crec}(E,r,f)+V(E{+}3,r{+}1,f{+}1)\\
    +e_2\max V(\cdot,\cdot,f{-}1)+e_3\max V(\cdot,\cdot,f{-}2)\Big],
-\end{multline*}
+\end{multline}
 donde $\mathrm{crec}=2r\max V(E{+}3,\cdot)+\max_{n_1,n_2,n_3}\sum_wn_wb_w$ es el programa lineal de las clases de ventana,
 con $b_w=\max_{\Delta E\in[3-2w,3-w]}V(E+\Delta E,\cdot)$, y los máximos sobre los estados alcanzables
 ($E'\in[E-3,E+3]$, $r'\in[r-2,r+2]$, $2f\le E$, $f\le r\le E$). Se usa el máximo y no la suma porque cada posición fija el

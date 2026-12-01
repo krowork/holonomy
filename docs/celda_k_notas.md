@@ -6542,6 +6542,56 @@ el radio es menor que ε_U = 1,23·10⁻⁵.
   - n ≥ 27: 1,02·10⁻⁶ por la vía uniforme en n = 27, heredado a n + 3.
 
   Así, **ε*_U = 7,28·10⁻⁷** (antes 5,24·10⁻⁷).
+
+**9.44 El artículo sin referencias al cuaderno** (2026-12-01; `scripts/margen_QHQ.py`; `certifica_tO.py` con una
+línea final nueva).
+
+`sensibilidad_celda3.tex` ya no cita estas notas. Lo que se ha pasado al artículo:
+- **Parámetros de 9.28**: la tabla de `sec:datos_ext` da ya los exactos de `optimiza_parametros.py`.
+- **Cola de σ_∞ (9.22, 9.28)**: ec. `eq:cola_inf`, deducida de los Lemas `lem:multiplete` y `lem:chiunif` (límite
+  N → ∞ de la densidad de racimos más Cauchy). Al revisarla: el guion usaba W̄ = 4,1·10⁻⁴, por debajo del certificado
+  4,131·10⁻⁴. Sigue siendo válido: en el gradiente, Cauchy en x da W̄/t′ y el guion usa 2·4,1·10⁻⁴/t′; en la
+  densidad basta x = 0, donde W̄₀ = W_anc(4·7·10⁻³e^{3a}, 3a) ≤ 3,075·10⁻⁴ (`certifica_tO.py`, última línea). Las
+  ventanas de σ_∞ no cambian.
+- **Recurrencia de 9.12**: el Lema `lem:peierls` remite al Apéndice `sec:ap_rec`, ec. `eq:recurrencia`.
+- **Vuelta mínima (9.35)**: Lema `lem:vuelta`, con la prueba completa de la estructura (capacidad: c₀ vale (0,1,2)
+  por celda, así que solo A_{k+1} detrás del primer C_k; no hay patrones intermedios). Λ sigue siendo numérico.
+- **El margen de QHQ (9.36)**: Observación `obs:QHQ` (la cota es exacta y la tabla de ED la reproduce
+  `margen_QHQ.py`, n ≤ 15).
+- **Lema D (9.35–9.39)**: sigue abierto; descrito en el problema abierto 1 sin citar las notas.
+
+**9.45 C, P, T y geometría de la información** (2026-12-01; `scripts/cpt_berry.py`; sección `sec:cpt` del artículo).
+
+Q se lee como carga eléctrica: C: s → 2−s, P: j → −j, T = K. Las tres invierten Θ; CP, CT y PT lo fijan; CPT lleva
+(Q, k, Θ) a (−Q, k, −Θ). En la red, CPT es una hipótesis sobre los datos. Lo que da:
+- **Modelo quiral**: C y P cambian P_asc por P_desc. Se conservan CP, T y CPT; se violan C, P, CT y PT (ED, n = 6, 9).
+  Por CP, λ_{±2π/3} están degenerados para todo Θ; por CPT, cada λ_κ es par en Θ, así que b_κ es real y
+  B(c₀→c₁) = B(c₀→c₋₁).
+- **Pegado**: si ϑ₂σϑ₂⁻¹ = σ, con ϑ₂ = F(C⊗C)K, entonces p(n,Θ) = p(n,−Θ) (Prop. `prop:cpt_p`). Con T sola hacen falta
+  datos reales. Ejemplo de datos CPT sin T ni CP: fase e^{iα} en los saltos desde (0,1) y e^{−iα} en los saltos desde
+  (1,2). Con α = 0,4, los niveles de momento fijo siguen siendo pares en Θ y λ_{2π/3} ≠ λ_{−2π/3} ya en Θ = 0.
+- **Geometría**: las métricas monótonas son invariantes por antiunitarios, así que Θ → −Θ es una isometría y
+  Θ = 0, π son totalmente geodésicos (g_{Θε} = 0 allí, impar en Θ). Ω_{Θε} es par. Con un antiunitario que fija los
+  parámetros (CT), Ω = 0. Bajo CPT, CT equivale a P. La inversión temporal del espín de los otros textos,
+  (iY)^{⊗n}K, es CT en el lenguaje de carga; por eso allí no hay curvatura de Berry.
+- **Fundamental (Q = 0, k = 0)**: g_ΘΘ = 4ε²/(9n), Ω_{Θε} = (8/27)ε a primer orden (3n saltos de coste 3; Σ s_m = n/3
+  por patrón: la quiralidad). Numéricamente Ω/ε = 8/27 − 1,6ε², intensiva y convergente en n (1,4612684e-2 a
+  ε = 0,05 para n = 12, 15). Variante no quiral: Ω ~ 1e-15.
+- **Bombeo**: ψ(Θ+2π) ∝ Γψ(Θ), y por Stokes dγ/dε = −∫Ω dΘ (comprobado hasta 1e-7 con Richardson, M = 16 y 32). La
+  polarización por sitio cambia en −(4/27)ε². La de Resta (un eslabón) es 0,829, 0,922 y 0,956 de la de Berry
+  (n = 6, 9, 12) y 0,971 (n = 15), es decir, ≈ 1 − 6,4/n². `cpt_berry.py 15`: 64/64 OK, 17 min.
+- **Parte de holonomía**: Ω(π) − Ω(0) ~ ε^{n+1}, con signo (−1)^n (opuesto a b₀), coeficiente ≈ 47 (n = 6) y
+  ≈ 160 (n = 9). Exponentes efectivos 7,1, 10,2 y 13,4. No está demostrado (problema abierto 4 del artículo). En
+  n = 15 está por debajo del redondeo.
+
+**9.46 Documento aparte: `docs/cpt_holonomia.tex`** (2026-12-01; `scripts/cpt_extensiones.py`, 22/22 OK en 5 s). La sección `sec:cpt` sale de `sensibilidad_celda3.tex` (resumen (v), resultado 5, filas del estado, problema abierto 4 y fila de guiones incluidos) y pasa a un artículo autocontenido de 11 páginas, sin referencias a los otros textos: marco (anillo, gauge uniforme, Γ, definición de p), diccionario C/P/T, CPT y el pegado, geometría (Petz, Berry, bombeo como proposición general), el modelo con su lema clásico, el lema del dipolo, el teorema del enrollamiento y el corolario de b_κ, y la geometría del fundamental. Extensiones nuevas:
+- La T de espín e^{−iπS^y}⊗n K es C·T salvo la fase (−1)^{nS−Q_tot} en cada sector.
+- Qubits (d = 2): todo anillo U(1) a primeros vecinos es invariante por P·T (F h̄ F = h salvo g⊗1 − 1⊗g), así que Ω ≡ 0 en (Θ, y), incluido XXZ con flujo, campo y DM.
+- d ≥ 3: si la parte fuera de la diagonal es real y simétrica, la obstrucción es la circulación de A_ab = a_ab − a_ba en el grafo de estados locales; −P_asc − μP_desc tiene circulación 3(μ − 1).
+- Familia μ: con r = 2/(1−μ)², g_ΘΘ = (4/27)(r+1)ε²/n y Ω = (8/27)(r−1)ε a primer orden (saltos en el sentido del orden con hueco 3 − 3μ, el inverso con 3). Comprobado en n = 6, 9 con ε = 0,004. En μ = 1 − √2, Ω se anula a primer orden sin simetría (Ω/ε ≈ −7e−5 en n = 6, −2,6e−5 en n = 9): problema abierto.
+- Clases por ED (n = 6 con d = 3, n = 8 y 10 con qubits): qubits aleatorios dan Ω ≤ 5e−11; d = 3 real, simétrico y con gradiente, ≤ 7e−12; d = 3 genérico, Ω ~ 0,1 y no par; simetrizado por ϑ2, Ω ~ 0,1 y par hasta 1e−11; bilineal-bicuadrático, ≤ 6e−13.
+- `cpt_berry.py` acepta `mu` en `operadores` y `Fundamental` (μ = 0 quiral, μ = 1 no quiral). Rehecho con NMAX = 9: 46/46 OK.
+
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0

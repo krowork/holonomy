@@ -1,4 +1,4 @@
-"""Certificado de Z16/Z17 para H + tO (celda_k_notas.md, 9.22, Lema Z26): eps_ef = eps_a + sqrt(2) t/4 y paredes a coste 1 - sqrt(2) t."""
+"""Certificado de Z16/Z17 para H + tO (sensibilidad_celda3.tex, Lema lem:chiunif y ec. eq:cola_inf): eps_ef = eps_a + sqrt(2) t/4 y paredes a coste 1 - sqrt(2) t."""
 import sys; sys.path.insert(0, __import__('os').path.dirname(__file__))
 import numpy as np
 from mpmath import iv
@@ -24,3 +24,8 @@ for ea in [3e-3,4e-3,5e-3,6e-3,6.5e-3,7e-3]:
         q=r17[0]
         M=(2*Wb+2*q/15)/tp**2
         print(f"eps_a={ea:g} t'={tp:g}: eps_ef={ef:.4g} delta={DELTA[0]:.3g}  W={Wb:.3e} q={q:.3e}  M_chi<={M:.4g}",flush=True)
+# Cola de e_inf en x = 0 (sensibilidad_celda3.tex, ec. eq:cola_inf): sin desplazamiento de paredes ni de amplitud.
+DELTA[0] = 0.0
+r16 = C.cond_cert(7e-3, a, kap, s, c)
+W00 = W_d(4 * iv.mpf(7e-3) * iv.exp(3 * iv.mpf(a) * kap), 3 * iv.mpf(a))
+print(f"x = 0, |eps| <= 7e-3: KP {'pasa' if r16 and r16[2] else 'NO pasa'}; W0bar <= {W00:.4e}", flush=True)
