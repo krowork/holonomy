@@ -111,9 +111,10 @@ orden de $\eps$ ve $p$ la holonomía, y con qué coeficiente.
   jacobiano es la susceptibilidad estática, con direcciones blandas de orden $\eps^4$, y la prueba
   necesita una versión graduada, con pesos $(1,\eps,\eps^2)$, apoyada en un lema de soporte ponderado.
   Las constantes se certifican para $n=6,9,12,15,18,21$ con radios explícitos, y, con un desarrollo en
-  contornos uniforme en $n$ (Sección~\ref{sec:uniforme}), para todo $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$. Con
+  contornos uniforme en $n$ (Sección~\ref{sec:uniforme}), para todo $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$, y
+  con radios mayores, $n$ a $n$, si $24\le n\le54$ (Proposición~\ref{prop:ventana}). Con
   una cota inferior explícita de $|b_0|$ (Lema~\ref{lem:barrido}), la sensibilidad queda identificada para todo
-  $n\ge21$ con $\eps\le5{,}24\cdot10^{-7}$ (Corolario~\ref{cor:estrella}).
+  $n\ge21$ con $\eps\le7{,}28\cdot10^{-7}$ (Corolario~\ref{cor:estrella}).
 \end{enumerate}
 
 \paragraph{Qué es analítico y qué es numérico.} La Sección~\ref{sec:estado} lo resume en una tabla.
@@ -759,7 +760,7 @@ $b_0\ne0$ del Teorema~\ref{teo:enrollamiento} y el Corolario~\ref{cor:b0}.
 \noindent
 La cota superior es la Proposición~\ref{prop:energia}. La inferior se prueba en la
 Sección~\ref{sec:prueba}. Para todo $n\ge21$, el Teorema~\ref{teo:uniforme} da lo mismo con $\eps\le1{,}23\cdot10^{-5}$, y el
-Corolario~\ref{cor:estrella} identifica la sensibilidad con $\eps\le5{,}24\cdot10^{-7}$. La naturaleza de los radios es la de un certificado asistido por ordenador
+Corolario~\ref{cor:estrella} identifica la sensibilidad con $\eps\le7{,}28\cdot10^{-7}$. La naturaleza de los radios es la de un certificado asistido por ordenador
 (Sección~\ref{sec:estado}).
 
 \paragraph{Dónde se ve el término principal.} El teorema encierra $p$ en $[\pE-\delta_n,\pE]$, así que la
@@ -1157,13 +1158,35 @@ $4|b_0|\ge99128{,}05$ (\scr{b0\_flotante.py 21}), Kantorovich vale en $(0,3{,}39
 en el borde, y el déficit queda por debajo de la mitad del principal hasta $\eps_{21}^*=3{,}4416\cdot10^{-6}$. (F) en
 $n=21$ se certifica por series con intervalos (\scr{radio\_F\_intervalos.py 21 10 4 k}): $\eps_F(21)=6{,}435\cdot10^{-5}$.
 
-\begin{observacion}
-Como los coeficientes de la hessiana de $n=21$ son universales para $n\ge21$ (Corolario~\ref{cor:universal}), la
-misma cuenta con el polidisco de cada $n$ ($\eps_a=0{,}29/n$) da, con intervalos, los radios de Kantorovich
-$\eps_{24}=4{,}7600\cdot10^{-5}$ y $\eps_{30}=3{,}3601\cdot10^{-5}$ ($\chi_W\ge1{,}45\cdot10^{-4}\eps^4$ y
-$4{,}4\cdot10^{-5}\eps^4$). No los incluimos en el Teorema~\ref{teo:principal} porque faltan (F) por series en esos $n$
-(en el cuaderno, 9.34, vale con radio uniforme $1{,}19\cdot10^{-4}$, al nivel de Z17) y $4|b_0|$, que fija $\eps_n^*$.
-\end{observacion}
+\begin{proposicion}[la ventana $24\le n\le54$]\label{prop:ventana}
+Sean datos autoconsistentes y $n\in3\mathbb Z$ con $24\le n\le54$. Las conclusiones del Teorema~\ref{teo:principal}
+valen para $0<\eps\le\eps_n$, con $\delta_n=O(\eps^{2n-8})$ y
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccccccccc}
+\toprule
+$n$ & $24$ & $27$ & $30$ & $33$ & $36$ & $39$ & $42$ & $45$ & $48$ & $51$ & $54$\\
+\midrule
+$10^5\eps_n$ & $4{,}76$ & $3{,}16$ & $3{,}36$ & $2{,}89$ & $2{,}49$ & $2{,}19$ & $1{,}94$ & $1{,}74$ & $1{,}57$ & $1{,}42$ & $1{,}30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+todos mayores que el radio uniforme $\eps_U=1{,}23\cdot10^{-5}$ del Teorema~\ref{teo:uniforme}. En $n=24$, la
+sensibilidad queda identificada para $\eps\le7{,}28\cdot10^{-7}$.
+\end{proposicion}
+
+\begin{proof}
+Los coeficientes de la hessiana de $n=21$ hasta orden $8$ son universales para $n\ge21$
+(Corolario~\ref{cor:universal}). Se repite la cuenta de $n=21$ con el polidisco de Bauer--Fike de cada $n$
+($\eps_a=0{,}29/n$ para la cola de $\hat J$; $\eps_a$ y $t'$ de \scr{z23\_kantorovich.py}), con intervalos
+(\scr{n18\_intervalos.py \dots{} n}). (F) vale porque $\eps_n<1{,}19\cdot10^{-4}$ (Teorema~\ref{teo:Funif}), y
+$4|b_0|$ se acota con el Lema~\ref{lem:barrido}. En $n=57$, el radio ($1{,}19\cdot10^{-5}$) ya es menor que $\eps_U$.
+\end{proof}
+
+\noindent
+El déficit de esta vía es peor que el de la uniforme, porque la constante de Bauer--Fike $A_e\sim1/n$ es mayor que
+la de los contornos. Por eso, salvo en $n=24$, el $\eps_n^*$ que da (entre $3\cdot10^{-8}$ y $2\cdot10^{-6}$, según
+$n$) no mejora el del Corolario~\ref{cor:estrella}. Los dos encierran el mismo $p$, así que en cada $\eps$ vale la
+mejor de las dos cotas.
 
 \subsection{Qué limita los radios}\label{sec:limites}
 
@@ -1623,8 +1646,10 @@ Teorema~\ref{teo:Funif}.
 \end{proof}
 
 \noindent
-El radio uniforme es menor que los de $n=21$ ($3{,}39\cdot10^{-5}$), $24$ y $30$, que usan Bauer--Fike en cada $n$: el
-polidisco de Bauer--Fike ($\eps_a\sim1/(2\sqrt2n)$) gana al de los contornos ($7\cdot10^{-3}$) mientras $n\lesssim50$.
+El radio uniforme es menor que los de $21\le n\le54$ (Teorema~\ref{teo:principal} y Proposición~\ref{prop:ventana}), que
+usan Bauer--Fike en cada $n$: el polidisco de Bauer--Fike ($\eps_a\sim1/(2\sqrt2n)$) gana al de los contornos
+($7\cdot10^{-3}$) hasta $n=54$. Juntos, el Teorema principal vale para todo $n\ge6$ en $3\mathbb Z$, con el radio de la
+tabla del Teorema~\ref{teo:principal} si $n\le21$, el de la Proposición~\ref{prop:ventana} si $24\le n\le54$, y $\eps_U$ si $n\ge57$.
 
 \subsection{La sensibilidad identificada para todo $n\ge21$}
 
@@ -1656,23 +1681,26 @@ entre los de $c_0$ a $c_1$ (\scr{barrido.py}).
 La cota es pobre ($4N\frac83 3^{-N}=0{,}034$ en $n=21$, frente a $4|b_0|=99128$), pero basta.
 
 \begin{corolario}[sensibilidad identificada uniforme]\label{cor:estrella}
-Para todo $n\in3\mathbb Z$ con $n\ge21$ y $0<\eps\le\eps^*_U=5{,}24\cdot10^{-7}$, el déficit $\delta_n$ del
-Teorema~\ref{teo:uniforme} es menor que la mitad del término principal $4|b_0|\eps^n/(n(\bar e-e_R))$. Así, el rango de
-$p$ en $\Theta$ es al menos la mitad del de $\pE$ y es de orden exactamente $\eps^n$. Además, $\eps_n^*$ crece con
-$n\ge24$ y alcanza $\eps_U$: $\eps^*_{30}\ge1{,}64\cdot10^{-6}$, $\eps^*_{60}\ge9{,}40\cdot10^{-6}$ y
-$\eps^*_{120}=\eps_U$.
+Para todo $n\in3\mathbb Z$ con $n\ge21$ y $0<\eps\le\eps^*_U=7{,}28\cdot10^{-7}$, el déficit $\delta_n$ es menor que la
+mitad del término principal $4|b_0|\eps^n/(n(\bar e-e_R))$. Así, el rango de $p$ en $\Theta$ es al menos la mitad del de
+$\pE$ y es de orden exactamente $\eps^n$. Además, por la vía uniforme, $\eps_n^*$ crece con $n\ge27$ y alcanza $\eps_U$:
+$\eps^*_{30}\ge1{,}64\cdot10^{-6}$, $\eps^*_{60}\ge9{,}40\cdot10^{-6}$ y $\eps^*_{120}=\eps_U$.
 \end{corolario}
 
 \begin{proof}
-En $n=21$ se usa $4|b_0|\ge99128{,}05$, y en $n\ge24$ el Lema~\ref{lem:barrido}. Con los intervalos de la prueba del
-Teorema~\ref{teo:uniforme} y el término principal con su extremo inferior, la condición vale en $(0,6{,}27\cdot10^{-7}]$ en
-$n=21$ y en $(0,5{,}24\cdot10^{-7}]$ en $n=24$ (\scr{uniforme\_intervalos.py \dots{} estrella}). Para pasar de $n$ a $n+3$
-($n\ge24$), en cada intervalo $[\eps_l,\eps_r]$ se toma $r=\eps_r/\eps_a$. $D_W$ y $|\pE-1|$ ganan un factor $r^3$, y
-$\beta$, $L$ y $A_e$ no crecen. Por eso, si $d$ cumple $F_n(d)\le d$, también $F_{n+3}(r^3d)\le r^3F_n(d)\le r^3d$:
-los términos cuadrático y cúbico ganan $r^6$ y $r^9$. Así, el déficit de $n+3$ es a lo sumo $r^6$ veces el de $n$.
-El término principal con la cota del barrido es proporcional a $3^{-N}\eps_l^n$ (el factor $N/n=1/3$ no depende de
-$n$), y gana $\eps_l^3/3$. Como $\eps_r^6/\eps_l^3\le(1{,}01^2\eps_U)^3\le\eps_a^6/3$, la condición se hereda de
-$n$ a $n+3$.
+En $n=21$ vale el Teorema~\ref{teo:principal}, con $\eps_{21}^*=3{,}44\cdot10^{-6}$, y en $n=24$ la
+Proposición~\ref{prop:ventana}, con $7{,}28\cdot10^{-7}$. En $n\ge27$ se usa la vía uniforme: la cota de $\delta_n$ del
+Teorema~\ref{teo:uniforme} y $4|b_0|$ del Lema~\ref{lem:barrido}. Con los intervalos de esa prueba y el término principal
+en su extremo inferior, la condición vale en $(0,1{,}02\cdot10^{-6}]$ en $n=27$ (\scr{uniforme\_intervalos.py \dots{}
+estrella}).
+
+Para pasar de $n$ a $n+3$ ($n\ge24$), en cada intervalo $[\eps_l,\eps_r]$ se toma $r=\eps_r/\eps_a$. $D_W$ y $|\pE-1|$
+ganan un factor $r^3$, y $\beta$, $L$ y $A_e$ no crecen. Si $d$ cumple $F_n(d)\le d$, también
+$F_{n+3}(r^3d)\le r^3F_n(d)\le r^3d$, porque los términos cuadrático y cúbico ganan $r^6$ y $r^9$. Así, el déficit de
+$n+3$ es a lo sumo $r^6$ veces el de $n$. El término principal con la cota del barrido es proporcional a
+$3^{-N}\eps_l^n$ (el factor $N/n=1/3$ no depende de $n$), así que gana $\eps_l^3/3$. Como
+$\eps_r^6/\eps_l^3\le(1{,}01^2\eps_U)^3\le\eps_a^6/3$, la condición se hereda de $n$ a $n+3$. Por la vía uniforme sola,
+el mínimo es $5{,}24\cdot10^{-7}$, en $n=24$.
 \end{proof}
 
 %=====================================================================
@@ -1718,8 +1746,10 @@ usa el Teorema~\ref{teo:uniforme}.\\
 Teorema~\ref{teo:uniforme} ($n\ge21$, $\eps\le1{,}23\cdot10^{-5}$) & Certificado asistido por ordenador con
 intervalos (\scr{uniforme\_intervalos.py}), sobre los Lemas~\ref{lem:chiunif} y~\ref{lem:T} y el
 Teorema~\ref{teo:Funif}.\\
-Lema~\ref{lem:barrido}, Corolario~\ref{cor:estrella} ($\eps\le5{,}24\cdot10^{-7}$) & El lema, demostrado (peso exacto
-en fracciones, \scr{barrido.py}); el corolario, certificado con intervalos en $n=21,24$ y heredado en $n$.\\
+Lema~\ref{lem:barrido}, Corolario~\ref{cor:estrella} ($\eps\le7{,}28\cdot10^{-7}$) & El lema, demostrado (peso exacto
+en fracciones, \scr{barrido.py}); el corolario, certificado con intervalos en $n=21,24,27$ y heredado en $n$.\\
+Proposición~\ref{prop:ventana} ($24\le n\le54$) & Certificado asistido por ordenador con intervalos
+(\scr{n18\_intervalos.py}), con la hessiana universal, el Lema~\ref{lem:barrido} y el Teorema~\ref{teo:Funif}.\\
 \bottomrule
 \end{longtable}
 
@@ -1729,9 +1759,9 @@ en fracciones, \scr{barrido.py}); el corolario, certificado con intervalos en $n
   $n\ge21$ con $\eps\le1{,}23\cdot10^{-5}$, y (F) uniforme con $1{,}19\cdot10^{-4}$. Quedan:
   \begin{itemize}
   \item \emph{una sensibilidad identificada uniforme con mejor rango.} El Corolario~\ref{cor:estrella} la da para
-    $\eps\le5{,}24\cdot10^{-7}$, una fracción del rango del Teorema~\ref{teo:uniforme}, y en $n=18$ el rango es
+    $\eps\le7{,}28\cdot10^{-7}$, una fracción del rango del Teorema~\ref{teo:uniforme}, y en $n=18$ el rango es
     $1{,}07\cdot10^{-6}$ de $5{,}4\cdot10^{-6}$. El límite está en la cota del déficit sin graduar ($\propto\eps^{2n-8}$)
-    y en $n=21,24$, no en $|b_0|$. Mejorarla pide el Newton graduado, cuyos vectores de respuesta en $n\ge18$
+    y en $n=24,27$, no en $|b_0|$. Mejorarla pide el Newton graduado, cuyos vectores de respuesta en $n\ge18$
     ($\sim17$~GB con $K=30$) no caben en memoria tal cual;
   \item \emph{un radio uniforme mayor.} El de la Sección~\ref{sec:uniforme} lo fija la positividad de $\chi$ con la
     cota $M_\chi$ de los contornos. En (F), la pérdida está en la entropía de contornos del Lema~\ref{lem:peierls}:

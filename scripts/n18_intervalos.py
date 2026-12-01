@@ -13,7 +13,8 @@
    signo, error relativo < 1e-12).
 Uso: python scripts/n18_intervalos.py ichi18.npz [n=18]
 También vale para n = 21 (hessiana de serie_intervalos.py 21 8 x.npz 1 D=10, universal para todo n >= 21 por el
-Corolario de universalidad): cambian 4|b0| (B4_INF), el polidisco (eps_a) y los parámetros de z23.
+Corolario de universalidad): cambian 4|b0| (B4_INF), el polidisco (eps_a) y los parámetros de z23. Con n >= 24, la
+misma hessiana (universal) con el polidisco de cada n, y 4|b0| del Lema del barrido.
 """
 import os
 import sys
@@ -32,6 +33,8 @@ sys.argv = _argv
 mp.mp.prec = 120
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 18
 B4_INF = {18: mp.mpf('20789.15'), 21: mp.mpf('99128.05')}.get(n)        # 4|b0| >= ... (b0_flotante.py n; redondeado hacia abajo)
+if B4_INF is None and n >= 24:                       # Lema del barrido: 4|b0| >= 4 N (8/3) 3^{-N} (barrido.py)
+    B4_INF = 4 * (n // 3) * mp.mpf(8) / 3 * mp.mpf(3) ** (-(n // 3)) * (1 - mp.mpf(10) ** -15)
 EPS_A = {18: 0.015, 21: 0.014}.get(n, 0.29 / n)             # polidisco de lam_inf: n * Amp < 1 - R[2]
 TAUH = mp.mpf(3) / 5                 # |tau_h| >= 0,6
 TAUN = mp.mpf(1)                     # ||tau||_HS <= 1

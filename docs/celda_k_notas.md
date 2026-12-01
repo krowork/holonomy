@@ -6515,6 +6515,33 @@ completas a un apéndice del artículo:
 - H + tO.
 
 El artículo ya no depende del cuaderno para esas pruebas.
+
+**9.43 La ventana 24 ≤ n ≤ 54 con Bauer–Fike** (2026-12-01; `scripts/n18_intervalos.py data/ichi21.npz n`;
+artículo: Proposición de la ventana).
+
+*Qué se hace.* Se usa la hessiana universal de n = 21 (orden 8) con el polidisco de Bauer–Fike de cada n
+(ε_a = 0,29/n para la cola de Ĵ; ε_a y t′ de z23). (F) lo da F_U (1,19·10⁻⁴), y 4|b₀| el barrido (9.42).
+
+| n | 24 | 27 | 30 | 33 | 36 | 39 | 42 | 45 | 48 | 51 | 54 | 57 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10⁵ε_n | 4,7600 | 3,1654 | 3,3601 | 2,8942 | 2,4930 | 2,1905 | 1,9439 | 1,7424 | 1,5774 | 1,4280 | 1,3056 | 1,1938 |
+| 10⁷ε*_n (BF) | 7,288 | 0,612 | 2,344 | 1,058 | 11,07 | 2,321 | 15,53 | 0,308 | 23,35 | 1,622 | 15,84 | 1,622 |
+
+En n ≥ 60 falla la condición del polidisco de la cola (n·Amp < 1 − R₂) con los R fijos; da igual, porque ya en n = 57
+el radio es menor que ε_U = 1,23·10⁻⁵.
+
+*Qué sale.*
+- **Radios.** El Teorema principal vale n a n hasta n = 54 con radios mayores que ε_U. Junto con el teorema
+  uniforme, cubre todo n ∈ 3ℤ, n ≥ 6.
+- **ε\* por esta vía.** Es irregular en n, por la elección de (ε_a, t′) de z23 y porque κ llega a 2,6·10⁻⁶ en n = 33.
+  Es peor que el uniforme, porque A_e de Bauer–Fike (~1/n) es mayor que el de los contornos. La excepción es n = 24:
+  7,288·10⁻⁷ frente a 5,248·10⁻⁷.
+- **ε\* uniforme combinado.** Es el mínimo de:
+  - n = 21: 3,44·10⁻⁶;
+  - n = 24: 7,28·10⁻⁷ por Bauer–Fike;
+  - n ≥ 27: 1,02·10⁻⁶ por la vía uniforme en n = 27, heredado a n + 3.
+
+  Así, **ε*_U = 7,28·10⁻⁷** (antes 5,24·10⁻⁷).
 #### Balance para la carga entera
 
 **Teorema Z″ (carga entera, k | n; corregido en el paso 8).** Por los pasos 1–6 y 8, existen ε_0 > 0
