@@ -1,0 +1,131 @@
+n=14  vmax(0)=0.596529
+
+## n=14 v/vmax0=0.5  x0=[0.275909 0.       0.275909]  lapso=0.275909  res=7.1e-09
+  Th=1.571 xm=[0.274174 0.030892 0.275909] lapso xm/x0=1.000000
+    SG      total=-5.786166e-08 directo=+3.649739e-07 renorm=-4.228355e-07 temperatura=-4.228374e-07
+    I2_1    total=+6.287820e-09 directo=-1.642304e-10 renorm=+6.452050e-09 temperatura=+6.452049e-09
+    I2_2    total=-2.793987e-10 directo=-6.928129e-10 renorm=+4.134142e-10 temperatura=+4.134195e-10
+    I2_3    total=-7.105427e-13 directo=-2.434319e-11 renorm=+2.363265e-11 temperatura=+2.363088e-11
+    arc_1   total=-5.157383e-08 directo=+3.648096e-07 renorm=-4.163835e-07 temperatura=-4.163854e-07
+    arc_2   total=-5.814105e-08 directo=+3.642810e-07 renorm=-4.224221e-07 temperatura=-4.224240e-07
+    arc_3   total=-5.786237e-08 directo=+3.649495e-07 renorm=-4.228119e-07 temperatura=-4.228138e-07
+    I1_1    total=+2.951590e-10 directo=-2.529259e-09 renorm=+2.824418e-09 temperatura=+2.824431e-09
+    I1_2    total=-9.641621e-12 directo=-1.934195e-10 renorm=+1.837779e-10 temperatura=+1.837788e-10
+    I1_3    total=-6.913892e-11 directo=-7.959633e-11 renorm=+1.045741e-11 temperatura=+1.045697e-11
+    I1_4    total=-1.902078e-11 directo=-1.963940e-11 renorm=+6.186163e-13 temperatura=+6.172840e-13
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0004
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0019
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0001
+  Th=3.142 xm=[0.268992 0.061396 0.275909] lapso xm/x0=1.000000
+    SG      total=-6.168511e-08 directo=+7.299477e-07 renorm=-7.916329e-07 temperatura=-7.916366e-07
+    I2_1    total=+1.175108e-08 directo=-3.284537e-10 renorm=+1.207953e-08 temperatura=+1.207953e-08
+    I2_2    total=-6.116236e-10 directo=-1.385623e-09 renorm=+7.739995e-10 temperatura=+7.740031e-10
+    I2_3    total=-4.436451e-12 directo=-4.867928e-11 renorm=+4.424283e-11 temperatura=+4.423928e-11
+    arc_1   total=-4.993403e-08 directo=+7.296193e-07 renorm=-7.795533e-07 temperatura=-7.795570e-07
+    arc_2   total=-6.229674e-08 directo=+7.285621e-07 renorm=-7.908589e-07 temperatura=-7.908626e-07
+    arc_3   total=-6.168955e-08 directo=+7.298991e-07 renorm=-7.915886e-07 temperatura=-7.915923e-07
+    I1_1    total=+2.293592e-10 directo=-5.058517e-09 renorm=+5.287876e-09 temperatura=+5.287904e-09
+    I1_2    total=-4.277156e-11 directo=-3.868390e-10 renorm=+3.440674e-10 temperatura=+3.440710e-10
+    I1_3    total=-1.396145e-10 directo=-1.591931e-10 renorm=+1.957856e-11 temperatura=+1.957989e-11
+    I1_4    total=-3.812017e-11 directo=-3.927481e-11 renorm=+1.154632e-12 temperatura=+1.155520e-12
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0004
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0019
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0001
+
+## n=14 v/vmax0=0.7  x0=[0.429274 0.       0.429274]  lapso=0.429274  res=8.1e-09
+  Th=1.571 xm=[0.426583 0.048072 0.429273] lapso xm/x0=1.000014
+    SG      total=-5.939712e-06 directo=+5.809114e-05 renorm=-6.403085e-05 temperatura=-6.405676e-05
+    I2_1    total=+2.124904e-06 directo=-1.557102e-07 renorm=+2.280614e-06 temperatura=+2.280690e-06
+    I2_2    total=+1.608522e-07 directo=-1.779954e-07 renorm=+3.388476e-07 temperatura=+3.389241e-07
+    I2_3    total=+2.219214e-08 directo=-2.222449e-08 renorm=+4.441663e-08 temperatura=+4.442718e-08
+    arc_1   total=-3.814808e-06 directo=+5.793543e-05 renorm=-6.175024e-05 temperatura=-6.177607e-05
+    arc_2   total=-5.778860e-06 directo=+5.791315e-05 renorm=-6.369201e-05 temperatura=-6.371784e-05
+    arc_3   total=-5.917520e-06 directo=+5.806892e-05 renorm=-6.398644e-05 temperatura=-6.401233e-05
+    I1_1    total=+4.861680e-08 directo=-7.748611e-07 renorm=+8.234779e-07 temperatura=+8.238346e-07
+    I1_2    total=-3.288294e-09 directo=-1.311798e-07 renorm=+1.278915e-07 temperatura=+1.279560e-07
+    I1_3    total=-2.353508e-08 directo=-4.034763e-08 renorm=+1.681255e-08 temperatura=+1.683162e-08
+    I1_4    total=-1.617040e-08 directo=-1.836011e-08 renorm=+2.189708e-09 temperatura=+2.198776e-09
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0027
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0031
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0004
+  Th=3.142 xm=[0.418529 0.095526 0.429273] lapso xm/x0=1.000027
+    SG      total=-1.187666e-05 directo=+1.161830e-04 renorm=-1.280597e-04 temperatura=-1.281094e-04
+    I2_1    total=+4.249721e-06 directo=-3.114129e-07 renorm=+4.561134e-06 temperatura=+4.561291e-06
+    I2_2    total=+3.217118e-07 directo=-3.559908e-07 renorm=+6.777026e-07 temperatura=+6.778435e-07
+    I2_3    total=+4.438490e-08 directo=-4.444836e-08 renorm=+8.883326e-08 temperatura=+8.885482e-08
+    arc_1   total=-7.626940e-06 directo=+1.158716e-04 renorm=-1.234985e-04 temperatura=-1.235481e-04
+    arc_2   total=-1.155495e-05 directo=+1.158270e-04 renorm=-1.273820e-04 temperatura=-1.274316e-04
+    arc_3   total=-1.183228e-05 directo=+1.161386e-04 renorm=-1.279708e-04 temperatura=-1.280206e-04
+    I1_1    total=+9.719925e-08 directo=-1.549723e-06 renorm=+1.646922e-06 temperatura=+1.647630e-06
+    I1_2    total=-6.582559e-09 directo=-2.623554e-07 renorm=+2.557729e-07 temperatura=+2.559092e-07
+    I1_3    total=-4.706957e-08 directo=-8.069403e-08 renorm=+3.362446e-08 temperatura=+3.366330e-08
+    I1_4    total=-3.234094e-08 directo=-3.671932e-08 renorm=+4.378374e-09 temperatura=+4.397611e-09
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0027
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0031
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0004
+
+## n=14 v/vmax0=0.9  x0=[0.79182 0.      0.79182]  lapso=0.791820  res=1.2e-12
+  Th=1.571 xm=[0.78907  0.090184 0.792657] lapso xm/x0=1.002362
+    SG      total=-1.362031e-03 directo=+7.817411e-03 renorm=-9.179442e-03 temperatura=-9.504770e-03
+    I2_1    total=+8.228544e-04 directo=-1.492187e-04 renorm=+9.720731e-04 temperatura=+9.790342e-04
+    I2_2    total=+3.510256e-04 directo=-1.648937e-05 renorm=+3.675149e-04 temperatura=+3.680759e-04
+    I2_3    total=+9.987701e-05 directo=-2.611334e-05 renorm=+1.259904e-04 temperatura=+1.271738e-04
+    arc_1   total=-5.391765e-04 directo=+7.668192e-03 renorm=-8.207369e-03 temperatura=-8.525736e-03
+    arc_2   total=-1.011005e-03 directo=+7.800922e-03 renorm=-8.811927e-03 temperatura=-9.136695e-03
+    arc_3   total=-1.262154e-03 directo=+7.791298e-03 renorm=-9.053452e-03 temperatura=-9.377597e-03
+    I1_1    total=+1.306040e-05 directo=-1.657338e-04 renorm=+1.787942e-04 temperatura=+1.857723e-04
+    I1_2    total=+3.531500e-06 directo=-7.248377e-05 renorm=+7.601527e-05 temperatura=+7.931498e-05
+    I1_3    total=-1.113834e-06 directo=-3.000148e-05 renorm=+2.888765e-05 temperatura=+3.030308e-05
+    I1_4    total=-3.800631e-06 directo=-1.396390e-05 renorm=+1.016327e-05 temperatura=+1.084298e-05
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0191
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0021
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0033
+  Th=3.142 xm=[0.776623 0.177259 0.793496] lapso xm/x0=1.004726
+    SG      total=-2.724822e-03 directo=+1.565748e-02 renorm=-1.838230e-02 temperatura=-1.897573e-02
+    I2_1    total=+1.645957e-03 directo=-2.979503e-04 renorm=+1.943907e-03 temperatura=+1.958196e-03
+    I2_2    total=+7.034829e-04 directo=-3.295231e-05 renorm=+7.364352e-04 temperatura=+7.371855e-04
+    I2_3    total=+2.005522e-04 directo=-5.217216e-05 renorm=+2.527244e-04 temperatura=+2.550862e-04
+    arc_1   total=-1.078865e-03 directo=+1.535953e-02 renorm=-1.643839e-02 temperatura=-1.701754e-02
+    arc_2   total=-2.021340e-03 directo=+1.562452e-02 renorm=-1.764586e-02 temperatura=-1.823855e-02
+    arc_3   total=-2.524270e-03 directo=+1.560531e-02 renorm=-1.812958e-02 temperatura=-1.872065e-02
+    I1_1    total=+2.618139e-05 directo=-3.318505e-04 renorm=+3.580319e-04 temperatura=+3.709322e-04
+    I1_2    total=+7.098438e-06 directo=-1.448906e-04 renorm=+1.519890e-04 temperatura=+1.586099e-04
+    I1_3    total=-2.237099e-06 directo=-6.000577e-05 renorm=+5.776867e-05 temperatura=+6.070955e-05
+    I1_4    total=-7.553976e-06 directo=-2.786644e-05 renorm=+2.031246e-05 temperatura=+2.176213e-05
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0190
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0021
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0033
+
+## n=14 v/vmax0=0.97  x0=[1.407876 0.       1.407876]  lapso=1.407876  res=4.8e-13
+  Th=1.571 xm=[1.521393 0.205457 1.499554] lapso xm/x0=1.081999
+    SG      total=-3.779033e-02 directo=+8.323862e-02 renorm=-1.210289e-01 temperatura=-1.758218e-01
+    I2_1    total=+2.743864e-02 directo=-6.776528e-03 renorm=+3.421516e-02 temperatura=+4.025425e-02
+    I2_2    total=+1.970105e-02 directo=-1.685486e-03 renorm=+2.138653e-02 temperatura=+2.335961e-02
+    I2_3    total=+1.087110e-02 directo=-1.087899e-03 renorm=+1.195900e-02 temperatura=+1.298100e-02
+    arc_1   total=-1.035169e-02 directo=+7.646209e-02 renorm=-8.681378e-02 temperatura=-1.355676e-01
+    arc_2   total=-1.808928e-02 directo=+8.155313e-02 renorm=-9.964242e-02 temperatura=-1.524622e-01
+    arc_3   total=-2.691923e-02 directo=+8.215072e-02 renorm=-1.090700e-01 temperatura=-1.628408e-01
+    I1_1    total=+1.320009e-04 directo=-1.674793e-03 renorm=+1.806794e-03 temperatura=+2.835892e-03
+    I1_2    total=+1.580937e-04 directo=-1.161318e-03 renorm=+1.319412e-03 temperatura=+2.094651e-03
+    I1_3    total=+6.298949e-05 directo=-9.019842e-04 renorm=+9.649737e-04 temperatura=+1.635654e-03
+    I1_4    total=+3.854285e-04 directo=-4.559049e-04 renorm=+8.413334e-04 temperatura=+1.243763e-03
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0814
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0202
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0131
+  Th=3.142 xm=[1.640728 0.374486 1.60767 ] lapso xm/x0=1.177546
+    SG      total=-7.840704e-02 directo=+1.721936e-01 renorm=-2.506006e-01 temperatura=-3.520480e-01
+    I2_1    total=+5.625929e-02 directo=-1.345656e-02 renorm=+6.971585e-02 temperatura=+8.420189e-02
+    I2_2    total=+4.069754e-02 directo=-3.297027e-03 renorm=+4.399457e-02 temperatura=+4.965940e-02
+    I2_3    total=+2.312881e-02 directo=-2.135065e-03 renorm=+2.526388e-02 temperatura=+2.791488e-02
+    arc_1   total=-2.214775e-02 directo=+1.587370e-01 renorm=-1.808848e-01 temperatura=-2.678462e-01
+    arc_2   total=-3.770950e-02 directo=+1.688965e-01 renorm=-2.066060e-01 temperatura=-3.023887e-01
+    arc_3   total=-5.527823e-02 directo=+1.700585e-01 renorm=-2.253367e-01 temperatura=-3.241332e-01
+    I1_1    total=+2.741581e-04 directo=-3.495150e-03 renorm=+3.769308e-03 temperatura=+5.535764e-03
+    I1_2    total=+3.994346e-04 directo=-2.355012e-03 renorm=+2.754447e-03 temperatura=+4.176302e-03
+    I1_3    total=+1.377217e-04 directo=-1.845448e-03 renorm=+1.983169e-03 temperatura=+3.353853e-03
+    I1_4    total=+8.392275e-04 directo=-8.851209e-04 renorm=+1.724348e-03 temperatura=+2.645619e-03
+    w=1 (arco de 8 sitios): fracción directa en la CMI = +0.0781
+    w=2 (arco de 9 sitios): fracción directa en la CMI = +0.0191
+    w=3 (arco de 10 sitios): fracción directa en la CMI = +0.0124
+
+escrito data/markov_limpio_n14.csv
