@@ -42,7 +42,7 @@
 En un anillo de $n$ sitios con una carga $U(1)$ entera, una holonomía $\Theta$ repartida arista a arista es invisible
 localmente, pero puede cambiar el estado global. Leemos la carga como una carga eléctrica: la conjugación de
 carga C la invierte, y la paridad P y la inversión temporal $\T$ la conservan. Las tres invierten $\Theta$. Los
-resultados son seis. (i) Un diccionario: CP$\T$ lleva cada nivel de carga $Q$ y momento $k$ en $\Theta$ al de
+resultados son siete. (i) Un diccionario: CP$\T$ lleva cada nivel de carga $Q$ y momento $k$ en $\Theta$ al de
 carga $-Q$ y momento $k$ en $-\Theta$, y la inversión temporal usual del espín es C$\T$ en el lenguaje de carga. La
 invariancia CPT de unos datos de dos sitios, aunque sean complejos, basta para que el mayor peso con el que se
 pueden pegar en el anillo sea par en $\Theta$. (ii) En el espacio de parámetros $(\Theta,y)$, toda métrica de Fisher
@@ -67,7 +67,12 @@ energía fundamental, de modo que su sensibilidad es la de la energía, de orden
 de intervalos para $n\le18$). (vi) El estado de máxima entropía con marginales dadas es un estado de Gibbs de un
 anillo con flujo; su Fisher de Kubo--Mori de $\Theta$ es $\Lambda-S''$, con $S$ su entropía, el reparto uniforme del
 flujo minimiza toda métrica monótona, y el argumento de Marshall da el signo de la parte de holonomía de la
-entropía. Separamos lo demostrado de lo numérico y damos los guiones que reproducen cada número.
+entropía; para una familia de Gibbs, la Fisher de Kubo--Mori de $\Theta$ es $\beta\langle\partial^2_\Theta H\rangle+\partial^2_\Theta\ln Z$.
+(vii) Como contraste crítico, en el anillo XXZ la invariancia de Lorentz emergente se ve en la relación $v_Jv_N=v^2$
+entre la rigidez (la Fisher de $\Theta$), la compresibilidad y el espectro; la Fisher de $\Theta$ del fundamental es
+$A/n$ más una parte de holonomía algebraica, $n^{4-8K}$ con una forma en $\Theta$ universal, y la del estado de Gibbs es
+una función universal de $\beta v_J/n$, frente a la $e^{-n/\xi}$ de un anillo con hueco. Separamos lo demostrado de lo
+numérico y damos los guiones que reproducen cada número.
 \end{abstract}
 
 \tableofcontents
@@ -87,7 +92,8 @@ preciso: la conjugación de carga C la invierte, y la paridad P y la inversión 
 trabajo estudia qué dicen esas tres operaciones, y el teorema CPT tomado como hipótesis, sobre la dependencia en
 $\Theta$ y sobre la geometría de la información de las familias de estados parametrizadas por $\Theta$ y por los
 demás parámetros. En la red no hay teorema CPT, porque falta la invariancia de Lorentz, así que aquí la
-invariancia CPT es una hipótesis sobre los datos.
+invariancia CPT es una hipótesis sobre los datos. En un anillo crítico la invariancia de Lorentz puede emerger a
+bajas energías; la Sección~\ref{sec:cft} mide qué parte de ella ve la Fisher de $\Theta$.
 
 \paragraph{Resultados.}
 \begin{enumerate}
@@ -121,16 +127,24 @@ invariancia CPT es una hipótesis sobre los datos.
   un estado de Gibbs de un anillo con flujo. Su Fisher de Kubo--Mori de $\Theta$ es $\Lambda-S''$, el reparto uniforme
   la minimiza, y el argumento de Marshall da el signo de la parte de holonomía de la entropía
   (Proposición~\ref{prop:fisher_me}).
+\item \emph{Un contraste crítico} (Sección~\ref{sec:cft}). En el anillo XXZ crítico, la Fisher de $\Theta$ sigue a la
+  teoría conforme: la del fundamental tiene una parte de holonomía algebraica, de orden $n^{4-8K}$ y con una forma
+  universal en $\Theta$, y la del estado de Gibbs es $\beta\langle\partial^2_\Theta H\rangle+\partial^2_\Theta\ln Z$
+  (Proposición~\ref{prop:km_gibbs}), con $\partial^2_\Theta\ln Z$ función universal de $\beta v_J/n$. La invariancia de
+  Lorentz emergente se contrasta con $v_Jv_N=v^2$, y falta con hueco. Con hueco, la parte de holonomía es
+  exponencial en $n$ si $n$ es par; con $n$ impar, una pared de dominio ve la mitad del flujo y es algebraica.
 \end{enumerate}
 
 \paragraph{Qué es analítico y qué es numérico.} Los Lemas~\ref{lem:cpt}, \ref{lem:geo}, \ref{lem:clasico},
 \ref{lem:dipolo} y~\ref{lem:testigo}, las Proposiciones~\ref{prop:cpt_p}, \ref{prop:bombeo}, \ref{prop:qubits},
-\ref{prop:circulacion}, \ref{prop:marshall}, \ref{prop:modelo}, \ref{prop:tunel} y~\ref{prop:fisher_me}, el
+\ref{prop:circulacion}, \ref{prop:marshall}, \ref{prop:modelo}, \ref{prop:tunel}, \ref{prop:fisher_me}
+y~\ref{prop:km_gibbs}, el
 Teorema~\ref{teo:enrollamiento} y los Corolarios~\ref{cor:marshall_t}, \ref{cor:b0} y~\ref{cor:fund_global} son
 demostraciones. La Proposición~\ref{prop:fund} está demostrada a primer orden en $\eps$; los restos, la
 convergencia en $n$ y la parte de holonomía de la curvatura son numéricos. Los radios en $\eps$ del
 Corolario~\ref{cor:fund_global} y del Teorema~\ref{teo:principal} son certificados asistidos por ordenador, con
-aritmética de intervalos. La Sección~\ref{sec:estado} lo resume.
+aritmética de intervalos. La Sección~\ref{sec:cft} es numérica, aunque se apoya en la Proposición~\ref{prop:km_gibbs}; la forma
+$f_K$ se deduce a primer orden en el umklapp y solo se contrasta numéricamente. La Sección~\ref{sec:estado} lo resume.
 
 %=====================================================================
 \section{Marco}\label{sec:marco}
@@ -178,6 +192,10 @@ dependencia es la respuesta de un hamiltoniano \emph{testigo} $H_n[h](\Theta)$ a
 %=====================================================================
 \section{C, P y T con la carga como carga eléctrica}\label{sec:cpt}
 %=====================================================================
+
+En la red no hay teorema CPT: no hay invariancia de Lorentz de la que deducirlo. Las tres operaciones se definen
+aquí sobre los datos, y CPT es una hipótesis sobre ellos, no una consecuencia. La Sección~\ref{sec:cft} muestra que
+ni siquiera un anillo con invariancia de Lorentz emergente permite leerla en la Fisher de $\Theta$ sola.
 
 Supongamos que hay una involución $s\mapsto\bar s$ del espacio local con $q_{\bar s}=-q_s$, y sea $C$ la
 permutación correspondiente. En el anillo, $C^{\otimes n}$ es la conjugación de carga, $P:j\mapsto-j$ la paridad y
@@ -341,6 +359,35 @@ familia invariante por cualquiera de los dos tiene polarización $0$ o $\frac12$
 invierten $\Theta$ y llevan $\Gamma$ a $\Gamma^{-1}$ salvo una fase, así que llevan el lazo al mismo lazo recorrido al revés, y
 $\gamma\equiv-\gamma\pmod{2\pi}$.
 \end{proof}
+
+
+Para un estado de Gibbs, la Fisher de Kubo--Mori de $\Theta$ se escribe con la función de partición.
+
+\begin{proposicion}[Fisher de Kubo--Mori de una familia de Gibbs]\label{prop:km_gibbs}
+Sea $\rho(\Theta)=e^{-\beta H(\Theta)}/Z(\Theta)$ con $\beta$ fijo y $H$ regular en $\Theta$. Entonces
+\[
+  \mathcal F^{\rm KM}_\Theta=\beta\,\langle\partial_\Theta^2H\rangle+\partial_\Theta^2\ln Z .
+\]
+\end{proposicion}
+
+\begin{proof}
+Como $\ln\rho=-\beta H-\ln Z$, se tiene $\partial_\Theta\ln\rho=-\beta\,\partial_\Theta H-\partial_\Theta\ln Z$, y con
+$\tr\partial_\Theta\rho=0$ queda $\mathcal F^{\rm KM}_\Theta=-\beta\tr(\partial_\Theta\rho\,\partial_\Theta H)$. Por otro lado,
+$\partial_\Theta\ln Z=-\beta\langle\partial_\Theta H\rangle$ (la fórmula de Duhamel bajo la traza), y al derivar otra vez
+$\partial^2_\Theta\ln Z=-\beta\langle\partial^2_\Theta H\rangle-\beta\tr(\partial_\Theta\rho\,\partial_\Theta H)
+=-\beta\langle\partial^2_\Theta H\rangle+\mathcal F^{\rm KM}_\Theta$.
+\end{proof}
+
+El primer término es local, porque $\partial^2_\Theta H$ es una suma de términos de arista. Lo que el estado sabe de la
+holonomía está, pues, en $\partial^2_\Theta\ln Z$. Si el fundamental es no degenerado, cuando $\beta\to\infty$ se tiene
+$\partial^2_\Theta\ln Z=-\beta E_0''+O(e^{-\beta\Delta_g})$, con $\Delta_g$ el hueco, y la identidad pasa a ser
+\[
+  \mathcal F^{\rm KM}_\Theta=\beta\big(\langle\partial^2_\Theta H\rangle_0-E_0''\big)+O(e^{-\beta\Delta_g})
+  =2\beta\sum_{m\ne0}\frac{|\bra m\partial_\Theta H\ket0|^2}{E_m-E_0}+O(e^{-\beta\Delta_g}),
+\]
+la descomposición de la rigidez $E_0''$ en una parte diamagnética y otra paramagnética. La Fisher de Kubo--Mori de
+un estado casi puro crece como $\beta$, con la parte paramagnética de la rigidez como coeficiente, y no tiende a la
+Fisher del fundamental.
 
 %=====================================================================
 \section{Qué anillos pueden tener curvatura}\label{sec:clases}
@@ -1068,6 +1115,10 @@ $S(\Theta)-S(\Theta_0)\le\ln\tr e^{-H_n[\kappa_0](\Theta)}-\ln\tr e^{-H_n[\kappa
 Proposición~\ref{prop:marshall} con $\beta=1$.
 \end{proof}
 
+Con los multiplicadores congelados en su valor en $\Theta_0$, $\rho_G$ sería una familia de Gibbs con $\beta=1$, y la
+Proposición~\ref{prop:km_gibbs} daría su Fisher. El término $\Lambda$ recoge lo que cambia porque $\kappa_\Theta$ se
+renormaliza con $\Theta$.
+
 \begin{corolario}[qubits]\label{cor:qubits_me}
 Con $d=2$, $n$ par y datos reales ($\bar\sigma=\sigma$ en la base de configuraciones), $S(\Theta)\le S(0)$ para toda
 $\Theta$, siempre que $p<p(n,\Theta)$ y $p<p(n,0)$.
@@ -1104,6 +1155,150 @@ $n/\xi$: el estado térmico no tiene hueco que proteger, y la holonomía solo se
 correlación.
 
 %=====================================================================
+\section{Un contraste crítico: la Fisher de $\Theta$ y la invariancia de Lorentz}\label{sec:cft}
+%=====================================================================
+
+En la red no hay invariancia de Lorentz, y por eso CPT es aquí una hipótesis. Un anillo crítico puede, sin
+embargo, tener una invariancia de Lorentz \emph{emergente}: a bajas energías lo describe una teoría conforme con una
+sola velocidad. El modelo de la Sección~\ref{sec:modelo} tiene hueco y nota $\Theta$ en el orden $\eps^n$. En esta
+sección se estudia el caso opuesto, en el anillo XXZ de qubits:
+\begin{equation}\label{eq:xxz}
+  H(\Theta)=\sum_{j\in\mathbb Z_n}\Big[\tfrac12\big(e^{i\Theta/n}S^+_jS^-_{j+1}+\text{h.c.}\big)+\Delta\,S^z_jS^z_{j+1}\Big],
+\end{equation}
+con carga $Q=S^z$, gauge uniforme y $n$ par. Por la Proposición~\ref{prop:qubits}, la curvatura de Berry es nula, así
+que la geometría se reduce a la métrica. Se mide qué parte de esa métrica sigue la teoría conforme y si la Fisher de
+$\Theta$ permite detectar la invariancia de Lorentz emergente. Todo lo de esta sección es numérico
+(\scr{cft\_fisher.py}); de lo analítico solo se usa la Proposición~\ref{prop:km_gibbs}.
+
+\paragraph{La predicción.} Con $-1<\Delta\le1$, el límite continuo de~\eqref{eq:xxz} es un bosón compacto (un líquido de
+Luttinger) con velocidad $v$ y parámetro $K$, donde $K=1$ son fermiones libres y $K=\frac12$ es Heisenberg. Por el
+ansatz de Bethe, con $\gamma=\arccos\Delta$,
+\[
+  v=\frac\pi2\frac{\sin\gamma}\gamma,\qquad K=\frac\pi{2(\pi-\gamma)}.
+\]
+El espectro de baja energía es
+\begin{equation}\label{eq:torre}
+  E-E_0=\frac{2\pi v}n\Big[\frac{\delta M^2}{4K}+K\Big(J+\frac\Theta{2\pi}\Big)^2+N+\bar N\Big],\qquad J\in\mathbb Z,
+\end{equation}
+con $\delta M$ la magnetización y $N,\bar N$ los niveles de los descendientes. Las dos primeras cantidades definen dos
+velocidades: la rigidez $v_J=vK$, con $E_0(\Theta)-E_0(0)=v_J\Theta^2/(2\pi n)$, y la de compresibilidad $v_N=v/K$, con
+$E(\delta M=1)-E_0=\pi v_N/(2n)$. Un punto fijo gaussiano genérico tiene tres velocidades independientes. La invariancia
+de Lorentz las fija a una sola, y se puede contrastar con la relación de Haldane
+\[
+  v_Jv_N=v^2 .
+\]
+Las tres velocidades tienen una lectura en términos de información. $v_J$ es la Fisher de $\Theta$ del estado de Gibbs a
+baja temperatura (más abajo). $v_N$ es la inversa de la compresibilidad, es decir, de la Fisher de un potencial químico
+acoplado a $Q_{\rm tot}$. $v$ es el espaciado de la torre de descendientes. La invariancia de Lorentz emergente es, así,
+una relación entre la Fisher de la holonomía, la de la carga y el espectro.
+
+\paragraph{El test de Lorentz.} Las tres velocidades se miden por separado: $v$ por el nivel más bajo de
+$\delta M=0$ con momento $k_0+2\pi/n$, $v_J=\pi nE_0''(0)$ y $v_N$ por el gap de $\delta M=1$. Los valores son los de
+la tabla siguiente, con $n=24$ (diagonalización por bloques de magnetización y momento).
+\begin{center}\small
+\begin{tabular}{rcccc@{\qquad}ccc}
+\toprule
+$\Delta$ & $v$ & $v_J$ & $v_N$ & $v_Jv_N/v^2$ & $v$ (Bethe) & $v_J$ (Bethe) & $v_N$ (Bethe)\\
+\midrule
+$-0{,}5$ & $0{,}6546$ & $0{,}9774$ & $0{,}4341$ & $0{,}9899$ & $0{,}6495$ & $0{,}9743$ & $0{,}4330$\\
+$0$ & $0{,}9971$ & $1{,}0029$ & $1{,}0014$ & $1{,}0101$ & $1$ & $1$ & $1$\\
+$0{,}5$ & $1{,}2929$ & $0{,}9778$ & $1{,}7314$ & $1{,}0128$ & $1{,}2990$ & $0{,}9743$ & $1{,}7321$\\
+$0{,}9$ & $1{,}5219$ & $0{,}9061$ & $2{,}5348$ & $0{,}9916$ & $1{,}5181$ & $0{,}8863$ & $2{,}6003$\\
+$1$ & $1{,}5838$ & $0{,}8756$ & $2{,}7918$ & $0{,}9746$ & $1{,}5708$ & $0{,}7854$ & $3{,}1416$\\
+$2$ & $2{,}8681$ & $0{,}2156$ & $8{,}5630$ & $0{,}2244$ & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con $\Delta=-0{,}5$, $0$ y $0{,}5$, $|v_Jv_N/v^2-1|$ cae como $n^{-2}$, la corrección de los operadores irrelevantes. Con
+$\Delta=0{,}9$ y $\Delta=1$, la convergencia es lenta: el umklapp es casi marginal o marginal, y en Heisenberg las
+correcciones son logarítmicas. Con $\Delta=2$ hay hueco, $v_J$ decae exponencialmente con $n$ (longitud de unos $14$
+sitios), y el cociente tiende a $0$: no hay invariancia de Lorentz que contrastar.
+
+\paragraph{La Fisher del fundamental.} En el punto fijo, $\partial_\Theta H$ es $1/n$ por la corriente total, que
+en~\eqref{eq:torre} es el modo cero $J$ y conmuta con $H$. La teoría conforme pura da, pues, $g_{\Theta\Theta}=0$. En
+fermiones libres ($\Delta=0$) es exacto mientras no haya cruce de niveles: los orbitales son ondas planas que no dependen
+de $\Theta$ en el gauge uniforme, y la diagonalización da $g_{\Theta\Theta}<10^{-25}$. Con $\Delta\ne0$, toda la métrica
+viene de operadores irrelevantes, y cada uno deja una huella distinta en $n$ y en $\Theta$:
+\begin{equation}\label{eq:g_cft}
+  g_{\Theta\Theta}(n,\Theta)\approx\frac An+B\,n^{4-8K}f_K\Big(\frac\Theta{2\pi}\Big)+C\,\frac{\Theta^2}{n^3}.
+\end{equation}
+\begin{itemize}
+\item \emph{$A/n$.} Es la parte de corta distancia y no es universal. Es del mismo tipo que el $4\eps^2/(9n)$ del
+  modelo quiral (Proposición~\ref{prop:fund}).
+\item \emph{El umklapp.} El umklapp $\lambda\int\cos4\phi$ tiene dimensión $4K$ y no depende de $\Theta$ en el gauge
+  uniforme, porque solo contiene el campo de densidad. Mezcla el fundamental con los estados $J=\pm2$ de~\eqref{eq:torre},
+  cuyas energías sí dependen de $\Theta$. A primer orden en $\lambda$,
+  $g=\lambda^2\sum_m|U_{m0}|^2(\partial_\Theta\Delta E_m)^2/\Delta E_m^4$, con
+  $\Delta E_m=\frac{2\pi v}n[4K(1\pm t)+2N]$, $t=\Theta/2\pi$ y $\partial_\Theta\Delta E_m=\pm4vK/n$. Los elementos de matriz
+  hacia el nivel $(N,N)$ del vértice son los del bosón libre. Eso da $n^{4-8K}$ y la forma universal
+  \[
+    f_K(t)=\sum_\pm\sum_{N\ge0}\Big[\frac{\Gamma(N+4K)}{N!\,\Gamma(4K)}\Big]^2\frac1{\big(4K(1\pm t)+2N\big)^4},
+  \]
+  que depende solo de $K$. La diferencia $f_K(t)-f_K(0)$ converge para $K<\frac34$.
+\item \emph{$C\Theta^2/n^3$.} Es la curvatura de la banda, de dimensión $3$, que rompe la invariancia de Lorentz. Domina
+  la dependencia en $\Theta$ cuando $K>\frac78$.
+\end{itemize}
+La tabla compara los exponentes de $g(\pi/2)-g(0)$ entre $n=22$ y $24$, y la forma
+$[g(\Theta)-g(0)]/[g(\pi/2)-g(0)]$ en $n=24$, con la predicción: $f_K$ para el umklapp y $(\Theta/\frac\pi2)^2$ para la
+curvatura.
+\begin{center}\small
+\begin{tabular}{rcccccc}
+\toprule
+$\Delta$ & $K$ & exponente predicho & medido & $\Theta=\pi/4$ & $\Theta=3\pi/4$ & $\Theta=0{,}9\pi$\\
+\midrule
+$-0{,}5$ & $1{,}5$ & $-3$ (curvatura) & $-2{,}84$ & $0{,}248$ / $0{,}25$ & $2{,}27$ / $2{,}25$ & $3{,}30$ / $3{,}24$\\
+$0{,}5$ & $0{,}75$ & $-2$ (umklapp) & $-1{,}88$ & $0{,}227$ & $2{,}74$ & $4{,}73$\\
+$0{,}9$ & $0{,}584$ & $-0{,}67$ (umklapp) & $-0{,}78$ & $0{,}217$ / $0{,}215$ & $2{,}93$ / $2{,}98$ & $5{,}34$ / $5{,}51$\\
+$1$ & $0{,}5$ & $0$, con logaritmos & $-0{,}51$ & $0{,}216$ / $0{,}212$ & $2{,}94$ / $3{,}03$ & $5{,}36$ / $5{,}69$\\
+\bottomrule
+\end{tabular}
+\end{center}
+En cada casilla de forma, el primer número es el medido y el segundo el predicho. Con $K=\frac34$ la suma de $f_K$
+diverge logarítmicamente, y no se da forma predicha. La forma de $f_K$ y la de $\Theta^2$ se distinguen bien. El umklapp
+domina la dependencia en $\Theta$ cuando $K<\frac78$, y la curvatura cuando $K>\frac78$. A diferencia del modelo quiral, la
+parte de holonomía de la métrica es algebraica en $n$, y su forma en $\Theta$ es universal: depende solo de $K$.
+
+\paragraph{El estado de Gibbs.}
+
+Por la Proposición~\ref{prop:km_gibbs}, la Fisher de Kubo--Mori del estado de Gibbs se reparte en dos términos. En~\eqref{eq:xxz},
+$\beta\langle\partial^2_\Theta H\rangle=-\beta\langle H_{xy}\rangle/n^2$ es local, y la holonomía está entera en $\ln Z$. Por
+la torre~\eqref{eq:torre}, la suma en $\delta M$ y en los descendientes no depende de $\Theta$, así que
+\[
+  \partial^2_\Theta\ln Z\approx\Phi(\Theta;x)=\partial^2_\Theta\ln\sum_{J\in\mathbb Z}e^{-\frac x{2\pi}(2\pi J+\Theta)^2},\qquad x=\frac{\beta v_J}n .
+\]
+Es una función universal de $\beta v_J/n$. Por la fórmula de Poisson, cuando $x\to0$ su parte de holonomía,
+$\Phi(\pi)-\Phi(0)$, decae como $e^{-\pi n/(2\beta v_J)}$. La longitud de holonomía es entonces $\xi_\Theta=2\beta v_J/\pi$,
+lineal en $\beta$. Con hueco y $n$ par, en cambio, la parte de holonomía de $\ln Z$ sigue a la de $E_0$ a baja
+temperatura, y $\xi_\Theta$ se satura.
+
+La comparación numérica, hasta $n=16$ con el espectro completo, da lo siguiente.
+\begin{itemize}
+\item Con $\Delta=0{,}5$, $n=16$, $\Theta\in\{0,\pi\}$ y $x\ge0{,}5$, el cociente $\partial^2_\Theta\ln Z/\Phi$ está entre
+  $1{,}0005$ y $1{,}008$.
+\item La longitud medida entre $n=14$ y $16$ es $\xi_\Theta=1{,}24$ y $2{,}46$ para $\beta=2$ y $4$, frente a $1{,}24$ y
+  $2{,}48$ predichos.
+\item A más baja temperatura, la longitud local crece con $\beta$ hasta alcanzar el tamaño del anillo ($7{,}49$ en
+  $n=16$, $\beta=32$), y la parte de holonomía pasa a ser algebraica, del orden de $\beta/n$.
+\item Con $\Delta=4$ (hueco) y $n$ par, $\xi_\Theta$ queda entre $1{,}13$ y $1{,}22$ para $\beta$ de $4$ a $32$.
+\item En Heisenberg, las correcciones logarítmicas son grandes a estos tamaños: $\partial^2\ln Z/\Phi$ con $\Theta\in\{0,\pi\}$ está entre
+  $1{,}13$ y $1{,}29$ con $x\ge1$, y $\xi_\Theta$ medida es $2{,}39$ frente a $2{,}0$ con $\beta=4$.
+\end{itemize}
+
+\paragraph{Qué ve la geometría.} La métrica de Fisher de $\Theta$ sola no basta para contrastar la invariancia de
+Lorentz. Su parte universal en el estado de Gibbs solo conoce $v_J$, y en el fundamental solo conoce $K$, junto con el
+espaciado de los descendientes en $f_K$. El test completo necesita además la Fisher de la carga ($v_N$) y el espectro
+($v$). Lo que sí distingue la métrica es el régimen: la parte de holonomía es algebraica en $n$ y escala con $\beta v_J/n$
+en el anillo crítico, y es exponencial en $n/\xi$ con $\xi$ fija cuando hay hueco y el fundamental es único. Esto
+último exige $n$ par en el XXZ: con $n$ impar y $\Delta>1$, el anillo no admite el orden de Néel, el fundamental
+contiene una pared de dominio de espín $\frac12$. La pared salta dos sitios a primer orden en el término de
+intercambio, así que se mueve con una banda de anchura de orden $1$, y ve la mitad del flujo. Su momento está
+cuantizado con $\Theta/2$, y la parte de holonomía de $E_0$ es algebraica, de orden $n^{-2}$, como la de una partícula
+libre en el anillo, aunque el resto del espectro quede a una distancia de orden $\Delta$ por encima de la banda.
+Es decir, la dicotomía no es crítico frente a hueco, sino excitaciones que ven el flujo y están deslocalizadas frente
+a fundamental único y localizado. El modelo quiral, con su $\eps^n$, está en el segundo caso. Su orden de celda tres no tiene un límite de Lorentz a la vista, y CPT sigue siendo en él una
+hipótesis sobre los datos.
+
+%=====================================================================
 \section{Estado de las afirmaciones y problemas abiertos}\label{sec:estado}
 %=====================================================================
 
@@ -1130,6 +1325,9 @@ series con colas de Cauchy, aritmética de intervalos), $n\le18$, $\eps\le\eps_n
 Proposición~\ref{prop:fisher_me}, Corolario~\ref{cor:qubits_me} & Demostrados; (1) y (2) comprobados a $10^{-10}$
 ($n=6$).\\
 Forma $c/n+(-1)^nA\cos\Theta\,e^{-n/\xi}$ de la Fisher de máxima entropía (singlete) & Numérica ($n\le16$).\\
+Proposición~\ref{prop:km_gibbs} & Demostrada; comprobada a $10^{-6}$ ($n=8$).\\
+XXZ: $v_Jv_N/v^2\to1$ (Lorentz emergente), forma~\eqref{eq:g_cft} de $g_{\Theta\Theta}$, $\partial^2_\Theta\ln Z\approx\Phi$ y
+$\xi_\Theta=2\beta v_J/\pi$ & Numéricos ($n\le24$ y $n\le16$); $f_K$, a primer orden en el umklapp.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1147,6 +1345,11 @@ Forma $c/n+(-1)^nA\cos\Theta\,e^{-n/\xi}$ de la Fisher de máxima entropía (sin
   holonomía sigue a la del fundamental, de orden $\eps^{n+1}$, cuando $p\to p(n,\Theta)$.
 \item \emph{Uniformidad en $n$.} Los radios $\eps_F(n)$ y $\eps_n$ se certifican tamaño a tamaño. Falta una cota
   uniforme en $n$, que pide controlar el desarrollo por caminos con un número de caminos que crece con $n$.
+\item \emph{Un punto crítico del modelo quiral.} ¿Tiene la familia $(\mu,\eps)$, o una extensión suya, un punto crítico
+  con exponente dinámico $1$? Allí la geometría de la Sección~\ref{sec:cft} se podría contrastar con un modelo que rompe
+  C y P, y por tanto con curvatura de Berry.
+\item \emph{La forma $f_K$.} Demostrar~\eqref{eq:g_cft} más allá del primer orden en el umklapp y dar el término de la
+  curvatura de banda, con su coeficiente, a partir de la teoría efectiva.
 \item \emph{Recíproca de la Proposición~\ref{prop:circulacion}.} ¿Implica la circulación no nula la ausencia de todo
   antiunitario que fije $\Theta$, para $h$ genérico con esa diagonal?
 \end{enumerate}
@@ -1181,6 +1384,9 @@ de intervalos.\\
 \texttt{fisher\_holonomia.py} & Sección~\ref{sec:maxent}: máxima entropía del anillo del singlete ($n\le16$),
 $\mathcal F^{\rm KM}$, $\mathcal F^{\rm SLD}$, $\mathcal F^{\rm KM}=\Lambda-S''$ y el mínimo sobre los gauges (unos $86$ minutos).\\
 \texttt{b0\_flotante.py} & $B(c_0\to c_d)$ en coma flotante ($n=18$).\\
+\texttt{cft\_fisher.py} & Sección~\ref{sec:cft}: anillo XXZ, velocidades y test de Lorentz, $g_{\Theta\Theta}$ del fundamental
+($n\le24$), $\partial^2_\Theta\ln Z$ frente a $\Phi$ y longitudes de holonomía ($n\le16$); Proposición~\ref{prop:km_gibbs} en
+$n=8$ (unos $35$ minutos).\\
 \bottomrule
 \end{tabular}
 \end{center}
