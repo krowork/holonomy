@@ -1,0 +1,5 @@
+Th=0                         lapso=0.80473 S_G=2.3221 primer salto=1.059 ritmo (pasos 21-30)=5.839e-04 ± 2.2e-07
+Th=1.57                      lapso=0.82367 S_G=2.3088 primer salto=1.072 ritmo (pasos 21-30)=2.498e-03 ± 6.7e-06
+Th=0 enfriado a Th=1.57      lapso=0.82367 S_G=2.2521 primer salto=1.083 ritmo (pasos 21-30)=6.117e-04 ± 2.9e-07
+Th=3.14                      lapso=0.84293 S_G=2.2954 primer salto=1.085 ritmo (pasos 21-30)=2.985e-03 ± 7.5e-06
+Th=0 enfriado a Th=3.14      lapso=0.84293 S_G=2.1838 primer salto=1.107 ritmo (pasos 21-30)=6.384e-04 ± 3.6e-07

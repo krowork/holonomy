@@ -1,0 +1,6 @@
+n=12 tau=1.0 pasos=20 v=0.9 vmax(0)  reloj: K de la mitad 0..5
+Th=0                           lapso=0.79896 S_G=2.8620 primer salto=1.0465 ritmo (pasos 11-20)=9.7640e-04 ± 1.4e-06  últimos: 9.752e-04 9.747e-04 9.743e-04  residuo máx 2e-08  (5461 s)
+Th=1.57                        lapso=0.80482 S_G=2.8578 primer salto=1.0500 ritmo (pasos 11-20)=9.8258e-04 ± 2.8e-06  últimos: 9.800e-04 9.812e-04 9.808e-04  residuo máx 3e-08  (2241 s)
+Th=0 enfriado al lapso de 1.57 lapso=0.80482 S_G=2.8365 primer salto=1.0540 ritmo (pasos 11-20)=1.0159e-03 ± 1.5e-06  últimos: 1.015e-03 1.014e-03 1.014e-03  residuo máx 1e-08  (1766 s)
+Th=3.14                        lapso=0.81070 S_G=2.8536 primer salto=1.0535 ritmo (pasos 11-20)=7.5877e-04 ± 9.3e-07  últimos: 7.580e-04 7.576e-04 7.573e-04  residuo máx 3e-08  (2399 s)
+Th=0 enfriado al lapso de 3.14 lapso=0.81070 S_G=2.8111 primer salto=1.0614 ritmo (pasos 11-20)=1.0564e-03 ± 1.6e-06  últimos: 1.055e-03 1.054e-03 1.054e-03  residuo máx 3e-08  (2393 s)
