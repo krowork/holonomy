@@ -225,3 +225,9 @@ data/*_rapido.csv
 # Auxiliares de LaTeX
 *.aux
 *.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
