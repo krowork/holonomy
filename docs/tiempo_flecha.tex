@@ -42,7 +42,8 @@ rotaciones alrededor de $z$, con sus propias fases. El estado de máxima entrop�
 Gibbs de un hamiltoniano local $K=-\ln\rho_G$, e invariante por la inversión temporal (demostrado). Un \emph{observador} es una
 región $A$ con su hamiltoniano modular $K_A=-\ln\rho_A$, y su \emph{tiempo} es el parámetro del flujo $e^{-iK_As}$. De ahí salen,
 sin más hipótesis: conos de propagación cuyo soporte es la bola del grafo, de modo que el flujo reconstruye la distancia
-(demostrado para hamiltonianos de primeros vecinos); un lapso local que crece desde el borde de la región, como en
+(demostrado para generadores de primeros vecinos, como el $K$ global; los $K_A$ de las regiones tienen colas de largo alcance
+pequeñas, y para ellos la lectura es aproximada); un lapso local que crece desde el borde de la región, como en
 Bisognano--Wichmann (numérico); relojes de dos observadores que, a umbral pequeño, se relacionan por el cociente de las medias
 geométricas de sus lapsos (demostrado para la parte isótropa de primeros vecinos de sus hamiltonianos modulares, que es la de los
 datos sin flujo; con los términos de largo alcance, solo en una ventana de umbrales, numérico); y la ausencia de toda flecha: lo que se calcula es par en el tiempo modular
@@ -51,8 +52,9 @@ todo lo que no está en las vistas de arista, la entropía crece en la divergenc
 $\pm\tau$ (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$); en el primer paso, $g_\perp$ solo recibe la parte de $K$ que no
-está en $K_A$ ni en $K_{\bar A}$, el término de información mutua que vive en el horizonte (demostrado). La holonomía de los datos
-no hace falta para nada de esto: en los relojes, en las cantidades entrópicas y en el primer paso de olvido actúa casi como un
+está en $K_A$ ni en $K_{\bar A}$, el término de información mutua (demostrado), que se concentra en el horizonte
+(interpretación). Si todas las holonomías son $0$ o $\pi$, el salto es par en $\tau$ en todos los pasos (demostrado). La
+holonomía de los datos no hace falta para nada de esto: en los relojes, en las cantidades entrópicas y en el primer paso de olvido actúa casi como un
 cambio de temperatura, y su efecto en el ritmo cuasiestacionario de producción de entropía no es robusto con el tamaño (numérico). El resultado es una teoría con cuatro postulados ---datos, máxima entropía, reloj modular y
 memoria--- en la que el tiempo es una definición cuyas propiedades ---conos, distancia, lapso, relación entre relojes--- son
 teoremas, y la flecha, la no invertibilidad de la memoria del observador.
@@ -232,9 +234,10 @@ alcanza $v=-E_0/(3n)$. Mezclándolo con $I/2^n$ se obtiene todo $v$ menor.
 
 El estado que alcanza $\vmax$ es el fundamental de un hamiltoniano de Heisenberg que no se ha postulado: sale de pedir la máxima
 correlación compatible. Con flujo, el mismo $v$ está más cerca del borde del conjunto compatible: a $v$ fijo, el multiplicador global de la máxima
-entropía crece con $\Theta$ (en el anillo de 10, a $0{,}9\,\vmax(0)$, el lapso global de la sección~\ref{sec:observadores} es un
+entropía crece con $\Theta$ cerca de $\vmax$ (en el anillo de 10, a $0{,}9\,\vmax(0)$, el lapso global de la sección~\ref{sec:observadores} es un
 $2{,}4$\,\% mayor con $\Theta=\pi/2$ y un $4{,}7$\,\% con $\Theta=\pi$; numérico). La torsión global de las perspectivas cuesta
-correlación: la holonomía frustra el pegado (interpretación). Usaremos $\vmax(0)=0{,}608516$, $0{,}602060$ y $0{,}598599$ en los anillos de 8, 10 y 12 (numérico), y daremos $v$
+correlación: la holonomía frustra el pegado (interpretación). El efecto es propio de la región cercana a $\vmax$: lejos de ella
+la renormalización es casi nula (sección~\ref{sec:holonomia-reloj}). Usaremos $\vmax(0)=0{,}608516$, $0{,}602060$ y $0{,}598599$ en los anillos de 8, 10 y 12 (numérico), y daremos $v$
 como fracción de $\vmax(0)$.
 
 \subsection{Máxima entropía}
@@ -761,7 +764,7 @@ Proposición~\ref{prop:olvido}(b), $U_{-\tau}\rho_kU_{-\tau}^\dagger=\Tinv\rho(\
 invariante por esa conjugación: $f(-\tau)=f(\tau)$.
 \end{proof}
 
-\begin{corolario}[el reloj continuo no tiene flecha]\label{cor:zeno}
+\begin{corolario}[el olvido continuo no produce flecha]\label{cor:zeno}
 La entropía producida por unidad de tiempo modular en un paso es $\Delta S_k/\tau=\frac12\tau g_\perp+O(\tau^2)$, que tiende a cero
 con $\tau$. Un observador que olvida continuamente no produce entropía: la flecha exige una granularidad finita $\tau$ de la memoria.
 \end{corolario}
@@ -797,25 +800,44 @@ reloj de $A$ hace con la correlación entre $A$ y su complemento: el operador $M
 del horizonte. Con el reloj propio el estado de $A$ no cambia ($\rho_A^{i\tau}$ deja $\rho_A$ fijo), y lo que se olvida es la
 correlación a través del horizonte que el flujo deforma.
 
-\begin{corolario}[sin holonomía, el salto es par en todos los pasos]\label{cor:par}
-En la recta isótropa con $\Theta=0$, todos los $\rho_k$ son invariantes por $\Tinv$, $v=0$ en todos los pasos, y
-$\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ para todo $k$.
+\begin{corolario}[holonomías $0$ o $\pi$: el salto es par en todos los pasos]\label{cor:par}
+Si el grafo es conexo y todas las holonomías $\Theta_C$ valen $0$ o $\pi$, con cualesquiera $v_\perp$ y $v_z$, todos los $\rho_k$
+son invariantes por $\Tinv$, $v=0$ en todos los pasos, y $\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ para todo $k$. En
+particular, en el anillo sin flujo y en el anillo con $\Theta=\pi$.
 \end{corolario}
 
 \begin{proof}
+Un elemento $e^{\lambda\cdot O}/Z$ de $\mathcal F$ es invariante por $\Tinv$ si y solo si sus multiplicadores de los $Z_j$ son
+nulos, porque $\Tinv$ fija $A_e$, $B_e$ y $C_e$ y cambia el signo de $Z_j$, y los operadores de $\Vis$ son linealmente
+independientes. Basta, pues, una unitaria $W$, producto de unitarias de un sitio, que fije los datos, lleve el plano
+$\langle A_e,B_e\rangle$ de cada arista en sí mismo, fije $C_e$ y cambie el signo de cada $Z_j$.
+
 Sea $P=X^{\otimes N}$, el giro de ángulo $\pi$ alrededor de $x$: fija $A_e$ y $C_e$ y cambia el signo de $B_e$ y $Z_j$, así que
-lleva $\mathcal F$ en sí misma y conmuta con $\Phi$. Por el Lema~\ref{lem:simetrias}(b), $\rho_G$ es invariante por SU(2), luego
-también $\rho_A$, $K_A$ y $U_\tau$ conmutan con $P$. Por inducción, todos los $\rho_k$ son invariantes por $P$; por la unicidad del
-Lema~\ref{lem:maxent}, sus multiplicadores de $B_e$ y de $Z_j$ son nulos, y $\rho_k=e^{\sum(\lambda^A_eA_e+\lambda^C_eC_e)}/Z$ es
-invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son invariantes por el
-antiunitario $\Tinv$ también es real; así $v_a=0$ para $O_a=A_e,C_e$. Para $O_a=B_e,Z_j$, que cambian de signo con $P$ mientras
-$\rho_k$ y $K_A$ quedan fijos, $\tr(\rho_k[O_a,K_A])=-\tr(\rho_k[O_a,K_A])=0$. La Proposición~\ref{prop:fisher} da el resto.
+lleva las fases $\phi_e$ a $-\phi_e$ y cada holonomía $\Theta_C$ a $-\Theta_C$, que es la misma módulo $2\pi$ si $\Theta_C\in\{0,\pi\}$.
+Dos conjuntos de fases con las mismas holonomías en todos los ciclos de un grafo conexo difieren en un gauge: hay rotaciones
+$G=\prod_je^{-i\alpha_jZ_j/2}$ que llevan los datos con $-\phi_e$ a los datos con $\phi_e$ (en el anillo con $\Theta=\pi$ y
+fases uniformes, $\alpha_j=2\pi j/n$, el mismo gauge que en la sección~\ref{sec:datos}). $W=GP$ fija los datos; $G$ gira el
+plano $\langle A_e,B_e\rangle$ y conmuta con $C_e$ y $Z_j$, así que $W$ tiene las propiedades pedidas.
+
+Por la unicidad del Lema~\ref{lem:maxent}, $W\rho_GW^\dagger=\rho_G$; como $W$ es un producto de unitarias de un sitio,
+$W_A\rho_AW_A^\dagger=\rho_A$, y $K_A$ y $U_\tau$ conmutan con $W$. $W$ lleva $\Vis$ en su envolvente lineal, luego $\mathcal F$ en sí
+misma, y $\Phi(W\sigma W^\dagger)=W\Phi(\sigma)W^\dagger$. Por inducción desde $\rho_0=\rho_G$, todos los $\rho_k$ son invariantes por
+$W$; como $W$ cambia el signo de los $Z_j$ y lleva los demás operadores de $\Vis$ a combinaciones de ellos, sin $Z_j$, sus multiplicadores de los $Z_j$ son nulos, y
+$\rho_k$ es invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son
+invariantes por el antiunitario $\Tinv$ también es real; así $v_a=0$ para $O_a=A_e,B_e,C_e$. Para $O_a=Z_j$, que cambia de signo
+con $W$ mientras $\rho_k$ y $K_A$ quedan fijos, $\tr(\rho_k[Z_j,K_A])=-\tr(\rho_k[Z_j,K_A])=0$. La
+Proposición~\ref{prop:fisher} da el resto.
 \end{proof}
 
-Con holonomía, $B_e$ entra en los datos, $P$ deja de ser una simetría, y los $\rho_k$ con $k\ge1$ pueden perder la invariancia por
-$\Tinv$; entonces $\Delta S_k(\tau)\ne\Delta S_k(-\tau)$ a orden $\tau^3$, aunque las sucesiones completas con $\pm\tau$ sigan
-teniendo las mismas entropías por la Proposición~\ref{prop:olvido}(b): la parte impar compara un paso $-\tau$ desde el $\rho_k$ de la
-sucesión $+\tau$, que no pertenece a ninguna de las dos.
+Así, la invariancia de los $\rho_k$ por $\Tinv$ equivale a que el olvido no retenga magnetización, $\ev{Z_j}=0$. Con otras
+holonomías no hay tal $W$: en el anillo con flujo $\Theta\notin\{0,\pi\}$, la reflexión $R$ que deja fijo el arco $A$ compuesta
+con $P$ sigue fijando los datos (las dos cambian el signo de las fases), pero lleva $Z_j$ a $-Z_{r(j)}$ y solo impone
+$\ev{Z_j}=-\ev{Z_{r(j)}}$. El flujo del reloj puede entonces crear magnetización, los $\rho_k$ con $k\ge1$ pierden la invariancia
+por $\Tinv$ y $\Delta S_k(\tau)\ne\Delta S_k(-\tau)$ a orden $\tau^3$ (Tabla~\ref{tab:fisher}, $\Theta=\pi/2$), aunque las
+sucesiones completas con $\pm\tau$ sigan teniendo las mismas entropías por la Proposición~\ref{prop:olvido}(b): la parte impar
+compara un paso $-\tau$ desde el $\rho_k$ de la sucesión $+\tau$, que no pertenece a ninguna de las dos. En los anillos de 6 y 8,
+cinco pasos de $\tau=1$ a $0{,}9\,\vmax(0)$ dejan magnetización con $\Theta=\pi/2$ y ninguna, a la precisión del ajuste, con
+$\Theta=0$ y $\pi$ (numérico).
 
 \subsection{Números}\label{sec:numeros-flecha}
 
@@ -834,7 +856,8 @@ pasos a $0{,}9\,\vmax(0)$, $S(A_1)$ ha subido $0{,}555$ con el reloj ajeno y $0{
 \paragraph{Flujo frente a temperatura.} El primer salto cambia poco con el flujo y en el mismo sentido que al enfriar: con $\tau=1$ y
 $\Theta=\pi/2$, $1{,}072$ con flujo y $1{,}083$ enfriado, frente a $1{,}059$ sin flujo ($n=10$), y $1{,}050$, $1{,}054$ y $1{,}0465$
 ($n=12$). El ritmo cuasiestacionario no se comporta igual en los dos tamaños (Tabla~\ref{tab:olvido}): en el anillo de 10 el flujo lo
-multiplica entre 3 y 32 veces respecto del estado enfriado, y en el de 12, con $\tau=1$, el cociente es $0{,}97$ con $\Theta=\pi/2$ y
+multiplica entre 3 y 32 veces respecto del estado enfriado ---el 32, con $\tau=2$, viene sobre todo de que ahí el ritmo sin flujo
+es pequeño: el ritmo no es monótono en $\tau$---, y en el de 12, con $\tau=1$, el cociente es $0{,}97$ con $\Theta=\pi/2$ y
 $0{,}72$ con $\Theta=\pi$. El efecto de la holonomía en el ritmo cuasiestacionario no es robusto con el tamaño; el ritmo sin flujo crece
 de $5{,}84$ a $9{,}76\times10^{-4}$ de $n=10$ a $n=12$, y no sabemos si por sitio tiene límite (numérico).
 
@@ -843,7 +866,8 @@ de $5{,}84$ a $9{,}76\times10^{-4}$ de $n=10$ a $n=12$, y no sabemos si por siti
 \caption{Ritmo cuasiestacionario de producción de entropía por paso, a $0{,}9\,\vmax(0)$, en unidades de $10^{-4}$; «enfr.», el estado
 sin flujo enfriado al lapso global del de la columna anterior; cocientes, flujo/enfriado para $\pi/2$ y $\pi$, calculados con los
 valores sin redondear. Media de los saltos
-de los pasos 16 a 30 ($n=10$) y 11 a 20 ($n=12$).}\label{tab:olvido}
+de los pasos 16 a 30 ($n=10$) y 11 a 20 ($n=12$); en todas las casillas, la dispersión de los saltos en la ventana es menor
+que un 1\,\% de su media.}\label{tab:olvido}
 \begin{tabular}{lcccccc}
 \toprule
 & $\Theta=0$ & $\pi/2$ & enfr. & $\pi$ & enfr. & cocientes\\
@@ -910,8 +934,9 @@ monótono en $n$.
 \begin{itemize}
 \item \ref{P:datos}+\ref{P:inferencia}: un estado de Gibbs de un hamiltoniano local, invariante por U(1) y por $\Tinv$
 (Lemas~\ref{lem:maxent} y~\ref{lem:simetrias}). La localidad no se supone: la dan los datos locales.
-\item \ref{P:reloj}: un tiempo por observador, con conos cuyo soporte es la bola del grafo, de modo que la geometría es una salida
-(Proposición~\ref{prop:soporte}, Corolario~\ref{cor:distancia}); un lapso de tipo Bisognano--Wichmann (numérico); relojes que se
+\item \ref{P:reloj}: un tiempo por observador, con conos cuyo soporte es la bola del grafo para generadores de primeros vecinos
+---exactamente para el $K$ global, aproximadamente para los $K_A$, que tienen colas de largo alcance pequeñas---, de modo que la
+geometría es una salida (Proposición~\ref{prop:soporte}, Corolario~\ref{cor:distancia}); un lapso de tipo Bisognano--Wichmann (numérico); relojes que se
 relacionan arista a arista, por medias geométricas del lapso en la parte de primeros vecinos de los $K_A$ (isótropa, sin flujo), y no por un factor
 global ni por un cociclo pequeño (Corolario~\ref{cor:geometrica}, Lema~\ref{lem:cociclo}); y ningún sentido del tiempo (Proposición~\ref{prop:simetria}).
 \item \ref{P:memoria}: una flecha cuyo sentido es el de la composición y no el del reloj (Proposición~\ref{prop:olvido}), cuyo
@@ -929,7 +954,8 @@ primer paso exige que el reloj no sea el global ($K_A\ne K$, Proposición~\ref{p
 multiplicadores; en los relojes y en las cantidades entrópicas, su efecto es casi un cambio de temperatura
 (sección~\ref{sec:holonomia-reloj}); no puede dar una flecha, porque es invariante por $\Tinv$ (Proposición~\ref{prop:olvido}(b));
 y su efecto en el ritmo cuasiestacionario de la flecha no es robusto con el tamaño, mientras que la parte impar que introduce en un paso
-decrece con $n$ en los tres tamaños calculados (sección~\ref{sec:numeros-flecha}). Una teoría mínima del tiempo y de la flecha
+es nula si las holonomías valen $0$ o $\pi$ (Corolario~\ref{cor:par}) y, con $\Theta=\pi/2$, decrece con $n$ en los tres tamaños
+calculados (sección~\ref{sec:numeros-flecha}). Una teoría mínima del tiempo y de la flecha
 puede prescindir de ella. Lo que la holonomía tiene de propio está en las fases $\theta^A_e$ de \eqref{eq:coeficientes}, que no
 entran en la cota de los conos ni en la definición del lapso; si entran o no en el ritmo de la flecha queda abierto.
 
@@ -963,7 +989,7 @@ $\rho_G$ de Gibbs de un $K$ local, único (Lema~\ref{lem:maxent}) & demostrado\\
 Invariancia U(1), $\Tinv$; SU(2) y Heisenberg térmico sin flujo (Lema~\ref{lem:simetrias}) & demostrado\\
 $x^B/x^A=\tan(\Theta/n)$ con $\Theta=0,\pi$; renormalización con otros $\Theta$ & demostrado; numérico, anillo de 10\\
 Llegadas simétricas, pares en $s$ y sin sentido de giro (Proposición~\ref{prop:simetria}) & demostrado; asimetría $<2\times10^{-13}$ en el anillo de 10 con flujo\\
-Soporte $s^{2d}$ y cota del coeficiente (Proposición~\ref{prop:soporte}) & demostrado (primeros vecinos)\\
+Soporte $s^{2d}$ y cota del coeficiente (Proposición~\ref{prop:soporte}) & demostrado (primeros vecinos: el $K$ global; para los $K_A$, aproximado)\\
 $\dmod=d$ (Corolario~\ref{cor:distancia}) & demostrado; Betti, numérico y conocido \cite{adamaszek}\\
 Velocidad del frente $\propto b$ & numérico, anillo de 10\\
 Lapso de Bisognano--Wichmann y térmico & marco conocido; comprobación numérica, anillos de 10 y 12\\
@@ -974,9 +1000,9 @@ Holonomía en el lapso y la entropía $\approx$ temperatura & numérico, $n=10$,
 Sin memoria no hay flecha; $S(A_1)(s)$ par & demostrado; mínimo en $s=0$, numérico\\
 Olvido: $\Delta S=D\ge0$, mismo sentido con $\pm\tau$ (Proposición~\ref{prop:olvido}) & demostrado\\
 $\Delta S=\frac12\tau^2g_\perp+O(\tau^3)$; $O(\tau^4)$ con $\Tinv$ (Proposición~\ref{prop:fisher}) & demostrado; numérico $n=8$, 10, 12\\
-Reloj continuo sin flecha (Corolario~\ref{cor:zeno}) & demostrado\\
+Olvido continuo sin flecha (Corolario~\ref{cor:zeno}) & demostrado\\
 Primer paso: $v=0$, $g$ del operador de información mutua (Proposición~\ref{prop:horizonte}) & demostrado\\
-Sin holonomía, salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico\\
+Holonomías $0$ o $\pi$, salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico, anillos de 6 a 12\\
 $g_{\rm KM}$ del primer paso casi independiente de $n$ & numérico, tres tamaños\\
 Efecto de la holonomía en el ritmo cuasiestacionario & numérico, no robusto ($n=10$ frente a 12)\\
 \bottomrule
@@ -1005,6 +1031,7 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido.py} & \ref{sec:numeros-flecha} & \fich{olvido_n10.csv}, \fich{olvido_n10_largo.csv}\\
 \fich{olvido_ritmo.py} & Tabla~\ref{tab:olvido} & \fich{olvido_ritmo.csv}\\
 \fich{olvido_fisher.py} & Tabla~\ref{tab:fisher} & \fich{olvido_fisher_n{8,10,12}.csv}\\
+\fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$) & \fich{olvido_par_pi.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
 \end{tabular}

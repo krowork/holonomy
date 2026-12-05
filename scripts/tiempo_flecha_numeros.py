@@ -1,7 +1,7 @@
 """Números de docs/tiempo_flecha.tex (solo lectura).
 
 No calcula nada caro: lee los CSV de modular_frente.py, relojes_geometrica.py, relojes_observadores.py,
-lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py y olvido_fisher.py (los de las
+lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py y olvido_par_pi.py (los de las
 corridas largas, convertidos de sus .txt por tiempo_flecha_txt_csv.py). Solo recalcula vmax(0) de los anillos de 8, 10
 y 12 (energía fundamental del Heisenberg, con Lanczos) y el perfil zeta de Bisognano-Wichmann, que es una fórmula.
 
@@ -312,6 +312,21 @@ def main():
         c(a, tf[n, False, "rho_0"]["gKM"], f"g_KM primer paso n = {n}, Theta = 0")
         c(b, tf[n, True, "rho_0"]["gKM"], f"g_KM primer paso n = {n}, Theta = pi/2")
     cota("1e-3", 1 - min(coc), "resumen: la ley se cumple a menos de 1e-3")
+
+    # --- cor:par con Theta = pi (olvido_par_pi.py): magnetización nula con 0 y pi, no nula con pi/2
+    for r in leer("olvido_par_pi.csv"):
+        th, mz = float(r["Theta"]), float(r["magZ"])
+        if abs(th - np.pi / 2) < 1e-9:
+            chk.check(mz > 1e-3, f"cor:par n = {r['n']}, Theta = pi/2: hay magnetización ({mz:.1e})")
+        else:
+            chk.check(mz < 1e-8, f"cor:par n = {r['n']}, Theta = {th:.4f}: magnetización nula ({mz:.1e})")
+    # --- tab:olvido: dispersión de las mesetas menor que un 1 % (de los .txt de olvido_ritmo.py)
+    import re
+    disp = []
+    for f in sorted(DATA.glob("olvido_ritmo_n1*_tau*.txt")):
+        for m in re.finditer(r"ritmo \(pasos [0-9-]+\)=([0-9.e+-]+) ± ([0-9.e+-]+)", f.read_text()):
+            disp.append(float(m.group(2)) / float(m.group(1)))
+    chk.check(len(disp) == 20 and max(disp) < 0.01, f"tab:olvido: dispersión máxima de las mesetas {max(disp):.2%} < 1 %")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))
