@@ -313,12 +313,12 @@ multiplicadores es lo único que la holonomía añade al estado además de la to
 pero su suma $\Theta$ no se quita, y sin renormalización $K$ sería el de $\Theta=0$ con una torsión $\Theta$ en el contorno del
 anillo.
 
-La igualdad para $\Theta=0,\pi$ se demuestra así. Escribimos el término de arista de $K$ como $-r(\cos\psi A_e+\sin\psi B_e)-x^CC_e$,
-con $\tan\psi=x^B/x^A$. La reflexión del anillo $i\mapsto-i$ invierte la orientación de las aristas, fija $A_e$ y $C_e$ y cambia el
-signo de $B_e$: lleva los datos con fase $\Theta/n$ a datos con fase $-\Theta/n$, y $\psi$ a $-\psi$. El gauge
-$\alpha_j=2j\Theta/n$ suma $2\Theta/n$ a todas las fases, y es coherente alrededor del anillo si $2\Theta\equiv0\pmod{2\pi}$, es
-decir, si $\Theta=0$ o $\pi$. La composición de los dos deja fijos los datos, y por la unicidad deja fijo $\rho_G$, luego
-$\psi=-\psi+2\Theta/n$: $\psi=\Theta/n$ módulo $\pi$. Se entiende así (interpretación): si los
+La igualdad para $\Theta=0,\pi$ se demuestra así. Con $\Theta\in\{0,\pi\}$ hay un gauge con todas las fases en $\{0,\pi\}$
+(en el anillo, $\phi_e=0$ salvo en una arista, con $\phi_e=\Theta$), en el que $\ev{B_e}=0$; el giro $P=X^{\otimes N}$, que fija
+$A_e$ y $C_e$ y cambia el signo de $B_e$, deja fijos esos datos, y por la unicidad $\rho_G$: ahí los multiplicadores de los $B_e$
+son nulos. El gauge que vuelve a las fases uniformes $\Theta/n$ gira el par $(A_e,B_e)$ de cada arista el ángulo que suma a su fase,
+$\Theta/n$ o $\Theta/n-\Theta$, y con él los multiplicadores: $x^B/x^A=\tan(\Theta/n)$ en todas las aristas, porque
+$\tan(\Theta/n-\pi)=\tan(\Theta/n)$. Se entiende así (interpretación): si los
 multiplicadores fueran solo el giro de los del caso sin flujo, $K$ sería un Heisenberg girado, y sus marginales tendrían una
 correlación menor que la pedida, porque la torsión frustra el estado; la máxima entropía compensa reforzando los multiplicadores, es
 decir, enfriando. Esa es la intuición de que, en lo que sigue, la holonomía actúe casi como un cambio de temperatura.
@@ -807,30 +807,26 @@ particular, en el anillo sin flujo y en el anillo con $\Theta=\pi$.
 \end{corolario}
 
 \begin{proof}
-Un elemento $e^{\lambda\cdot O}/Z$ de $\mathcal F$ es invariante por $\Tinv$ si y solo si sus multiplicadores de los $Z_j$ son
-nulos, porque $\Tinv$ fija $A_e$, $B_e$ y $C_e$ y cambia el signo de $Z_j$, y los operadores de $\Vis$ son linealmente
-independientes. Basta, pues, una unitaria $W$, producto de unitarias de un sitio, que fije los datos, lleve el plano
-$\langle A_e,B_e\rangle$ de cada arista en sí mismo, fije $C_e$ y cambie el signo de cada $Z_j$.
+Las rotaciones $G=\prod_je^{-i\alpha_jZ_j/2}$ conmutan con $\Tinv$ y con los $Z_j$ y llevan $\mathcal F$ en sí misma; si llevan unos
+datos a otros, llevan el $\rho_G$ y los $K_A$ de unos a los de los otros, y conjugan toda la sucesión \eqref{eq:olvido}, sin cambiar
+ni las entropías ni la invariancia por $\Tinv$ ni $v$. Basta, pues, probarlo en un gauge. Si todas las holonomías valen $0$ o $\pi$,
+hay uno en que todas las fases valen $0$ o $\pi$: se anulan en un árbol generador del grafo, y cada arista restante queda con la
+holonomía de su ciclo fundamental. En ese gauge, $\ev{B_e}=2v_\perp\sin\phi_e=0$ en todas las aristas.
 
-Sea $P=X^{\otimes N}$, el giro de ángulo $\pi$ alrededor de $x$: fija $A_e$ y $C_e$ y cambia el signo de $B_e$ y $Z_j$, así que
-lleva las fases $\phi_e$ a $-\phi_e$ y cada holonomía $\Theta_C$ a $-\Theta_C$, que es la misma módulo $2\pi$ si $\Theta_C\in\{0,\pi\}$.
-Dos conjuntos de fases con las mismas holonomías en todos los ciclos de un grafo conexo difieren en un gauge: hay rotaciones
-$G=\prod_je^{-i\alpha_jZ_j/2}$ que llevan los datos con $-\phi_e$ a los datos con $\phi_e$ (en el anillo con $\Theta=\pi$ y
-fases uniformes, $\alpha_j=2\pi j/n$, el mismo gauge que en la sección~\ref{sec:datos}). $W=GP$ fija los datos; $G$ gira el
-plano $\langle A_e,B_e\rangle$ y conmuta con $C_e$ y $Z_j$, así que $W$ tiene las propiedades pedidas.
-
-Por la unicidad del Lema~\ref{lem:maxent}, $W\rho_GW^\dagger=\rho_G$; como $W$ es un producto de unitarias de un sitio,
-$W_A\rho_AW_A^\dagger=\rho_A$, y $K_A$ y $U_\tau$ conmutan con $W$. $W$ lleva $\Vis$ en su envolvente lineal, luego $\mathcal F$ en sí
-misma, y $\Phi(W\sigma W^\dagger)=W\Phi(\sigma)W^\dagger$. Por inducción desde $\rho_0=\rho_G$, todos los $\rho_k$ son invariantes por
-$W$; como $W$ cambia el signo de los $Z_j$ y lleva los demás operadores de $\Vis$ a combinaciones de ellos, sin $Z_j$, sus multiplicadores de los $Z_j$ son nulos, y
-$\rho_k$ es invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son
-invariantes por el antiunitario $\Tinv$ también es real; así $v_a=0$ para $O_a=A_e,B_e,C_e$. Para $O_a=Z_j$, que cambia de signo
-con $W$ mientras $\rho_k$ y $K_A$ quedan fijos, $\tr(\rho_k[Z_j,K_A])=-\tr(\rho_k[Z_j,K_A])=0$. La
-Proposición~\ref{prop:fisher} da el resto.
+Sea $P=X^{\otimes N}$, el giro de ángulo $\pi$ alrededor de $x$: fija $A_e$ y $C_e$ y cambia el signo de $B_e$ y $Z_j$. Fija, pues,
+los datos, y por la unicidad del Lema~\ref{lem:maxent}, $\rho_G$; como es un producto de unitarias de un sitio, fija también
+$\rho_A$, y $K_A$ y $U_\tau$ conmutan con $P$. Lleva $\mathcal F$ en sí misma y conmuta con $\Phi$. Por inducción, todos los $\rho_k$
+son invariantes por $P$; por la independencia lineal de los operadores de $\Vis$, sus multiplicadores de $B_e$ y de $Z_j$ son
+nulos, y $\rho_k=e^{\sum(\lambda^A_eA_e+\lambda^C_eC_e)}/Z$ es invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es
+imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son invariantes por el antiunitario $\Tinv$ también es real; así $v_a=0$ para
+$O_a=A_e,C_e$. Para $O_a=B_e,Z_j$, que cambian de signo con $P$ mientras $\rho_k$ y $K_A$ quedan fijos,
+$\tr(\rho_k[O_a,K_A])=-\tr(\rho_k[O_a,K_A])=0$. La Proposición~\ref{prop:fisher} da el resto.
 \end{proof}
 
-Así, la invariancia de los $\rho_k$ por $\Tinv$ equivale a que el olvido no retenga magnetización, $\ev{Z_j}=0$. Con otras
-holonomías no hay tal $W$: en el anillo con flujo $\Theta\notin\{0,\pi\}$, la reflexión $R$ que deja fijo el arco $A$ compuesta
+Como $\Tinv$ fija $A_e$, $B_e$ y $C_e$ y cambia el signo de $Z_j$, un elemento de $\mathcal F$ es invariante por $\Tinv$ si y solo
+si sus multiplicadores de los $Z_j$ son nulos: la invariancia de los $\rho_k$ por $\Tinv$ equivale a que el olvido no retenga
+magnetización, $\ev{Z_j}=0$. Con otras
+holonomías no hay un gauge con fases $0$ o $\pi$, y $P$ no es una simetría: en el anillo con flujo $\Theta\notin\{0,\pi\}$, la reflexión $R$ que deja fijo el arco $A$ compuesta
 con $P$ sigue fijando los datos (las dos cambian el signo de las fases), pero lleva $Z_j$ a $-Z_{r(j)}$ y solo impone
 $\ev{Z_j}=-\ev{Z_{r(j)}}$. El flujo del reloj puede entonces crear magnetización, los $\rho_k$ con $k\ge1$ pierden la invariancia
 por $\Tinv$ y $\Delta S_k(\tau)\ne\Delta S_k(-\tau)$ a orden $\tau^3$ (Tabla~\ref{tab:fisher}, $\Theta=\pi/2$), aunque las
@@ -893,6 +889,8 @@ Proposición~\ref{prop:horizonte}(a). Sin flujo, desde $\rho_5$, también: Corol
 \item Con flujo y desde $\rho_5$, la proyección no es nula y hace falta: sin restarla, el cociente se queda en $0{,}901$, $0{,}972$ y
 $0{,}966$ ($n=8$, 10 y 12). La parte impar, de orden $\tau^3$, vale $+0{,}40$, $+0{,}035$ y $-0{,}005$ en unidades de
 $\frac12\tau^3g_\perp$: un efecto de tamaño finito.
+\item Con $\Theta=\pi$ (solo $n=8$), también desde $\rho_5$ la proyección es menor que $10^{-22}$ y $\Delta S(\tau)=\Delta S(-\tau)$
+en las siete cifras guardadas: la parte impar es nula, como predice el Corolario~\ref{cor:par}, y la ley se cumple con $g_\perp=g_{\rm KM}$.
 \item $g_{\rm KM}$ en el primer paso apenas depende de $n$: $7{,}17$, $7{,}10$ y $6{,}96$ con $\Theta=0$, y $8{,}08$, $7{,}37$ y
 $7{,}04$ con $\Theta=\pi/2$. Es lo que pide la Proposición~\ref{prop:horizonte}(b) si $M$ se concentra en las dos aristas del
 horizonte (interpretación; numérico, tres tamaños).
@@ -919,6 +917,11 @@ $\Theta=\pi/2$, $\rho_5$ & $g_\perp$ & $3{,}77\times10^{-2}$ & $3{,}23\times10^{
  & $v^{\mathsf T}G^{-1}v/g_{\rm KM}$ & $0{,}099$ & $0{,}027$ & $0{,}034$\\
  & sin proyectar & $0{,}901$ & $0{,}972$ & $0{,}966$\\
  & parte impar & $+0{,}404$ & $+0{,}035$ & $-0{,}005$\\
+$\Theta=\pi$, $\rho_G$ & $g_\perp$ & $9{,}066$ & -- & --\\
+ & cociente; $c$ & $0{,}99955$; $2{,}89$ & -- & --\\
+$\Theta=\pi$, $\rho_5$ & $g_\perp$ & $4{,}43\times10^{-2}$ & -- & --\\
+ & cociente; $c$ & $0{,}99953$; $2{,}98$ & -- & --\\
+ & parte impar & $0$ & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1030,8 +1033,8 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{markov_pegado.py} (modo \texttt{limpio}) & \ref{sec:holonomia-reloj} & \fich{markov_limpio_n{10,12,14}.csv}\\
 \fich{olvido.py} & \ref{sec:numeros-flecha} & \fich{olvido_n10.csv}, \fich{olvido_n10_largo.csv}\\
 \fich{olvido_ritmo.py} & Tabla~\ref{tab:olvido} & \fich{olvido_ritmo.csv}\\
-\fich{olvido_fisher.py} & Tabla~\ref{tab:fisher} & \fich{olvido_fisher_n{8,10,12}.csv}\\
-\fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$) & \fich{olvido_par_pi.csv}\\
+\fich{olvido_fisher.py} & Tabla~\ref{tab:fisher} & \fich{olvido_fisher_n{8,10,12}.csv}, \fich{olvido_fisher_n8_pi.csv}\\
+\fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$, $n=6$ y 8) & \fich{olvido_par_pi.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
 \end{tabular}

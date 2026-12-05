@@ -15,9 +15,11 @@ en los tres tamaños, con par/pred = 0,9996-0,9998 a tau=0,0125 y una correcció
 es distinta de cero con flujo y desde rho_5 (Theta=pi/2): sin ella el cociente se queda en 0,901 / 0,972 / 0,966 (n=8/10/12).
 La parte impar (orden tau^3, rho_5 no es invariante por T) vale +0,40 / +0,035 / -0,005: tamaño finito.
 
-Escribe data/olvido_fisher_n<n>.csv (n, f, Theta, desde, gKM, proy, gperp, tau, dS_mas, dS_menos, residuo), fila a fila.
+Con --pi, solo Theta = pi (Corolario cor:par: proyección y parte impar nulas también desde rho_5; n = 8, unos 30 s).
 
-Uso: python scripts/olvido_fisher.py --n 10 [--f 0.9]
+Escribe data/olvido_fisher_n<n>[_pi].csv (n, f, Theta, desde, gKM, proy, gperp, tau, dS_mas, dS_menos, residuo), fila a fila.
+
+Uso: python scripts/olvido_fisher.py --n 10 [--f 0.9] [--pi]
 """
 import sys
 import time
@@ -29,6 +31,7 @@ def arg(nombre, defecto, tipo=float):
 
 
 F = arg("--f", 0.9)
+PI = "--pi" in sys.argv
 src = open(__file__.replace("olvido_fisher.py", "olvido.py")).read()
 src = src[:src.index("A1, A2 = list(range(0, 5))")].replace(
     'Path(__file__).with_name("markov_pegado.py")', 'Path(r"%s").with_name("markov_pegado.py")' % __file__)
@@ -68,12 +71,12 @@ def g_perp(bl, lam, kb):
 TAUS = (0.2, 0.1, 0.05, 0.025, 0.0125)
 import csv
 from pathlib import Path
-_csv = open(Path(__file__).resolve().parent.parent / "data" / f"olvido_fisher_n{n}.csv", "w", newline="")
+_csv = open(Path(__file__).resolve().parent.parent / "data" / f"olvido_fisher_n{n}{'_pi' if PI else ''}.csv", "w", newline="")
 _w = csv.writer(_csv)
 _w.writerow(("n", "f", "Theta", "desde", "gKM", "proy", "gperp", "tau", "dS_mas", "dS_menos", "residuo"))
 A1, A2 = list(range(n // 2)), list(range(2, 2 + n // 2))
 print(f"n={n}  f={F}  vmax(0)={vmax0:.6f}  reloj propio A1={A1[0]}..{A1[-1]}, ajeno A2={A2[0]}..{A2[-1]}", flush=True)
-for Th in (0.0, np.pi / 2):
+for Th in ((np.pi,) if PI else (0.0, np.pi / 2)):
     t0 = time.time()
     x, res = mp.maxent(F * vmax0, Th)
     rho0, SG = mp.rho_global(x)

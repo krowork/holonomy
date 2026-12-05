@@ -313,6 +313,21 @@ def main():
         c(b, tf[n, True, "rho_0"]["gKM"], f"g_KM primer paso n = {n}, Theta = pi/2")
     cota("1e-3", 1 - min(coc), "resumen: la ley se cumple a menos de 1e-3")
 
+    # --- Tabla tab:fisher, Theta = pi (olvido_fisher.py --n 8 --pi)
+    T0 = 0.0125
+    for r in leer("olvido_fisher_n8_pi.csv"):
+        d, m, gp = float(r["dS_mas"]), float(r["dS_menos"]), float(r["gperp"])
+        chk.check(d == m, f"Theta = pi, n = 8, {r['desde']}, tau = {r['tau']}: parte impar nula")
+        chk.check(float(r["proy"]) < 1e-22, f"Theta = pi, n = 8, {r['desde']}: proyección {float(r['proy']):.0e} < 1e-22")
+        if float(r["tau"]) == T0:
+            q = (d + m) / 2 / (T0**2 / 2 * gp)
+            g, qq, cc = {"rho_0": ("9,066", "0,99955", "2,89"), "rho_5": ("4,43e-2", "0,99953", "2,98")}[r["desde"]]
+            c(g, gp, f"tab:fisher Theta = pi, {r['desde']}: g_perp")
+            c(qq, q, f"tab:fisher Theta = pi, {r['desde']}: cociente")
+            c(cc, (1 - q) / T0**2, f"tab:fisher Theta = pi, {r['desde']}: c")
+    chk.check(esta("1e-22"), "cota 1e-22 citada en el texto")
+    vistas.add("1e-22")
+
     # --- cor:par con Theta = pi (olvido_par_pi.py): magnetización nula con 0 y pi, no nula con pi/2
     for r in leer("olvido_par_pi.csv"):
         th, mz = float(r["Theta"]), float(r["magZ"])
