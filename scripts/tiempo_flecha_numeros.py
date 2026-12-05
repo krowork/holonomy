@@ -1,0 +1,326 @@
+"""Números de docs/tiempo_flecha.tex (solo lectura).
+
+No calcula nada caro: lee los CSV de modular_frente.py, relojes_geometrica.py, relojes_observadores.py,
+lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py y olvido_fisher.py (los de las
+corridas largas, convertidos de sus .txt por tiempo_flecha_txt_csv.py). Solo recalcula vmax(0) de los anillos de 8, 10
+y 12 (energía fundamental del Heisenberg, con Lanczos) y el perfil zeta de Bisognano-Wichmann, que es una fórmula.
+
+Dos comprobaciones, como en fisher_numeros.py:
+  1. Cada cifra contra su CSV, redondeada como en el texto (cifra() de diamond_numeros.py); las cotas («a menos de»,
+     «menor que») se comprueban como desigualdades.
+  2. Cobertura: todo número del texto (decimales y m\\times10^{e}, extraídos como en rigidez_numeros.py) está comprobado
+     en 1 o en OTROS, cada uno con su motivo.
+
+Uso: python scripts/tiempo_flecha_numeros.py [ruta del .tex]   (por defecto docs/tiempo_flecha.tex; unos 2 s)
+"""
+import _common  # noqa: F401  (fija OMP_NUM_THREADS antes de numpy)
+from _common import Checker
+
+import csv
+import sys
+from pathlib import Path
+
+import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.linalg import eigsh
+
+from diamond_numeros import cifra
+from rigidez_numeros import cuerpo, numeros, sin_signo
+
+RAIZ = Path(__file__).resolve().parent.parent
+DATA = RAIZ / "data"
+TEX = RAIZ / "docs" / "tiempo_flecha.tex"
+
+OTROS = {
+    "1,1": "J_1, J_2 de la sucesión de Jacobsthal 1,1,3,5,11", "3,5": "J_3, J_4 de Jacobsthal",
+    "2,2": "malla s en [-2,2]", "8,10": "nombre de fichero olvido_fisher_n{8,10,12}.csv",
+    # parámetros de los cálculos
+    "0,25": "v/vmax de las rejillas", "0,3": "v/vmax de la rejilla de modular_frente.py", "0,5": "v/vmax y tau",
+    "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
+    "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
+    "0,2": "tau", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
+    "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
+    "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
+    "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
+    "10,12": "lista n = 10, 12, no es un dato",
+    "1,3": "extremo inferior del intervalo de c (comprobado como mínimo)",
+    "2,3": "horas de olvido_fisher.py con n = 12 (tiempo medido, no un dato)",
+    "99,5": "cota de la parte de primeros vecinos (comprobada como mínimo de NN)",
+}
+
+
+def leer(nombre):
+    with open(DATA / nombre, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def vmax0(n):
+    X = sp.csr_matrix(np.array([[0, 1], [1, 0]], float))
+    Yi = sp.csr_matrix(np.array([[0, 1], [-1, 0]], float))  # Y = i * Yi; Y Y = - Yi Yi
+    Z = sp.csr_matrix(np.diag([1.0, -1.0]))
+
+    def dos(P, i, j):
+        ops = [sp.identity(2, format="csr")] * n
+        ops[i], ops[j] = P, P
+        M = ops[0]
+        for o in ops[1:]:
+            M = sp.kron(M, o, format="csr")
+        return M
+    H = sum(dos(X, i, (i + 1) % n) - dos(Yi, i, (i + 1) % n) + dos(Z, i, (i + 1) % n) for i in range(n))
+    return -eigsh(H, k=1, which="SA")[0][0] / (3 * n)
+
+
+def main():
+    chk = Checker("tiempo_flecha_numeros")
+    ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else TEX
+    s = cuerpo(ruta.read_text())
+    en_tex = set(numeros(s))
+    vistas = set()
+
+    def esta(key):  # "1e-3" se escribe $10^{-3}$, que numeros() no recoge
+        return key in en_tex or (key.startswith("1e") and f"10^{{{key[2:]}}}" in s)
+
+    def c(txt, x, msg):
+        key = sin_signo(txt)
+        vistas.add(key)
+        nota = "" if esta(key) else "  [no aparece en el .tex]"
+        chk.check(cifra(abs(x), key) and not nota, f"{msg}: {x:.6e} -> «{txt}»{nota}")
+
+    def cota(txt, x, msg, menor=True):
+        key = sin_signo(txt)
+        vistas.add(key)
+        t = float(key.replace(",", "."))
+        nota = "" if esta(key) else "  [no aparece en el .tex]"
+        ok = (x < t) if menor else (x > t)
+        chk.check(ok and not nota, f"{msg}: {x:.6e} {'<' if menor else '>'} {txt}{nota}")
+
+    # --- §2: vmax(0), lapso global con flujo, x_B/x_A
+    for n, txt in ((8, "0,608516"), (10, "0,602060"), (12, "0,598599")):
+        c(txt, vmax0(n), f"vmax(0) del anillo de {n}")
+    lft = {n: leer(f"lapso_flujo_temperatura_n{n}.csv") for n in (10, 12)}
+
+    def lapso_g(n, f, Th):
+        return float(next(r["lapso_g"] for r in lft[n] if float(r["f"]) == f and abs(float(r["Theta"]) - Th) < 1e-3))
+    c("2,4", 100 * (lapso_g(10, 0.9, np.pi / 2) - 1), "lapso global con Theta = pi/2, n = 10, 0,9 vmax: % de aumento")
+    c("4,7", 100 * (lapso_g(10, 0.9, np.pi) - 1), "lapso global con Theta = pi: % de aumento")
+    fr = leer("modular_frente.csv")
+    for v, txt in ((0.3, "0,158385"), (0.6, "0,158552"), (0.9, "0,173680")):
+        r = next(r for r in fr if float(r["v_sobre_vmax"]) == v and abs(float(r["Theta"]) - np.pi / 2) < 1e-9)
+        c(txt, float(r["xB_sobre_xA"]), f"x_B/x_A con Theta = pi/2, v = {v} vmax")
+    c("0,158384", np.tan(np.pi / 20), "tan(pi/20)")
+
+    # --- §3.3: frente (modular_frente, Theta = 0)
+    vb = []
+    for v, tb, tv in ((0.3, "0,164", "1,124"), (0.6, "0,348", "2,330"), (0.9, "0,805", "5,382")):
+        r = next(r for r in fr if float(r["v_sobre_vmax"]) == v and float(r["Theta"]) == 0.0)
+        c(tb, float(r["b"]), f"b a {v} vmax")
+        c(tv, float(r["velocidad"]), f"velocidad del frente a {v} vmax")
+        vb.append(float(r["velocidad_sobre_b"]))
+    c("6,7", min(vb), "velocidad/b mínima (0,3-0,9 vmax)")
+    c("6,8", max(vb), "velocidad/b máxima (0,3-0,9 vmax)")
+    for v in (0.3, 0.6):
+        s_ = {tuple(r[f"s{j}"] for j in range(1, 6)) for r in fr if float(r["v_sobre_vmax"]) == v}
+        chk.check(len(s_) == 1, f"llegadas del frente iguales para Theta = 0, pi/2, pi a {v} vmax")
+
+    # --- §3.4: lapsos (relojes_geometrica) y Bisognano-Wichmann
+    rg = leer("relojes_geometrica.csv")
+
+    def g(estado, mag, K="", eta="", desp=""):
+        return float(next(r["valor"] for r in rg if r["estado"] == estado and r["magnitud"] == mag and r["K"] == K
+                          and r["eta"] == eta and str(r["desp"]) == str(desp)))
+    for estado, txts, nn in (("T=0", ("0,970", "1,737", "2,035", "1,737", "0,970"), "0,9995"),
+                             ("b=2.107", ("0,814", "1,252", "1,429", "1,252", "0,814"), "0,9956"),
+                             ("b=0.277", ("0,263", "0,276", "0,277", "0,276", "0,263"), "1,0000")):
+        for e, txt in enumerate(txts, 1):
+            c(txt, g(estado, f"lapso_e{e}"), f"lapso {estado}, arista {e}")
+        c(nn, g(estado, "NN"), f"fracción NN {estado}")
+        cota("99,5", 100 * g(estado, "NN"), f"NN {estado} en %", menor=False)
+    zeta = [12 / np.pi * np.sin(np.pi * x / 12) * np.sin(np.pi * (6 - x) / 12) for x in (1, 2, 3)]
+    for z, txt in zip(zeta, ("0,955", "1,654", "1,910")):
+        c(txt, z, "zeta de Bisognano-Wichmann, anillo de 12, mitad de 6")
+    c("1,5", 100 * (g("T=0", "lapso_e1") / zeta[0] - 1), "desviación del lapso en el horizonte, %")
+    c("6,6", 100 * (g("T=0", "lapso_e3") / zeta[2] - 1), "desviación del lapso en el centro, %")
+    term = {r["caso"]: r for r in leer("relojes_observadores_termico_n10.csv") if r["magnitud"] == "desv_max"}
+    cota("3,6", 100 * max(float(term[f"f={f}"]["valor"]) for f in (0.25, 0.5, 0.75, 0.9)),
+         "desviación máxima del perfil térmico, n = 10, 0,25-0,9 vmax, %")
+    if not (DATA / "relojes_observadores_rindler_n12.csv").exists():
+        chk.check(False, "falta data/relojes_observadores_rindler_n12.csv (relojes_observadores.py --n 12 --parte rindler)")
+        for t in ("0,989", "0,905", "0,882", "0,990", "0,995", "0,953"):
+            vistas.add(t)
+        rin = None
+    else:
+        rin = {(r["caso"], r["magnitud"]): float(r["valor"]) for r in leer("relojes_observadores_rindler_n12.csv")}
+    for est, txts in (() if rin is None else (("T=0", ("0,989", "0,905", "0,882", "0,990")), ("0,99 vmax", ("0,995", "0,953", None, None)))):
+        c(txts[0], rin[est, "R2_tau_K_A1"], f"R2 frente a tau, K_A1, {est}")
+        c(txts[1], rin[est, "R2_d_K_A1"], f"R2 frente a d, K_A1, {est}")
+        if txts[2]:
+            c(txts[2], rin[est, "R2_tau_plano"], f"R2 frente a tau, control plano, {est}")
+            c(txts[3], rin[est, "R2_d_plano"], f"R2 frente a d, control plano, {est}")
+    for est in (() if rin is None else ("T=0", "0,99 vmax")):
+        a = rin[est, "llegada_A1_3a2"] < rin[est, "llegada_A1_3a4"]
+        b = rin[est, "llegada_A2_3a4"] < rin[est, "llegada_A2_3a2"]
+        chk.check(a and b, f"{est}: A1 llega antes a 2 que a 4, y A2 al revés")
+
+    # --- §3.5: dos observadores y Tabla tab:leyes (relojes_geometrica)
+    c("0,44", g("T=0", "cociente_min", "completo", "1", 2), "t2/t1 mínimo, T=0, eta=1")
+    c("2,29", g("T=0", "cociente_max", "completo", "1", 2), "t2/t1 máximo, T=0, eta=1")
+    c("0,984", min(g("b=0.277", "cociente_min", "completo", "1", d) for d in (2, 3)), "t2/t1 mínimo, 0,5 vmax")
+    c("1,016", max(g("b=0.277", "cociente_max", "completo", "1", d) for d in (2, 3)), "t2/t1 máximo, 0,5 vmax")
+    c("0,951", g("b=0.277", "cociente_min", "completo", "0.01", 1), "t2/t1 mínimo, 0,5 vmax, desplazamiento 1, eta=1e-2")
+    c("1,052", g("b=0.277", "cociente_max", "completo", "0.01", 1), "t2/t1 máximo, 0,5 vmax, desplazamiento 1, eta=1e-2")
+    c("0,2", 100 * g("b=0.277", "err_GM", "completo", "0.01", 1), "error GM %, 0,5 vmax, desplazamiento 1, eta=1e-2")
+    leyes = {("T=0", "1"): ("0,133", "0,086", "0,141", "0,098"), ("T=0", "0.01"): ("0,010", "0,041", "0,017", "0,066"),
+             ("T=0", "0.0001"): ("0,002", "0,050", "0,110", "0,077"),
+             ("b=2.107", "1"): ("0,066", "0,037", "0,091", "0,069"),
+             ("b=2.107", "0.01"): ("0,006", "0,022", "0,370", "0,333"),
+             ("b=2.107", "0.0001"): ("0,001", "0,027", "1,28", "1,22")}
+    for (est, eta), txts in leyes.items():
+        vals = [max(g(est, mag, K, eta, d) for d in (1, 2)) for K in ("NN", "completo") for mag in ("err_GM", "err_optico")]
+        for txt, x, et in zip(txts, vals, ("NN GM", "NN óptico", "completo GM", "completo óptico")):
+            c(txt, x, f"Tabla tab:leyes, {est}, eta = {eta}, {et}")
+    opt = [max(g(est, "err_optico", "NN", eta, d) for d in (1, 2)) for est in ("T=0", "b=2.107") for eta in ("0.01", "0.0001")]
+    chk.check(0.02 <= min(opt) and max(opt) <= 0.05, f"la ley óptica falla un 2-5 % con eta <= 1e-2: {np.round(opt, 3)}")
+
+    # --- asimetría, paridad, distancia (relojes_observadores)
+    asi = max(float(r["valor"]) for r in leer("relojes_observadores_asimetria_n10.csv"))
+    cota("2e-13", asi, "asimetría máxima de las llegadas con flujo")
+    par = leer("relojes_observadores_paridad_n10.csv")
+    chk.check(all(float(r["valor"]) < 1e-12 for r in par if r["magnitud"] == "impar_max"), "S(A1)(s) par a 1e-12")
+    chk.check(all(float(r["valor"]) == 0.0 for r in par if r["magnitud"] == "s_min"), "mínimo de S(A1)(s) en s = 0")
+    for n in (6, 8, 10):
+        dist = leer(f"relojes_observadores_distancia_n{n}.csv")
+        chk.check(all(r["valor"] == "1" for r in dist if r["magnitud"] == "dmod_igual_d"), f"d_mod = d en el anillo de {n}")
+        b1 = {(r["caso"], int(r["magnitud"][4:])): int(float(r["valor"])) for r in dist if r["magnitud"].startswith("b1_")}
+        chk.check(all(v == (1 if 3 * rr < n else 0) for (cas, rr), v in b1.items()),
+                  f"b1 = 1 mientras r < n/3 en el anillo de {n}")
+
+    # --- §3.6: lapso con flujo y cantidades entrópicas
+    def maxabs(n, f, Th, tipo):
+        return max(abs(float(r["valor"])) for r in lft[n]
+                   if float(r["f"]) == f and abs(float(r["Theta"]) - Th) < 1e-3 and r["tipo"] == tipo)
+    cota("0,3", 100 * max(maxabs(10, f, Th, "flujo") for f in (0.25, 0.5, 0.75) for Th in (np.pi / 2, np.pi)),
+         "cambio del lapso con flujo, 0,25-0,75 vmax, %")
+    c("3,8", 100 * maxabs(10, 0.9, np.pi, "flujo"), "cambio del lapso con flujo pi, 0,9 vmax, %")
+    c("1,9", 100 * maxabs(10, 0.9, np.pi / 2, "flujo"), "cambio con flujo pi/2, %")
+    c("1,8", 100 * maxabs(10, 0.9, np.pi / 2, "temp"), "cambio al enfriar, pi/2, %")
+    c("3,6", 100 * maxabs(10, 0.9, np.pi, "temp"), "cambio al enfriar, pi, %")
+    c("0,19", 100 * max(maxabs(10, 0.9, Th, "resto") for Th in (np.pi / 2, np.pi)), "resto, n = 10, %")
+    c("0,03", 100 * max(maxabs(12, 0.9, Th, "resto") for Th in (np.pi / 2, np.pi)), "resto, n = 12, %")
+
+    def cociente(n, f, col, Th=np.pi / 2):
+        R = {(round(float(r["f"]), 2), round(float(r["Th"]), 2), r["estado"]): r for r in leer(f"markov_limpio_n{n}.csv")}
+        a = lambda e, t: float(R[(f, round(t, 2), e)][col])  # noqa: E731
+        return (a("xm", Th) - a("xg", Th)) / (a("xT", Th) - a("x0", 0.0))
+    cota("1,1e-3", max(abs(1 - cociente(n, f, "I2_1", Th)) for n in (10, 12, 14) for f in (0.5, 0.7)
+                      for Th in (np.pi / 2, np.pi)) - 1e-12, "|1 - cociente| de I(L:R|M1M2) hasta 0,7 vmax")
+    for n, txt in ((10, "0,95"), (12, "0,98"), (14, "0,993")):
+        c(txt, cociente(n, 0.9, "I2_1"), f"cociente renormalización/enfriamiento de I(L:R|M1M2), n = {n}, 0,9 vmax")
+    for n, txt in ((10, "0,989"), (12, "0,998"), (14, "0,9996")):
+        c(txt, cociente(n, 0.7, "SG"), f"cociente en la entropía global, n = {n}, 0,7 vmax")
+    for n, txt in ((10, "0,82"), (12, "0,92"), (14, "0,97")):
+        c(txt, cociente(n, 0.9, "SG"), f"cociente en la entropía global, n = {n}, 0,9 vmax")
+
+    # --- §4.4: trayectorias (olvido.py)
+    o10 = leer("olvido_n10.csv")
+    ol = leer("olvido_n10_largo.csv")
+
+    def ov(rows, f, Th, reloj, mag, k, tau="+1"):
+        return float(next(r["valor"] for r in rows if float(r["f"]) == f and float(r["Theta"]) == Th and r["reloj"] == reloj
+                          and r["tau"] == tau and r["magnitud"] == mag and r["k"] == str(k)))
+    cota("5e-8", max(float(r["valor"]) for r in o10 + ol if r["magnitud"] == "max_salto_menos_D"),
+         "max |salto - D| en olvido.py")
+    c("0,2626", ov(o10, 0.5, 0.0, "ajeno", "S_k-S_G", 12), "subida de S tras 12 pasos a 0,5 vmax")
+    c("1,06", ov(o10, 0.9, 0.0, "ajeno", "salto", 1), "primer salto a 0,9 vmax")
+    c("0,555", ov(ol, 0.9, 0.0, "ajeno", "S(A1)_k-S(A1)_G", 5), "S(A1) tras 5 pasos, reloj ajeno")
+    c("0,003", ov(ol, 0.9, 0.0, "propio", "S(A1)_k-S(A1)_G", 5), "S(A1) tras 5 pasos, reloj propio")
+    for tau in ("+1", "-1"):
+        chk.check(ov(o10, 0.9, 0.0, "ajeno", "S_k-S_G", 12, tau) == ov(o10, 0.9, 0.0, "ajeno", "S_k-S_G", 12),
+                  f"mismas entropías con tau = {tau}")
+
+    # --- §4.4: olvido_ritmo y Tabla tab:olvido
+    rr = leer("olvido_ritmo.csv")
+
+    def ritmo(n, tau, caso, col="ritmo"):
+        return float(next(r[col] for r in rr if int(r["n"]) == n and float(r["tau"]) == tau and r["caso"] == caso))
+    c("5,84e-4", ritmo(10, 1.0, "Th=0"), "ritmo estacionario n = 10, Theta = 0")
+    c("1,059", ritmo(10, 1.0, "Th=0", "primer_salto"), "primer salto n = 10 sin flujo")
+    c("1,072", ritmo(10, 1.0, "Th=1.57", "primer_salto"), "primer salto n = 10 con flujo")
+    c("1,083", ritmo(10, 1.0, "Th=0 enfriado a 1.57", "primer_salto"), "primer salto n = 10 enfriado")
+    c("1,0465", ritmo(12, 1.0, "Th=0", "primer_salto"), "primer salto n = 12 sin flujo")
+    c("1,050", ritmo(12, 1.0, "Th=1.57", "primer_salto"), "primer salto n = 12 con flujo")
+    c("1,054", ritmo(12, 1.0, "Th=0 enfriado a 1.57", "primer_salto"), "primer salto n = 12 enfriado")
+    tabla = {(10, 0.5): ("4,25", "14,9", "4,54", "23,1", "4,83", "3,3", "4,8"),
+             (10, 1.0): ("5,84", "25,0", "6,11", "29,9", "6,38", "4,1", "4,7"),
+             (10, 2.0): ("0,813", "32,7", "1,03", "9,00", "1,29", "32", "7,0"),
+             (12, 1.0): ("9,76", "9,83", "10,2", "7,59", "10,6", "0,97", "0,72")}
+    for (n, tau), t in tabla.items():
+        v = [1e4 * ritmo(n, tau, k) for k in ("Th=0", "Th=1.57", "Th=0 enfriado a 1.57", "Th=3.14",
+                                               "Th=0 enfriado a 3.14")]
+        for txt, x, et in zip(t[:5], v, ("0", "pi/2", "enfr.", "pi", "enfr.")):
+            c(txt, x, f"Tabla tab:olvido n = {n}, tau = {tau}, {et}")
+        if t[5].isdigit():  # entero: numeros() no lo recoge
+            chk.check(round(v[1] / v[2]) == int(t[5]), f"cociente pi/2, n = {n}, tau = {tau}: {v[1] / v[2]:.3f} -> «{t[5]}»")
+        else:
+            c(t[5], v[1] / v[2], f"cociente pi/2, n = {n}, tau = {tau}")
+        c(t[6], v[3] / v[4], f"cociente pi, n = {n}, tau = {tau}")
+    c("9,76e-4", ritmo(12, 1.0, "Th=0"), "ritmo sin flujo n = 12")
+
+    # --- §4.4: ley de Fisher (olvido_fisher)
+    T = 0.0125
+    tf = {}
+    for n in (8, 10, 12):
+        for r in leer(f"olvido_fisher_n{n}.csv"):
+            if float(r["tau"]) == T:
+                tf[n, float(r["Theta"]) > 0, r["desde"]] = {k: float(v) for k, v in r.items() if k not in ("desde",)}
+    textos = {
+        (False, "rho_0"): (("7,173", "7,095", "6,959"), ("0,99968", "0,99968", "0,99968"), ("2,03", "2,07", "2,05")),
+        (False, "rho_5"): (("2,46e-2", "5,39e-3", "7,23e-3"), ("0,99979", "0,99970", "0,99963"), ("1,33", "1,92", "2,35")),
+        (True, "rho_0"): (("8,080", "7,369", "7,043"), ("0,99962", "0,99966", "0,99967"), ("2,44", "2,18", "2,09")),
+        (True, "rho_5"): (("3,77e-2", "3,23e-2", "7,30e-3"), ("0,99958", "0,99907", "0,99969"), ("2,70", "5,96", "1,99")),
+    }
+    coc, cs = [], []
+    for (fl, desde), (tg, tc, tcc) in textos.items():
+        for n, a, b, d in zip((8, 10, 12), tg, tc, tcc, strict=True):
+            r = tf[n, fl, desde]
+            pred = T**2 / 2 * r["gperp"]
+            q = (r["dS_mas"] + r["dS_menos"]) / 2 / pred
+            coc.append(q); cs.append((1 - q) / T**2)
+            et = f"n = {n}, {'pi/2' if fl else '0'}, {desde}"
+            c(a, r["gperp"], f"g_perp {et}")
+            c(b, q, f"cociente par {et}")
+            c(d, (1 - q) / T**2, f"c {et}")
+            if desde == "rho_0" or not fl:
+                chk.check(r["proy"] < 1e-20 and abs(r["dS_mas"] - r["dS_menos"]) < 1e-12 * r["dS_mas"],
+                          f"proyección y parte impar nulas, {et}")
+    for n, tp, ts, ti in ((8, "0,099", "0,901", "0,404"), (10, "0,027", "0,972", "0,035"), (12, "0,034", "0,966", "0,005")):
+        r = tf[n, True, "rho_5"]
+        pred = T**2 / 2 * r["gperp"]
+        q = (r["dS_mas"] + r["dS_menos"]) / 2 / pred
+        c(tp, r["proy"] / r["gKM"], f"proyección relativa n = {n}")
+        c(ts, q * r["gperp"] / r["gKM"], f"cociente sin proyectar n = {n}")
+        c(ti, (r["dS_mas"] - r["dS_menos"]) / 2 / pred / T, f"parte impar n = {n}")
+        c({8: "0,40", 10: "0,035", 12: "0,005"}[n], abs((r["dS_mas"] - r["dS_menos"]) / 2 / pred / T),
+          f"parte impar (texto) n = {n}")
+        c({8: "0,901", 10: "0,972", 12: "0,966"}[n], q * r["gperp"] / r["gKM"], f"sin proyectar (texto) n = {n}")
+    c("0,9991", min(coc), "cociente mínimo")
+    c("0,9998", max(coc), "cociente máximo")
+    c("6,0", max(cs), "c máximo")
+    c("1,3", min(cs), "c mínimo")
+    chk.check(max(tf[n, fl, "rho_0"]["proy"] for n in (8, 10, 12) for fl in (False, True)) < 1e-27,
+              "proyección en rho_G menor que 1e-27")
+    for n, a, b in ((8, "7,17", "8,08"), (10, "7,10", "7,37"), (12, "6,96", "7,04")):
+        c(a, tf[n, False, "rho_0"]["gKM"], f"g_KM primer paso n = {n}, Theta = 0")
+        c(b, tf[n, True, "rho_0"]["gKM"], f"g_KM primer paso n = {n}, Theta = pi/2")
+    cota("1e-3", 1 - min(coc), "resumen: la ley se cumple a menos de 1e-3")
+
+    # --- cobertura
+    faltan = sorted(set(en_tex) - vistas - set(OTROS))
+    chk.check(not faltan, f"cobertura: números del texto sin comprobar ni motivo: {faltan}")
+    sobran = sorted(k for k in OTROS if k not in en_tex)
+    chk.check(not sobran, f"OTROS sin uso en el texto: {sobran}")
+    print(f"\n{chk.count} comprobaciones, {chk.failures} fallos")
+    sys.exit(1 if chk.failures else 0)
+
+
+if __name__ == "__main__":
+    main()

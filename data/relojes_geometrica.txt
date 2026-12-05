@@ -1,0 +1,60 @@
+
+=== T=0  lapsos A1: [0.97  1.737 2.035 1.737 0.97 ]  NN: 0.9995
+K_A completo  eta=1       desp 1: t2/t1 en [0.517,1.932]  err max GM 0.1409  err max óptico 0.0976
+K_A completo  eta=1       desp 2: t2/t1 en [0.437,2.289]  err max GM 0.1409  err max óptico 0.0976
+K_A completo  eta=1       desp 3: t2/t1 en [0.517,1.932]  err max GM 0.0788  err max óptico 0.0788
+K_A completo  eta=0.01    desp 1: t2/t1 en [0.558,1.792]  err max GM 0.0168  err max óptico 0.0662
+K_A completo  eta=0.01    desp 2: t2/t1 en [0.476,2.100]  err max GM 0.0168  err max óptico 0.0223
+K_A completo  eta=0.01    desp 3: t2/t1 en [0.558,1.792]  err max GM 0.0005  err max óptico 0.0005
+K_A completo  eta=0.0001  desp 1: t2/t1 en [0.558,1.791]  err max GM 0.1105  err max óptico 0.0767
+K_A completo  eta=0.0001  desp 2: t2/t1 en [0.476,2.099]  err max GM 0.1105  err max óptico 0.0683
+K_A completo  eta=0.0001  desp 3: t2/t1 en [0.558,1.791]  err max GM 0.0000  err max óptico 0.0000
+parte NN      eta=1       desp 1: t2/t1 en [0.519,1.926]  err max GM 0.1329  err max óptico 0.0843
+parte NN      eta=1       desp 2: t2/t1 en [0.439,2.279]  err max GM 0.1271  err max óptico 0.0858
+parte NN      eta=1       desp 3: t2/t1 en [0.519,1.926]  err max GM 0.0751  err max óptico 0.0751
+parte NN      eta=0.01    desp 1: t2/t1 en [0.558,1.792]  err max GM 0.0104  err max óptico 0.0409
+parte NN      eta=0.01    desp 2: t2/t1 en [0.476,2.100]  err max GM 0.0019  err max óptico 0.0376
+parte NN      eta=0.01    desp 3: t2/t1 en [0.558,1.792]  err max GM 0.0004  err max óptico 0.0004
+parte NN      eta=0.0001  desp 1: t2/t1 en [0.558,1.791]  err max GM 0.0020  err max óptico 0.0496
+parte NN      eta=0.0001  desp 2: t2/t1 en [0.476,2.099]  err max GM 0.0001  err max óptico 0.0394
+parte NN      eta=0.0001  desp 3: t2/t1 en [0.558,1.791]  err max GM 0.0000  err max óptico 0.0000
+
+=== b=2.107  lapsos A1: [0.814 1.252 1.429 1.252 0.814]  NN: 0.9956
+K_A completo  eta=1       desp 1: t2/t1 en [0.632,1.583]  err max GM 0.0913  err max óptico 0.0688
+K_A completo  eta=1       desp 2: t2/t1 en [0.548,1.824]  err max GM 0.0913  err max óptico 0.0688
+K_A completo  eta=1       desp 3: t2/t1 en [0.632,1.583]  err max GM 0.0290  err max óptico 0.0290
+K_A completo  eta=0.01    desp 1: t2/t1 en [0.632,1.582]  err max GM 0.3705  err max óptico 0.3326
+K_A completo  eta=0.01    desp 2: t2/t1 en [0.570,1.755]  err max GM 0.0093  err max óptico 0.0306
+K_A completo  eta=0.01    desp 3: t2/t1 en [0.650,1.539]  err max GM 0.0003  err max óptico 0.0003
+K_A completo  eta=0.0001  desp 1: t2/t1 en [0.380,2.632]  err max GM 1.2794  err max óptico 1.2165
+K_A completo  eta=0.0001  desp 2: t2/t1 en [0.570,1.754]  err max GM 0.0293  err max óptico 0.0080
+K_A completo  eta=0.0001  desp 3: t2/t1 en [0.650,1.539]  err max GM 0.0001  err max óptico 0.0001
+parte NN      eta=1       desp 1: t2/t1 en [0.632,1.583]  err max GM 0.0657  err max óptico 0.0373
+parte NN      eta=1       desp 2: t2/t1 en [0.549,1.821]  err max GM 0.0592  err max óptico 0.0373
+parte NN      eta=1       desp 3: t2/t1 en [0.632,1.583]  err max GM 0.0288  err max óptico 0.0288
+parte NN      eta=0.01    desp 1: t2/t1 en [0.650,1.539]  err max GM 0.0060  err max óptico 0.0223
+parte NN      eta=0.01    desp 2: t2/t1 en [0.570,1.756]  err max GM 0.0010  err max óptico 0.0201
+parte NN      eta=0.01    desp 3: t2/t1 en [0.650,1.539]  err max GM 0.0002  err max óptico 0.0002
+parte NN      eta=0.0001  desp 1: t2/t1 en [0.650,1.539]  err max GM 0.0012  err max óptico 0.0272
+parte NN      eta=0.0001  desp 2: t2/t1 en [0.570,1.755]  err max GM 0.0001  err max óptico 0.0210
+parte NN      eta=0.0001  desp 3: t2/t1 en [0.650,1.539]  err max GM 0.0000  err max óptico 0.0000
+
+=== b=0.277  lapsos A1: [0.263 0.276 0.277 0.276 0.263]  NN: 1.0
+K_A completo  eta=1       desp 1: t2/t1 en [nan,nan]  err max GM nan  err max óptico nan
+K_A completo  eta=1       desp 2: t2/t1 en [0.985,1.015]  err max GM 0.0385  err max óptico 0.0385
+K_A completo  eta=1       desp 3: t2/t1 en [0.984,1.016]  err max GM 0.0350  err max óptico 0.0350
+K_A completo  eta=0.01    desp 1: t2/t1 en [0.951,1.052]  err max GM 0.0019  err max óptico 0.0022
+K_A completo  eta=0.01    desp 2: t2/t1 en [0.949,1.054]  err max GM 0.0004  err max óptico 0.0007
+K_A completo  eta=0.01    desp 3: t2/t1 en [0.951,1.052]  err max GM 0.0002  err max óptico 0.0002
+K_A completo  eta=0.0001  desp 1: t2/t1 en [0.951,1.052]  err max GM 0.0062  err max óptico 0.0059
+K_A completo  eta=0.0001  desp 2: t2/t1 en [0.949,1.054]  err max GM 0.0003  err max óptico 0.0006
+K_A completo  eta=0.0001  desp 3: t2/t1 en [0.951,1.052]  err max GM 0.0000  err max óptico 0.0000
+parte NN      eta=1       desp 1: t2/t1 en [nan,nan]  err max GM nan  err max óptico nan
+parte NN      eta=1       desp 2: t2/t1 en [0.985,1.015]  err max GM 0.0385  err max óptico 0.0385
+parte NN      eta=1       desp 3: t2/t1 en [0.984,1.016]  err max GM 0.0350  err max óptico 0.0350
+parte NN      eta=0.01    desp 1: t2/t1 en [0.951,1.052]  err max GM 0.0035  err max óptico 0.0038
+parte NN      eta=0.01    desp 2: t2/t1 en [0.949,1.054]  err max GM 0.0002  err max óptico 0.0005
+parte NN      eta=0.01    desp 3: t2/t1 en [0.951,1.052]  err max GM 0.0002  err max óptico 0.0002
+parte NN      eta=0.0001  desp 1: t2/t1 en [0.951,1.052]  err max GM 0.0007  err max óptico 0.0010
+parte NN      eta=0.0001  desp 2: t2/t1 en [0.949,1.054]  err max GM 0.0000  err max óptico 0.0003
+parte NN      eta=0.0001  desp 3: t2/t1 en [0.951,1.052]  err max GM 0.0000  err max óptico 0.0000

@@ -9,6 +9,8 @@ S(rho_{k+1}) - S(rho_k) = S(rho' || rho_{k+1}) >= 0 (Jaynes): la información qu
 Relojes: K_A2 con A2 = {2..6} (ajeno a A1 = {0..4}), K_A1 (propio) y K (global, control: rho_G es estacionario).
 Por la invariancia de rho_G y K_A por T = (iY)^n K, tau y -tau deben dar las mismas entropías.
 
+Escribe data/olvido_n<n>[_largo].csv (archivo, f, Theta, reloj, tau, magnitud, k, valor).
+
 Uso: python scripts/olvido.py --n 10 [largo]   (largo: 60 pasos a 0,9 vmax, Theta = 0, pi/2, pi)
 """
 import sys
@@ -95,6 +97,9 @@ PASOS, TAU = (60, 1.0) if LARGO else (12, 1.0)
 FS = (0.9,) if LARGO else (0.5, 0.9)
 THS = (0.0, np.pi / 2, np.pi) if LARGO else (0.0, np.pi / 2)
 SIGNOS = (+1,) if LARGO else (+1, -1)
+import csv
+_CSV = Path(__file__).resolve().parent.parent / "data" / f"olvido_n{n}{'_largo' if LARGO else ''}.csv"
+FILAS = []
 print(f"n={n} vmax(0)={vmax0:.6f}  {PASOS} pasos de tau={TAU}; S máxima n ln 2 = {n*np.log(2):.4f}", flush=True)
 for f in FS:
     for Th in THS:
@@ -128,6 +133,11 @@ for f in FS:
                     saltos.append(S - Ss[-1]); Ss.append(S)
                     if err > 1e-7:
                         print(f"   aviso: residuo {err:.1e} en el paso {k+1}", flush=True)
+                cab = (_CSV.name, f, f"{Th:.2f}", nombre.split()[0], f"{sg*TAU:+.0f}")
+                FILAS.extend((*cab, "S_k-S_G", i + 1, f"{v - SG:.4f}") for i, v in enumerate(Ss[1:]))
+                FILAS.extend((*cab, "S(A1)_k-S(A1)_G", i + 1, f"{v - SA10:+.4f}") for i, v in enumerate(SA1))
+                FILAS.extend((*cab, "salto", i + 1, f"{v:.3e}") for i, v in enumerate(saltos))
+                FILAS.append((*cab, "max_salto_menos_D", "", f"{max(abs(a - b) for a, b in zip(saltos, dkl)):.1e}"))
                 paso = 5 if LARGO else 1
                 print(f"f={f} Th={Th:.2f} reloj {nombre} tau={sg*TAU:+.0f}: S_k - S_G (cada {paso}) =",
                       " ".join(f"{s - SG:.4f}" for s in Ss[paso::paso]), flush=True)
@@ -136,3 +146,8 @@ for f in FS:
                       f"  |  max|salto-D(rho'||rho_k+1)| = {max(abs(a - b) for a, b in zip(saltos, dkl)):.1e}"
                       + (f"  |  sum_j I(j-1:j+1|j) en rho' (pasos 1-3): {' '.join(f'{c:.2e}' for c in cm)}" if cm else ""),
                       flush=True)
+
+with open(_CSV, "w", newline="") as fh:
+    w_ = csv.writer(fh)
+    w_.writerow(("archivo", "f", "Theta", "reloj", "tau", "magnitud", "k", "valor"))
+    w_.writerows(FILAS)

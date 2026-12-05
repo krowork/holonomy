@@ -1,0 +1,34 @@
+n=6 vmax(0)=0.622839 parte=distancia
+Theta=0.00: d_mod(0,j) = [0, 1, 2, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 0), (1, 0)]
+Theta=1.57: d_mod(0,j) = [0, 1, 2, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 0), (1, 0)]
+n=8 vmax(0)=0.608516 parte=distancia
+Theta=0.00: d_mod(0,j) = [0, 1, 2, 3, 4, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 4, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 1), (1, 0), (1, 0)]
+Theta=1.57: d_mod(0,j) = [0, 1, 2, 3, 4, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 4, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 1), (1, 0), (1, 0)]
+n=10 vmax(0)=0.602060 parte=distancia
+Theta=0.00: d_mod(0,j) = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 1), (1, 1), (1, 0), (1, 0)]
+Theta=1.57: d_mod(0,j) = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]  distancia de grafo = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]  iguales: True;  (b0,b1) por r = [(1, 1), (1, 1), (1, 1), (1, 0), (1, 0)]
+n=10 vmax(0)=0.602060 parte=asimetria
+Theta=pi/2 f=0.9: max |t(j->k)-t(k->j)| = 4.00e-15
+Theta=pi/2 f=0.97: max |t(j->k)-t(k->j)| = 1.23e-13
+n=10 vmax(0)=0.602060 parte=termico
+f=0.25: b=0.1375 lapsos [0.1357 0.1375 0.1375 0.1357] zeta_b [0.1374 0.1375 0.1375 0.1374]  max desv. rel. 0.0124
+f=0.5: b=0.2788 lapsos [0.2643 0.2782 0.2782 0.2643] zeta_b [0.2711 0.2786 0.2786 0.2711]  max desv. rel. 0.0250
+f=0.75: b=0.4913 lapsos [0.4232 0.4835 0.4835 0.4232] zeta_b [0.427  0.4819 0.4819 0.427 ]  max desv. rel. 0.0091
+f=0.9: b=0.8047 lapsos [0.5852 0.7467 0.7467 0.5852] zeta_b [0.5696 0.7214 0.7214 0.5696]  max desv. rel. 0.0351
+f=0.99: b=1.9730 lapsos [0.7976 1.1698 1.1698 0.7976] zeta_b [0.7399 1.0669 1.0669 0.7399]  max desv. rel. 0.0965
+n=10 vmax(0)=0.602060 parte=paridad
+Theta=0.00: max|S(s)-S(-s)| = 2.0e-15;  S(0) = 1.741752, min_s S(s) - S(0) = 0.0e+00 (en s = +0.00); S(+-2)-S(0) = 0.4753
+Theta=1.57: max|S(s)-S(-s)| = 2.7e-15;  S(0) = 1.741216, min_s S(s) - S(0) = 0.0e+00 (en s = +0.00); S(+-2)-S(0) = 0.4903
+n=12 vmax(0)=0.598599 parte=rindler
+T=0: lapsos [0.97  1.737 2.035 1.737 0.97 ]  NN=0.9995  BW zeta=[0.955 1.654 1.91  1.654 0.955]  desv. rel.=[0.015 0.05  0.066 0.05  0.015]
+   K_A1: R2 frente a d = 0.905, frente a tau = 0.989  (30 pares)
+   plano: R2 frente a d = 0.990, frente a tau = 0.882  (30 pares)
+   fuente en 3: A1 llega a 2 en 0.1020 y a 4 en 0.1208; A2 llega a 2 en 0.1208 y a 4 en 0.1020
+0,99 vmax: lapsos [0.814 1.252 1.429 1.252 0.814]  NN=0.9956  BW zeta=[0.955 1.654 1.91  1.654 0.955]  desv. rel.=[-0.148 -0.243 -0.252 -0.243 -0.148]
+   K_A1: R2 frente a d = 0.953, frente a tau = 0.995  (30 pares)
+   plano: R2 frente a d = 0.990, frente a tau = 0.925  (30 pares)
+   fuente en 3: A1 llega a 2 en 0.1459 y a 4 en 0.1681; A2 llega a 2 en 0.1681 y a 4 en 0.1459
+
+real	32m35,852s
+user	203m7,991s
+sys	0m20,551s

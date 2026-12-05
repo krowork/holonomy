@@ -8,6 +8,8 @@ Ritmo = media de los saltos de entropía en la segunda mitad de los pasos.
 Resultado (data/olvido_ritmo_*.txt): en n=10 el flujo multiplica el ritmo frente al enfriado (x3-x32 según tau y Theta),
 pero en n=12 (tau=1) no: x0,97 a pi/2 y x0,72 a pi. El efecto en el ritmo estacionario no es robusto en n.
 
+Escribe data/olvido_ritmo_n<n>_tau<tau>.csv (n, tau, caso, lapso, S_G, primer_salto, ritmo, pasos, archivo).
+
 Uso: python scripts/olvido_ritmo.py --n 10 [--tau 1] [--pasos 30] [--f 0.9]
 """
 import sys
@@ -48,11 +50,19 @@ def ritmo(x, etiqueta):
         Ss.append(S)
     d = np.diff(Ss)
     h = d[PASOS // 2:]
+    with open(_CSV, "a", newline="") as fh:
+        csv.writer(fh).writerow((n, TAU, etiqueta.strip(), f"{lapso(x):.5f}", f"{SG:.4f}", f"{d[0]:.4f}", f"{h.mean():.4e}",
+                                 f"{PASOS//2+1}-{PASOS}", _CSV.name))
     print(f"{etiqueta:30s} lapso={lapso(x):.5f} S_G={SG:.4f} primer salto={d[0]:.4f} "
           f"ritmo (pasos {PASOS//2+1}-{PASOS})={h.mean():.4e} ± {h.std():.1e}  últimos: "
           f"{' '.join(f'{v:.3e}' for v in d[-3:])}  residuo máx {peor:.0e}  ({time.time()-t0:.0f} s)", flush=True)
 
 
+import csv
+from pathlib import Path
+_CSV = Path(__file__).resolve().parent.parent / "data" / f"olvido_ritmo_n{n}_tau{TAU:g}.csv"
+with open(_CSV, "w", newline="") as fh:
+    csv.writer(fh).writerow(("n", "tau", "caso", "lapso", "S_G", "primer_salto", "ritmo", "pasos", "archivo"))
 print(f"n={n} tau={TAU} pasos={PASOS} v={F} vmax(0)  reloj: K de la mitad {A1[0]}..{A1[-1]}", flush=True)
 x0, _ = mp.maxent(F * vmax0, 0.0)
 ritmo(x0, "Th=0")

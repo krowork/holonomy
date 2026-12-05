@@ -8,6 +8,8 @@ calcula el lapso isótropo L^A(e) = (2 J^A_xy(e) + J^A_z(e))/3 de regiones_holon
 Imprime, por arista, L(xm)/L(x0) - 1 (el cambio con flujo que da la sección "El lapso con flujo"),
 L(xT)/L(x0) - 1 (el que da el puro cambio de temperatura) y L(xm)/L(xT) - 1 (lo que queda).
 
+Escribe data/lapso_flujo_temperatura_n<n>.csv (n, f, Theta, lapso_g, tipo, arista, valor).
+
 Uso: python scripts/lapso_flujo_temperatura.py --n 10
 """
 import sys
@@ -52,6 +54,9 @@ def lapsos(x):
 
 
 print(f"n={n} vmax(0)={vmax0:.6f} mitad de {k} sitios; columnas por arista e=1..{k-1}", flush=True)
+import csv
+from pathlib import Path
+FILAS = []
 x0 = None
 for f in (0.25, 0.5, 0.75, 0.9, 0.97):
     x0, r0 = mp.maxent(f * vmax0, 0.0, x0)
@@ -65,7 +70,14 @@ for f in (0.25, 0.5, 0.75, 0.9, 0.97):
         xT = x0 * lapso_g(xm) / lapso_g(x0)
         Lm, LT = lapsos(xm), lapsos(xT)
         fm = lambda a: " ".join(f"{t:+.5f}" for t in a)
+        for tipo, r_ in (("flujo", Lm / L0 - 1), ("temp", LT / L0 - 1), ("resto", Lm / LT - 1)):
+            FILAS += [(n, f, f"{Th:.3f}", f"{lapso_g(xm)/lapso_g(x0):.5f}", tipo, e + 1, f"{t:+.5f}") for e, t in enumerate(r_)]
         print(f"f={f} Th={Th:.3f} lapso_g xm/x0={lapso_g(xm)/lapso_g(x0):.5f}\n"
               f"   flujo  L(xm)/L(x0)-1: {fm(Lm/L0-1)}  max {np.abs(Lm/L0-1).max():.4f}\n"
               f"   temp   L(xT)/L(x0)-1: {fm(LT/L0-1)}  max {np.abs(LT/L0-1).max():.4f}\n"
               f"   resto  L(xm)/L(xT)-1: {fm(Lm/LT-1)}  max {np.abs(Lm/LT-1).max():.4f}", flush=True)
+
+with open(Path(__file__).resolve().parent.parent / "data" / f"lapso_flujo_temperatura_n{n}.csv", "w", newline="") as fh:
+    w_ = csv.writer(fh)
+    w_.writerow(("n", "f", "Theta", "lapso_g", "tipo", "arista", "valor"))
+    w_.writerows(FILAS)

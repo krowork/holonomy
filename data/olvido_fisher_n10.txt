@@ -1,0 +1,27 @@
+n=10  f=0.9  vmax(0)=0.602060  reloj propio A1=0..4, ajeno A2=2..6
+Th=0.00 reloj propio desde rho_0: g_KM=7.095241e+00  proyectada=2.405784e-29  g_perp=7.095241e+00  (K_A fuera de bloques 9e-14)
+    tau=0.2     DS(+)=1.311399e-01 DS(-)=1.311399e-01  pred=1.419048e-01  par/pred=0.924140 (par/pred-1)/tau^2=-1.897  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.924140  residuo 4e-09
+    tau=0.1     DS(+)=3.475950e-02 DS(-)=3.475950e-02  pred=3.547621e-02  par/pred=0.979797 (par/pred-1)/tau^2=-2.020  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.979797  residuo 3e-09
+    tau=0.05    DS(+)=8.823496e-03 DS(-)=8.823496e-03  pred=8.869052e-03  par/pred=0.994864 (par/pred-1)/tau^2=-2.055  impar/(pred tau)=+0.0000  sin proyectar: par/(tau^2 gKM/2)=0.994864  residuo 1e-08
+    tau=0.025   DS(+)=2.214403e-03 DS(-)=2.214403e-03  pred=2.217263e-03  par/pred=0.998710 (par/pred-1)/tau^2=-2.063  impar/(pred tau)=+0.0000  sin proyectar: par/(tau^2 gKM/2)=0.998710  residuo 1e-08
+    tau=0.0125  DS(+)=5.541368e-04 DS(-)=5.541368e-04  pred=5.543157e-04  par/pred=0.999677 (par/pred-1)/tau^2=-2.066  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.999677  residuo 7e-09
+Th=0.00 reloj propio desde rho_5: g_KM=5.393768e-03  proyectada=1.392696e-28  g_perp=5.393768e-03  (K_A fuera de bloques 9e-14)
+    tau=0.2     DS(+)=9.993333e-05 DS(-)=9.993333e-05  pred=1.078754e-04  par/pred=0.926378 (par/pred-1)/tau^2=-1.841  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.926378  residuo 4e-09
+    tau=0.1     DS(+)=2.645572e-05 DS(-)=2.645572e-05  pred=2.696884e-05  par/pred=0.980974 (par/pred-1)/tau^2=-1.903  impar/(pred tau)=+0.0000  sin proyectar: par/(tau^2 gKM/2)=0.980974  residuo 4e-09
+    tau=0.05    DS(+)=6.709871e-06 DS(-)=6.709871e-06  pred=6.742210e-06  par/pred=0.995203 (par/pred-1)/tau^2=-1.919  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.995203  residuo 2e-08
+    tau=0.025   DS(+)=1.683527e-06 DS(-)=1.683527e-06  pred=1.685553e-06  par/pred=0.998798 (par/pred-1)/tau^2=-1.923  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.998798  residuo 6e-09
+    tau=0.0125  DS(+)=4.212615e-07 DS(-)=4.212615e-07  pred=4.213881e-07  par/pred=0.999699 (par/pred-1)/tau^2=-1.924  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.999699  residuo 2e-08
+  (697 s)
+Th=1.57 reloj propio desde rho_0: g_KM=7.368808e+00  proyectada=8.380769e-29  g_perp=7.368808e+00  (K_A fuera de bloques 5e-14)
+    tau=0.2     DS(+)=1.356508e-01 DS(-)=1.356508e-01  pred=1.473762e-01  par/pred=0.920439 (par/pred-1)/tau^2=-1.989  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.920439  residuo 2e-08
+    tau=0.1     DS(+)=3.605953e-02 DS(-)=3.605953e-02  pred=3.684404e-02  par/pred=0.978707 (par/pred-1)/tau^2=-2.129  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.978707  residuo 8e-09
+    tau=0.05    DS(+)=9.161074e-03 DS(-)=9.161074e-03  pred=9.211010e-03  par/pred=0.994579 (par/pred-1)/tau^2=-2.169  impar/(pred tau)=-0.0000  sin proyectar: par/(tau^2 gKM/2)=0.994579  residuo 2e-08
+    tau=0.025   DS(+)=2.299617e-03 DS(-)=2.299617e-03  pred=2.302752e-03  par/pred=0.998638 (par/pred-1)/tau^2=-2.179  impar/(pred tau)=+0.0000  sin proyectar: par/(tau^2 gKM/2)=0.998638  residuo 6e-09
+    tau=0.0125  DS(+)=5.754919e-04 DS(-)=5.754919e-04  pred=5.756881e-04  par/pred=0.999659 (par/pred-1)/tau^2=-2.181  impar/(pred tau)=+0.0000  sin proyectar: par/(tau^2 gKM/2)=0.999659  residuo 1e-08
+Th=1.57 reloj propio desde rho_5: g_KM=3.317809e-02  proyectada=8.847204e-04  g_perp=3.229337e-02  (K_A fuera de bloques 5e-14)
+    tau=0.2     DS(+)=5.227071e-04 DS(-)=5.139988e-04  pred=6.458675e-04  par/pred=0.802569 (par/pred-1)/tau^2=-4.936  impar/(pred tau)=+0.0337  sin proyectar: par/(tau^2 gKM/2)=0.781167  residuo 1e-08
+    tau=0.1     DS(+)=1.528532e-04 DS(-)=1.517289e-04  pred=1.614669e-04  par/pred=0.943172 (par/pred-1)/tau^2=-5.683  impar/(pred tau)=+0.0348  sin proyectar: par/(tau^2 gKM/2)=0.918022  residuo 4e-08
+    tau=0.05    DS(+)=3.984282e-05 DS(-)=3.970123e-05  pred=4.036672e-05  par/pred=0.985268 (par/pred-1)/tau^2=-5.893  impar/(pred tau)=+0.0351  sin proyectar: par/(tau^2 gKM/2)=0.958995  residuo 4e-08
+    tau=0.025   DS(+)=1.006303e-05 DS(-)=1.004530e-05  pred=1.009168e-05  par/pred=0.996283 (par/pred-1)/tau^2=-5.947  impar/(pred tau)=+0.0351  sin proyectar: par/(tau^2 gKM/2)=0.969716  residuo 2e-08
+    tau=0.0125  DS(+)=2.521679e-06 DS(-)=2.519461e-06  pred=2.522920e-06  par/pred=0.999069 (par/pred-1)/tau^2=-5.961  impar/(pred tau)=+0.0352  sin proyectar: par/(tau^2 gKM/2)=0.972428  residuo 2e-08
+  (272 s)

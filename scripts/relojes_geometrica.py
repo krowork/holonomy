@@ -1,6 +1,7 @@
 """Relojes de dos observadores en el anillo de Heisenberg de 12: llegada t_A(j->k) a umbral eta, frente a
   GM: t ∝ (prod_e L_e)^{-1/d}   (lema del primer conmutador, umbral -> 0)
-  HM: t ∝ sum_e 1/L_e           (tiempo óptico del artículo)."""
+  HM: t ∝ sum_e 1/L_e           (tiempo óptico del artículo).
+Escribe data/relojes_geometrica.csv (estado, K, eta, desp, magnitud, valor)."""
 import numpy as np, sys
 from numpy.linalg import eigh
 n=12; w=6
@@ -62,6 +63,7 @@ def llegadas(K,etas,smax=3.0,ds=1e-2):
                 out[(j,k,eta)]=t
     return out
 etas=(1.0,1e-2,1e-4)
+FILAS=[]
 estados={"T=0":None,"b=2.107":2.107,"b=0.277":0.277}
 for nombre,b in estados.items():
     p=np.zeros(len(E)); 
@@ -73,6 +75,8 @@ for nombre,b in estados.items():
         frac=np.linalg.norm(Knn)**2/np.linalg.norm(K)**2
         res[start]=(L,llegadas(K,etas),llegadas(Knn,etas),frac)
     print(f"\n=== {nombre}  lapsos A1:",np.round(res[0][0],3)," NN:",round(res[0][3],4))
+    for e_,l_ in enumerate(res[0][0],1): FILAS.append((nombre,"","","",f"lapso_e{e_}",f"{l_:.10g}"))
+    FILAS.append((nombre,"","","","NN",f"{res[0][3]:.10g}"))
     for which,lab in ((1,"K_A completo"),(2,"parte NN")):
         for eta in etas:
             for sh in (1,2,3):
@@ -84,5 +88,12 @@ for nombre,b in estados.items():
                         e1=L1[j:k]; e2=L2[j-sh:k-sh]; d=k-j
                         r.append(t2/t1); g.append((np.prod(e1)/np.prod(e2))**(1/d)); h.append(np.sum(1/e2)/np.sum(1/e1))
                 r,g,h=map(np.array,(r,g,h))
+                for mag,val in (("cociente_min",r.min()),("cociente_max",r.max()),("err_GM",np.max(np.abs(r/g-1))),("err_optico",np.max(np.abs(r/h-1)))):
+                    FILAS.append((nombre,"completo" if which==1 else "NN",f"{eta:g}",sh,mag,f"{val:.10g}"))
                 print(f"{lab:13s} eta={eta:<7g} desp {sh}: t2/t1 en [{r.min():.3f},{r.max():.3f}]  "
                       f"err max GM {np.max(np.abs(r/g-1)):.4f}  err max óptico {np.max(np.abs(r/h-1)):.4f}")
+
+import csv
+from pathlib import Path
+with open(Path(__file__).resolve().parent.parent/"data"/"relojes_geometrica.csv","w",newline="") as fh:
+    w_=csv.writer(fh); w_.writerow(("estado","K","eta","desp","magnitud","valor")); w_.writerows(FILAS)

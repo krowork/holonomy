@@ -1,0 +1,21 @@
+n,tau,caso,lapso,S_G,primer_salto,ritmo,pasos,archivo
+10,0.5,Th=0,0.80473,2.3221,0.5849,4.2453e-04,16-30,olvido_ritmo_n10_tau0.5.txt
+10,0.5,Th=1.57,0.82367,2.3088,0.5981,1.4894e-03,16-30,olvido_ritmo_n10_tau0.5.txt
+10,0.5,Th=0 enfriado a 1.57,0.82367,2.2521,0.6044,4.5377e-04,16-30,olvido_ritmo_n10_tau0.5.txt
+10,0.5,Th=3.14,0.84293,2.2954,0.6113,2.3091e-03,16-30,olvido_ritmo_n10_tau0.5.txt
+10,0.5,Th=0 enfriado a 3.14,0.84293,2.1838,0.6239,4.8277e-04,16-30,olvido_ritmo_n10_tau0.5.txt
+10,1.0,Th=0,0.80473,2.3221,1.0594,5.8374e-04,16-30,olvido_ritmo_n10_tau1.txt
+10,1.0,Th=1.57,0.82367,2.3088,1.0723,2.5035e-03,16-30,olvido_ritmo_n10_tau1.txt
+10,1.0,Th=0 enfriado a 1.57,0.82367,2.2521,1.0833,6.1141e-04,16-30,olvido_ritmo_n10_tau1.txt
+10,1.0,Th=3.14,0.84293,2.2954,1.0851,2.9916e-03,16-30,olvido_ritmo_n10_tau1.txt
+10,1.0,Th=0 enfriado a 3.14,0.84293,2.1838,1.1069,6.3806e-04,16-30,olvido_ritmo_n10_tau1.txt
+10,2.0,Th=0,0.80473,2.3221,1.1144,8.1260e-05,16-30,olvido_ritmo_n10_tau2.txt
+10,2.0,Th=1.57,0.82367,2.3088,1.1536,3.2661e-03,16-30,olvido_ritmo_n10_tau2.txt
+10,2.0,Th=0 enfriado a 1.57,0.82367,2.2521,1.1321,1.0260e-04,16-30,olvido_ritmo_n10_tau2.txt
+10,2.0,Th=3.14,0.84293,2.2954,1.1796,8.9993e-04,16-30,olvido_ritmo_n10_tau2.txt
+10,2.0,Th=0 enfriado a 3.14,0.84293,2.1838,1.1488,1.2889e-04,16-30,olvido_ritmo_n10_tau2.txt
+12,1.0,Th=0,0.79896,2.8620,1.0465,9.7640e-04,11-20,olvido_ritmo_n12_tau1.txt
+12,1.0,Th=1.57,0.80482,2.8578,1.0500,9.8258e-04,11-20,olvido_ritmo_n12_tau1.txt
+12,1.0,Th=0 enfriado a 1.57,0.80482,2.8365,1.0540,1.0159e-03,11-20,olvido_ritmo_n12_tau1.txt
+12,1.0,Th=3.14,0.81070,2.8536,1.0535,7.5877e-04,11-20,olvido_ritmo_n12_tau1.txt
+12,1.0,Th=0 enfriado a 3.14,0.81070,2.8111,1.0614,1.0564e-03,11-20,olvido_ritmo_n12_tau1.txt

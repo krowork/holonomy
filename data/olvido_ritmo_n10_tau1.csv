@@ -1,0 +1,6 @@
+n,tau,caso,lapso,S_G,primer_salto,ritmo,pasos,archivo
+10,1.0,Th=0,0.80473,2.3221,1.0594,5.8374e-04,16-30,olvido_ritmo_n10_tau1.csv
+10,1.0,Th=1.57,0.82367,2.3088,1.0723,2.5035e-03,16-30,olvido_ritmo_n10_tau1.csv
+10,1.0,Th=0 enfriado al lapso de 1.57,0.82367,2.2521,1.0833,6.1141e-04,16-30,olvido_ritmo_n10_tau1.csv
+10,1.0,Th=3.14,0.84293,2.2954,1.0851,2.9916e-03,16-30,olvido_ritmo_n10_tau1.csv
+10,1.0,Th=0 enfriado al lapso de 3.14,0.84293,2.1838,1.1069,6.3806e-04,16-30,olvido_ritmo_n10_tau1.csv
