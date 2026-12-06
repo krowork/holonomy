@@ -1247,8 +1247,34 @@ esfera. $\mathcal K^*$ es la imagen continua de un cerrado acotado de $\mathbb R
 Por (a), $T(w)<\infty$ equivale a que el límite de $S_w(t)$ cuando $t\to\infty$, la entropía del estado de $\mathcal M$ más cerca de la
 cara del borde en la dirección $w$, sea menor que $S(\rho_G)$. Las caras grandes, de dimensión del orden de la mitad del espacio,
 son las de un solo $Z_jZ_{j'}$ del horizonte extremo, y esas son vacías, por el mismo argumento que el Lema~\ref{lem:sin-produccion}:
-si $Z_jZ_{j'}=\pm1$ en todo el soporte, $\sigma^\pm_j$ saca de él, y la coherencia de la arista de $A$ contigua sería nula. No hemos
-demostrado $T(w)<\infty$ para todo $w$, pero es una condición sobre los datos que se comprueba dirección a dirección.
+si $Z_jZ_{j'}=\pm1$ en todo el soporte, $\sigma^\pm_j$ saca de él, y la coherencia de la arista de $A$ contigua sería nula.
+
+Sea $C\subset\mathbb R^6$ el conjunto de las medias del horizonte de los estados con las medias de los datos en $X$ (convexo y
+compacto), $h(w)=\max_{\mu\in C}w\cdot\mu$, y $F_w$ el conjunto de esos estados con $w\cdot\ev{O_\partial}=h(w)$.
+
+\begin{proposicion}[caras y desigualdad de Gibbs]\label{prop:caras}
+(a) Para todo estado $\rho$ con las medias de los datos en $X$ y medias del horizonte $\mu$, y todo $\lambda_\partial$,
+$S(\rho)\le S(\rho(\lambda_\partial))-\lambda_\partial\cdot\big(\mu-\ev{O_\partial}_{\rho(\lambda_\partial)}\big)$.
+(b) $\lim_{t\to\infty}S_w(t)\le\max_{F_w}S$. Por tanto, $T(w)<\infty$ si la entropía máxima en la cara $F_w$ es menor que
+$S(\rho_G)$, y la hipótesis de la Proposición~\ref{prop:cota-multiplicadores}(b) se cumple si eso pasa en todas las caras.
+(c) Hay $\nu_w$ tal que todo estado de $F_w$ tiene su soporte en el autoespacio del mayor autovalor de
+$H_w=w\cdot O_\partial-\nu_w\cdot O_X$, y su entropía es a lo sumo $\ln\dim$ de ese autoespacio.
+\end{proposicion}
+
+\begin{proof}
+(a) Es $D(\rho\|\rho(\lambda_\partial))\ge0$: $-\tr\rho\ln\rho(\lambda_\partial)=\ln Z-\lambda_X\cdot m_X-\lambda_\partial\cdot\mu$, porque $\rho$ y
+$\rho(\lambda_\partial)$ tienen las mismas medias en $X$, y con $\rho=\rho(\lambda_\partial)$ ese número es su entropía.
+(b) $\rho(tw)$ maximiza $S(\rho)+t\,w\cdot\ev{O_\partial}_\rho$ entre los estados con las medias de los datos (es (a) con
+$\lambda_\partial=tw$), luego $t\,w\cdot\mu(tw)\ge t\,h(w)-S(\rho(tw))\ge t\,h(w)-N\ln2$: $w\cdot\mu(tw)\to h(w)$, y los puntos límite de
+$\rho(tw)$ están en $F_w$. La entropía máxima con unas medias dadas es semicontinua superiormente en las medias.
+(c) Es la holgura complementaria del programa semidefinido $\max\tr(\rho\,w\cdot O_\partial)$ con $\rho\ge0$, $\tr\rho=1$ y las
+medias de $X$ fijas, que cumple la condición de Slater porque $\rho_G$ es de rango completo.
+\end{proof}
+
+(a) da también una comprobación finita: cada punto calculado $\rho(\lambda_i)$, con medias $q_i$ y entropía $S_i$, deja a todo
+estado con $S\ge S(\rho_G)$ en el semiespacio $\lambda_i\cdot(\mu-q_i)\le S_i-S(\rho_G)$. Si la intersección $P$ de esos semiespacios
+está en la envolvente convexa $Q$ de los $q_i$, que son medias de estados de rango completo y forman un compacto del interior de
+$C$, los multiplicadores están acotados sin pasar por los rayos; comprobar $P\subset Q$ es un programa lineal por faceta de $Q$.
 
 \paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
 y $\pi$ (numérico):
@@ -1337,8 +1363,11 @@ de $A$.
 \item Con el reloj actualizado y la memoria extendida, la convergencia global a $\sigma_0\otimes\bar\sigma_0$ está demostrada con
 coherencia transversal en los datos, multiplicadores acotados y paso pequeño (Teorema~\ref{teo:reloj-global}). La cota de los
 multiplicadores se reduce a una condición sobre los datos, que cada rayo de multiplicadores del horizonte cruce $S(\rho_G)$
-(Proposición~\ref{prop:cota-multiplicadores}), comprobada en direcciones muestreadas; falta demostrarla para todas, y excluir
-puntos límite resonantes con pasos mayores, como $\tau=1$, donde la convergencia solo es numérica.
+(Proposición~\ref{prop:cota-multiplicadores}), comprobada en direcciones muestreadas. Esa condición equivale a que la entropía
+máxima en cada cara $F_w$ del conjunto de medias del horizonte sea menor que $S(\rho_G)$, y se puede certificar con un número
+finito de programas lineales (Proposición~\ref{prop:caras}); en el anillo de 8 el certificado no se ha completado: la holgura
+mejora con cada ronda de planos de corte, pero despacio. Falta también excluir puntos límite resonantes con pasos mayores, como
+$\tau=1$, donde la convergencia solo es numérica.
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
 \end{itemize}
 
@@ -1374,6 +1403,8 @@ Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, ent
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
 Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
 (Teorema~\ref{teo:reloj-global}) & demostrado; las dos hipótesis sobre la sucesión, numérico, $n=8$ y 10 con $\tau=0{,}4$\\
+Desigualdad de Gibbs, caras del conjunto de medias del horizonte y soporte en un autoespacio (Proposición~\ref{prop:caras})
+& demostrado; el certificado finito, sin completar\\
 Cota a priori de los multiplicadores si cada rayo cruza $S(\rho_G)$ (Proposición~\ref{prop:cota-multiplicadores}) & demostrado; la
 condición, numérico, direcciones muestreadas, $n=8$ y 10\\
 Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
@@ -1413,6 +1444,7 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{olvido_reloj.py} & \ref{sec:reloj-actualizado}, Teorema~\ref{teo:reloj-global} & \fich{olvido_reloj_n{8,10,12}.csv}, \fich{olvido_reloj_n{8,10}_tau0.4.csv}\\
 \fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
+\fich{reloj_certificado.py} & Proposición~\ref{prop:caras} (comprobación $P\subset Q$, sin completar) & --\\
 \fich{reloj_cota_multiplicadores.py} & Proposición~\ref{prop:cota-multiplicadores} & \fich{reloj_cota_multiplicadores_n{8,10}.csv}, \fich{reloj_cota_multiplicadores_n8_sonda.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
