@@ -1,0 +1,10 @@
+n=8: S_G=1.780294  S(pi)=2.955561  |lambda_hor(rho_G)|=1.604046
+  dirección de rho_G: T = 1.604045 (|lambda_hor(rho_G)| = 1.604046)
+  e2+e5 t_cruce<=8.881784197001252  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.9298
+  e2-e5 t_cruce<=11.102230246251565  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.2033
+  e2+0,1e0 t_cruce<=11.102230246251565  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.6410
+  e2+0,1e1 t_cruce<=11.102230246251565  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.6410
+  e2+0,3e3 t_cruce<=5.6843418860808015  max salto de S en la malla=-1.2e-02  S_fin-S_G=-1.2181
+  e2+e5+0,1e0 t_cruce<=5.6843418860808015  max salto de S en la malla=-1.2e-02  S_fin-S_G=-1.1994
+  e2+0,05e0 t_cruce<=17.34723475976807  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.7291
+n=8: 7 direcciones; sup T <= 17.347; max S_fin-S_G = -0.2033

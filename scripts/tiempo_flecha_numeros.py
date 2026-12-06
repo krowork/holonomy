@@ -39,7 +39,7 @@ OTROS = {
     "0,25": "v/vmax de las rejillas", "0,3": "v/vmax de la rejilla de modular_frente.py", "0,5": "v/vmax y tau",
     "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
     "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
-    "0,1": "arista (0,1) de A, no es un número", "1,0": "sitios {a-1,0} del horizonte, no es un número",
+    "0,1": "arista (0,1) de A y mezcla de la sonda de reloj_cota_multiplicadores.py", "1,0": "sitios {a-1,0} del horizonte, no es un número",
     "0,2": "tau", "0,4": "tau de las sucesiones del Teorema teo:reloj-global", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
@@ -499,6 +499,33 @@ def main():
     chk.check(min(pas4) == 44 and max(pas4) == 47, f"pasos con tau = 0,4 entre 44 y 47 ({pas4})")
     c("0,53", np.pi / anch[8][0], "pi/Delta, n = 8")
     c("0,41", np.pi / anch[10][0], "pi/Delta, n = 10")
+
+    # --- Proposición prop:cota-multiplicadores (reloj_cota_multiplicadores.py)
+    tal, tzz, ndir = [], [], {}
+    for n, txt in ((8, "1,604"), (10, "1,609")):
+        cm = leer(f"reloj_cota_multiplicadores_n{n}.csv")
+        def gm(d, mag):
+            return next(float(r["valor"]) for r in cm if r["dir"] == d and r["magnitud"] == mag)
+        c(txt, gm("rhoG", "T"), f"T en la dirección de rho_G, n = {n}")
+        chk.check(abs(gm("rhoG", "T") - gm("rhoG", "norma_lambda_hor")) < 1e-5, f"n = {n}: T(rho_G) = |lambda_hor(rho_G)|")
+        dirs = sorted({r["dir"] for r in cm if r["magnitud"] == "t_cruce"})
+        ndir[n] = len(dirs)
+        chk.check(all(next(r["valor"] for r in cm if r["dir"] == d and r["magnitud"] == "t_cruce") != "" for d in dirs),
+                  f"n = {n}: las {len(dirs)} direcciones cruzan S(rho_G)")
+        chk.check(max(gm(d, "max_dS") for d in dirs) < 0, f"n = {n}: S_w decrece en toda la malla")
+        tal += [gm(d, "t_cruce") for d in dirs if d.startswith("r")]
+        tzz += [gm(d, "t_cruce") for d in ("+e2", "-e2", "+e5", "-e5")]
+        chk.check(max(gm(d, "t_cruce") for d in dirs) == max(gm(d, "t_cruce") for d in ("+e2", "-e2", "+e5", "-e5")),
+                  f"n = {n}: la dirección más lenta es la del ZZ puro")
+    chk.check(ndir[8] == 72 and ndir[10] == 24, f"direcciones: {ndir}")
+    c("11,1", max(tal), "t de cruce máximo de las direcciones al azar")
+    chk.check(max(tzz) < 53, f"t de cruce del ZZ puro < 53 ({max(tzz):.2f})")
+    so = leer("reloj_cota_multiplicadores_n8_sonda.csv")
+    def gs(d):
+        return float(next(r["valor"] for r in so if r["dir"] == d and r["magnitud"] == "t_cruce"))
+    c("11,1", gs("e2+0,1e0"), "T con mezcla 0,1 (cota de la malla)")
+    c("17,3", gs("e2+0,05e0"), "T con mezcla 0,05 (cota de la malla)")
+    c("8,9", gs("e2+e5"), "T con los dos ZZ (cota de la malla)")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))

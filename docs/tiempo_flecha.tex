@@ -55,8 +55,9 @@ memoria no guarda: con reloj y memoria inferidos solo de los datos de $A$ no hay
 paso (demostrado); con un reloj que se actualiza y una memoria extendida a todas las aristas, la entropía producida está acotada
 por la información mutua con el complemento más dos divergencias pequeñas (demostrado), y la cota se alcanza en unos pocos pasos
 (numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso, y
-globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado; las
-dos últimas condiciones, comprobadas sobre la sucesión); con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado); la
+segunda condición se reduce a una propiedad de los datos, comprobada numéricamente en direcciones muestreadas, y la tercera se
+comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
@@ -1214,6 +1215,41 @@ calculada, y (iii) es una condición de paso pequeño que se estrecha con el tam
 pasos mayores, el lema deja abierta la posibilidad de puntos límite resonantes, en que $\tau$ por las diferencias de autovalores
 de $\ln\rho_A$ que conecta $Z_j$ cae en $\pi\mathbb Z$.
 
+La hipótesis (ii) puede sustituirse por una condición sobre los datos, sin la sucesión y sin $\tau$. Sea $X=A\cup\bar A$ el índice de
+las vistas de $\Vis_A$ y $\Vis_{\bar A}$, y $\partial$ el de las seis vistas del horizonte. Para cada $\lambda_\partial\in\mathbb R^6$
+hay un único estado $\rho(\lambda_\partial)\in\mathcal M$ con esos multiplicadores del horizonte: los de $X$ minimizan la función
+estrictamente convexa $\ln Z-\lambda_X\cdot m_X$, con $m_X$ las medias de los datos, que alcanza un estado de rango completo, $\rho_G$.
+Así $\mathcal M\cong\mathbb R^6$, con $\rho(0)=\pi$.
+
+\begin{proposicion}[cota a priori de los multiplicadores]\label{prop:cota-multiplicadores}
+Para $w\in\mathbb R^6$ unitario, sea $S_w(t)=S(\rho(tw))$.
+(a) $S_w(0)=S(\pi)$ y $S_w'(t)=-t\,w^{\mathsf T}G_{\partial|X}w<0$ para $t>0$, con $G_{\partial|X}=G_{\partial\partial}-G_{\partial X}G_{XX}^{-1}
+G_{X\partial}$ el complemento de Schur de la matriz del Lema~\ref{lem:maxent}, definido positivo.
+(b) Sea $T(w)\in(0,\infty]$ el $t$ en que $S_w(t)=S(\rho_G)$. Si $T(w)<\infty$ para todo $w$, entonces $T^*=\sup_wT(w)<\infty$, y toda
+sucesión con el reloj actualizado, con cualquier $\tau$, cumple $|\lambda_\partial(\rho_k)|\le T^*$ y está en el compacto
+$\mathcal K^*=\{\rho(\lambda_\partial):S(\rho(\lambda_\partial))\ge S(\rho_G)\}$ de estados de rango completo. En el
+Teorema~\ref{teo:reloj-global}, (ii) se cumple, y (iii) se sigue de $\tau\Delta^*<\pi$, con $\Delta^*$ el máximo de $\Delta$ en $\mathcal K^*$.
+(c) $T(w)$ es la norma de $\lambda_\partial(\rho_G)$ en la dirección de $\rho_G$, $w=\lambda_\partial(\rho_G)/|\lambda_\partial(\rho_G)|$.
+\end{proposicion}
+
+\begin{proof}
+(a) $\lambda_X(t)$ es diferenciable por el teorema de la función implícita, porque $G_{XX}$ es definida positiva. Con
+$S=\ln Z-\lambda\cdot\ev O$, $\partial_\lambda\ln Z=\ev O$ y $m_X$ fijo, $S_w'=-t\,w\cdot\frac{d}{dt}\ev{O_\partial}$. Derivando las
+ligaduras, $G_{X\partial}w+G_{XX}\lambda_X'=0$, de donde $\frac{d}{dt}\ev{O_\partial}=G_{\partial\partial}w+G_{\partial X}\lambda_X'=G_{\partial|X}w$.
+El complemento de Schur de una matriz definida positiva lo es.
+(b) La entropía crece a lo largo de la sucesión (Proposición~\ref{prop:olvido}(a)), luego $S(\rho_k)\ge S(\rho_G)$. Si
+$\lambda_\partial(\rho_k)=tw$, por (a), $t\le T(w)$. Para la finitud del supremo: dada $w$, sea $t_w$ con $S_w(t_w)<S(\rho_G)$; por
+continuidad, $S_{w'}(t_w)<S(\rho_G)$ en un entorno de $w$, y por (a), $T(w')\le t_w$ en él. Un número finito de esos entornos cubre la
+esfera. $\mathcal K^*$ es la imagen continua de un cerrado acotado de $\mathbb R^6$.
+(c) $\rho_G\in\mathcal M$ y $S(\rho_G)$ es la entropía de su punto de $\mathcal M$.
+\end{proof}
+
+Por (a), $T(w)<\infty$ equivale a que el límite de $S_w(t)$ cuando $t\to\infty$, la entropía del estado de $\mathcal M$ más cerca de la
+cara del borde en la dirección $w$, sea menor que $S(\rho_G)$. Las caras grandes, de dimensión del orden de la mitad del espacio,
+son las de un solo $Z_jZ_{j'}$ del horizonte extremo, y esas son vacías, por el mismo argumento que el Lema~\ref{lem:sin-produccion}:
+si $Z_jZ_{j'}=\pm1$ en todo el soporte, $\sigma^\pm_j$ saca de él, y la coherencia de la arista de $A$ contigua sería nula. No hemos
+demostrado $T(w)<\infty$ para todo $w$, pero es una condición sobre los datos que se comprueba dirección a dirección.
+
 \paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
 y $\pi$ (numérico):
 \begin{itemize}
@@ -1234,6 +1270,13 @@ no superan en ningún paso el mayor de $\rho_G$, $0{,}908$ y $0{,}822$, y la anc
 $\sigma_0$. Con $\tau=0{,}4$, $\tau\Delta$ tiende a $2{,}36$ y $3{,}09$, menores que $\pi$: se cumplen (ii) y (iii), y la sucesión llega
 a la cota a menos de $3\times10^{-7}$ en 44 a 47 pasos, como asegura el teorema. Con $\tau=1$, (iii) falla, y la convergencia es
 solo numérica. El paso que cubre (iii) es $\tau<\pi/\Delta$, $0{,}53$ y $0{,}41$.
+\item Cota a priori de la Proposición~\ref{prop:cota-multiplicadores}, con $\Theta=0$: en los anillos de 8 y 10, todas las direcciones
+calculadas (los 12 ejes, y 60 y 12 al azar) cruzan $S(\rho_G)$, y $S_w$ decrece en todos los puntos de la malla. En la dirección de
+$\rho_G$, $T=|\lambda_\partial(\rho_G)|$, $1{,}604$ y $1{,}609$, como pide (c). Las direcciones al azar cruzan a más tardar en $t=11{,}1$, y
+la más lenta es la del $ZZ$ puro de una arista del horizonte, la de la cara grande vacía, con $T<53$ en los dos tamaños: cerca de
+ella, en el anillo de 8, $T$ baja a $11{,}1$ y $17{,}3$ con una mezcla de $0{,}1$ y $0{,}05$ de otra vista, y con los dos $ZZ$ a la vez
+a $8{,}9$. Así, con $\Theta=0$, los multiplicadores del horizonte de cualquier sucesión con el reloj actualizado tienen norma menor
+que 53 (numérico: la esfera de direcciones está muestreada, no cubierta).
 \item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$
 sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale $1{,}263$ y $1{,}378$.
 \end{itemize}
@@ -1292,9 +1335,10 @@ la meseta tiene límite por sitio cuando $n\to\infty$ antes que $k\to\infty$, y 
 trayectoria. Como coincide con la de la memoria local, basta estudiar el par $(K_A,\Vis_A)$, y la sucesión solo necesita matrices
 de $A$.
 \item Con el reloj actualizado y la memoria extendida, la convergencia global a $\sigma_0\otimes\bar\sigma_0$ está demostrada con
-coherencia transversal en los datos, multiplicadores acotados y paso pequeño (Teorema~\ref{teo:reloj-global}). Falta demostrar la
-cota de los multiplicadores a priori, y excluir puntos límite resonantes con pasos mayores, como $\tau=1$, donde la convergencia
-solo es numérica.
+coherencia transversal en los datos, multiplicadores acotados y paso pequeño (Teorema~\ref{teo:reloj-global}). La cota de los
+multiplicadores se reduce a una condición sobre los datos, que cada rayo de multiplicadores del horizonte cruce $S(\rho_G)$
+(Proposición~\ref{prop:cota-multiplicadores}), comprobada en direcciones muestreadas; falta demostrarla para todas, y excluir
+puntos límite resonantes con pasos mayores, como $\tau=1$, donde la convergencia solo es numérica.
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
 \end{itemize}
 
@@ -1330,6 +1374,8 @@ Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, ent
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
 Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
 (Teorema~\ref{teo:reloj-global}) & demostrado; las dos hipótesis sobre la sucesión, numérico, $n=8$ y 10 con $\tau=0{,}4$\\
+Cota a priori de los multiplicadores si cada rayo cruza $S(\rho_G)$ (Proposición~\ref{prop:cota-multiplicadores}) & demostrado; la
+condición, numérico, direcciones muestreadas, $n=8$ y 10\\
 Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
 convergencia global con datos clásicos (Proposición~\ref{prop:reloj-estabilidad}) & demostrado; $\|L\|<1$ en la malla de $\tau$,
 numérico, $n=8$, 10 y 12\\
@@ -1367,6 +1413,7 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{olvido_reloj.py} & \ref{sec:reloj-actualizado}, Teorema~\ref{teo:reloj-global} & \fich{olvido_reloj_n{8,10,12}.csv}, \fich{olvido_reloj_n{8,10}_tau0.4.csv}\\
 \fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
+\fich{reloj_cota_multiplicadores.py} & Proposición~\ref{prop:cota-multiplicadores} & \fich{reloj_cota_multiplicadores_n{8,10}.csv}, \fich{reloj_cota_multiplicadores_n8_sonda.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
 \end{tabular}

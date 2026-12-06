@@ -1,0 +1,31 @@
+n=10: S_G=2.322144  S(pi)=3.485309  |lambda_hor(rho_G)|=1.609467
+  dirección de rho_G: T = 1.609467 (|lambda_hor(rho_G)| = 1.609467)
+  +e0   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  +e1   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  +e2   t_cruce<=52.93955920339377  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.1198
+  +e3   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  +e4   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  +e5   t_cruce<=52.93955920339377  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.1198
+  -e0   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  -e1   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  -e2   t_cruce<=52.93955920339377  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.1198
+  -e3   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  -e4   t_cruce<=5.6843418860808015  max salto de S en la malla=-2.1e-02  S_fin-S_G=-0.6652
+  -e5   t_cruce<=52.93955920339377  max salto de S en la malla=-1.1e-02  S_fin-S_G=-0.1198
+  r0    t_cruce<=1.862645149230957  max salto de S en la malla=-2.4e-02  S_fin-S_G=-1.3193
+  r1    t_cruce<=1.862645149230957  max salto de S en la malla=-2.2e-02  S_fin-S_G=-1.3037
+  r2    t_cruce<=5.6843418860808015  max salto de S en la malla=-1.6e-02  S_fin-S_G=-1.2303
+  r3    t_cruce<=2.3283064365386963  max salto de S en la malla=-2.3e-02  S_fin-S_G=-1.5010
+  r4    t_cruce<=3.637978807091713  max salto de S en la malla=-2.1e-02  S_fin-S_G=-1.5699
+  r5    t_cruce<=2.3283064365386963  max salto de S en la malla=-2.2e-02  S_fin-S_G=-1.6260
+  r6    t_cruce<=2.9103830456733704  max salto de S en la malla=-2.0e-02  S_fin-S_G=-1.2596
+  r7    t_cruce<=3.637978807091713  max salto de S en la malla=-1.8e-02  S_fin-S_G=-0.9609
+  r8    t_cruce<=2.3283064365386963  max salto de S en la malla=-2.0e-02  S_fin-S_G=-1.2455
+  r9    t_cruce<=2.3283064365386963  max salto de S en la malla=-2.2e-02  S_fin-S_G=-1.3732
+  r10   t_cruce<=4.547473508864641  max salto de S en la malla=-1.5e-02  S_fin-S_G=-0.8415
+  r11   t_cruce<=4.547473508864641  max salto de S en la malla=-1.4e-02  S_fin-S_G=-0.9325
+n=10: 24 direcciones; sup T <= 52.940; max S_fin-S_G = -0.1198
+
+real	57m24,356s
+user	114m44,527s
+sys	0m0,852s
