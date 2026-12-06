@@ -1,7 +1,8 @@
 """Números de docs/tiempo_flecha.tex (solo lectura).
 
 No calcula nada caro: lee los CSV de modular_frente.py, relojes_geometrica.py, relojes_observadores.py,
-lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py y olvido_par_pi.py (los de las
+lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py, olvido_par_pi.py, memoria_local.py y
+olvido_horizonte.py (los de las
 corridas largas, convertidos de sus .txt por tiempo_flecha_txt_csv.py). Solo recalcula vmax(0) de los anillos de 8, 10
 y 12 (energía fundamental del Heisenberg, con Lanczos) y el perfil zeta de Bisognano-Wichmann, que es una fórmula.
 
@@ -38,7 +39,7 @@ OTROS = {
     "0,25": "v/vmax de las rejillas", "0,3": "v/vmax de la rejilla de modular_frente.py", "0,5": "v/vmax y tau",
     "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
     "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
-    "0,2": "tau", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
+    "0,2": "tau", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
     "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
@@ -342,6 +343,63 @@ def main():
         for m in re.finditer(r"ritmo \(pasos [0-9-]+\)=([0-9.e+-]+) ± ([0-9.e+-]+)", f.read_text()):
             disp.append(float(m.group(2)) / float(m.group(1)))
     chk.check(len(disp) == 20 and max(disp) < 0.01, f"tab:olvido: dispersión máxima de las mesetas {max(disp):.2%} < 1 %")
+
+    # --- sec:memoria-local, Tabla tab:memoria (memoria_local.py, olvido_horizonte.py)
+    ml = {}
+    for n in (8, 10, 12):
+        for r in leer(f"memoria_local_n{n}.csv"):
+            th = round(float(r["Theta"]), 2)
+            if r["magnitud"] == "salto":
+                ml.setdefault((n, th, "saltos"), []).append(float(r["valor"]))
+            else:
+                ml[n, th, r["magnitud"]] = float(r["valor"])
+    oh8 = leer("olvido_horizonte_n8.csv")
+
+    def ohv(rows, th, mag, k):
+        return float(next(r["valor"] for r in rows if round(float(r["Theta"]), 2) == th and r["magnitud"] == mag and r["k"] == k))
+    ext = {(8, 0.0): ohv(oh8, 0.0, "meseta", ""), (8, 1.57): ohv(oh8, 1.57, "meseta", ""),
+           (10, 0.0): ritmo(10, 1.0, "Th=0"), (10, 1.57): ritmo(10, 1.0, "Th=1.57"), (10, 3.14): ritmo(10, 1.0, "Th=3.14"),
+           (12, 0.0): ritmo(12, 1.0, "Th=0"), (12, 1.57): ritmo(12, 1.0, "Th=1.57"), (12, 3.14): ritmo(12, 1.0, "Th=3.14")}
+    tmem = {(8, 0.0): ("2,470", "1,173", "2,54e-2", "29,6", "29,7"), (8, 1.57): ("2,514", "1,213", "3,57e-2", "53,0", "53,2"),
+            (8, 3.14): ("2,561", "1,254", "6,08e-2", "34,6", None),
+            (10, 0.0): ("2,886", "1,161", "5,54e-3", "5,84", "5,84"), (10, 1.57): ("2,900", "1,174", "1,84e-2", "25,0", "25,0"),
+            (10, 3.14): ("2,913", "1,186", "3,39e-2", "29,9", "29,9"),
+            (12, 0.0): ("3,303", "1,149", "6,36e-3", "9,76", "9,76"), (12, 1.57): ("3,307", "1,152", "7,57e-3", "9,81", "9,83"),
+            (12, 3.14): ("3,311", "1,156", "9,23e-3", "7,58", "7,59")}
+    dif, Ds = [], []
+    for (n, th), (ts0, tI, tg, tl, te) in tmem.items():
+        et = f"tab:memoria n = {n}, Theta = {th}"
+        sal = np.array(ml[n, th, "saltos"]); loc = sal[10:20].mean() if n == 12 else sal[15:30].mean()
+        c(ts0, ml[n, th, "salto0"], f"{et}: salto inicial")
+        c(tI, ml[n, th, "IAAbar"], f"{et}: I(A:Abar)")
+        c(tg, ml[n, th, "gperp"], f"{et}: g_perp")
+        c(tl, 1e4 * loc, f"{et}: meseta local")
+        if te:
+            c(te, 1e4 * ext[n, th], f"{et}: meseta extendida")
+            dif.append(abs(loc / ext[n, th] - 1))
+        SA = (ml[n, th, "S_rhoG"] + ml[n, th, "IAAbar"]) / 2  # S(rho_A) = S(rho_Abar) por la reflexión del anillo
+        Ds.append(ml[n, th, "salto0"] - ml[n, th, "IAAbar"] - (n / 2 * np.log(2) - SA))
+    d8 = [np.std(ml[8, th, "saltos"][15:30]) / np.mean(ml[8, th, "saltos"][15:30]) for th in (0.0, 1.57, 3.14)]
+    chk.check(0.01 < min(d8) and max(d8) < 0.02, f"tab:memoria: dispersión de los saltos con n = 8 entre 1 y 2 % ({d8})")
+    chk.check(min(Ds) > 0, f"D(rho_A||sigma_0) > 0 en todos los casos (mínimo {min(Ds):.1e})")
+    cota("0,006", max(Ds), "D(rho_A||sigma_0) máximo")
+    c("2,470", min(ml[k] for k in ml if k[2] == "salto0"), "salto inicial mínimo")
+    c("3,311", max(ml[k] for k in ml if k[2] == "salto0"), "salto inicial máximo")
+    c("1,149", min(ml[k] for k in ml if k[2] == "IAAbar"), "I(A:Abar) mínima")
+    c("1,254", max(ml[k] for k in ml if k[2] == "IAAbar"), "I(A:Abar) máxima")
+    c("0,9986", min(ml[k] for k in ml if k[2] == "cociente"), "cociente mínimo de la ley desde sigma_0")
+    c("0,9994", max(ml[k] for k in ml if k[2] == "cociente"), "cociente máximo de la ley desde sigma_0")
+    imp = max(abs(ml[k]) for k in ml if k[2] == "impar")
+    chk.check(esta("1e-9") and imp < 1e-9, f"parte impar desde sigma_0: {imp:.1e} < 1e-9 (citada en el texto)")
+    vistas.add("1e-9")
+    chk.check(max(dif) < 0.01, f"mesetas local y extendida a menos de un 1 % (máximo {max(dif):.2%})")
+    for k, txt in ((0, "1,173"), (1, "8,81e-2"), (2, "4,57e-3"), (3, "2,00e-4"), (5, "3,4e-7")):
+        c(txt, ohv(oh8, 0.0, "IAAbar", str(k)), f"I(A:Abar) memoria extendida n = 8, paso {k}")
+    for k, txt in ((0, "0,548"), (5, "2,8e-4")):
+        for h in ("coh_hor1", "coh_hor2"):
+            c(txt, ohv(oh8, 0.0, h, str(k)), f"coherencia del horizonte n = 8, paso {k}, {h}")
+    oh10 = leer("olvido_horizonte_n10_corto.csv")
+    c("1,8e-6", ohv(oh10, 0.0, "IAAbar", "5"), "I(A:Abar) memoria extendida n = 10, paso 5")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))

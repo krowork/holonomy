@@ -48,12 +48,14 @@ Bisognano--Wichmann (numérico); relojes de dos observadores que, a umbral peque
 geométricas de sus lapsos (demostrado para la parte isótropa de primeros vecinos de sus hamiltonianos modulares, que es la de los
 datos sin flujo; con los términos de largo alcance, solo en una ventana de umbrales, numérico); y la ausencia de toda flecha: lo que se calcula es par en el tiempo modular
 (demostrado). La flecha aparece con un cuarto ingrediente, la memoria: si el observador, tras cada paso $\tau$ de su reloj, olvida
-todo lo que no está en las vistas de arista, la entropía crece en la divergencia relativa olvidada, con el mismo sentido para
-$\pm\tau$ (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+todo lo que no está en las vistas de arista de su región, la entropía crece en la divergencia relativa olvidada, con el mismo sentido para
+$\pm\tau$ (demostrado). El primer olvido no depende de $\tau$ y borra de golpe la correlación con el complemento; la flecha que
+sigue vive dentro de $A$ (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
-comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$); en el primer paso, $g_\perp$ solo recibe la parte de $K$ que no
-está en $K_A$ ni en $K_{\bar A}$, el término de información mutua (demostrado), que se concentra en el horizonte
-(interpretación). Si todas las holonomías son $0$ o $\pi$, el salto es par en $\tau$ en todos los pasos (demostrado). La
+comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
+suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
+(demostrado), que se concentra en el horizonte (interpretación); la correlación con el complemento se borra en unos pocos pasos, y
+después el ritmo es el de la memoria local (numérico, tres tamaños). Si todas las holonomías son $0$ o $\pi$, el salto es par en $\tau$ en todos los pasos (demostrado). La
 holonomía de los datos no hace falta para nada de esto: en los relojes, en las cantidades entrópicas y en el primer paso de olvido actúa casi como un
 cambio de temperatura, y su efecto en el ritmo cuasiestacionario de producción de entropía no es robusto con el tamaño (numérico). El resultado es una teoría con cuatro postulados ---datos, máxima entropía, reloj modular y
 memoria--- en la que el tiempo es una definición cuyas propiedades ---conos, distancia, lapso, relación entre relojes--- son
@@ -79,14 +81,17 @@ $\rho_G$.\end{postulado}
 \begin{postulado}[observador y reloj]\label{P:reloj} Un observador es una región $A\subset V$. Su tiempo es el parámetro $s$ del
 flujo modular de su estado reducido, $O\mapsto\rho_A^{is}O\rho_A^{-is}$.\end{postulado}
 
-\begin{postulado}[memoria]\label{P:memoria} El observador solo retiene un conjunto fijo $\Vis$ de medias locales. Un paso de su
-reloj es el flujo durante $\tau$ seguido de la reinferencia de máxima entropía con las medias de $\Vis$. El reloj es el de
-\ref{P:reloj} en el estado inicial, $K_A=-\ln\rho_A$ con $\rho_A$ la marginal de $\rho_G$, y no se actualiza con los
-pasos.\end{postulado}
+\begin{postulado}[memoria]\label{P:memoria} El observador solo retiene un conjunto fijo $\Vis_A$ de medias locales de lo que ve:
+las vistas de las aristas y de los sitios contenidos en $A$. Un paso de su reloj es el flujo durante $\tau$ seguido de la
+reinferencia de máxima entropía con las medias de $\Vis_A$. El reloj es el de \ref{P:reloj} en el estado inicial, $K_A=-\ln\rho_A$
+con $\rho_A$ la marginal de $\rho_G$, y no se actualiza con los pasos.\end{postulado}
 
 La última cláusula es una elección: \ref{P:reloj} define el reloj a partir del estado, y tras el primer olvido el estado ya no es
 $\rho_G$. Fijarlo en la inferencia inicial separa el reloj, que es reversible, de la memoria, que no lo es; la variante en que el
-reloj se actualiza en cada paso queda como problema abierto (sección~\ref{sec:minima}).
+reloj se actualiza en cada paso queda como problema abierto (sección~\ref{sec:minima}). Que la memoria contenga solo lo que hay en
+$A$ es coherente con \ref{P:reloj}: el observador no ve enteras las aristas de su horizonte, y no puede recordarlas. En la
+sección~\ref{sec:flecha} usamos también, como herramienta, una memoria extendida $\Vis$ con las vistas de todas las aristas, que no
+es la de un observador local; la sección~\ref{sec:memoria-local} muestra que tras unos pasos las dos dan la misma flecha.
 
 \ref{P:datos} y~\ref{P:inferencia} dan un estado sin tiempo; \ref{P:reloj} da un tiempo sin flecha (sección~\ref{sec:tiempo});
 \ref{P:memoria} da la flecha (sección~\ref{sec:flecha}). La sección~\ref{sec:minima} discute qué es indispensable y qué no.
@@ -101,7 +106,7 @@ generador $K_A=-\ln\rho_A$ y un flujo que no deja quieto el estado global. Ese f
 definir sin información externa, y \ref{P:reloj} lo toma como su reloj. Con él aparecen conos de propagación, una geometría y una
 dilatación de los relojes cerca del borde de la región, todo deducido. Lo que no aparece es un sentido del tiempo: el modelo tiene
 una inversión temporal que lo deja todo invariante. El sentido aparece cuando el observador, que no puede recordarlo todo, resume
-periódicamente lo que sabe en el mismo tipo de perspectivas locales con el que se empezó (\ref{P:memoria}): cada resumen pierde
+periódicamente lo que sabe de su región en el mismo tipo de perspectivas locales con el que se empezó (\ref{P:memoria}): cada resumen pierde
 información, y la pérdida acumulada es una entropía que solo crece.
 
 \paragraph{El papel de la holonomía.} Las perspectivas de \ref{P:datos} no tienen por qué usar los mismos ejes en todas las aristas.
@@ -670,13 +675,20 @@ inferir con máxima entropía a partir del resumen. El estado así reconstruido 
 se pierde en cada resumen ---las correlaciones de largo alcance que el flujo ha creado--- no se recupera.
 
 Sea $\Vis$ el conjunto de las \emph{vistas de arista}: $A_e$, $B_e$ y $C_e$ en cada arista y $Z_j$ en cada sitio, todas las medias
-de uno y dos sitios invariantes por U(1) ($4n$ operadores en el anillo). Sea $\mathcal F$ la familia exponencial
+de uno y dos sitios invariantes por U(1) ($4n$ operadores en el anillo), y $\Vis_A\subset\Vis$ las que tienen soporte en $A$. Los
+$Z_j$ se añaden a los datos porque el flujo de un observador puede crear magnetización local, y $\Vis_A$ son entonces todas las
+medias de uno y dos sitios contiguos de $A$ invariantes por U(1): las que el observador puede registrar sin elegir unos ejes
+transversales. La memoria de \ref{P:memoria} es $\Vis_A$. En esta sección y en la siguiente usamos la memoria extendida $\Vis$, que
+recuerda además el horizonte y el complemento ---la de un observador que recibiera las vistas de todo el grafo---, por una razón
+técnica: con ella $\rho_G$ está en la familia y el primer paso es suave en $\tau$, y se puede ver dónde nace la flecha
+(Proposición~\ref{prop:horizonte}). La sección~\ref{sec:memoria-local} vuelve a $\Vis_A$. Todo lo que sigue hasta la
+Proposición~\ref{prop:fisher} vale para las dos.
+
+Sea $\mathcal F$ la familia exponencial
 $\{e^{\lambda\cdot O}/Z:O\in\Vis\}$ y $\Phi$ la proyección de máxima entropía: $\Phi(\sigma)$ es el elemento de $\mathcal F$ con las
 mismas medias de $\Vis$ que $\sigma$ (Lema~\ref{lem:maxent}). $\rho_G\in\mathcal F$, con multiplicadores nulos en los $Z_j$. El
 observador $A$ da pasos de su reloj, $U_\tau=\rho_A^{i\tau}=e^{-i\tau K_A}$ (identidad fuera de $A$, con $K_A$ el de $\rho_G$), y
-tras cada uno olvida lo que no está en $\Vis$ (\ref{P:memoria}). Los $Z_j$ se añaden a los datos porque el flujo de un observador
-puede crear magnetización local, y $\Vis$ son entonces todas las medias de uno y dos sitios contiguos invariantes por U(1): las que
-un observador local puede registrar sin elegir unos ejes transversales. La sucesión es
+tras cada uno olvida lo que no está en $\Vis$. La sucesión es
 \begin{equation}\label{eq:olvido}
   \rho_0=\rho_G,\qquad\rho'_k=U_\tau\rho_kU_\tau^\dagger,\qquad\rho_{k+1}=\Phi(\rho'_k).
 \end{equation}
@@ -798,7 +810,9 @@ $K_A$, o con $\rho_A\otimes I$. Con $K_A=K$, $[K,\rho_G]=0$.
 La lectura (interpretación) es que la flecha del primer paso no está en el reloj ni en la memoria por separado, sino en lo que el
 reloj de $A$ hace con la correlación entre $A$ y su complemento: el operador $M$, que en un estado de Gibbs local se concentra cerca
 del horizonte. Con el reloj propio el estado de $A$ no cambia ($\rho_A^{i\tau}$ deja $\rho_A$ fijo), y lo que se olvida es la
-correlación a través del horizonte que el flujo deforma.
+correlación a través del horizonte que el flujo deforma. Esto es propio de la memoria extendida, que recuerda el horizonte: la
+correlación con $\bar A$ se olvida en unos pocos pasos, y después la flecha vive dentro de $A$ (sección~\ref{sec:memoria-local}).
+Con la memoria local de \ref{P:memoria} esa correlación se olvida de golpe en el primer paso.
 
 \begin{corolario}[holonomías $0$ o $\pi$: el salto es par en todos los pasos]\label{cor:par}
 Si el grafo es conexo y todas las holonomías $\Theta_C$ valen $0$ o $\pi$, con cualesquiera $v_\perp$ y $v_z$, todos los $\rho_k$
@@ -930,6 +944,92 @@ La ley no explica el ritmo cuasiestacionario de la Tabla~\ref{tab:olvido}, que e
 ($4{,}25$, $5{,}84$ y $0{,}813$, en unidades de $10^{-4}$, con $\tau=0{,}5$, $1$ y $2$ en el anillo de 10). Tampoco $g_\perp$ desde $\rho_5$ es
 monótono en $n$.
 
+\subsection{La memoria local}\label{sec:memoria-local}
+
+Volvemos a la memoria de \ref{P:memoria}, $\Vis_A$. Su familia $\mathcal F_A=\{e^{\lambda\cdot O}/Z:O\in\Vis_A\}$ está formada por
+los estados $\sigma\otimes I/2^{|\bar A|}$, con $\sigma$ un estado de Gibbs de las vistas de $A$, y $\Phi_A$ es su proyección de
+máxima entropía. La sucesión es la de \eqref{eq:olvido} con $\Phi_A$ en lugar de $\Phi$. Sea $\sigma_0$ el elemento de la familia de
+$A$ con las medias de $\rho_A$.
+
+\begin{proposicion}[memoria local]\label{prop:memoria-local}
+(a) El primer paso no depende de $\tau$: $\rho_1=\Phi_A(\rho_G)=\sigma_0\otimes I/2^{|\bar A|}$, y
+\[
+  \Delta S_0=I(A:\bar A)+\big(|\bar A|\ln2-S(\rho_{\bar A})\big)+D(\rho_A\|\sigma_0).
+\]
+(b) Desde $\rho_1$ la sucesión vive en $A$: $\rho_k=\sigma_{k-1}\otimes I/2^{|\bar A|}$ con
+$\sigma_k=\Phi_A(U_\tau\sigma_{k-1}U_\tau^\dagger)$ en $A$, y el Lema~\ref{lem:pitagoras} y las
+Proposiciones~\ref{prop:olvido} y~\ref{prop:fisher} valen con $\Vis_A$: en particular, el salto del segundo paso es
+$\frac12\tau^2g_\perp+O(\tau^3)$ con $g_{\rm KM}=\tr([K_A,\sigma_0][K_A,-\ln\sigma_0])$.
+(c) Si $\rho_A$ está en la familia de $A$, $\sigma_0=\rho_A$ conmuta con $K_A$ y $\rho_k=\rho_1$ para todo $k\ge1$: no hay flecha
+después del primer paso.
+(d) El Corolario~\ref{cor:par} vale con $\Vis_A$.
+\end{proposicion}
+
+\begin{proof}
+(a) $U_\tau=e^{-i\tau K_A}\otimes I$ conmuta con $\rho_A\otimes I$, así que las medias de los $O\in\Vis_A$, que solo dependen de la
+marginal en $A$, son las de $\rho_G$: $\Phi_A(U_\tau\rho_GU_\tau^\dagger)=\Phi_A(\rho_G)$. Como las ligaduras solo afectan a $A$, por
+la subaditividad $S(\rho)\le S(\rho_A)+S(\rho_{\bar A})\le S(\rho_A)+|\bar A|\ln2$ el máximo es un producto con $I/2^{|\bar A|}$, y su
+factor en $A$ es el de máxima entropía con las medias de $\rho_A$, $\sigma_0$. Entonces
+$\Delta S_0=S(\sigma_0)+|\bar A|\ln2-S(\rho_G)$, que es la suma del enunciado con
+$I(A:\bar A)=S(\rho_A)+S(\rho_{\bar A})-S(\rho_G)$ y $S(\sigma_0)-S(\rho_A)=D(\rho_A\|\sigma_0)$, por el Lema~\ref{lem:pitagoras} en $A$.
+(b) $U_\tau$ actúa solo en $A$ y deja $I/2^{|\bar A|}$ fijo, y $\Phi_A(\sigma\otimes I/2^{|\bar A|})$ solo depende de $\sigma$. Las
+demostraciones de las proposiciones citadas solo usan que la familia es exponencial y que $K_A$ es invariante por $\Tinv$.
+(c) Si $\rho_A$ está en la familia, tiene las medias de $\rho_A$ y es $\sigma_0$; $K_A=-\ln\rho_A$ conmuta con él, y
+$U_\tau\sigma_0U_\tau^\dagger=\sigma_0$.
+(d) Las rotaciones de gauge y $P$ son productos de unitarias de un sitio que llevan el espacio generado por $\Vis_A$ en sí mismo,
+de modo que llevan $\mathcal F_A$ en sí misma y conmutan con $\Phi_A$; la demostración es la misma.
+\end{proof}
+
+Con la memoria local la correlación a través del horizonte no se olvida poco a poco: se olvida entera en la primera reinferencia,
+junto con todo lo que había en $\bar A$ y con lo que $\rho_A$ tenía fuera de las vistas de $A$. El primer término de $\Delta S_0$ es la
+misma información mutua cuyo operador $M$ gobierna el primer paso con la memoria extendida (Proposición~\ref{prop:horizonte}(b)).
+La flecha que sigue no tiene que ver con el horizonte: nace de que el reloj de $A$, que lleva las colas de largo alcance que la
+correlación con $\bar A$ deja en $K_A$, no cabe en la memoria de $A$ (interpretación).
+
+\paragraph{Números.} En el anillo de $n$ sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad y $\tau=1$, la Tabla~\ref{tab:memoria}
+compara las dos memorias (numérico).
+\begin{itemize}
+\item El salto inicial con la memoria local, entre $2{,}470$ y $3{,}311$, es mayor que el primer salto con la memoria extendida
+($1{,}06$ en el anillo de 10), porque además olvida el estado de $\bar A$. De él, $I(A:\bar A)$ está entre $1{,}149$ y $1{,}254$, y
+$D(\rho_A\|\sigma_0)$ es menor que $0{,}006$: casi todo lo olvidado es la correlación con $\bar A$ y el estado de $\bar A$.
+\item Desde $\sigma_0$ la ley de la Proposición~\ref{prop:fisher} se cumple con $\tau=0{,}02$, con cocientes entre $0{,}9986$ y
+$0{,}9994$, y la parte impar es menor que $10^{-9}$ en unidades de la par, también con flujo: $\Phi_A$ conmuta con $\Tinv$, así que
+$\sigma_0$ es invariante, y la Proposición~\ref{prop:fisher} la anula. Es el análogo local de la Proposición~\ref{prop:horizonte}(a): el primer paso que
+depende de $\tau$ es par.
+\item Con la memoria extendida, la correlación con $\bar A$ se borra sola: en el anillo de 8 sin flujo, $I(A:\bar A)$ pasa de
+$1{,}173$ en $\rho_G$ a $8{,}81\times10^{-2}$, $4{,}57\times10^{-3}$ y $2{,}00\times10^{-4}$ en los tres primeros pasos y a $3{,}4\times10^{-7}$ en el quinto, y la coherencia
+$|\ev{\sigma^+_i\sigma^-_j}|$ de las aristas del horizonte baja de $0{,}548$ a $2{,}8\times10^{-4}$ en cinco pasos; en el de 10, $I(A:\bar A)$ vale $1{,}8\times10^{-6}$ en el quinto.
+A partir de ahí el estado está factorizado entre $A$ y $\bar A$, y el protocolo extendido hace lo mismo que el local.
+\item Las mesetas de las dos memorias coinciden a menos de un 1\,\% en todas las casillas.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Memoria local frente a memoria extendida, a $0{,}9\,\vmax(0)$, $A$ la mitad del anillo, $\tau=1$. $\Delta S_0$, $I(A:\bar A)$
+y $g_\perp$ (en $\sigma_0$) son los de la memoria local; mesetas en unidades de $10^{-4}$, media de los saltos de los pasos 16 a 30
+($n=8$ y 10) y 11 a 20 ($n=12$); la extendida, de la Tabla~\ref{tab:olvido} para $n=10$ y 12. En el anillo de 8 los saltos
+de la ventana se dispersan entre un 1 y un 2\,\%.}\label{tab:memoria}
+\begin{tabular}{llccccc}
+\toprule
+& $\Theta$ & $\Delta S_0$ & $I(A:\bar A)$ & $g_\perp$ & meseta local & meseta extendida\\
+\midrule
+$n=8$ & $0$ & $2{,}470$ & $1{,}173$ & $2{,}54\times10^{-2}$ & $29{,}6$ & $29{,}7$\\
+ & $\pi/2$ & $2{,}514$ & $1{,}213$ & $3{,}57\times10^{-2}$ & $53{,}0$ & $53{,}2$\\
+ & $\pi$ & $2{,}561$ & $1{,}254$ & $6{,}08\times10^{-2}$ & $34{,}6$ & --\\
+$n=10$ & $0$ & $2{,}886$ & $1{,}161$ & $5{,}54\times10^{-3}$ & $5{,}84$ & $5{,}84$\\
+ & $\pi/2$ & $2{,}900$ & $1{,}174$ & $1{,}84\times10^{-2}$ & $25{,}0$ & $25{,}0$\\
+ & $\pi$ & $2{,}913$ & $1{,}186$ & $3{,}39\times10^{-2}$ & $29{,}9$ & $29{,}9$\\
+$n=12$ & $0$ & $3{,}303$ & $1{,}149$ & $6{,}36\times10^{-3}$ & $9{,}76$ & $9{,}76$\\
+ & $\pi/2$ & $3{,}307$ & $1{,}152$ & $7{,}57\times10^{-3}$ & $9{,}81$ & $9{,}83$\\
+ & $\pi$ & $3{,}311$ & $1{,}156$ & $9{,}23\times10^{-3}$ & $7{,}58$ & $7{,}59$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El ritmo de la flecha a largo plazo, por tanto, no depende de que el observador recuerde su horizonte: es una propiedad del par
+formado por su reloj $K_A$ y su memoria $\Vis_A$, dentro de $A$. Eso traslada las preguntas abiertas sobre la meseta, y sobre el
+efecto de la holonomía en ella, a ese par.
+
 %=====================================================================
 \section{La teoría mínima}\label{sec:minima}
 
@@ -944,14 +1044,17 @@ relacionan arista a arista, por medias geométricas del lapso en la parte de pri
 global ni por un cociclo pequeño (Corolario~\ref{cor:geometrica}, Lema~\ref{lem:cociclo}); y ningún sentido del tiempo (Proposición~\ref{prop:simetria}).
 \item \ref{P:memoria}: una flecha cuyo sentido es el de la composición y no el del reloj (Proposición~\ref{prop:olvido}), cuyo
 ritmo instantáneo es la información de Fisher del reloj fuera de la memoria (Proposición~\ref{prop:fisher}), que exige una
-granularidad finita (Corolario~\ref{cor:zeno}) y que, en el primer paso, nace de la correlación con el complemento
-(Proposición~\ref{prop:horizonte}).
+granularidad finita (Corolario~\ref{cor:zeno}). Con la memoria local, el primer paso olvida de golpe la correlación con el
+complemento, y la flecha que sigue nace de que el reloj de $A$ no cabe en la memoria de $A$, $[K_A,\sigma_0]\ne0$
+(Proposición~\ref{prop:memoria-local}); con la memoria extendida, ese olvido se reparte en unos pocos pasos que nacen en el horizonte
+(Proposición~\ref{prop:horizonte}), y después las dos memorias dan el mismo ritmo (numérico, tres tamaños).
 \end{itemize}
 
 \paragraph{Qué es indispensable.} Sin \ref{P:inferencia} no hay $K$ local ni conos. Sin \ref{P:reloj} no hay tiempo. Sin
 \ref{P:memoria}, la inferencia única da un mínimo de entropía en los dos sentidos (argumento de Jaynes), y no hay flecha. Dentro de
-\ref{P:memoria}, la flecha necesita dos cosas: que el flujo saque el estado de la familia de la memoria ($g_\perp>0$), lo que en el
-primer paso exige que el reloj no sea el global ($K_A\ne K$, Proposición~\ref{prop:horizonte}(c)), y que el paso $\tau$ sea finito.
+\ref{P:memoria}, la flecha necesita dos cosas: que el flujo saque el estado de la familia de la memoria ($g_\perp>0$), lo que exige
+que el reloj no sea el global ($K_A\ne K$, Proposición~\ref{prop:horizonte}(c)) y, con la memoria local, que $\rho_A$ no sea él mismo
+un estado de máxima entropía con las vistas de $A$ (Proposición~\ref{prop:memoria-local}(c)); y que el paso $\tau$ sea finito.
 
 \paragraph{Qué sobra.} La holonomía. En el estado es una torsión de contorno, que ningún gauge quita, más una renormalización de los
 multiplicadores; en los relojes y en las cantidades entrópicas, su efecto es casi un cambio de temperatura
@@ -964,8 +1067,9 @@ entran en la cota de los conos ni en la definición del lapso; si entran o no en
 
 \paragraph{Qué no se deduce.} La flecha no sale de la nada: \ref{P:memoria} pone la asimetría, y lo que se demuestra es
 \emph{dónde} tiene que estar ---en la regla de actualización del observador, y no en los datos, el estado o el reloj--- y cuánto
-produce. Tampoco se deduce el conjunto $\Vis$: aquí son las vistas de uno y dos sitios invariantes por U(1), las mismas que los
-datos más los $Z_j$, y otra elección daría otra familia y otro $g_\perp$.
+produce. Tampoco se deduce el conjunto $\Vis_A$: aquí son las vistas de uno y dos sitios de $A$ invariantes por U(1), las mismas que
+los datos más los $Z_j$, y otra elección daría otra familia y otro $g_\perp$. Que la meseta no cambie al añadir las vistas del
+horizonte y del complemento sugiere que lo que cuenta es la memoria dentro de $A$.
 
 \paragraph{Problemas abiertos.}
 \begin{itemize}
@@ -973,7 +1077,8 @@ datos más los $Z_j$, y otra elección daría otra familia y otro $g_\perp$.
 estados de Gibbs locales.
 \item El ritmo cuasiestacionario a $\tau$ de orden uno: con $n$ fijo tiende a cero, porque la entropía está acotada; la pregunta es si
 la meseta tiene límite por sitio cuando $n\to\infty$ antes que $k\to\infty$, y cómo se relaciona con $g_\perp$ a lo largo de la
-trayectoria.
+trayectoria. Como coincide con la de la memoria local, basta estudiar el par $(K_A,\Vis_A)$, y la sucesión solo necesita matrices
+de $A$.
 \item La variante en que el observador actualiza su reloj, $K_A=-\ln(\rho_k)_A$ en cada paso; en ella el argumento de la
 Proposición~\ref{prop:horizonte}(a) valdría en todos los pasos.
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
@@ -1005,6 +1110,8 @@ Olvido: $\Delta S=D\ge0$, mismo sentido con $\pm\tau$ (Proposición~\ref{prop:ol
 $\Delta S=\frac12\tau^2g_\perp+O(\tau^3)$; $O(\tau^4)$ con $\Tinv$ (Proposición~\ref{prop:fisher}) & demostrado; numérico $n=8$, 10, 12\\
 Olvido continuo sin flecha (Corolario~\ref{cor:zeno}) & demostrado\\
 Primer paso: $v=0$, $g$ del operador de información mutua (Proposición~\ref{prop:horizonte}) & demostrado\\
+Memoria local: salto inicial sin $\tau$, flecha dentro de $A$ (Proposición~\ref{prop:memoria-local}) & demostrado\\
+Memoria extendida: la correlación con $\bar A$ se borra en pocos pasos; misma meseta que la local & numérico, $n=8$, 10 y 12\\
 Holonomías $0$ o $\pi$, salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico, anillos de 6 a 12\\
 $g_{\rm KM}$ del primer paso casi independiente de $n$ & numérico, tres tamaños\\
 Efecto de la holonomía en el ritmo cuasiestacionario & numérico, no robusto ($n=10$ frente a 12)\\
@@ -1035,6 +1142,8 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido_ritmo.py} & Tabla~\ref{tab:olvido} & \fich{olvido_ritmo.csv}\\
 \fich{olvido_fisher.py} & Tabla~\ref{tab:fisher} & \fich{olvido_fisher_n{8,10,12}.csv}, \fich{olvido_fisher_n8_pi.csv}\\
 \fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$, $n=6$ y 8) & \fich{olvido_par_pi.csv}\\
+\fich{memoria_local.py} & Tabla~\ref{tab:memoria} (memoria local) & \fich{memoria_local_n{8,10,12}.csv}\\
+\fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
 \end{tabular}
