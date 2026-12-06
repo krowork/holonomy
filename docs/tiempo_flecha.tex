@@ -54,8 +54,9 @@ sigue vive dentro de $A$, y solo existe porque el reloj, inferido con todos los 
 memoria no guarda: con reloj y memoria inferidos solo de los datos de $A$ no hay flecha, ni con un reloj que se actualiza en cada
 paso (demostrado); con un reloj que se actualiza y una memoria extendida a todas las aristas, la entropía producida está acotada
 por la información mutua con el complemento más dos divergencias pequeñas (demostrado), y la cota se alcanza en unos pocos pasos
-(numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso
-(demostrado), pero con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+(numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso, y
+globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado; las
+dos últimas condiciones, comprobadas sobre la sucesión); con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
@@ -1162,10 +1163,56 @@ $\ln\rho_G$ no es una suma de un operador de $A$ y otro de $\bar A$, y $\rho_G$ 
 \end{proof}
 
 En (b), la condición falla con $\tau=0$ y, en general, solo en valores resonantes de $\tau$, en que $\tau$ por las diferencias de
-autovalores de $\ln\sigma_0$ que conecta un operador de $\mathcal W$ cae en $2\pi\mathbb Z$. Lo que no se ha demostrado es que la
-sucesión que sale de $\rho_G$ entre en la zona de atracción: haría falta excluir en $\mathcal M$ otros estados, o ciclos, sin
-producción de entropía, y que la sucesión no se acerque al borde de $\mathcal M$. (d) muestra que eso depende de los datos: la
-convergencia necesita que el reloj no conmute con el estado.
+autovalores de $\ln\sigma_0$ que conecta un operador de $\mathcal W$ cae en $2\pi\mathbb Z$. (d) muestra que la convergencia
+global depende de los datos: necesita que el reloj no conmute con el estado. La coherencia transversal de los datos basta, con dos
+condiciones sobre la sucesión. Sea $\Delta(\rho)=\ln p_{\max}-\ln p_{\min}$ la anchura del espectro de la marginal $\rho_A$.
+
+\begin{lema}[estados sin producción]\label{lem:sin-produccion}
+Sea $\rho\in\mathcal M$ un estado en que el paso con el reloj actualizado no produce entropía, $j\in\{a-1,0\}$ un sitio de $A$ en
+el horizonte, $j'$ su vecino en $\bar A$, y $c\,\sigma^+_j\sigma^-_{j'}+\bar c\,\sigma^-_j\sigma^+_{j'}+d\,Z_jZ_{j'}$ la parte de $\ln\rho$
+en la arista $(j,j')$. Sea $u=\rho_A^{i\tau}$. Si $c\ne0$, $uZ_ju^\dagger=Z_j$; si $d\ne0$, $uZ_ju^\dagger=\pm Z_j$. Si además
+$\tau\Delta(\rho)<\pi$, en los dos casos $[\rho_A,Z_j]=0$, y entonces $\ev{A_e}=\ev{B_e}=0$ en las aristas de $A$ que contienen $j$.
+\end{lema}
+
+\begin{proof}
+Por el Lema~\ref{lem:pitagoras}, el paso no produce entropía si y solo si $\rho'=U\rho U^\dagger\in\mathcal F$, con $U=u\otimes I$ y
+$\ln\rho'=U\ln\rho\,U^\dagger$. Desarrollamos los operadores en la base de productos de $I,\sigma^+,\sigma^-,Z$ en los sitios de
+$\bar A$, con coeficientes que son operadores de $A$. El producto con $\sigma^\mp_{j'}$ en $j'$ e $I$ en el resto de $\bar A$ solo
+aparece en $\ln\rho$ en la arista $(j,j')$, con coeficiente $c\,\sigma^\pm_j$ (o $\bar c$), y en los elementos de $\mathcal F$ con un
+múltiplo de $\sigma^\pm_j$: los términos de $\bar A$ son invariantes por U(1) y no tienen productos con un solo $\sigma^\mp$. Así,
+$c\,u\sigma^\pm_ju^\dagger$ es múltiplo de $\sigma^\pm_j$; si $c\ne0$, $u\sigma^+_ju^\dagger=\beta\sigma^+_j$ con $|\beta|=1$ (la
+conjugación conserva la norma), $u\sigma^-_ju^\dagger=\bar\beta\sigma^-_j$ (tomando adjuntos) y, como $Z_j=[\sigma^+_j,\sigma^-_j]$,
+$uZ_ju^\dagger=|\beta|^2Z_j=Z_j$. El producto con $Z_{j'}$ en $j'$ tiene en $\ln\rho$ el coeficiente $dZ_j+\mu I$ (el $\mu$ es el
+multiplicador de $Z_{j'}$), y en $\mathcal F$, un elemento del espacio generado por $Z_j$ e $I$; si $d\ne0$, $uZ_ju^\dagger=\alpha Z_j+\gamma I$,
+con $\gamma=0$ tomando trazas y $\alpha=\pm1$ porque los dos lados tienen el espectro de $Z_j$.
+
+En la base propia de $\rho_A$, con autovalores $e^{l_i}$, $(uZ_ju^\dagger)_{ik}=e^{i\tau(l_i-l_k)}(Z_j)_{ik}$. Si $(Z_j)_{ik}\ne0$,
+$e^{i\tau(l_i-l_k)}=\pm1$ con $|\tau(l_i-l_k)|\le\tau\Delta<\pi$, lo que deja solo el signo $+$ y $l_i=l_k$: $Z_j$ conmuta con
+$\rho_A$. Entonces $\rho_A$ no tiene elementos entre los subespacios propios de $Z_j$, y $\sigma^\pm_j\sigma^\mp_i$, que los conecta,
+tiene media nula para todo $i\ne j$ de $A$: $\ev{A_e}$ y $\ev{B_e}$, combinaciones de esas medias, se anulan.
+\end{proof}
+
+\begin{teorema}[convergencia global con el reloj actualizado]\label{teo:reloj-global}
+Supongamos que (i) $a\ge2$ y los datos de las aristas $(0,1)$ y $(a-2,a-1)$ de $A$ tienen $v_\perp\ne0$; (ii) los multiplicadores de
+la sucesión están acotados, es decir, los $\rho_k$ están en un compacto de estados de rango completo; y (iii) $\tau\,\limsup_k
+\Delta(\rho_k)<\pi$. Entonces $\rho_k\to\sigma_0\otimes\bar\sigma_0$.
+\end{teorema}
+
+\begin{proof}
+$D_k=D(\rho_k\|\pi)$ decrece y converge, así que la entropía producida en el paso $k$, $D_k-D_{k+1}$, tiende a cero. En el compacto
+de (ii), el paso y la entropía que produce son continuos (el logaritmo de una marginal de rango completo y la proyección $\Phi$ lo
+son), y todo punto límite $\rho^*$ de la sucesión está en $\mathcal M$ (las medias de (a) se conservan), no produce entropía, y
+cumple $\tau\Delta(\rho^*)<\pi$ por (iii) y la continuidad de los autovalores. Por el Lema~\ref{lem:sin-produccion}, si $\ln\rho^*$
+tuviera una parte no nula en una arista del horizonte, $\ev{A_e}=\ev{B_e}=0$ en una arista de $A$ contigua, contra (i), porque esas
+medias son las de los datos. Luego $\ln\rho^*$ no tiene parte en el horizonte, $\rho^*$ es un producto, y por la
+Proposición~\ref{prop:reloj-actualizado}(c) es $\pi$. Una sucesión en un compacto con un único punto límite converge a él.
+\end{proof}
+
+(i) se cumple en el anillo de la recta isótropa, donde $v_\perp=v>0$ en todas las aristas, y falla en el contraejemplo de la
+Proposición~\ref{prop:reloj-estabilidad}(d). (ii) y (iii) no se han demostrado a priori, pero se comprueban sobre la sucesión
+calculada, y (iii) es una condición de paso pequeño que se estrecha con el tamaño, porque la anchura $\Delta$ crece con $A$. Con
+pasos mayores, el lema deja abierta la posibilidad de puntos límite resonantes, en que $\tau$ por las diferencias de autovalores
+de $\ln\rho_A$ que conecta $Z_j$ cae en $\pi\mathbb Z$.
 
 \paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
 y $\pi$ (numérico):
@@ -1182,6 +1229,11 @@ está entre $16{,}0$ y $22{,}6$, por encima de $1/\|L\|^2$ (entre $15{,}5$ y $16
 régimen lineal. En la malla $\tau=0{,}05,0{,}10,\dots,6$, $r<1$ en los tres tamaños; baja hasta $0{,}026$, y su máximo,
 $0{,}996$, está en $\tau=0{,}05$: cuando $\tau\to0$, $1-r$ es de orden $\tau^2$ ($(1-r)/\tau^2$ está entre $1{,}54$ y $1{,}58$ en $\tau=0{,}05$), el mismo orden $\tau^2$ que el salto
 (Corolario~\ref{cor:zeno}), y la convergencia por unidad de tiempo modular se hace lenta.
+\item Hipótesis del Teorema~\ref{teo:reloj-global}: en los anillos de 8 y 10, con $\tau=1$ y con $\tau=0{,}4$, los multiplicadores
+no superan en ningún paso el mayor de $\rho_G$, $0{,}908$ y $0{,}822$, y la anchura $\Delta(\rho_k)$ tiende a $5{,}906$ y $7{,}720$, la de
+$\sigma_0$. Con $\tau=0{,}4$, $\tau\Delta$ tiende a $2{,}36$ y $3{,}09$, menores que $\pi$: se cumplen (ii) y (iii), y la sucesión llega
+a la cota a menos de $3\times10^{-7}$ en 44 a 47 pasos, como asegura el teorema. Con $\tau=1$, (iii) falla, y la convergencia es
+solo numérica. El paso que cubre (iii) es $\tau<\pi/\Delta$, $0{,}53$ y $0{,}41$.
 \item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$
 sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale $1{,}263$ y $1{,}378$.
 \end{itemize}
@@ -1239,10 +1291,10 @@ estados de Gibbs locales.
 la meseta tiene límite por sitio cuando $n\to\infty$ antes que $k\to\infty$, y cómo se relaciona con $g_\perp$ a lo largo de la
 trayectoria. Como coincide con la de la memoria local, basta estudiar el par $(K_A,\Vis_A)$, y la sucesión solo necesita matrices
 de $A$.
-\item Con el reloj actualizado y la memoria extendida, la convergencia global a $\sigma_0\otimes\bar\sigma_0$: la atracción local
-está demostrada fuera de valores resonantes de $\tau$ (Proposición~\ref{prop:reloj-estabilidad}), y la convergencia desde $\rho_G$ se
-ve en los tres tamaños calculados, pero falta excluir en $\mathcal M$ otros estados o ciclos sin producción de entropía para los
-datos del anillo; con datos clásicos los hay (Proposición~\ref{prop:reloj-estabilidad}(d)).
+\item Con el reloj actualizado y la memoria extendida, la convergencia global a $\sigma_0\otimes\bar\sigma_0$ está demostrada con
+coherencia transversal en los datos, multiplicadores acotados y paso pequeño (Teorema~\ref{teo:reloj-global}). Falta demostrar la
+cota de los multiplicadores a priori, y excluir puntos límite resonantes con pasos mayores, como $\tau=1$, donde la convergencia
+solo es numérica.
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
 \end{itemize}
 
@@ -1276,6 +1328,8 @@ Memoria local: salto inicial sin $\tau$, flecha dentro de $A$, nacida de las col
 Memoria extendida: la correlación con $\bar A$ se borra en pocos pasos; misma meseta que la local & numérico, $n=8$, 10 y 12\\
 Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, entropía acotada, punto fijo $\sigma_0\otimes\bar\sigma_0$
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
+Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
+(Teorema~\ref{teo:reloj-global}) & demostrado; las dos hipótesis sobre la sucesión, numérico, $n=8$ y 10 con $\tau=0{,}4$\\
 Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
 convergencia global con datos clásicos (Proposición~\ref{prop:reloj-estabilidad}) & demostrado; $\|L\|<1$ en la malla de $\tau$,
 numérico, $n=8$, 10 y 12\\
@@ -1311,7 +1365,7 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$, $n=6$ y 8) & \fich{olvido_par_pi.csv}\\
 \fich{memoria_local.py} & Tabla~\ref{tab:memoria} (memoria local) & \fich{memoria_local_n{8,10,12}.csv}\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
-\fich{olvido_reloj.py} & \ref{sec:reloj-actualizado} & \fich{olvido_reloj_n{8,10,12}.csv}\\
+\fich{olvido_reloj.py} & \ref{sec:reloj-actualizado}, Teorema~\ref{teo:reloj-global} & \fich{olvido_reloj_n{8,10,12}.csv}, \fich{olvido_reloj_n{8,10}_tau0.4.csv}\\
 \fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule

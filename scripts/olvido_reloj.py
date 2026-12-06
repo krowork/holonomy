@@ -5,16 +5,18 @@ aristas y Z_j), pero con el reloj actualizado en cada paso:
     K_A^(k) = -ln (rho_k)_A,   rho'_k = e^{-i tau K_A^(k)} rho_k e^{+i tau K_A^(k)},   rho_{k+1} = Phi(rho'_k).
 El flujo conserva (rho_k)_A y Phi conserva las medias de V, así que las medias de V_A y de V_Abar son las de rho_G en todos los
 pasos, y S(rho_k) <= S_cota = S(sigma_0) + S(sigmabar_0), con sigma_0 (sigmabar_0) la máxima entropía con las vistas de rho_G en A
-(Abar). Magnitudes por paso: S_k - S_G, D_k = S_cota - S_k, I(A:Abar), deriva máxima de las medias de V_A y V_Abar, y la mayor
-|multiplicador| de las aristas del horizonte. Se para cuando el salto baja de 1e-10 (el suelo numérico de D, de hasta
+(Abar). Magnitudes por paso: S_k - S_G, D_k = S_cota - S_k, I(A:Abar), deriva máxima de las medias de V_A y V_Abar, la mayor
+|multiplicador| de las aristas del horizonte y de todas, y la anchura ln p_max - ln p_min del espectro de (rho_k)_A (las dos
+hipótesis del Teorema teo:reloj-global; el CSV de n = 12, de una versión anterior, no las tiene). Se para cuando el salto baja de 1e-10 (el suelo numérico de D, de hasta
 1e-7, lo fija la precisión de los ajustes).
 
-Escribe data/olvido_reloj_n<n>.csv (n, Theta, magnitud, k, valor).
+Escribe data/olvido_reloj_n<n>[_tau<tau>].csv (n, Theta, magnitud, k, valor).
 
-Uso: python scripts/olvido_reloj.py --n 8   (n = 8: segundos; n = 10: minutos)
+Uso: python scripts/olvido_reloj.py --n 8 [--tau 0.4]   (n = 8: segundos; n = 10: minutos; n = 12: dos horas)
 """
 import _common  # noqa: F401  (fija OMP_NUM_THREADS antes de numpy)
 import csv
+import sys
 import time
 from pathlib import Path
 import numpy as np
@@ -28,7 +30,10 @@ a = n // 2; A = list(range(a)); B = list(range(a, n))
 HOR = [3 * (a - 1) + t for t in range(3)] + [3 * (n - 1) + t for t in range(3)]  # aristas (a-1,a) y (n-1,0)
 IA = [3 * i + t for i in range(a - 1) for t in range(3)] + [3 * n + i for i in A]          # V_A
 IB = [3 * i + t for i in range(a, n - 1) for t in range(3)] + [3 * n + i for i in B]       # V_Abar
-PASOS, TAU, TOL = 30, 1.0, 1e-10
+TOL = 1e-10
+TAU = float(sys.argv[sys.argv.index("--tau") + 1]) if "--tau" in sys.argv else 1.0
+SUF = "" if TAU == 1.0 else f"_tau{TAU:g}"
+PASOS = 30 if TAU == 1.0 else 80
 X1 = np.array([[0, 1], [1, 0]], complex); Y1 = np.array([[0, -1j], [1j, 0]]); Z1 = np.diag([1., -1]).astype(complex)
 
 
@@ -87,8 +92,10 @@ for Th in (0.0, np.pi / 2, np.pi):
         rp = a_pleno(bl); I = mp.S(mp.ptrace(rp, A)) + mp.S(mp.ptrace(rp, B)) - Ss[-1]; m = medias(bl)
         der = max(np.abs(m[IA] - m0[IA]).max(), np.abs(m[IB] - m0[IB]).max()); lh = np.abs(lam[HOR]).max()
         D = Scota - Ss[-1]
+        r_ = mp.ptrace(rp, A); w_ = np.linalg.eigvalsh((r_ + r_.conj().T) / 2); anch = np.log(w_.max() / w_.min())
         filas += [(n, Th, "S_k-S_G", k, Ss[-1] - SG), (n, Th, "D", k, D), (n, Th, "IAAbar", k, I),
-                  (n, Th, "deriva_VA", k, der), (n, Th, "lam_hor", k, lh)]
+                  (n, Th, "deriva_VA", k, der), (n, Th, "lam_hor", k, lh), (n, Th, "anchura_lnrhoA", k, anch),
+                  (n, Th, "lam_max", k, np.abs(lam).max())]
         if k <= 5 or k % 5 == 0:
             print(f"  k={k:2d}  S-S_G={Ss[-1] - SG:.6f}  D={D:.3e}  I(A:Abar)={I:.3e}  |lam_hor|={lh:.3e}  "
                   f"deriva V_A,V_Abar={der:.1e}  ({time.time() - t0:.0f} s)", flush=True)
@@ -100,5 +107,5 @@ for Th in (0.0, np.pi / 2, np.pi):
     d = np.diff(Ss)
     filas += [(n, Th, "salto", i + 1, s) for i, s in enumerate(d)]
     print(f"  saltos: {' '.join('%.2e' % s for s in d[:8])} ...  min salto = {d.min():.1e}", flush=True)
-with open(Path(__file__).resolve().parent.parent / "data" / f"olvido_reloj_n{n}.csv", "w", newline="") as fh:
+with open(Path(__file__).resolve().parent.parent / "data" / f"olvido_reloj_n{n}{SUF}.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["n", "Theta", "magnitud", "k", "valor"]); w.writerows(filas)

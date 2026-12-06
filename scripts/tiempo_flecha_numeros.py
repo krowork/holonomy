@@ -39,7 +39,8 @@ OTROS = {
     "0,25": "v/vmax de las rejillas", "0,3": "v/vmax de la rejilla de modular_frente.py", "0,5": "v/vmax y tau",
     "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
     "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
-    "0,2": "tau", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
+    "0,1": "arista (0,1) de A, no es un número", "1,0": "sitios {a-1,0} del horizonte, no es un número",
+    "0,2": "tau", "0,4": "tau de las sucesiones del Teorema teo:reloj-global", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
     "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
@@ -471,6 +472,33 @@ def main():
     c("0,026", min(rmin), "r mínimo en la malla")
     c("1,54", min(zen), "(1 - r)/tau^2 en tau = 0,05, mínimo")
     c("1,58", max(zen), "(1 - r)/tau^2 en tau = 0,05, máximo")
+
+    # --- Teorema teo:reloj-global: hipótesis sobre la sucesión (olvido_reloj.py con --tau 0.4)
+    lmax, anch, tD, Dfin4, pas4 = {}, {}, [], [], []
+    for n in (8, 10):
+        for suf, tau in (("", 1.0), ("_tau0.4", 0.4)):
+            rr = leer(f"olvido_reloj_n{n}{suf}.csv")
+            for th in sorted({r["Theta"] for r in rr}):
+                def g(mag):
+                    return [float(r["valor"]) for r in rr if r["Theta"] == th and r["magnitud"] == mag]
+                lm, an = g("lam_max"), g("anchura_lnrhoA")
+                chk.check(max(lm) <= lm[0] + 1e-9, f"n = {n}, tau = {tau}, Theta = {th}: multiplicadores <= los de rho_G ({max(lm):.4f}, {lm[0]:.4f})")
+                lmax[n] = max(lmax.get(n, 0), lm[0]); anch.setdefault(n, []).append(an[-1])
+                if tau == 0.4:
+                    tD.append((n, tau * an[-1])); Dfin4.append(abs(g("D")[-1])); pas4.append(len(g("D")) - 1)
+                    chk.check(abs(g("D")[-1]) < 3e-7, f"n = {n}, tau = 0,4, Theta = {th}: llega a la cota ({g('D')[-1]:.1e})")
+    c("0,908", lmax[8], "mayor multiplicador de rho_G, n = 8")
+    c("0,822", lmax[10], "mayor multiplicador de rho_G, n = 10")
+    for n, txt in ((8, "5,906"), (10, "7,720")):
+        chk.check(max(anch[n]) - min(anch[n]) < 1e-3, f"n = {n}: anchura final igual en todos los casos")
+        c(txt, anch[n][0], f"anchura final de ln rho_A, n = {n}")
+    c("2,36", max(v for n, v in tD if n == 8), "tau Delta, n = 8, tau = 0,4")
+    c("3,09", max(v for n, v in tD if n == 10), "tau Delta, n = 10, tau = 0,4")
+    chk.check(max(v for _, v in tD) < np.pi, "tau Delta < pi con tau = 0,4")
+    cota("3e-7", max(Dfin4), "distancia final a la cota con tau = 0,4")
+    chk.check(min(pas4) == 44 and max(pas4) == 47, f"pasos con tau = 0,4 entre 44 y 47 ({pas4})")
+    c("0,53", np.pi / anch[8][0], "pi/Delta, n = 8")
+    c("0,41", np.pi / anch[10][0], "pi/Delta, n = 10")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))
