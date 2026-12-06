@@ -54,7 +54,8 @@ sigue vive dentro de $A$, y solo existe porque el reloj, inferido con todos los 
 memoria no guarda: con reloj y memoria inferidos solo de los datos de $A$ no hay flecha, ni con un reloj que se actualiza en cada
 paso (demostrado); con un reloj que se actualiza y una memoria extendida a todas las aristas, la entropía producida está acotada
 por la información mutua con el complemento más dos divergencias pequeñas (demostrado), y la cota se alcanza en unos pocos pasos
-(numérico, tres tamaños). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+(numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso
+(demostrado), pero con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
@@ -1114,6 +1115,58 @@ vistas, lo mismo que la memoria local olvida de golpe en el primer paso salvo el
 (Proposición~\ref{prop:memoria-local}(a)). Con el reloj fijo no hay cota: el flujo de $K_A$ cambia las medias de $\Vis_A$, y la
 meseta sigue (sección~\ref{sec:memoria-local}).
 
+Que la sucesión llegue a la cota es otra cuestión. Sea $\mathcal M\subset\mathcal F$ el conjunto de los estados de la familia con las
+medias de $\Vis_A$ y $\Vis_{\bar A}$ de $\rho_G$, donde vive la sucesión por (a); con $\pi=\sigma_0\otimes\bar\sigma_0$, sus puntos cerca
+de $\pi$ son $e^{\ln\pi+h}/Z$ con $h$ en el espacio $\mathcal H_\partial$ generado por las seis vistas del horizonte, más un ajuste de
+segundo orden en los multiplicadores de $A$ y $\bar A$. Sea $\mathcal W$ el conjunto de los seis operadores de un sitio
+$\sigma^\pm_j$, $Z_j$ en los dos sitios de $A$ que tocan el horizonte.
+
+\begin{proposicion}[reloj actualizado: estabilidad de $\sigma_0\otimes\bar\sigma_0$]\label{prop:reloj-estabilidad}
+(a) La linealización de un paso en $\pi$ es $L\colon\mathcal H_\partial\to\mathcal H_\partial$, $Lh=P_\partial(u_0hu_0^\dagger)$, con
+$u_0=\sigma_0^{i\tau}\otimes I$ y $P_\partial$ la proyección ortogonal de Kubo--Mori en $\pi$ sobre $\mathcal H_\partial$; $\|L\|\le1$ en
+esa norma.
+(b) Si el radio espectral $r$ de $L$ es menor que 1, $\pi$ atrae localmente: si $\rho_k$ está bastante cerca de $\pi$,
+$\rho_k\to\pi$ y $D_k$ decrece geométricamente. $\|L\|<1$, que implica $r<1$, equivale a que ningún operador de $\mathcal W$ sea
+autovector de $X\mapsto\sigma_0^{i\tau}X\sigma_0^{-i\tau}$; entonces $D_{k+1}\le(\|L\|^2+o(1))D_k$, y $\pi$ es el único estado de
+$\mathcal M$ cerca de $\pi$ en que el paso no produce entropía.
+(c) El espectro de $L$ no depende de la holonomía.
+(d) Sin hipótesis sobre los datos no hay convergencia global: con $v_\perp=0$ en todas las aristas, $\rho_G$ es diagonal en la base
+de $Z$, conmuta con $\rho_A\otimes I$ y es un punto fijo, distinto de $\sigma_0\otimes\bar\sigma_0$ en cuanto el multiplicador de
+alguna arista del horizonte es no nulo.
+\end{proposicion}
+
+\begin{proof}
+(a) Las medias de un sitio de $\sigma_0$ y $\bar\sigma_0$ son nulas: las de $\sigma^\pm_j$ por la invariancia U(1), y las de $Z_j$
+porque son las de $\rho_G$, que es invariante por $\Tinv$. Cada vista del horizonte es una suma de productos $x\otimes y$ con $x$ en
+$\mathcal W$ e $y$ de un sitio en $\bar A$, y en el estado producto $\pi$ su covarianza de Kubo--Mori con un operador $B\otimes I$ es
+proporcional a $\ev y=0$; con $I\otimes B'$, a $\ev x=0$. Por eso el desplazamiento $e^{\ln\pi+h}/Z-\pi$ tiene marginal nula en $A$ y en
+$\bar A$ a primer orden: $K^{(k)}_A=-\ln\sigma_0+O(\|h\|^2)$, $U_k=u_0+O(\|h\|^2)$, y las medias de $\Vis_A$ y $\Vis_{\bar A}$ no se
+mueven a primer orden. $u_0$ conmuta con $\pi$, así que en las coordenadas del logaritmo el flujo es $h\mapsto u_0hu_0^\dagger$, una
+isometría de Kubo--Mori que conserva la ortogonalidad a los operadores de $A$ y de $\bar A$ (porque conserva las medias de un sitio de
+$\sigma_0$). La derivada de $\Phi$ es la proyección ortogonal de Kubo--Mori sobre el plano tangente de $\mathcal F$
+(Lema~\ref{lem:km}), y sobre $u_0\mathcal H_\partial u_0^\dagger$ se reduce a $P_\partial$. Una isometría seguida de una proyección
+ortogonal tiene norma $\le1$.
+(b) $\|Lh\|=\|h\|$ si y solo si $u_0hu_0^\dagger\in\mathcal H_\partial$. Escribiendo $h=\sum_jx_j\otimes y_j$, con los $y_j$ las seis
+operadores de un sitio de $\bar A$ en el horizonte, linealmente independientes, y $x_j$ el compañero de $y_j$ en las vistas
+(proporcional a un elemento de $\mathcal W$), $u_0hu_0^\dagger=\sum_j(u_0x_ju_0^\dagger)\otimes y_j$ está en $\mathcal H_\partial$ si y solo si
+cada $u_0x_ju_0^\dagger$ es proporcional a $x_j$. El paso es diferenciable cerca de $\pi$ (los estados son de rango completo), y su
+derivada en el punto fijo $\pi$, en coordenadas de $\mathcal M$, es $L$; con $r<1$, $\pi$ es un punto fijo atractor (teorema de
+Ostrowski). $D(e^{\ln\pi+h}/Z\|\pi)=\frac12\|h\|^2+O(\|h\|^3)$ y $\|h_{k+1}\|\le\|L\|\|h_k\|+O(\|h_k\|^2)$ dan la tasa. Si el paso no produce entropía en $\rho=e^{\ln\pi+h}/Z$, $\|Lh\|=\|h\|+O(\|h\|^2)$, imposible
+con $\|L\|<1$ y $h$ pequeño no nulo.
+(c) En las cadenas $A$ y $\bar A$ no hay ciclos, y una rotación de gauge de un sitio quita las fases de las vistas: $\sigma_0$ y
+$\bar\sigma_0$ son, salvo ese gauge, los de $\Theta=0$. El gauge lleva $\mathcal H_\partial$ en sí mismo, conserva la métrica y conjuga
+$L$.
+(d) Con $v_\perp=0$, $\ev{A_e}=\ev{B_e}=0$ y el estado de máxima entropía es el de Gibbs de $\sum\lambda_eC_e$, diagonal; su
+marginal en $A$ también lo es, $U_0$ conmuta con $\rho_G$ y $\rho_1=\Phi(\rho_G)=\rho_G$. Si un $\lambda_e$ del horizonte es no nulo,
+$\ln\rho_G$ no es una suma de un operador de $A$ y otro de $\bar A$, y $\rho_G$ no es un producto.
+\end{proof}
+
+En (b), la condición falla con $\tau=0$ y, en general, solo en valores resonantes de $\tau$, en que $\tau$ por las diferencias de
+autovalores de $\ln\sigma_0$ que conecta un operador de $\mathcal W$ cae en $2\pi\mathbb Z$. Lo que no se ha demostrado es que la
+sucesión que sale de $\rho_G$ entre en la zona de atracción: haría falta excluir en $\mathcal M$ otros estados, o ciclos, sin
+producción de entropía, y que la sucesión no se acerque al borde de $\mathcal M$. (d) muestra que eso depende de los datos: la
+convergencia necesita que el reloj no conmute con el estado.
+
 \paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
 y $\pi$ (numérico):
 \begin{itemize}
@@ -1123,6 +1176,12 @@ actualizado puede olvidar es la correlación con $\bar A$.
 factor entre 13 y 22; tras cinco pasos está entre $5{,}1\times10^{-7}$ y $2{,}1\times10^{-6}$, y la sucesión se detiene en la cota, a
 menos de $2\times10^{-7}$, con $I(A:\bar A)<10^{-9}$: llega a $\sigma_0\otimes\bar\sigma_0$ en todos los casos. Las medias de
 $\Vis_A$ y $\Vis_{\bar A}$ se conservan a menos de $10^{-7}$, el error de los ajustes.
+\item La linealización de la Proposición~\ref{prop:reloj-estabilidad} da, con $\tau=1$, $\|L\|=r=0{,}254$, $0{,}250$ y $0{,}243$ en
+los anillos de 8, 10 y 12, con el mismo espectro para los tres valores de $\Theta$, como pide (c). El cociente entre los saltos 5 y 6
+está entre $16{,}0$ y $22{,}6$, por encima de $1/\|L\|^2$ (entre $15{,}5$ y $16{,}9$), como pide (b): la sucesión ya está en el
+régimen lineal. En la malla $\tau=0{,}05,0{,}10,\dots,6$, $r<1$ en los tres tamaños; baja hasta $0{,}026$, y su máximo,
+$0{,}996$, está en $\tau=0{,}05$: cuando $\tau\to0$, $1-r$ es de orden $\tau^2$ ($(1-r)/\tau^2$ está entre $1{,}54$ y $1{,}58$ en $\tau=0{,}05$), el mismo orden $\tau^2$ que el salto
+(Corolario~\ref{cor:zeno}), y la convergencia por unidad de tiempo modular se hace lenta.
 \item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$
 sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale $1{,}263$ y $1{,}378$.
 \end{itemize}
@@ -1180,9 +1239,10 @@ estados de Gibbs locales.
 la meseta tiene límite por sitio cuando $n\to\infty$ antes que $k\to\infty$, y cómo se relaciona con $g_\perp$ a lo largo de la
 trayectoria. Como coincide con la de la memoria local, basta estudiar el par $(K_A,\Vis_A)$, y la sucesión solo necesita matrices
 de $A$.
-\item Con el reloj actualizado y la memoria extendida, una demostración de que la sucesión converge a
-$\sigma_0\otimes\bar\sigma_0$ (Proposición~\ref{prop:reloj-actualizado}(c)): es lo que se ve en los tres tamaños calculados, pero
-no se ha excluido otro punto fijo correlacionado.
+\item Con el reloj actualizado y la memoria extendida, la convergencia global a $\sigma_0\otimes\bar\sigma_0$: la atracción local
+está demostrada fuera de valores resonantes de $\tau$ (Proposición~\ref{prop:reloj-estabilidad}), y la convergencia desde $\rho_G$ se
+ve en los tres tamaños calculados, pero falta excluir en $\mathcal M$ otros estados o ciclos sin producción de entropía para los
+datos del anillo; con datos clásicos los hay (Proposición~\ref{prop:reloj-estabilidad}(d)).
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
 \end{itemize}
 
@@ -1216,6 +1276,9 @@ Memoria local: salto inicial sin $\tau$, flecha dentro de $A$, nacida de las col
 Memoria extendida: la correlación con $\bar A$ se borra en pocos pasos; misma meseta que la local & numérico, $n=8$, 10 y 12\\
 Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, entropía acotada, punto fijo $\sigma_0\otimes\bar\sigma_0$
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
+Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
+convergencia global con datos clásicos (Proposición~\ref{prop:reloj-estabilidad}) & demostrado; $\|L\|<1$ en la malla de $\tau$,
+numérico, $n=8$, 10 y 12\\
 Holonomías $0$ o $\pi$, salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico, anillos de 6 a 12\\
 $g_{\rm KM}$ del primer paso casi independiente de $n$ & numérico, tres tamaños\\
 Efecto de la holonomía en el ritmo cuasiestacionario & numérico, no robusto ($n=10$ frente a 12)\\
@@ -1249,6 +1312,7 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{memoria_local.py} & Tabla~\ref{tab:memoria} (memoria local) & \fich{memoria_local_n{8,10,12}.csv}\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{olvido_reloj.py} & \ref{sec:reloj-actualizado} & \fich{olvido_reloj_n{8,10,12}.csv}\\
+\fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule
 \end{tabular}

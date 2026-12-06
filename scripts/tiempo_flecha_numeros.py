@@ -2,7 +2,7 @@
 
 No calcula nada caro: lee los CSV de modular_frente.py, relojes_geometrica.py, relojes_observadores.py,
 lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py, olvido_par_pi.py, memoria_local.py,
-olvido_horizonte.py y olvido_reloj.py (los de las
+olvido_horizonte.py, olvido_reloj.py y reloj_estabilidad.py (los de las
 corridas largas, convertidos de sus .txt por tiempo_flecha_txt_csv.py). Solo recalcula vmax(0) de los anillos de 8, 10
 y 12 (energía fundamental del Heisenberg, con Lanczos) y el perfil zeta de Bisognano-Wichmann, que es una fórmula.
 
@@ -39,7 +39,7 @@ OTROS = {
     "0,25": "v/vmax de las rejillas", "0,3": "v/vmax de la rejilla de modular_frente.py", "0,5": "v/vmax y tau",
     "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
     "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
-    "0,2": "tau", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
+    "0,2": "tau", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
     "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
@@ -441,6 +441,36 @@ def main():
         c(t30, sal[29], f"reloj fijo n = 8, Theta = {th}: entropía producida en 30 pasos")
         c(tc, cc, f"reloj actualizado n = 8, Theta = {th}: cota")
         chk.check(sal[4] > cc, f"reloj fijo n = 8, Theta = {th}: supera la cota en el quinto paso")
+
+    # --- Proposición prop:reloj-estabilidad (reloj_estabilidad.py)
+    rr1, nL, obs, rmax, rmin, zen, dth = {}, [], [], [], [], [], []
+    for n in (8, 10, 12):
+        es = leer(f"reloj_estabilidad_n{n}.csv")
+        def ge(th, mag):
+            return [(float(r["tau"]), float(r["valor"])) for r in es if round(float(r["Theta"]), 2) == th and r["magnitud"] == mag]
+        rr1[n] = ge(0.0, "r")[0][1]
+        for th in (0.0, 1.57, 3.14):
+            r_, nl_ = ge(th, "r")[0][1], ge(th, "normaL")[0][1]
+            dth.append(abs(r_ - rr1[n])); dth.append(abs(ge(th, "rmin")[0][1] - ge(0.0, "rmin")[0][1]))
+            chk.check(abs(r_ - nl_) < 1e-6, f"n = {n}, Theta = {th}: ||L|| = r ({nl_:.6f}, {r_:.6f})")
+            nL.append(nl_); obs.append(ge(th, "salto5/salto6")[0][1])
+            chk.check(obs[-1] > 1 / nl_**2, f"n = {n}, Theta = {th}: salto5/salto6 = {obs[-1]:.2f} > 1/||L||^2 = {1 / nl_**2:.2f}")
+        sw = ge(0.0, "r_barrido"); ts, vs = np.array([t for t, _ in sw]), np.array([v for _, v in sw])
+        chk.check(len(sw) == 120 and vs.max() < 1 and abs(ts[vs.argmax()] - 0.05) < 1e-9,
+                  f"n = {n}: r < 1 en la malla de tau (máximo {vs.max():.5f} en tau = {ts[vs.argmax()]})")
+        rmax.append(vs.max()); rmin.append(vs.min()); zen.append((1 - vs[0]) / 0.05**2)
+    chk.check(max(dth) < 1e-6, f"espectro de L igual para los tres Theta (diferencia máxima {max(dth):.1e})")
+    for n, txt in ((8, "0,254"), (10, "0,250"), (12, "0,243")):
+        c(txt, rr1[n], f"||L|| con tau = 1, n = {n}")
+    c("16,0", min(obs), "cociente de saltos 5 y 6 mínimo")
+    c("22,6", max(obs), "cociente de saltos 5 y 6 máximo")
+    c("15,5", min(1 / np.array(nL)**2), "1/||L||^2 mínimo")
+    c("16,9", max(1 / np.array(nL)**2), "1/||L||^2 máximo")
+    c("0,996", max(rmax), "r máximo en la malla (tau = 0,05)")
+    c("0,996", min(rmax), "r en tau = 0,05, todos los tamaños")
+    c("0,026", min(rmin), "r mínimo en la malla")
+    c("1,54", min(zen), "(1 - r)/tau^2 en tau = 0,05, mínimo")
+    c("1,58", max(zen), "(1 - r)/tau^2 en tau = 0,05, máximo")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))
