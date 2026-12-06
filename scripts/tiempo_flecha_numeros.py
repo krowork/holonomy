@@ -381,6 +381,10 @@ def main():
         Ds.append(ml[n, th, "salto0"] - ml[n, th, "IAAbar"] - (n / 2 * np.log(2) - SA))
     d8 = [np.std(ml[8, th, "saltos"][15:30]) / np.mean(ml[8, th, "saltos"][15:30]) for th in (0.0, 1.57, 3.14)]
     chk.check(0.01 < min(d8) and max(d8) < 0.02, f"tab:memoria: dispersión de los saltos con n = 8 entre 1 y 2 % ({d8})")
+    dif8 = max(abs(1e4 * np.mean(ml[8, th, "saltos"][15:30]) / (1e4 * ext[8, th]) - 1) for th in (0.0, 1.57))
+    cota("0,6", 100 * dif8, "mesetas local y extendida en n = 8 a menos de un 0,6 %")
+    fr = [(n / 2 * np.log(2) - (ml[n, th, "S_rhoG"] + ml[n, th, "IAAbar"]) / 2) / ml[n, th, "salto0"] for (n, th) in tmem]
+    chk.check(min(fr) > 0.5, f"más de la mitad de Delta S_0 es el estado de Abar (mínimo {min(fr):.3f})")
     chk.check(min(Ds) > 0, f"D(rho_A||sigma_0) > 0 en todos los casos (mínimo {min(Ds):.1e})")
     cota("0,006", max(Ds), "D(rho_A||sigma_0) máximo")
     c("2,470", min(ml[k] for k in ml if k[2] == "salto0"), "salto inicial mínimo")
