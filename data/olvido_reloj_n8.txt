@@ -1,0 +1,24 @@
+n=8 Th=0.00: S_G=1.780294  S_cota-S_G=1.175267
+  k= 0  S-S_G=-0.000000  D=1.175e+00  I(A:Abar)=1.173e+00  |lam_hor|=8.020e-01  deriva V_A,V_Abar=0.0e+00  (0 s)
+  k= 1  S-S_G=1.087168  D=8.810e-02  I(A:Abar)=8.807e-02  |lam_hor|=1.919e-01  deriva V_A,V_Abar=1.3e-09  (1 s)
+  k= 2  S-S_G=1.170357  D=4.910e-03  I(A:Abar)=4.910e-03  |lam_hor|=4.782e-02  deriva V_A,V_Abar=1.9e-09  (1 s)
+  k= 3  S-S_G=1.175033  D=2.336e-04  I(A:Abar)=2.336e-04  |lam_hor|=1.063e-02  deriva V_A,V_Abar=8.3e-09  (2 s)
+  k= 4  S-S_G=1.175256  D=1.063e-05  I(A:Abar)=1.059e-05  |lam_hor|=2.274e-03  deriva V_A,V_Abar=1.3e-08  (2 s)
+  k= 5  S-S_G=1.175266  D=5.073e-07  I(A:Abar)=4.746e-07  |lam_hor|=4.819e-04  deriva V_A,V_Abar=1.1e-08  (3 s)
+  saltos: 1.09e+00 8.32e-02 4.68e-03 2.23e-04 1.01e-05 4.47e-07 1.95e-08 6.12e-11 ...  min salto = 6.1e-11
+n=8 Th=1.57: S_G=1.735925  S_cota-S_G=1.219636
+  k= 0  S-S_G=0.000000  D=1.220e+00  I(A:Abar)=1.213e+00  |lam_hor|=8.622e-01  deriva V_A,V_Abar=0.0e+00  (0 s)
+  k= 1  S-S_G=1.118627  D=1.010e-01  I(A:Abar)=1.010e-01  |lam_hor|=2.412e-01  deriva V_A,V_Abar=2.0e-09  (0 s)
+  k= 2  S-S_G=1.213361  D=6.275e-03  I(A:Abar)=6.275e-03  |lam_hor|=5.791e-02  deriva V_A,V_Abar=3.0e-09  (1 s)
+  k= 3  S-S_G=1.219291  D=3.454e-04  I(A:Abar)=3.454e-04  |lam_hor|=1.283e-02  deriva V_A,V_Abar=2.7e-09  (1 s)
+  k= 4  S-S_G=1.219617  D=1.874e-05  I(A:Abar)=1.874e-05  |lam_hor|=2.888e-03  deriva V_A,V_Abar=5.6e-09  (2 s)
+  k= 5  S-S_G=1.219635  D=1.034e-06  I(A:Abar)=1.039e-06  |lam_hor|=6.780e-04  deriva V_A,V_Abar=1.3e-08  (2 s)
+  saltos: 1.12e+00 9.47e-02 5.93e-03 3.27e-04 1.77e-05 9.72e-07 7.82e-08 -1.23e-13 ...  min salto = -1.2e-13
+n=8 Th=3.14: S_G=1.689457  S_cota-S_G=1.266104
+  k= 0  S-S_G=0.000000  D=1.266e+00  I(A:Abar)=1.254e+00  |lam_hor|=9.082e-01  deriva V_A,V_Abar=0.0e+00  (0 s)
+  k= 1  S-S_G=1.150395  D=1.157e-01  I(A:Abar)=1.156e-01  |lam_hor|=2.881e-01  deriva V_A,V_Abar=4.1e-11  (0 s)
+  k= 2  S-S_G=1.258407  D=7.697e-03  I(A:Abar)=7.696e-03  |lam_hor|=6.780e-02  deriva V_A,V_Abar=1.7e-10  (0 s)
+  k= 3  S-S_G=1.265645  D=4.588e-04  I(A:Abar)=4.587e-04  |lam_hor|=1.497e-02  deriva V_A,V_Abar=1.5e-08  (1 s)
+  k= 4  S-S_G=1.266077  D=2.699e-05  I(A:Abar)=2.692e-05  |lam_hor|=3.618e-03  deriva V_A,V_Abar=1.9e-08  (2 s)
+  k= 5  S-S_G=1.266102  D=1.670e-06  I(A:Abar)=1.602e-06  |lam_hor|=9.213e-04  deriva V_A,V_Abar=1.9e-08  (2 s)
+  saltos: 1.15e+00 1.08e-01 7.24e-03 4.32e-04 2.53e-05 1.48e-06 9.04e-08 -5.26e-10 ...  min salto = -5.3e-10

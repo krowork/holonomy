@@ -1,8 +1,8 @@
 """Números de docs/tiempo_flecha.tex (solo lectura).
 
 No calcula nada caro: lee los CSV de modular_frente.py, relojes_geometrica.py, relojes_observadores.py,
-lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py, olvido_par_pi.py, memoria_local.py y
-olvido_horizonte.py (los de las
+lapso_flujo_temperatura.py, markov_pegado.py (modo limpio), olvido.py, olvido_ritmo.py, olvido_fisher.py, olvido_par_pi.py, memoria_local.py,
+olvido_horizonte.py y olvido_reloj.py (los de las
 corridas largas, convertidos de sus .txt por tiempo_flecha_txt_csv.py). Solo recalcula vmax(0) de los anillos de 8, 10
 y 12 (energía fundamental del Heisenberg, con Lanczos) y el perfil zeta de Bisognano-Wichmann, que es una fórmula.
 
@@ -404,6 +404,43 @@ def main():
             c(txt, ohv(oh8, 0.0, h, str(k)), f"coherencia del horizonte n = 8, paso {k}, {h}")
     oh10 = leer("olvido_horizonte_n10_corto.csv")
     c("1,8e-6", ohv(oh10, 0.0, "IAAbar", "5"), "I(A:Abar) memoria extendida n = 10, paso 5")
+
+    # --- sec:reloj-actualizado (olvido_reloj.py; reloj fijo de olvido_horizonte.py)
+    cotas, I0, rat, D5, Dfin, Ifin, der, s1 = [], [], [], [], [], [], [], []
+    for n in (8, 10, 12):
+        rr = leer(f"olvido_reloj_n{n}.csv")
+        for th in sorted({r["Theta"] for r in rr}):
+            def g(mag):
+                return {r["k"]: float(r["valor"]) for r in rr if r["Theta"] == th and r["magnitud"] == mag}
+            D = {int(k): v for k, v in g("D").items()}; I = {int(k): v for k, v in g("IAAbar").items()}
+            cotas.append(g("cota")[""]); I0.append(cotas[-1] - I[0])
+            rat += [D[k] / D[k + 1] for k in range(1, 5)]; D5.append(D[5])
+            Dfin.append(abs(D[max(D)])); Ifin.append(abs(I[max(I)])); der.append(max(g("deriva_VA").values()))
+            if n == 8:
+                s1.append((round(float(th), 2), g("salto")["1"]))
+    c("1,149", min(cotas), "reloj actualizado: cota mínima")
+    c("1,266", max(cotas), "reloj actualizado: cota máxima")
+    cota("0,012", max(I0), "reloj actualizado: cota - I(A:Abar) máxima")
+    chk.check(13 <= min(rat) < 14 and 21 < max(rat) <= 22.5, f"reloj actualizado: D_k/D_k+1 entre 13 y 22 ({min(rat):.2f}, {max(rat):.2f})")
+    c("5,1e-7", min(D5), "reloj actualizado: D_5 mínima")
+    c("2,1e-6", max(D5), "reloj actualizado: D_5 máxima")
+    cota("2e-7", max(Dfin), "reloj actualizado: distancia final a la cota")
+    chk.check(esta("1e-9") and max(Ifin) < 1e-9, f"reloj actualizado: I(A:Abar) final {max(Ifin):.1e} < 1e-9")
+    vistas.add("1e-9")
+    chk.check(esta("1e-7") and max(der) < 1e-7, f"reloj actualizado: deriva de las medias {max(der):.1e} < 1e-7")
+    vistas.add("1e-7")
+    for th, v in s1:
+        if th in (0.0, 1.57):
+            v0 = float(next(r["valor"] for r in oh8 if round(float(r["Theta"]), 2) == th and r["magnitud"] == "salto" and r["k"] == "1"))
+            chk.check(abs(v - v0) < 1e-6, f"reloj actualizado n = 8, Theta = {th}: primer salto igual al del reloj fijo ({v:.6f}, {v0:.6f})")
+    rr8 = leer("olvido_reloj_n8.csv")
+    for th, t5, t30, tc in ((0.0, "1,187", "1,263", "1,175"), (1.57, "1,242", "1,378", "1,220")):
+        sal = np.cumsum([float(r["valor"]) for r in oh8 if round(float(r["Theta"]), 2) == th and r["magnitud"] == "salto"])
+        cc = float(next(r["valor"] for r in rr8 if round(float(r["Theta"]), 2) == th and r["magnitud"] == "cota"))
+        c(t5, sal[4], f"reloj fijo n = 8, Theta = {th}: entropía producida en 5 pasos")
+        c(t30, sal[29], f"reloj fijo n = 8, Theta = {th}: entropía producida en 30 pasos")
+        c(tc, cc, f"reloj actualizado n = 8, Theta = {th}: cota")
+        chk.check(sal[4] > cc, f"reloj fijo n = 8, Theta = {th}: supera la cota en el quinto paso")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))
