@@ -1,0 +1,30 @@
+n=8 Theta=0.00: S_G=1.780294; 11665 puntos (1 s)
+  ronda 0: 11665 puntos (51536 imágenes en Q, 51536 vértices; 783432 cortes, 704168 útiles), 592056 facetas, holgura mínima +1.787e-07, 4519 fallan (3342 s)
+    vértices tratados: {'soporte_K': 262, 'interior': 38} (8135 s)
+  ronda 1: 12227 puntos (53536 imágenes en Q, 53536 vértices; 821160 cortes, 741476 útiles), 554802 facetas, holgura mínima +3.602e-05, 238 fallan (11126 s)
+    vértices tratados: {'soporte_K': 312, 'interior': 54} (12022 s)
+  ronda 2: 12343 puntos (53920 imágenes en Q, 53920 vértices; 828360 cortes, 748582 útiles), 527586 facetas, holgura mínima +1.034e-04, 0 fallan (14500 s)
+n=8 Theta=0.00: CERTIFICADO  holgura mínima +1.034e-04, 12343 puntos, 527586 facetas, residuo máximo 3.2e-07
+	Command being timed: ".venv/bin/python -u scripts/reloj_certificado_sim.py --n 8 --reusar --rondas 8 --lote 300 --procesos 12 --sep 0.02 --margen 0.02 --empujar --objetivo 1e-4"
+	User time (seconds): 56747.66
+	System time (seconds): 2589.95
+	Percent of CPU this job got: 409%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:01:43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1216064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 94250042
+	Voluntary context switches: 1543
+	Involuntary context switches: 14080602
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 19688
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

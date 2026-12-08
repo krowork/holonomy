@@ -1,0 +1,9 @@
+n=8 Theta=0.00: S_G=1.780294
+  1031 puntos iniciales (494 s)
+  ronda 0: 1031 puntos, 11119 facetas de Q, holgura mínima -1.942e+00, 11119 fallan (639 s)
+    vértices tratados: {'corte_segmento': 49, 'segmento_alto': 11}
+  ronda 1: 1091 puntos, 14858 facetas de Q, holgura mínima -1.262e+00, 14858 fallan (2049 s)
+    vértices tratados: {'corte_segmento': 105, 'segmento_alto': 15}
+  ronda 2: 1151 puntos, 18511 facetas de Q, holgura mínima -8.879e-01, 18511 fallan (3575 s)
+    vértices tratados: {'corte_segmento': 165, 'segmento_alto': 15}
+  ronda 3: 1211 puntos, 24464 facetas de Q, holgura mínima -6.960e-01, 24464 fallan (6035 s)

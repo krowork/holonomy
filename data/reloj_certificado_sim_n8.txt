@@ -1,0 +1,3 @@
+n=8 Theta=0.00: S_G=1.780294; 12343 puntos (1 s)
+  ronda 0: 12343 puntos (53920 imágenes en Q, 53920 vértices; 828360 cortes, 748612 útiles), 527586 facetas, holgura mínima +1.032e-04, 0 fallan (2523 s)
+n=8 Theta=0.00: CERTIFICADO  holgura mínima +1.032e-04, 12343 puntos, 527586 facetas, residuo máximo 3.2e-07

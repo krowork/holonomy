@@ -1,0 +1,15 @@
+n,Theta,magnitud,valor
+8,0.0,S_G,1.7802939787000607
+8,0.0,holgura_minima,0.00010320464058621859
+8,0.0,certificado,1
+8,0.0,objetivo,1e-05
+8,0.0,margen_Q,0.02
+8,0.0,correccion_max,7.26240916612023e-06
+8,0.0,puntos,12343
+8,0.0,imagenes_Q,53920
+8,0.0,cortes,828360
+8,0.0,cortes_utiles,748612
+8,0.0,vertices_Q,53920
+8,0.0,facetas,527586
+8,0.0,residuo_max,3.165389404631003e-07
+8,0.0,rondas,0

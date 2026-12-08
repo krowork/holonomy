@@ -56,8 +56,8 @@ paso (demostrado); con un reloj que se actualiza y una memoria extendida a todas
 por la información mutua con el complemento más dos divergencias pequeñas (demostrado), y la cota se alcanza en unos pocos pasos
 (numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso, y
 globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado); la
-segunda condición se reduce a una propiedad de los datos, comprobada numéricamente en direcciones muestreadas, y la tercera se
-comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+segunda condición se reduce a una propiedad de los datos, comprobada numéricamente en direcciones muestreadas y certificada por
+ordenador en un anillo de 8 sitios, y la tercera se comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
@@ -1274,7 +1274,43 @@ medias de $X$ fijas, que cumple la condición de Slater porque $\rho_G$ es de ra
 (a) da también una comprobación finita: cada punto calculado $\rho(\lambda_i)$, con medias $q_i$ y entropía $S_i$, deja a todo
 estado con $S\ge S(\rho_G)$ en el semiespacio $\lambda_i\cdot(\mu-q_i)\le S_i-S(\rho_G)$. Si la intersección $P$ de esos semiespacios
 está en la envolvente convexa $Q$ de los $q_i$, que son medias de estados de rango completo y forman un compacto del interior de
-$C$, los multiplicadores están acotados sin pasar por los rayos; comprobar $P\subset Q$ es un programa lineal por faceta de $Q$.
+$C$, los multiplicadores están acotados sin pasar por los rayos; comprobar $P\subset Q$ es un problema finito de geometría
+poliédrica.
+
+\begin{proposicion}[certificado; anillo de 8, $\Theta=0$; asistido por ordenador]\label{prop:certificado}
+En el anillo de 8 sitios a $0{,}9\,\vmax(0)$, con $\Theta=0$ y $A$ la mitad, todo estado con las medias de los datos en $X$ y
+$S\ge S(\rho_G)$ tiene sus medias del horizonte en un compacto del interior de $C$. Por tanto, todo rayo cruza $S(\rho_G)$, y la
+hipótesis de la Proposición~\ref{prop:cota-multiplicadores}(b) se cumple: los multiplicadores del horizonte de toda sucesión con
+el reloj actualizado, con cualquier $\tau$, están acotados.
+\end{proposicion}
+
+\begin{proof}[Comprobación]
+\emph{Simetrías.} Con $\Theta=0$, los datos son invariantes por tres unitarias: la rotación U(1) solo en $\bar A$,
+$e^{-i\alpha\sum_{j\in\bar A}Z_j/2}$, $P=X^{\otimes n}$ y la reflexión del anillo que conserva $A$ e intercambia las dos aristas del
+horizonte. Conservan las medias de los datos en $X$, y con ellas $C$, la entropía máxima $S^*(\mu)$ con medias del horizonte $\mu$
+y el conjunto $\mathcal K=\{\mu\in C:S^*(\mu)\ge S(\rho_G)\}$. Sobre las medias del horizonte actúan de forma ortogonal: la rotación
+gira $(\ev{A_1},\ev{B_1})$ un ángulo $\alpha$ y $(\ev{A_2},\ev{B_2})$ un ángulo $-\alpha$; $P$ cambia el signo de $\ev{B_1}$ y
+$\ev{B_2}$; la reflexión lleva $(\ev{A_1},\ev{B_1},\ev{C_1})$ a $(\ev{A_2},-\ev{B_2},\ev{C_2})$. Todo punto de $C$ se lleva al
+dominio $D=\{\ev{B_1}=0,\ \ev{A_1}\ge0,\ \ev{B_2}\ge0,\ \ev{C_1}\ge\ev{C_2}\}$, de dimensión cinco, y basta ver que
+$\mathcal K\cap D\subset Q$, con $Q$ la envolvente de las imágenes en $\ev{B_1}=0$ de los puntos calculados.
+
+\emph{Cortes y envolvente.} Se calculan los estados $\rho(\lambda_\partial)$ a lo largo de rayos (los ejes y direcciones al azar), y después,
+por rondas, los de los vértices de $P_D=P\cap D$ que quedan fuera de $Q$ o a menos de $10^{-4}$ de su borde: en la dirección de cada
+vértice, el estado donde $S^*$ cruza $S(\rho_G)$, cuyo plano de Gibbs soporta $\mathcal K$, y el estado alcanzable más lejano, cerca
+del borde de $C$. Cada estado con $S<S(\rho_G)$ da, por (a), un corte, que se copia por 64 elementos del grupo de simetrías; solo
+los estados con $S\le S(\rho_G)-0{,}02$ entran en $Q$, de modo que $Q$ no toca $\mathcal K$ y la holgura no tiende a cero. Con
+12343 estados, $P_D$ tiene 748612 cortes no redundantes y $Q$ tiene 53920 vértices y 527586 facetas; todos los vértices de $P_D$
+están en $Q$, a una distancia de sus facetas de al menos $1{,}03\times10^{-4}$.
+
+\emph{Errores.} Las medias de los datos de cada estado calculado difieren de las de $\rho_G$ en a lo sumo $3{,}2\times10^{-7}$. Se
+reajusta cada estado con sus multiplicadores del horizonte fijos, y (a), con ese residuo, da el corte exacto del estado
+reajustado: el corte calculado vale si se afloja en a lo sumo $7{,}3\times10^{-6}$ de entropía. Con los cortes aflojados, la
+holgura sigue siendo $1{,}03\times10^{-4}$. La aritmética es de coma flotante, no de intervalos.
+
+\emph{Conclusión.} $\mathcal K\subset\bigcup_gg\,Q$, un compacto del interior de $C$. La aplicación de los multiplicadores en las
+medias, $\mathcal M\cong\mathbb R^6\to\operatorname{int}C$, es un homeomorfismo (familia exponencial), así que los multiplicadores
+están acotados en $\mathcal K$, y $\rho(tw)$, que sale de todo compacto del interior cuando $t\to\infty$, cruza $S(\rho_G)$.
+\end{proof}
 
 \paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
 y $\pi$ (numérico):
@@ -1302,7 +1338,8 @@ $\rho_G$, $T=|\lambda_\partial(\rho_G)|$, $1{,}604$ y $1{,}609$, como pide (c). 
 la más lenta es la del $ZZ$ puro de una arista del horizonte, la de la cara grande vacía, con $T<53$ en los dos tamaños: cerca de
 ella, en el anillo de 8, $T$ baja a $11{,}1$ y $17{,}3$ con una mezcla de $0{,}1$ y $0{,}05$ de otra vista, y con los dos $ZZ$ a la vez
 a $8{,}9$. Así, con $\Theta=0$, los multiplicadores del horizonte de cualquier sucesión con el reloj actualizado tienen norma menor
-que 53 (numérico: la esfera de direcciones está muestreada, no cubierta).
+que 53 (numérico: la esfera de direcciones está muestreada, no cubierta). En el anillo de 8, que todo rayo cruza está certificado
+(Proposición~\ref{prop:certificado}).
 \item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$
 sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale $1{,}263$ y $1{,}378$.
 \end{itemize}
@@ -1365,8 +1402,9 @@ coherencia transversal en los datos, multiplicadores acotados y paso pequeño (T
 multiplicadores se reduce a una condición sobre los datos, que cada rayo de multiplicadores del horizonte cruce $S(\rho_G)$
 (Proposición~\ref{prop:cota-multiplicadores}), comprobada en direcciones muestreadas. Esa condición equivale a que la entropía
 máxima en cada cara $F_w$ del conjunto de medias del horizonte sea menor que $S(\rho_G)$, y se puede certificar con un número
-finito de programas lineales (Proposición~\ref{prop:caras}); en el anillo de 8 el certificado no se ha completado: la holgura
-mejora con cada ronda de planos de corte, pero despacio. Falta también excluir puntos límite resonantes con pasos mayores, como
+finito de comprobaciones poliédricas (Proposición~\ref{prop:caras}); en el anillo de 8 con $\Theta=0$ el certificado está completo,
+con ayuda de las simetrías de los datos (Proposición~\ref{prop:certificado}). Faltan otros tamaños y holonomías, donde hay menos
+simetrías y el certificado es más caro. Falta también excluir puntos límite resonantes con pasos mayores, como
 $\tau=1$, donde la convergencia solo es numérica.
 \item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
 \end{itemize}
@@ -1404,7 +1442,9 @@ Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, ent
 Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
 (Teorema~\ref{teo:reloj-global}) & demostrado; las dos hipótesis sobre la sucesión, numérico, $n=8$ y 10 con $\tau=0{,}4$\\
 Desigualdad de Gibbs, caras del conjunto de medias del horizonte y soporte en un autoespacio (Proposición~\ref{prop:caras})
-& demostrado; el certificado finito, sin completar\\
+& demostrado\\
+Todo rayo cruza $S(\rho_G)$: multiplicadores acotados (Proposición~\ref{prop:certificado}) & certificado por ordenador, $n=8$,
+$\Theta=0$ (coma flotante)\\
 Cota a priori de los multiplicadores si cada rayo cruza $S(\rho_G)$ (Proposición~\ref{prop:cota-multiplicadores}) & demostrado; la
 condición, numérico, direcciones muestreadas, $n=8$ y 10\\
 Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
@@ -1444,7 +1484,11 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{olvido_reloj.py} & \ref{sec:reloj-actualizado}, Teorema~\ref{teo:reloj-global} & \fich{olvido_reloj_n{8,10,12}.csv}, \fich{olvido_reloj_n{8,10}_tau0.4.csv}\\
 \fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
-\fich{reloj_certificado.py} & Proposición~\ref{prop:caras} (comprobación $P\subset Q$, sin completar) & --\\
+\fich{reloj_certificado.py} & Proposición~\ref{prop:caras} (comprobación sin simetrías; no completa) & --\\
+\fich{reloj_certificado_sim.py} & Proposición~\ref{prop:certificado} & \fich{reloj_certificado_sim_n8.csv},
+\fich{reloj_certificado_puntos_n8_th0.00.csv}\\
+\fich{reloj_certificado_error.py} & Proposición~\ref{prop:certificado} (errores) & \fich{reloj_certificado_error_n8.csv},
+\fich{reloj_certificado_error_resumen_n8.csv}\\
 \fich{reloj_cota_multiplicadores.py} & Proposición~\ref{prop:cota-multiplicadores} & \fich{reloj_cota_multiplicadores_n{8,10}.csv}, \fich{reloj_cota_multiplicadores_n8_sonda.csv}\\
 \fich{tiempo_flecha_numeros.py} & todas & --\\
 \bottomrule

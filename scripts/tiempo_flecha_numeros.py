@@ -40,7 +40,7 @@ OTROS = {
     "0,6": "v/vmax de la rejilla de modular_frente.py", "0,7": "v/vmax", "0,75": "v/vmax", "0,9": "v/vmax",
     "0,97": "v/vmax (y cociente del ritmo con n = 12, comprobado aparte)", "0,99": "v/vmax",
     "0,1": "arista (0,1) de A y mezcla de la sonda de reloj_cota_multiplicadores.py", "1,0": "sitios {a-1,0} del horizonte, no es un número",
-    "0,2": "tau", "0,4": "tau de las sucesiones del Teorema teo:reloj-global", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
+    "0,2": "tau", "0,4": "tau de las sucesiones del Teorema teo:reloj-global", "0,10": "segundo punto de la malla de tau de reloj_estabilidad.py", "0,02": "tau_p de memoria_local.py y margen de entropía de Q en reloj_certificado_sim.py", "0,0125": "tau", "0,05": "paso de la malla de modular_frente.py y tau",
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
     "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
@@ -526,6 +526,20 @@ def main():
     c("11,1", gs("e2+0,1e0"), "T con mezcla 0,1 (cota de la malla)")
     c("17,3", gs("e2+0,05e0"), "T con mezcla 0,05 (cota de la malla)")
     c("8,9", gs("e2+e5"), "T con los dos ZZ (cota de la malla)")
+
+    # --- Proposición prop:certificado (reloj_certificado_sim.py --errores, reloj_certificado_error.py)
+    ce = {r["magnitud"]: float(r["valor"]) for r in leer("reloj_certificado_sim_n8.csv")}
+    chk.check(ce["certificado"] == 1, "n = 8: certificado P_D en Q")
+    chk.check(ce["correccion_max"] > 0, "n = 8: la comprobación usa los cortes aflojados (--errores)")
+    chk.check(ce["margen_Q"] == 0.02, "Q solo con S <= S_G - 0,02")
+    c("1,03e-4", ce["holgura_minima"], "holgura mínima del certificado (x 1e-4)")
+    chk.check(ce["holgura_minima"] >= 1e-4, "holgura >= 1e-4, el objetivo de las rondas")
+    c("3,2e-7", ce["residuo_max"], "residuo máximo de las medias de los datos (x 1e-7)")
+    c("7,3e-6", ce["correccion_max"], "corrección máxima de los cortes (x 1e-6)")
+    for k, v in (("puntos", 12343), ("cortes_utiles", 748612), ("vertices_Q", 53920), ("facetas", 527586)):
+        chk.check(ce[k] == v and str(v) in s, f"certificado: {k} = {ce[k]:.0f} ({v} en el texto)")
+    er = {r["magnitud"]: float(r["valor"]) for r in leer("reloj_certificado_error_resumen_n8.csv")}
+    chk.check(abs(er["correccion_max"] - ce["correccion_max"]) < 1e-15, "corrección máxima: la misma en los dos CSV")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))

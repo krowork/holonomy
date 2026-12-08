@@ -19,9 +19,8 @@ alcanzable. Se repite hasta que todas las facetas pasan o se agotan las rondas.
 Con --reusar, lee los puntos de una corrida anterior en lugar de calcular los rayos.
 
 Estado (2026-12-06): con n = 8, Theta = 0, 40 rayos al azar y lotes de 60, la holgura mínima pasó de -1,94 a -1,26, -0,89 y
--0,70 en tres rondas de cortes (unos 40 minutos por ronda, creciendo con el número de facetas de Q), y la corrida se detuvo sin
-certificado. Mejoras pendientes: copias de los cortes por las simetrías de los datos (U(1) en Abar, P, reflexión del anillo) y
-una Q con menos puntos.
+-0,70 en tres rondas de cortes (unos 40 minutos por ronda), y la corrida se detuvo sin certificado. El certificado completo está
+en reloj_certificado_sim.py (simetrías de los datos, Q con margen de entropía, cortes soporte de K).
 
 Escribe data/reloj_certificado_n<n>_th<Theta>.csv (n, Theta, magnitud, valor) y los puntos en
 data/reloj_certificado_puntos_n<n>_th<Theta>.csv.
