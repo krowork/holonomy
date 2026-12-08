@@ -32,7 +32,7 @@
 \makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
 \title{Tiempo y flecha a partir de vistas locales:\\ una teoría mínima}
 \author{Alejandro Gama}
-\date{5 de diciembre de 2026}
+\date{8 de diciembre de 2026}
 \begin{document}
 \maketitle
 
@@ -57,7 +57,7 @@ por la información mutua con el complemento más dos divergencias pequeñas (de
 (numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso, y
 globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado); la
 segunda condición se reduce a una propiedad de los datos, comprobada numéricamente en direcciones muestreadas y certificada por
-ordenador en un anillo de 8 sitios, y la tercera se comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+ordenador en un anillo de 8 sitios sin holonomía, y la tercera se comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
@@ -159,7 +159,8 @@ holonomía; que con la memoria propia del observador la correlación con el comp
 dentro de su región, con el mismo ritmo que una memoria que recordara también el horizonte; que la flecha existe porque el reloj del
 observador lleva información de fuera de su región que su memoria no puede guardar, y que con reloj y memoria inferidos solo de los
 datos de la región no la hay; que con la memoria extendida, en el primer paso, la velocidad proyectada se anula y $g_\perp$ es la del
-operador de información mutua; y que la holonomía de los datos no interviene.
+operador de información mutua; que con un reloj que se actualiza la flecha está acotada y la sucesión converge al estado
+factorizado $\sigma_0\otimes\bar\sigma_0$, con una hipótesis sobre los datos certificada por ordenador en un caso; y que la holonomía de los datos no interviene.
 
 \paragraph{Convenciones.} Cada afirmación lleva su estado: \emph{demostrado}, \emph{numérico} (calculado en los casos que se
 indican) o \emph{interpretación}. Las palabras «horizonte», «lapso» y «tiempo» son nombres de objetos definidos aquí, no
@@ -1148,7 +1149,7 @@ isometría de Kubo--Mori que conserva la ortogonalidad a los operadores de $A$ y
 $\sigma_0$). La derivada de $\Phi$ es la proyección ortogonal de Kubo--Mori sobre el plano tangente de $\mathcal F$
 (Lema~\ref{lem:km}), y sobre $u_0\mathcal H_\partial u_0^\dagger$ se reduce a $P_\partial$. Una isometría seguida de una proyección
 ortogonal tiene norma $\le1$.
-(b) $\|Lh\|=\|h\|$ si y solo si $u_0hu_0^\dagger\in\mathcal H_\partial$. Escribiendo $h=\sum_jx_j\otimes y_j$, con los $y_j$ las seis
+(b) $\|Lh\|=\|h\|$ si y solo si $u_0hu_0^\dagger\in\mathcal H_\partial$. Escribiendo $h=\sum_jx_j\otimes y_j$, con los $y_j$ los seis
 operadores de un sitio de $\bar A$ en el horizonte, linealmente independientes, y $x_j$ el compañero de $y_j$ en las vistas
 (proporcional a un elemento de $\mathcal W$), $u_0hu_0^\dagger=\sum_j(u_0x_ju_0^\dagger)\otimes y_j$ está en $\mathcal H_\partial$ si y solo si
 cada $u_0x_ju_0^\dagger$ es proporcional a $x_j$. El paso es diferenciable cerca de $\pi$ (los estados son de rango completo), y su
@@ -1210,8 +1211,8 @@ Proposición~\ref{prop:reloj-actualizado}(c) es $\pi$. Una sucesión en un compa
 \end{proof}
 
 (i) se cumple en el anillo de la recta isótropa, donde $v_\perp=v>0$ en todas las aristas, y falla en el contraejemplo de la
-Proposición~\ref{prop:reloj-estabilidad}(d). (ii) y (iii) no se han demostrado a priori, pero se comprueban sobre la sucesión
-calculada, y (iii) es una condición de paso pequeño que se estrecha con el tamaño, porque la anchura $\Delta$ crece con $A$. Con
+Proposición~\ref{prop:reloj-estabilidad}(d). (ii) se reduce a una condición sobre los datos (Proposición~\ref{prop:cota-multiplicadores}), certificada en el anillo de 8 sin
+holonomía (Proposición~\ref{prop:certificado}); (iii) se comprueba sobre la sucesión calculada, y es una condición de paso pequeño que se estrecha con el tamaño, porque la anchura $\Delta$ crece con $A$. Con
 pasos mayores, el lema deja abierta la posibilidad de puntos límite resonantes, en que $\tau$ por las diferencias de autovalores
 de $\ln\rho_A$ que conecta $Z_j$ cae en $\pi\mathbb Z$.
 
@@ -1297,13 +1298,13 @@ $\mathcal K\cap D\subset Q$, con $Q$ la envolvente de las imágenes en $\ev{B_1}
 \emph{Cortes y envolvente.} Se calculan los estados $\rho(\lambda_\partial)$ a lo largo de rayos (los ejes y direcciones al azar), y después,
 por rondas, los de los vértices de $P_D=P\cap D$ que quedan fuera de $Q$ o a menos de $10^{-4}$ de su borde: en la dirección de cada
 vértice, el estado donde $S^*$ cruza $S(\rho_G)$, cuyo plano de Gibbs soporta $\mathcal K$, y el estado alcanzable más lejano, cerca
-del borde de $C$. Cada estado con $S<S(\rho_G)$ da, por (a), un corte, que se copia por 64 elementos del grupo de simetrías; solo
+del borde de $C$. Cada estado con $S<S(\rho_G)$ da, por la Proposición~\ref{prop:caras}(a), un corte, que se copia por 64 elementos del grupo de simetrías; solo
 los estados con $S\le S(\rho_G)-0{,}02$ entran en $Q$, de modo que $Q$ no toca $\mathcal K$ y la holgura no tiende a cero. Con
 12343 estados, $P_D$ tiene 748612 cortes no redundantes y $Q$ tiene 53920 vértices y 527586 facetas; todos los vértices de $P_D$
 están en $Q$, a una distancia de sus facetas de al menos $1{,}03\times10^{-4}$.
 
 \emph{Errores.} Las medias de los datos de cada estado calculado difieren de las de $\rho_G$ en a lo sumo $3{,}2\times10^{-7}$. Se
-reajusta cada estado con sus multiplicadores del horizonte fijos, y (a), con ese residuo, da el corte exacto del estado
+reajusta cada estado con sus multiplicadores del horizonte fijos, y la Proposición~\ref{prop:caras}(a), con ese residuo, da el corte exacto del estado
 reajustado: el corte calculado vale si se afloja en a lo sumo $7{,}3\times10^{-6}$ de entropía. Con los cortes aflojados, la
 holgura sigue siendo $1{,}03\times10^{-4}$. La aritmética es de coma flotante, no de intervalos.
 
@@ -1440,13 +1441,13 @@ Memoria extendida: la correlación con $\bar A$ se borra en pocos pasos; misma m
 Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, entropía acotada, punto fijo $\sigma_0\otimes\bar\sigma_0$
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
 Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
-(Teorema~\ref{teo:reloj-global}) & demostrado; las dos hipótesis sobre la sucesión, numérico, $n=8$ y 10 con $\tau=0{,}4$\\
+(Teorema~\ref{teo:reloj-global}) & demostrado; (ii), certificada en $n=8$, $\Theta=0$; (ii) y (iii), numérico, $n=8$ y 10 con $\tau=0{,}4$\\
 Desigualdad de Gibbs, caras del conjunto de medias del horizonte y soporte en un autoespacio (Proposición~\ref{prop:caras})
 & demostrado\\
 Todo rayo cruza $S(\rho_G)$: multiplicadores acotados (Proposición~\ref{prop:certificado}) & certificado por ordenador, $n=8$,
 $\Theta=0$ (coma flotante)\\
 Cota a priori de los multiplicadores si cada rayo cruza $S(\rho_G)$ (Proposición~\ref{prop:cota-multiplicadores}) & demostrado; la
-condición, numérico, direcciones muestreadas, $n=8$ y 10\\
+condición, numérico, direcciones muestreadas, $n=8$ y 10; certificada en $n=8$, $\Theta=0$\\
 Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
 convergencia global con datos clásicos (Proposición~\ref{prop:reloj-estabilidad}) & demostrado; $\|L\|<1$ en la malla de $\tau$,
 numérico, $n=8$, 10 y 12\\
