@@ -196,7 +196,7 @@ def main():
         chk.check(all(v == (1 if 3 * rr < n else 0) for (cas, rr), v in b1.items()),
                   f"b1 = 1 mientras r < n/3 en el anillo de {n}")
 
-    # --- §3.6: lapso con flujo y cantidades entrópicas
+    # --- apéndice sec:holonomia-reloj: lapso con flujo y cantidades entrópicas
     def maxabs(n, f, Th, tipo):
         return max(abs(float(r["valor"])) for r in lft[n]
                    if float(r["f"]) == f and abs(float(r["Theta"]) - Th) < 1e-3 and r["tipo"] == tipo)
@@ -280,13 +280,15 @@ def main():
         (True, "rho_0"): (("8,080", "7,369", "7,043"), ("0,99962", "0,99966", "0,99967"), ("2,44", "2,18", "2,09")),
         (True, "rho_5"): (("3,77e-2", "3,23e-2", "7,30e-3"), ("0,99958", "0,99907", "0,99969"), ("2,70", "5,96", "1,99")),
     }
-    coc, cs = [], []
+    coc, cs, coc0, cs0 = [], [], [], []
     for (fl, desde), (tg, tc, tcc) in textos.items():
         for n, a, b, d in zip((8, 10, 12), tg, tc, tcc, strict=True):
             r = tf[n, fl, desde]
             pred = T**2 / 2 * r["gperp"]
             q = (r["dS_mas"] + r["dS_menos"]) / 2 / pred
             coc.append(q); cs.append((1 - q) / T**2)
+            if not fl:
+                coc0.append(q); cs0.append((1 - q) / T**2)
             et = f"n = {n}, {'pi/2' if fl else '0'}, {desde}"
             c(a, r["gperp"], f"g_perp {et}")
             c(b, q, f"cociente par {et}")
@@ -304,6 +306,10 @@ def main():
         c({8: "0,40", 10: "0,035", 12: "0,005"}[n], abs((r["dS_mas"] - r["dS_menos"]) / 2 / pred / T),
           f"parte impar (texto) n = {n}")
         c({8: "0,901", 10: "0,972", 12: "0,966"}[n], q * r["gperp"] / r["gKM"], f"sin proyectar (texto) n = {n}")
+    c("0,9996", min(coc0), "cociente mínimo sin holonomía (cuerpo)")
+    c("0,9998", max(coc0), "cociente máximo sin holonomía (cuerpo)")
+    c("2,35", max(cs0), "c máximo sin holonomía (cuerpo)")
+    c("1,33", min(cs0), "c mínimo sin holonomía (cuerpo)")
     c("0,9991", min(coc), "cociente mínimo")
     c("0,9998", max(coc), "cociente máximo")
     c("6,0", max(cs), "c máximo")
@@ -392,6 +398,13 @@ def main():
     c("3,311", max(ml[k] for k in ml if k[2] == "salto0"), "salto inicial máximo")
     c("1,149", min(ml[k] for k in ml if k[2] == "IAAbar"), "I(A:Abar) mínima")
     c("1,254", max(ml[k] for k in ml if k[2] == "IAAbar"), "I(A:Abar) máxima")
+    c("0,9992", min(ml[k] for k in ml if k[2] == "cociente" and k[1] == 0.0), "cociente mínimo desde sigma_0 sin holonomía (cuerpo)")
+    c("0,9994", max(ml[k] for k in ml if k[2] == "cociente" and k[1] == 0.0), "cociente máximo desde sigma_0 sin holonomía (cuerpo)")
+    chk.check(all(ml[k] == 0.0 for k in ml if k[2] == "impar" and k[1] == 0.0), "parte impar desde sigma_0 nula sin holonomía (cuerpo)")
+    c("2,470", min(ml[k] for k in ml if k[2] == "salto0" and k[1] == 0.0), "salto inicial mínimo sin holonomía (cuerpo)")
+    c("3,303", max(ml[k] for k in ml if k[2] == "salto0" and k[1] == 0.0), "salto inicial máximo sin holonomía (cuerpo)")
+    c("1,149", min(ml[k] for k in ml if k[2] == "IAAbar" and k[1] == 0.0), "I(A:Abar) mínima sin holonomía (cuerpo)")
+    c("1,173", max(ml[k] for k in ml if k[2] == "IAAbar" and k[1] == 0.0), "I(A:Abar) máxima sin holonomía (cuerpo)")
     c("0,9986", min(ml[k] for k in ml if k[2] == "cociente"), "cociente mínimo de la ley desde sigma_0")
     c("0,9994", max(ml[k] for k in ml if k[2] == "cociente"), "cociente máximo de la ley desde sigma_0")
     imp = max(abs(ml[k]) for k in ml if k[2] == "impar")
@@ -407,7 +420,7 @@ def main():
     c("1,8e-6", ohv(oh10, 0.0, "IAAbar", "5"), "I(A:Abar) memoria extendida n = 10, paso 5")
 
     # --- sec:reloj-actualizado (olvido_reloj.py; reloj fijo de olvido_horizonte.py)
-    cotas, I0, rat, D5, Dfin, Ifin, der, s1 = [], [], [], [], [], [], [], []
+    cotas, I0, rat, D5, Dfin, Ifin, der, s1, cotas0 = [], [], [], [], [], [], [], [], []
     for n in (8, 10, 12):
         rr = leer(f"olvido_reloj_n{n}.csv")
         for th in sorted({r["Theta"] for r in rr}):
@@ -415,12 +428,16 @@ def main():
                 return {r["k"]: float(r["valor"]) for r in rr if r["Theta"] == th and r["magnitud"] == mag}
             D = {int(k): v for k, v in g("D").items()}; I = {int(k): v for k, v in g("IAAbar").items()}
             cotas.append(g("cota")[""]); I0.append(cotas[-1] - I[0])
+            if float(th) == 0.0:
+                cotas0.append(cotas[-1])
             rat += [D[k] / D[k + 1] for k in range(1, 5)]; D5.append(D[5])
             Dfin.append(abs(D[max(D)])); Ifin.append(abs(I[max(I)])); der.append(max(g("deriva_VA").values()))
             if n == 8:
                 s1.append((round(float(th), 2), g("salto")["1"]))
     c("1,149", min(cotas), "reloj actualizado: cota mínima")
     c("1,266", max(cotas), "reloj actualizado: cota máxima")
+    c("1,149", min(cotas0), "reloj actualizado: cota mínima sin holonomía (cuerpo)")
+    c("1,175", max(cotas0), "reloj actualizado: cota máxima sin holonomía (cuerpo)")
     cota("0,012", max(I0), "reloj actualizado: cota - I(A:Abar) máxima")
     chk.check(13 <= min(rat) < 14 and 21 < max(rat) <= 22.5, f"reloj actualizado: D_k/D_k+1 entre 13 y 22 ({min(rat):.2f}, {max(rat):.2f})")
     c("5,1e-7", min(D5), "reloj actualizado: D_5 mínima")

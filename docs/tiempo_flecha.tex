@@ -38,7 +38,7 @@
 
 \begin{abstract}
 Partimos de datos sin tiempo: un grafo con un qubit por vértice y, en cada arista, un estado de dos qubits invariante por
-rotaciones alrededor de $z$, con sus propias fases. El estado de máxima entropía $\rho_G$ con esas marginales es el estado de
+rotaciones alrededor de $z$, con los ejes transversales alineados en todas las aristas. El estado de máxima entropía $\rho_G$ con esas marginales es el estado de
 Gibbs de un hamiltoniano local $K=-\ln\rho_G$, e invariante por la inversión temporal (demostrado). Un \emph{observador} es una
 región $A$ con su hamiltoniano modular $K_A=-\ln\rho_A$, y su \emph{tiempo} es el parámetro del flujo $e^{-iK_As}$. De ahí salen,
 sin más hipótesis: conos de propagación cuyo soporte es la bola del grafo, de modo que el flujo reconstruye la distancia
@@ -46,7 +46,7 @@ sin más hipótesis: conos de propagación cuyo soporte es la bola del grafo, de
 pequeñas, y para ellos la lectura es aproximada); un lapso local que crece desde el borde de la región, como en
 Bisognano--Wichmann (numérico); relojes de dos observadores que, a umbral pequeño, se relacionan por el cociente de las medias
 geométricas de sus lapsos (demostrado para la parte isótropa de primeros vecinos de sus hamiltonianos modulares, que es la de los
-datos sin flujo; con los términos de largo alcance, solo en una ventana de umbrales, numérico); y la ausencia de toda flecha: lo que se calcula es par en el tiempo modular
+datos de la recta isótropa; con los términos de largo alcance, solo en una ventana de umbrales, numérico); y la ausencia de toda flecha: lo que se calcula es par en el tiempo modular
 (demostrado). La flecha aparece con un cuarto ingrediente, la memoria: si el observador, tras cada paso $\tau$ de su reloj, olvida
 todo lo que no está en las vistas de arista de su región, la entropía crece en la divergencia relativa olvidada, con el mismo sentido para
 $\pm\tau$ (demostrado). El primer olvido no depende de $\tau$ y borra de golpe la correlación con el complemento; la flecha que
@@ -57,14 +57,15 @@ por la información mutua con el complemento más dos divergencias pequeñas (de
 (numérico, tres tamaños); el estado factorizado en que se alcanza atrae localmente salvo para valores resonantes del paso, y
 globalmente si los datos tienen coherencia transversal, la sucesión no se acerca al borde y el paso es pequeño (demostrado); la
 segunda condición se reduce a una propiedad de los datos, comprobada numéricamente en direcciones muestreadas y certificada por
-ordenador en un anillo de 8 sitios sin holonomía, y la tercera se comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
+ordenador en un anillo de 8 sitios, y la tercera se comprueba sobre la sucesión; con datos clásicos hay otros puntos fijos (demostrado). A $\tau$ pequeño, el salto es $\frac12\tau^2g_\perp+O(\tau^3)$, con $g_\perp$ la información de Fisher de
 Kubo--Mori de la velocidad del reloj, $-i[K_A,\rho]$, ortogonal a la familia de máxima entropía de las vistas (demostrado;
 comprobado en anillos de 8, 10 y 12 sitios a menos de $10^{-3}$). Con una memoria extendida a todas las aristas, el primer paso es
 suave en $\tau$ y $g_\perp$ solo recibe la parte de $K$ que no está en $K_A$ ni en $K_{\bar A}$, el término de información mutua
 (demostrado), que se concentra en el horizonte (interpretación); la correlación con el complemento se borra en unos pocos pasos, y
-después el ritmo es el de la memoria local (numérico, tres tamaños). Si todas las holonomías son $0$ o $\pi$, el salto es par en $\tau$ en todos los pasos (demostrado). La
-holonomía de los datos no hace falta para nada de esto: en los relojes, en las cantidades entrópicas y en el primer paso de olvido actúa casi como un
-cambio de temperatura, y su efecto en el ritmo cuasiestacionario de producción de entropía no es robusto con el tamaño (numérico). El resultado es una teoría con cuatro postulados ---datos, máxima entropía, reloj modular y
+después el ritmo es el de la memoria local (numérico, tres tamaños); el salto es par en $\tau$ en todos los pasos (demostrado). En
+un apéndice se admiten ejes girados de arista en arista, con \emph{holonomía}, un giro neto alrededor de los ciclos del grafo: no rompe la inversión
+temporal, en los relojes y en las cantidades entrópicas actúa casi como un cambio de temperatura, y su efecto en el ritmo
+cuasiestacionario de producción de entropía no es robusto con el tamaño (numérico); no hace falta para nada de lo anterior. El resultado es una teoría con cuatro postulados ---datos, máxima entropía, reloj modular y
 memoria--- en la que el tiempo es una definición cuyas propiedades ---conos, distancia, lapso, relación entre relojes--- son
 teoremas, y la flecha, la no invertibilidad de la memoria del observador.
 \end{abstract}
@@ -79,8 +80,9 @@ que no los contienen? Los datos que usamos son vistas locales: en cada arista de
 No hay hamiltoniano dinámico, ni espaciotiempo, ni condición inicial especial. La respuesta que defendemos aquí tiene cuatro
 postulados.
 
-\begin{postulado}[datos]\label{P:datos} Un grafo $G=(V,E)$, un qubit por vértice y, en cada arista, una marginal de dos qubits;
-las marginales son compatibles, es decir, son las de algún estado global.\end{postulado}
+\begin{postulado}[datos]\label{P:datos} Un grafo $G=(V,E)$, un qubit por vértice y, en cada arista, una marginal de dos qubits
+invariante por las rotaciones comunes de los dos qubits alrededor de $z$; las marginales son compatibles, es decir, son las de algún
+estado global.\end{postulado}
 
 \begin{postulado}[inferencia]\label{P:inferencia} El estado es el de máxima entropía con esas marginales,
 $\rho_G$.\end{postulado}
@@ -118,20 +120,12 @@ una inversión temporal que lo deja todo invariante. El sentido aparece cuando e
 periódicamente lo que sabe de su región en el mismo tipo de perspectivas locales con el que se empezó (\ref{P:memoria}): cada resumen pierde
 información, y la pérdida acumulada es una entropía que solo crece.
 
-\paragraph{El papel de la holonomía.} Las perspectivas de \ref{P:datos} no tienen por qué usar los mismos ejes en todas las aristas.
-En las que consideramos, cada arista dice, además de la intensidad de la correlación, en qué ángulo están girados los ejes
-transversales de un qubit respecto de los del otro. A lo largo de un camino esos giros se componen, y al cerrar un ciclo pueden no
-deshacerse: la \emph{holonomía} del ciclo es el giro neto que queda (sección~\ref{sec:datos}). Ninguna arista sola la ve, porque
-un giro en una arista se quita eligiendo bien los ejes de sus dos qubits; solo la ve quien recorre el ciclo entero. Es el análogo en
-red de un flujo de Aharonov--Bohm, o, en lenguaje de magnetismo, de un giro de Dzyaloshinskii--Moriya acumulado alrededor del ciclo.
-La incluimos por dos razones. La primera es generalidad: son los datos más generales de dos qubits invariantes por rotaciones
-alrededor de $z$, y una teoría que solo funcionara con ejes alineados sería menos convincente. La segunda es que la holonomía es la
-candidata natural a romper la simetría del tiempo: una circulación alrededor de un ciclo distingue un sentido de giro, y podría
-haber distinguido también un sentido del tiempo. El resultado es que no lo hace. La holonomía es invariante por la inversión
-temporal del modelo (Lema~\ref{lem:simetrias}), así que no puede dar una flecha; en los relojes actúa como un cambio de temperatura
-(sección~\ref{sec:holonomia-reloj}), y en la producción de entropía sus efectos son de tamaño finito
-(sección~\ref{sec:numeros-flecha}). Por eso la teoría mínima de la sección~\ref{sec:minima} no la necesita, y por eso la mantenemos
-en todo el texto: es el caso que pone a prueba que no se necesite.
+\paragraph{Sin holonomía.} Las perspectivas de \ref{P:datos} podrían usar ejes distintos en cada arista, de modo que al
+recorrer un ciclo quedara un giro neto, una \emph{holonomía}, análoga a un flujo de Aharonov--Bohm. En el cuerpo del texto los ejes
+están alineados y no hay holonomía. El apéndice~\ref{sec:holonomia} admite holonomías cualesquiera, que eran las candidatas naturales a
+romper la simetría del tiempo, porque una circulación alrededor de un ciclo distingue un sentido de giro, y muestra que no lo hacen: la
+holonomía es invariante por la inversión temporal del modelo, en los relojes actúa casi como un cambio de temperatura, y en la
+producción de entropía sus efectos son de tamaño finito. La teoría mínima no la necesita.
 
 \paragraph{Qué es conocido.} Que el estado de máxima entropía con unas medias es un estado de Gibbs es el principio de Jaynes
 \cite{jaynes57}, y que la entropía inferida tiene un mínimo en el instante de la inferencia y crece si se reinfiere es su lectura
@@ -154,13 +148,14 @@ observador y el resumen, sus vistas de arista.
 \paragraph{Qué es nuevo aquí.} Lo nuevo no es ninguna de esas piezas, sino su combinación en un modelo de red concreto, sin
 dinámica, y lo que de ella se demuestra o se calcula. La ley $\Delta S=\frac12\tau^2g_\perp$ es una consecuencia directa de la
 geometría de \cite{balian86} aplicada a este protocolo; lo propio de este trabajo es: el orden exacto del primer conmutador en un
-camino (números de Jacobsthal) y la ley de relojes por medias geométricas; que el modelo no tiene flecha ni sentido de giro, aun con
+camino (números de Jacobsthal) y la ley de relojes por medias geométricas; que el modelo no tiene flecha, ni sentido de giro con
 holonomía; que con la memoria propia del observador la correlación con el complemento se olvida de golpe y la flecha que sigue vive
 dentro de su región, con el mismo ritmo que una memoria que recordara también el horizonte; que la flecha existe porque el reloj del
 observador lleva información de fuera de su región que su memoria no puede guardar, y que con reloj y memoria inferidos solo de los
 datos de la región no la hay; que con la memoria extendida, en el primer paso, la velocidad proyectada se anula y $g_\perp$ es la del
 operador de información mutua; que con un reloj que se actualiza la flecha está acotada y la sucesión converge al estado
-factorizado $\sigma_0\otimes\bar\sigma_0$, con una hipótesis sobre los datos certificada por ordenador en un caso; y que la holonomía de los datos no interviene.
+factorizado $\sigma_0\otimes\bar\sigma_0$, con una hipótesis sobre los datos certificada por ordenador en un caso; y que la holonomía de los datos no interviene
+(apéndice~\ref{sec:holonomia}).
 
 \paragraph{Convenciones.} Cada afirmación lleva su estado: \emph{demostrado}, \emph{numérico} (calculado en los casos que se
 indican) o \emph{interpretación}. Las palabras «horizonte», «lapso» y «tiempo» son nombres de objetos definidos aquí, no
@@ -183,51 +178,32 @@ $X,Y,Z$, definimos en cada arista
 \]
 con $B_{j\to i}=-B_{i\to j}$. Los datos (\ref{P:datos}) son, en cada arista, las medias
 \begin{equation}\label{eq:datos}
-  \ev{A_e}=2v_\perp\cos\phi_e,\qquad \ev{B_e}=2v_\perp\sin\phi_e,\qquad \ev{C_e}=v_z,
+  \ev{A_e}=2v_\perp\cos\phi_e,\qquad \ev{B_e}=2v_\perp\sin\phi_e,\qquad \ev{C_e}=v_z,\qquad \ev{Z_i}=\ev{Z_j}=0,
 \end{equation}
-con $\phi_{j\to i}=-\phi_{i\to j}$. Para leerlos conviene la notación $\sigma^\pm=\frac12(X\pm iY)$, con la que
+con $\phi_{j\to i}=-\phi_{i\to j}$. Una marginal de dos qubits invariante por las rotaciones comunes alrededor de $z$ tiene cinco
+parámetros reales, $\ev{Z_i}$, $\ev{Z_j}$, $\ev{Z_iZ_j}$ y la parte real e imaginaria de $\ev{\sigma^+_i\sigma^-_j}$, así que
+\eqref{eq:datos} la determina: los datos de \ref{P:datos} son las marginales sin magnetización. Para leerlos conviene la notación $\sigma^\pm=\frac12(X\pm iY)$, con la que
 $\sigma^+_i\sigma^-_j=\frac14\big[(X_iX_j+Y_iY_j)-i(X_iY_j-Y_iX_j)\big]$, y los datos \eqref{eq:datos} equivalen a
 \begin{equation}\label{eq:coherencia}
-  \ev{\sigma^+_i\sigma^-_j}=-\tfrac12v_\perp e^{i\phi_e},\qquad\ev{Z_iZ_j}=-v_z .
+  \ev{\sigma^+_i\sigma^-_j}=-\tfrac12v_\perp e^{i\phi_e},\qquad\ev{Z_iZ_j}=-v_z,\qquad\ev{Z_i}=\ev{Z_j}=0 .
 \end{equation}
 $v_\perp$ es la intensidad de la correlación transversal (la coherencia de intercambio de una excitación entre $i$ y $j$), $\phi_e$
 su fase, y $v_z$ la correlación longitudinal. Con $v_\perp=v_z=v$ y $\phi_e=0$, la marginal es el estado de Werner
 $\frac14(I-v\,\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j)$, invariante por las rotaciones comunes de los dos qubits y
-anticorrelacionado en todas las direcciones; llamamos a ese caso la \emph{recta isótropa}. Con $\phi_e\neq0$, la marginal es ese mismo
-estado de Werner después de girar los ejes del qubit $j$ un ángulo $\phi_e$ alrededor de $z$: el giro multiplica $\sigma^-_j$ por
-una fase y no cambia ninguna otra cosa. Cada arista, pues, dice dos cosas: cuánto están correlacionados sus qubits, y con qué
-desalineación de ejes. El operador $B_e=(\boldsymbol\sigma_i\times\boldsymbol\sigma_j)_z$ es la componente $z$ del producto
-vectorial, el término de Dzyaloshinskii--Moriya del magnetismo \cite{dzyaloshinsky,moriya}: es él quien lleva la fase.
+anticorrelacionado en todas las direcciones; llamamos a ese caso la \emph{recta isótropa}. Con $\phi_e\neq0$, la marginal es ese
+mismo estado de Werner después de girar los ejes del qubit $j$ un ángulo $\phi_e$ alrededor de $z$. El operador
+$B_e=(\boldsymbol\sigma_i\times\boldsymbol\sigma_j)_z$ es la componente $z$ del producto vectorial, el término de
+Dzyaloshinskii--Moriya del magnetismo \cite{dzyaloshinsky,moriya}: es él quien lleva la fase.
 
-\paragraph{Gauge y holonomía.} Los ejes transversales de cada qubit son una convención: nada obliga a medir $X$ e $Y$ en una
-orientación y no en otra girada alrededor de $z$. Cambiar esa convención en el qubit $j$ es aplicar la rotación
-$e^{-i\alpha Z_j/2}$, que multiplica $\sigma^-_j$ por $e^{\pm i\alpha}$ y cambia $\phi_e$ en $\pm\alpha$ en todas las aristas que
-tocan $j$, con el signo de la orientación. Dos conjuntos de datos que difieren en una de esas rotaciones describen la misma física con
-otras convenciones: sus estados compatibles se corresponden por una unitaria de producto, con las mismas entropías de todas las
-regiones. Las rotaciones locales son, en este sentido, un \emph{gauge}, y las fases $\phi_e$ son las componentes de una conexión
-U(1) discreta en el grafo.
-
-Lo que no depende de la convención es el giro neto alrededor de un ciclo $C$,
-\[
-  \Theta_C=\sum_{e\in C}\pm\phi_e\pmod{2\pi},
-\]
-la \emph{holonomía} de $C$, con el signo de la orientación de cada arista respecto del recorrido: al cambiar los ejes de un vértice
-del ciclo, la arista que entra y la que sale cambian en cantidades opuestas. En un árbol, que no tiene ciclos, todas las fases se
-pueden quitar a la vez, y los datos son equivalentes a los de la recta isótropa con ejes alineados. En un grafo con ciclos no: si
-$\Theta_C\neq0$, no hay ninguna elección de ejes en la que todas las aristas del ciclo estén alineadas. Las perspectivas son
-\emph{localmente} consistentes ---cada arista por separado es un estado de Werner con otros ejes--- y \emph{globalmente} torcidas.
-En el anillo de $n$ sitios hay un solo ciclo y una sola holonomía, que escribimos $\Theta$ y que por un gauge se puede repartir
-uniformemente, $\phi_e=\Theta/n$; la llamamos también \emph{flujo}, por la analogía con el flujo magnético que atraviesa un anillo
-en el efecto de Aharonov--Bohm, donde tampoco hay campo en el anillo y solo cuenta la fase acumulada en una vuelta.
-
-\paragraph{La holonomía no rompe la inversión temporal.} La analogía con el flujo magnético tiene un límite que importa aquí. Un
-flujo magnético rompe la invariancia por inversión temporal de una partícula cargada; esta holonomía no rompe la del modelo. La
-inversión temporal de espines, $\Tinv=(iY)^{\otimes N}\mathcal K$, invierte los tres espines de cada qubit, y por tanto deja fijo
-todo producto de dos de ellos: $A_e$, $C_e$ y también $B_e=(\boldsymbol\sigma_i\times\boldsymbol\sigma_j)_z$. Los datos con
-cualquier holonomía son invariantes por $\Tinv$. Lo que la holonomía rompe es otra cosa: la conjugación compleja sola,
-$\mathcal K$, o la reflexión del ciclo, que cambian $\Theta$ por $-\Theta$. Por eso la holonomía distingue un sentido de giro, pero
-no un sentido del tiempo, y es la razón última de que no pueda dar una flecha (Proposiciones~\ref{prop:simetria}
-y~\ref{prop:olvido}).
+\paragraph{Ejes alineados.} Los ejes transversales de cada qubit son una convención, y cambiarlos en un vértice cambia las fases de
+las aristas que lo tocan. Lo único que no depende de la convención es el giro neto alrededor de cada ciclo, la \emph{holonomía}
+(apéndice~\ref{sec:holonomia}); si todas son nulas ---en particular, en un árbol---, hay una elección de ejes con $\phi_e=0$ en todas
+las aristas. \emph{En el cuerpo del texto suponemos holonomías nulas y usamos esos ejes}: $\phi_e=0$ y
+$\ev{B_e}=0$ en todas las aristas, y los datos son $(v_\perp,v_z)$ en cada arista. Es una restricción de los datos, no un
+postulado. Las demostraciones de la flecha no la usan, salvo el salto par paso a paso (Corolario~\ref{cor:par}, a través de la
+simetría $P$ del Lema~\ref{lem:simetrias}(c)) y el certificado de la Proposición~\ref{prop:certificado}. En el tiempo la usa la ley de
+relojes por medias geométricas, a través de la forma isótropa de los $K_A$ en la recta isótropa (Lema~\ref{lem:simetrias}(b)). El
+apéndice~\ref{sec:holonomia} trata el caso general y dice qué resultados valen en él.
 
 \paragraph{Compatibilidad.} Los datos son compatibles si existe un estado de $N$ qubits con las medias \eqref{eq:datos}. No todos
 lo son: el entrelazamiento es monógamo, y un qubit no puede estar fuertemente anticorrelacionado a la vez con muchos vecinos que
@@ -235,10 +211,10 @@ además lo estén entre sí. El ejemplo más simple es el triángulo en la recta
 $\boldsymbol S^2=9+2\sum_{i<j}\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j\ge3$ (el espín total de tres qubits es al menos $\frac12$),
 luego $-9v=\sum_{i<j}\ev{\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j}\ge-3$ y $v\le\frac13$, aunque cada arista por separado admitiría
 hasta $v=1$ (el singlete). El conjunto compatible es convexo y contiene $v_\perp=v_z=0$ (el estado maximalmente mixto). En la recta
-isótropa definimos $\vmax(\Theta)$ como el mayor $v$ compatible: mide cuánta correlación local admite el pegado.
+isótropa definimos $\vmax$ como el mayor $v$ compatible: mide cuánta correlación local admite el pegado.
 
-\begin{lema}[$\vmax$ en el anillo sin flujo]\label{lem:vmax}
-En el anillo de $n$ sitios con $\Theta=0$ y en la recta isótropa, $\vmax=-E_0/(3n)$, con $E_0$ la energía fundamental de
+\begin{lema}[$\vmax$ en el anillo]\label{lem:vmax}
+En el anillo de $n$ sitios y en la recta isótropa, $\vmax=-E_0/(3n)$, con $E_0$ la energía fundamental de
 $H=\sum_i\boldsymbol\sigma_i\cdot\boldsymbol\sigma_{i+1}$, y todo $v\in[0,\vmax]$ es compatible.
 \end{lema}
 
@@ -251,12 +227,8 @@ alcanza $v=-E_0/(3n)$. Mezclándolo con $I/2^n$ se obtiene todo $v$ menor.
 \end{proof}
 
 El estado que alcanza $\vmax$ es el fundamental de un hamiltoniano de Heisenberg que no se ha postulado: sale de pedir la máxima
-correlación compatible. Con flujo, el mismo $v$ está más cerca del borde del conjunto compatible: a $v$ fijo, el multiplicador global de la máxima
-entropía crece con $\Theta$ cerca de $\vmax$ (en el anillo de 10, a $0{,}9\,\vmax(0)$, el lapso global de la sección~\ref{sec:observadores} es un
-$2{,}4$\,\% mayor con $\Theta=\pi/2$ y un $4{,}7$\,\% con $\Theta=\pi$; numérico). La torsión global de las perspectivas cuesta
-correlación: la holonomía frustra el pegado (interpretación). El efecto es propio de la región cercana a $\vmax$: lejos de ella
-la renormalización es casi nula (sección~\ref{sec:holonomia-reloj}). Usaremos $\vmax(0)=0{,}608516$, $0{,}602060$ y $0{,}598599$ en los anillos de 8, 10 y 12 (numérico), y daremos $v$
-como fracción de $\vmax(0)$.
+correlación compatible. Usaremos $\vmax=0{,}608516$, $0{,}602060$ y $0{,}598599$ en los anillos de 8, 10 y 12 (numérico), y
+daremos $v$ como fracción de $\vmax$.
 
 \subsection{Máxima entropía}
 
@@ -287,7 +259,9 @@ Aplicado a los datos \eqref{eq:datos} con $(v_\perp,v_z)$ en el interior del con
 \[
   \rho_G=\frac{e^{-K}}{\tr e^{-K}},\qquad K=-\sum_e\big(x^A_eA_e+x^B_eB_e+x^C_eC_e\big)+\text{cte},
 \]
-y $K$ es una suma de términos de arista: \emph{la localidad del hamiltoniano modular es una consecuencia de que los datos sean
+sin términos de un sitio: los multiplicadores de los $Z_j$ son nulos por la inversión temporal (Lema~\ref{lem:simetrias}(a)), de modo
+que las ligaduras $\ev{Z_j}=0$ no están activas y $\rho_G$ es también el estado de máxima entropía con solo las medias de $A_e$, $B_e$ y
+$C_e$. Así, $K$ es una suma de términos de arista: \emph{la localidad del hamiltoniano modular es una consecuencia de que los datos sean
 locales}. Los multiplicadores $x_e$ hacen de temperaturas inversas por arista: fijan cuánto pesa en $\rho_G$ cada correlación pedida.
 Llamamos a $K$ \emph{hamiltoniano modular} de $\rho_G$, con el nombre de la teoría de Tomita--Takesaki, en la que $\rho^{is}$
 genera el grupo modular del estado; en dimensión finita no es más que $-\ln\rho$. No es un hamiltoniano dinámico: no se ha
@@ -298,15 +272,19 @@ y el estado es, por construcción, su estado de equilibrio a temperatura 1.
 (a) $\rho_G$ es invariante por la rotación global alrededor de $z$ y por la inversión temporal $\Tinv=(iY)^{\otimes N}\mathcal K$,
 con $\mathcal K$ la conjugación compleja en la base de $Z$; $\Tinv$ cambia el signo de $X$, $Y$ y $Z$ y deja fijos $A_e$, $B_e$ y
 $C_e$.
-(b) En la recta isótropa y sin holonomía, $\rho_G$ es invariante por SU(2), y en el anillo
+(b) En la recta isótropa, $\rho_G$ es invariante por SU(2), y en el anillo
 $\rho_G=e^{-bH}/\tr e^{-bH}$, con $H$ el del Lema~\ref{lem:vmax} y $b\ge0$ el multiplicador por arista.
+(c) $\rho_G$ es invariante por el giro $P=X^{\otimes N}$ de ángulo $\pi$ alrededor de $x$, que fija $A_e$ y $C_e$ y cambia el signo
+de $B_e$ y $Z_j$; los multiplicadores $x^B_e$ son nulos.
 \end{lema}
 
 \begin{proof}
 (a) $\mathcal K$ fija $X$ y $Z$ y cambia el signo de $Y$; $(iY)$ fija $Y$ y cambia el de $X$ y $Z$. Así $\Tinv$ cambia el signo de
-las tres, y los productos de dos de ellas, $A_e$, $B_e$ y $C_e$ (el coeficiente de $B_e$ es real), quedan fijos. Si $\rho$ tiene
-las medias \eqref{eq:datos}, $\Tinv\rho\Tinv^{-1}$ también, con la misma entropía; por la unicidad del Lema~\ref{lem:maxent},
-$\Tinv\rho_G\Tinv^{-1}=\rho_G$. Igual con la rotación global, que fija $A_e$, $B_e$ y $C_e$.
+las tres, y los productos de dos de ellas, $A_e$, $B_e$ y $C_e$ (el coeficiente de $B_e$ es real), quedan fijos; $\ev{Z_j}=0$ se
+conserva. Si $\rho$ tiene las medias \eqref{eq:datos}, $\Tinv\rho\Tinv^{-1}$ también, con la misma entropía; por la unicidad del
+Lema~\ref{lem:maxent}, $\Tinv\rho_G\Tinv^{-1}=\rho_G$, y $K$ es invariante por $\Tinv$: como $\Tinv$ cambia el signo de $Z_j$ y fija
+los demás operadores, por la independencia lineal sus multiplicadores son nulos. Igual con la rotación global, que fija $A_e$,
+$B_e$, $C_e$ y $Z_j$.
 (b) Sea $\bar\rho=\int U^{\otimes N}\rho_GU^{\dagger\otimes N}dU$ el promedio sobre SU(2). Con $\phi_e=0$ y $v_\perp=v_z=v$, los
 datos son $\ev{XX+YY}=-2v$, $\ev{ZZ}=-v$ y $\ev{B_e}=0$ en cada arista, luego $\ev{\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j}=-3v$.
 El promedio conserva ese producto escalar, hace isótropa la marginal (luego $\ev{XX}=\ev{YY}=\ev{ZZ}=-v$, que cumple los datos) y
@@ -317,29 +295,15 @@ $C_e$ a $-\frac13\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j$ y $B_e$ a $0$, as�
 $\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j=-A_e-C_e$; por la independencia lineal de los $A_e,B_e,C_e$ de todas las aristas,
 $x^A_e=x^C_e$ y $x^B_e=0$: $K=\sum_e x_e\,\boldsymbol\sigma_i\cdot
 \boldsymbol\sigma_j+\text{cte}$. En el anillo, la invariancia por traslación de los datos y la unicidad dan $x_e=b$.
+(c) $P$ fija los datos, porque $\ev{B_e}=\ev{Z_j}=0$; por la unicidad, $P\rho_GP=\rho_G$, y $K$ es invariante por $P$. Como $P$ cambia el
+signo de los $B_e$ y fija los demás operadores de $K$, por la independencia lineal $x^B_e=0$.
 \end{proof}
 
-En el anillo sin flujo, pues, $\rho_G$ es el antiferromagneto de Heisenberg a temperatura $1/b$, y $b\to\infty$ cuando
+En el anillo, pues, $\rho_G$ es el antiferromagneto de Heisenberg a temperatura $1/b$, y $b\to\infty$ cuando
 $v\to\vmax$. En efecto, $u(b)=\ev H_b$ es continua y estrictamente decreciente, $u'(b)=-\operatorname{var}_b(H)<0$, mayor que $E_0$
 para todo $b$ finito (un estado de rango completo tiene peso fuera del espacio fundamental) y con límite $E_0$ cuando $b\to\infty$;
 como $\ev H_b=-3nv$, todo $b$ finito da $v<\vmax$, y $v\to\vmax$ exige $b\to\infty$, donde $\rho_G$ tiende al estado fundamental
-(único en el anillo par). Con flujo uniforme $\Theta$ en el anillo, la invariancia por
-traslación da $x_e=(x^A,x^B,x^C)$ igual en todas las aristas, con $x^B/x^A=\tan(\Theta/n)$ exactamente para $\Theta=0,\pi$ y
-separado de ese valor para otros $\Theta$ (con $\Theta=\pi/2$ y $n=10$: $0{,}158385$, $0{,}158552$ y $0{,}173680$ a
-$0{,}3$, $0{,}6$ y $0{,}9\,\vmax(0)$, frente a $\tan(\pi/20)=0{,}158384$; numérico). Esa \emph{renormalización} de los
-multiplicadores es lo único que la holonomía añade al estado además de la torsión misma: las fases se pueden repartir por un gauge,
-pero su suma $\Theta$ no se quita, y sin renormalización $K$ sería el de $\Theta=0$ con una torsión $\Theta$ en el contorno del
-anillo.
-
-La igualdad para $\Theta=0,\pi$ se demuestra así. Con $\Theta\in\{0,\pi\}$ hay un gauge con todas las fases en $\{0,\pi\}$
-(en el anillo, $\phi_e=0$ salvo en una arista, con $\phi_e=\Theta$), en el que $\ev{B_e}=0$; el giro $P=X^{\otimes N}$, que fija
-$A_e$ y $C_e$ y cambia el signo de $B_e$, deja fijos esos datos, y por la unicidad $\rho_G$: ahí los multiplicadores de los $B_e$
-son nulos. El gauge que vuelve a las fases uniformes $\Theta/n$ gira el par $(A_e,B_e)$ de cada arista el ángulo que suma a su fase,
-$\Theta/n$ o $\Theta/n-\Theta$, y con él los multiplicadores: $x^B/x^A=\tan(\Theta/n)$ en todas las aristas, porque
-$\tan(\Theta/n-\pi)=\tan(\Theta/n)$. Se entiende así (interpretación): si los
-multiplicadores fueran solo el giro de los del caso sin flujo, $K$ sería un Heisenberg girado, y sus marginales tendrían una
-correlación menor que la pedida, porque la torsión frustra el estado; la máxima entropía compensa reforzando los multiplicadores, es
-decir, enfriando. Esa es la intuición de que, en lo que sigue, la holonomía actúe casi como un cambio de temperatura.
+(único en el anillo par).
 
 %=====================================================================
 \section{El tiempo}\label{sec:tiempo}
@@ -376,19 +340,21 @@ contenida en $A$ es
   J^A_{xy}(e)\big[2\big(e^{i\theta^A_e}\sigma^-_i\sigma^+_j+e^{-i\theta^A_e}\sigma^+_i\sigma^-_j\big)\big]+J^A_z(e)Z_iZ_j,
   \qquad\sigma^\pm=\tfrac12(X\pm iY),
 \end{equation}
-con $J^A_{xy}(e)\ge0$, una amplitud de intercambio con su fase $\theta^A_e$, y una amplitud longitudinal. Es la misma forma que
+con $J^A_{xy}(e)\ge0$, una amplitud de intercambio con su fase $\theta^A_e$, y una amplitud longitudinal. $\rho_A$ es también
+invariante por $P$ (Lema~\ref{lem:simetrias}(c)), que es un producto de unitarias de un sitio, y $K_A$ no tiene términos $B_e$:
+$\theta^A_e\in\{0,\pi\}$. Las fases genéricas aparecen con holonomía (apéndice~\ref{sec:holonomia}). Es la misma forma que
 los términos de $K$, pero con coeficientes propios del observador: $K_A$ no es la restricción de $K$ a $A$, porque al trazar el
 complemento se reorganizan las correlaciones. Llamamos \emph{lapso} del observador en la arista $e$ a
 \begin{equation}\label{eq:lapso}
   L^A(e)=\tfrac13\big(2J^A_{xy}(e)+J^A_z(e)\big).
 \end{equation}
-Sin flujo y en la recta isótropa, $J^A_{xy}=J^A_z$ y $L^A(e)$ es el coeficiente de $\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j$ en
+En la recta isótropa, $J^A_{xy}=J^A_z$ y $L^A(e)$ es el coeficiente de $\boldsymbol\sigma_i\cdot\boldsymbol\sigma_j$ en
 $K_A$; en el anillo, $L^V(e)=b$. El nombre viene de la relatividad general, donde el lapso $N$ convierte el tiempo coordenado en
 tiempo propio, $d\tau=N\,dt$: aquí $K_A\approx\sum_eL^A(e)h_e$, y una arista con lapso grande evoluciona deprisa por unidad de $s$.
 El lapso mide, arista a arista, a qué ritmo corre el reloj del observador respecto de la dinámica local de ese término. $K_A$ no es estrictamente de primeros vecinos, pero en los casos calculados su parte de primeros
 vecinos lleva más del 99,5\,\% de su norma de Hilbert--Schmidt (Tabla~\ref{tab:lapsos}; numérico).
 
-\subsection{Sin quiralidad y sin sentido}\label{sec:sinflecha-reloj}
+\subsection{Sin sentido del tiempo}\label{sec:sinflecha-reloj}
 
 Sean $Z_j(s)=e^{-iK_As}Z_je^{iK_As}$ y
 \[
@@ -401,32 +367,20 @@ Lieb--Robinson \cite{lieb}, y la usamos con la traza normalizada (temperatura in
 estado. El parche es el análogo del cono de luz futuro de $j$, y la llegada, el tiempo en que la señal alcanza $k$.
 
 \begin{proposicion}[simetría de las llegadas]\label{prop:simetria}
-(a) Sea $\rho$ un estado de $N$ qubits invariante por $\Tinv$ y $A$ una región con $\rho_A$ invertible. Entonces
+Sea $\rho$ un estado de $N$ qubits invariante por $\Tinv$ y $A$ una región con $\rho_A$ invertible. Entonces
 $N^A_{jk}(s)=N^A_{jk}(-s)=N^A_{kj}(s)$ para todo $s$ y todo par, y $t_A(j\to k)=t_A(k\to j)$ para todo umbral. En particular vale
-para $\rho_G$ con cualesquiera datos, también con holonomía.
-(b) En el anillo con flujo uniforme $\Theta$, sea $r$ una reflexión del anillo que deja fijo el arco $A$ (como conjunto). Entonces
-$N^A_{jk}(s)=N^A_{r(j)r(k)}(s)$ y $t_A(j\to k)=t_A(r(j)\to r(k))$: la señal que sale de $j$ en un sentido llega a la vez que la que
-sale del sitio espejo $r(j)$ en el sentido contrario.
+para $\rho_G$.
 \end{proposicion}
 
 \begin{proof}
-(a) La traza parcial conmuta con $\Tinv$, luego $\rho_A$ y $K_A$, función real de $\rho_A$, son invariantes por su restricción
+La traza parcial conmuta con $\Tinv$, luego $\rho_A$ y $K_A$, función real de $\rho_A$, son invariantes por su restricción
 $\Tinv_A$. Como $\Tinv_AZ_j\Tinv_A^{-1}=-Z_j$ y $\Tinv_Ae^{-iK_As}\Tinv_A^{-1}=e^{iK_As}$, se tiene
 $\Tinv_A[Z_j(s),Z_k]\Tinv_A^{-1}=[Z_j(-s),Z_k]$, y la conjugación antiunitaria conserva la norma: $N^A_{jk}(s)=N^A_{jk}(-s)$. Además
 $[Z_j(-s),Z_k]=e^{iK_As}[Z_j,Z_k(s)]e^{-iK_As}$, de donde $N^A_{jk}(-s)=N^A_{kj}(s)$ para cualquier $\rho$.
-(b) Sea $R$ la unitaria que permuta los sitios según $r$. Invierte la orientación de todas las aristas, así que fija $A_e$ y
-$C_e$ y lleva los datos con fase $\phi_e$ a datos con fase $-\phi_e$. La conjugación compleja $\mathcal K$ fija $X$ y $Z$ y cambia
-el signo de $Y$: fija $A_e$ y $C_e$, cambia el signo de $B_e$ y también lleva $\phi_e$ a $-\phi_e$. El antiunitario $R\mathcal K$
-deja fijos los datos, y por la unicidad del Lema~\ref{lem:maxent} deja fijo $\rho_G$. Como $r(A)=A$, la traza parcial conmuta con
-$R\mathcal K$, y $\rho_A$ y $K_A$ son invariantes por su restricción. Esta lleva $Z_j$ a $Z_{r(j)}$ y $e^{-iK_As}$ a $e^{iK_As}$,
-luego $N^A_{jk}(s)=N^A_{r(j)r(k)}(-s)$, que por (a) es $N^A_{r(j)r(k)}(s)$.
 \end{proof}
 
-Con holonomía, $K_A$ tiene fases y podría distinguir un sentido de giro; por (b) no lo hace: $\Theta$ distingue un sentido de giro
-en los datos, pero la reflexión, que lo invierte, compuesta con la conjugación compleja, que lo vuelve a invertir, es una simetría
-del observador. La reciprocidad de (a) se comprueba numéricamente: en el anillo de 10 con $\Theta=\pi/2$, $v=0{,}9$ y
-$0{,}97\,\vmax(0)$ y un arco de 5 sitios, $\max|t_A(j\to k)-t_A(k\to j)|$ es menor que $2\times10^{-13}$, la precisión con que se
-localiza la llegada (numérico).
+La señal de $j$ a $k$ tarda lo mismo que la de $k$ a $j$, y lo que se calcula con el reloj de un observador no distingue $s$ de $-s$.
+Con holonomía, $K_A$ tiene fases y podría distinguir además un sentido de giro; no lo hace (Proposición~\ref{prop:giro}).
 
 \subsection{Conos y distancia}\label{sec:conos}
 
@@ -482,11 +436,10 @@ Con $J_{xy}\equiv0$ ($v_\perp=0$), $K$ es diagonal en la base de $Z$, $N\equiv0$
 exactamente de primeros vecinos, así que el Corolario~\ref{cor:distancia} se le aplica. Su flujo no mueve $\rho_G$, pero $N_{jk}$,
 con la traza normalizada, no depende del estado: es una propiedad del generador, y lo que dice es que la distancia está escrita en
 $K$, no que la vea un observador. Los $K_A$ de las regiones no lo son, y para
-ellos la lectura de la distancia es aproximada. En el anillo de 10 sin flujo, el
+ellos la lectura de la distancia es aproximada. En el anillo de 10, el
 frente $\{j:N_{0j}(s)>0{,}04\}$ avanza con una velocidad proporcional a $b$: $1{,}124$, $2{,}330$ y $5{,}382$ sitios por unidad
-de $s$ con $b=0{,}164$, $0{,}348$ y $0{,}805$ ($v/\vmax=0{,}3$, $0{,}6$ y $0{,}9$), es decir entre $6{,}7$ y $6{,}8$ en unidades de $bs$, y con
-$v\le0{,}6\,\vmax$ las llegadas no cambian con $\Theta\in\{0,\pi/2,\pi\}$ en una malla de paso $0{,}05$ (numérico). En los anillos de
-6, 8 y 10, con el $K$ de la máxima entropía a $0{,}5\,\vmax(0)$ y $\Theta=0$ o $\pi/2$, $\dmod=d$ en todos los pares, y el complejo
+de $s$ con $b=0{,}164$, $0{,}348$ y $0{,}805$ ($v/\vmax=0{,}3$, $0{,}6$ y $0{,}9$), es decir entre $6{,}7$ y $6{,}8$ en unidades de
+$bs$ (numérico). En los anillos de 6, 8 y 10, con el $K$ de la máxima entropía a $0{,}5\,\vmax$, $\dmod=d$ en todos los pares, y el complejo
 de clique de $\{\dmod\le r\}$ tiene $b_0=1$ y $b_1=1$ mientras $r<n/3$, y $b_1=0$ después: el ciclo del anillo se ve hasta que la
 escala $r$ lo rellena de triángulos (numérico). Dado $\dmod=d$, eso es lo que debe ser: el complejo de clique de la potencia
 $r$-ésima del ciclo de $n$ vértices es homotópico a una circunferencia si $r<n/3$, y a una esfera de dimensión impar mayor o a un
@@ -510,7 +463,7 @@ térmico de la recta, el perfil tiene senos hiperbólicos \cite{cardytonni},
 \end{equation}
 que crece desde el corte y se satura en $b$. Esto es marco conocido, que usamos para leer los resultados.
 
-\paragraph{En la red.} La Tabla~\ref{tab:lapsos} da el lapso de la mitad $A_1=\{0,\dots,5\}$ del anillo de 12 sin flujo. En el
+\paragraph{En la red.} La Tabla~\ref{tab:lapsos} da el lapso de la mitad $A_1=\{0,\dots,5\}$ del anillo de 12. En el
 estado fundamental ($T=0$) es el de \eqref{eq:bw}, $0{,}955$, $1{,}654$ y $1{,}910$ en las aristas 1 a 3, con una desviación del
 1,5\,\% en el horizonte al 6,6\,\% en el centro. A temperatura finita el lapso no escala con $b$, se aplana y tiende a $b$, como
 \eqref{eq:bwtermico}; en el anillo de 10 (mitad de 5) queda a menos de un 3,6\,\% de \eqref{eq:bwtermico} con
@@ -518,7 +471,7 @@ $v/\vmax=0{,}25$--$0{,}9$ (numérico).
 
 \begin{table}[ht]
 \centering
-\caption{Lapso $L^{A_1}(e)$ de la mitad $A_1=\{0,\dots,5\}$ del anillo de 12 sin flujo. NN: fracción de
+\caption{Lapso $L^{A_1}(e)$ de la mitad $A_1=\{0,\dots,5\}$ del anillo de 12. NN: fracción de
 $\|K_{A_1}\|_{\rm HS}^2$ en términos de primeros vecinos.}\label{tab:lapsos}
 \begin{tabular}{lccccccc}
 \toprule
@@ -584,7 +537,7 @@ Por la Proposición~\ref{prop:jacobsthal}, $t(j\to k)=(\eta(d!)^2/2^{2d+3}J_d)^{
 \end{proof}
 
 La Proposición~\ref{prop:jacobsthal} y el Corolario~\ref{cor:geometrica} suponen términos isótropos, $J^A_{xy}=J^A_z$ en cada
-arista, que es el caso sin flujo en la recta isótropa (Lema~\ref{lem:simetrias}(b)). Con $J_{xy}\ne J_z$ el paso
+arista, que es el caso de la recta isótropa (Lema~\ref{lem:simetrias}(b)). Con $J_{xy}\ne J_z$ el paso
 $\sigma^b_i\to\sigma^c_i\sigma^a_{i+1}$ lleva el peso $J_a$ del eje $a$, el coeficiente de $s^{2d}$ es un producto de matrices de
 transferencia de $3\times3$ y no depende solo de $L=\frac13(2J_{xy}+J_z)$; la ley de medias geométricas del lapso no está
 demostrada en ese caso.
@@ -643,25 +596,6 @@ la cota superior no existe ($f_-$ no llega a $\sqrt\eta$) y la horquilla no info
 el horizonte de cada uno y están en el borde del solape (numérico). La relación de relojes no sale de un cociclo pequeño, sino de la
 estructura arista a arista del primer conmutador. \emph{Los relojes de dos observadores difieren precisamente en sus horizontes.}
 
-\subsection{Lo que los relojes no ven}\label{sec:holonomia-reloj}
-
-Lejos de $\vmax$, el lapso apenas ve la holonomía: en el anillo de 10, con la mitad de 5 sitios, el mayor cambio relativo del lapso
-al pasar de $\Theta=0$ a $\Theta=\pi/2$ o $\pi$, al mismo $v$, es menor que un 0,3\,\% con $v/\vmax(0)=0{,}25$--$0{,}75$, y llega al
-3,8\,\% en $0{,}9$ (numérico). Y lo poco que ve es temperatura. Con datos fijos, la holonomía renormaliza los multiplicadores y
-acerca $v$ al borde del conjunto compatible (sección~\ref{sec:datos}); comparamos el estado con flujo $x_m=x(v,\Theta)$ con el estado sin flujo
-\emph{enfriado} hasta el mismo lapso global, $x_T=x(v,0)L^V(x_m)/L^V(x(v,0))$. A $0{,}9\,\vmax(0)$, en el anillo de 10, el
-enfriamiento cambia el lapso de la mitad como mucho un $1{,}8$ y un $3{,}6$\,\% ($\Theta=\pi/2$ y $\pi$), frente a $1{,}9$ y
-$3{,}8$\,\% con flujo, y la diferencia $L^A(x_m)/L^A(x_T)-1$ es como mucho un $0{,}19$\,\%; en el de 12, $0{,}03$\,\%. Lo mismo
-pasa en las cantidades entrópicas. Separamos el cambio con datos fijos en una parte directa (el giro puro de $x(v,0)$, $x_g$, frente a
-$x(v,0)$) y la renormalización ($x_m$ frente a $x_g$), y comparamos la renormalización con el enfriamiento ($x_T$ frente a
-$x(v,0)$). Para el pegado de dos observadores, recubrimos el anillo con dos arcos $A_1=M_2LM_1$ y $A_2=M_1RM_2$ que se solapan en dos
-sitios sueltos, $M_1$ y $M_2$, y tomamos la información mutua condicional $I(L:R\,|\,M_1M_2)=S(A_1)+S(A_2)-S(M_1M_2)-S(\rho_G)$. En
-ella, el cociente
-renormalización/enfriamiento es $1$ a menos de $1{,}1\times10^{-3}$ hasta $0{,}7\,\vmax(0)$, y a $0{,}9\,\vmax(0)$ vale $0{,}95$, $0{,}98$ y
-$0{,}993$ con $n=10$, 12 y 14. En la entropía global se aparta antes de 1 ($0{,}989$, $0{,}998$ y $0{,}9996$ a $0{,}7\,\vmax(0)$;
-$0{,}82$, $0{,}92$ y $0{,}97$ a $0{,}9$), pero también se acerca a 1 al crecer $n$ (numérico; $\Theta=\pi/2$). En los relojes y en
-estas cantidades, la holonomía de los datos es casi un cambio de temperatura, y lo que se aparta de él decrece con $n$.
-
 %=====================================================================
 \section{La flecha}\label{sec:flecha}
 
@@ -673,8 +607,8 @@ hasta aquí no la hay, y conviene ver por qué antes de añadir nada.
 Con cualesquiera datos, $\rho_G$ y todos los $K_A$ son invariantes por $\Tinv$ (Lema~\ref{lem:simetrias} y
 Proposición~\ref{prop:simetria}), y todo lo que se calcula con el flujo de un observador es par en $s$. Pasa también con un reloj
 ajeno: si $\rho_G$ evoluciona con $e^{-iK_{A_2}s}$ y se mira la entropía de otra región $A_1$, $\Tinv$ lleva $s$ a $-s$ y conserva
-la entropía de $A_1$, así que $S(A_1)(s)$ es par; en el anillo de 10, con $A_1=\{0,\dots,4\}$ y $A_2=\{2,\dots,6\}$, a $0{,}9\,\vmax(0)$ y con
-$\Theta=0$ o $\pi/2$, tiene además su mínimo en $s=0$ en la malla $s\in[-2,2]$ (numérico). Es el argumento de Jaynes \cite{jaynes65}: si en el instante $s$ se vuelve a inferir con el mismo tipo
+la entropía de $A_1$, así que $S(A_1)(s)$ es par; en el anillo de 10, con $A_1=\{0,\dots,4\}$ y $A_2=\{2,\dots,6\}$, a $0{,}9\,\vmax$, tiene
+además su mínimo en $s=0$ en la malla $s\in[-2,2]$ (numérico). Es el argumento de Jaynes \cite{jaynes65}: si en el instante $s$ se vuelve a inferir con el mismo tipo
 de datos, como la evolución es unitaria, $S_{\rm maxent}(D_s)\ge S(\rho_s)=S(\rho_0)=S_{\rm maxent}(D_0)$, de modo que el instante de
 la inferencia es un mínimo de la entropía inferida en los dos sentidos. Una flecha solo aparece si la inferencia se repite.
 
@@ -688,10 +622,10 @@ inferir con máxima entropía a partir del resumen. El estado así reconstruido 
 se pierde en cada resumen ---las correlaciones de largo alcance que el flujo ha creado--- no se recupera.
 
 Sea $\Vis$ el conjunto de las \emph{vistas de arista}: $A_e$, $B_e$ y $C_e$ en cada arista y $Z_j$ en cada sitio, todas las medias
-de uno y dos sitios invariantes por U(1) ($4n$ operadores en el anillo), y $\Vis_A\subset\Vis$ las que tienen soporte en $A$. Los
-$Z_j$ se añaden a los datos porque el flujo de un observador puede crear magnetización local, y $\Vis_A$ son entonces todas las
-medias de uno y dos sitios contiguos de $A$ invariantes por U(1): las que el observador puede registrar sin elegir unos ejes
-transversales. La memoria de \ref{P:memoria} es $\Vis_A$. En esta sección y en la siguiente usamos la memoria extendida $\Vis$, que
+de uno y dos sitios invariantes por U(1) ($4n$ operadores en el anillo), y $\Vis_A\subset\Vis$ las que tienen soporte en $A$. Con los
+$Z_j$, $\Vis_A$ son todas las medias de uno y dos sitios contiguos de $A$ invariantes por U(1): las que el observador puede registrar sin elegir unos ejes
+transversales. Sin holonomía las medias de los $Z_j$ se quedan en cero (Corolario~\ref{cor:par}); con holonomía, el flujo de un
+observador puede crear magnetización local (apéndice~\ref{sec:holonomia}). La memoria de \ref{P:memoria} es $\Vis_A$. En esta sección y en la siguiente usamos la memoria extendida $\Vis$, que
 recuerda además el horizonte y el complemento ---la de un observador que recibiera las vistas de todo el grafo---, por una razón
 técnica: con ella $\rho_G$ está en la familia y el primer paso es suave en $\tau$, y se puede ver dónde nace la flecha
 (Proposición~\ref{prop:horizonte}). La sección~\ref{sec:memoria-local} vuelve a $\Vis_A$. Todo lo que sigue hasta la
@@ -831,40 +765,27 @@ correlación a través del horizonte que el flujo deforma. Esto es propio de la 
 correlación con $\bar A$ se olvida en unos pocos pasos, y después la flecha vive dentro de $A$ (sección~\ref{sec:memoria-local}).
 Con la memoria local de \ref{P:memoria} esa correlación se olvida de golpe en el primer paso.
 
-\begin{corolario}[holonomías $0$ o $\pi$: el salto es par en todos los pasos]\label{cor:par}
-Si el grafo es conexo y todas las holonomías $\Theta_C$ valen $0$ o $\pi$, con cualesquiera $v_\perp$ y $v_z$, todos los $\rho_k$
-son invariantes por $\Tinv$, $v=0$ en todos los pasos, y $\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ para todo $k$. En
-particular, en el anillo sin flujo y en el anillo con $\Theta=\pi$.
+\begin{corolario}[el salto es par en todos los pasos]\label{cor:par}
+Con cualesquiera $v_\perp$ y $v_z$, todos los $\rho_k$ son invariantes por $P$ y por $\Tinv$, $v=0$ en todos los pasos, y
+$\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ para todo $k$.
 \end{corolario}
 
 \begin{proof}
-Las rotaciones $G=\prod_je^{-i\alpha_jZ_j/2}$ conmutan con $\Tinv$ y con los $Z_j$ y llevan $\mathcal F$ en sí misma; si llevan unos
-datos a otros, llevan el $\rho_G$ y los $K_A$ de unos a los de los otros, y conjugan toda la sucesión \eqref{eq:olvido}, sin cambiar
-ni las entropías ni la invariancia por $\Tinv$ ni $v$. Basta, pues, probarlo en un gauge. Si todas las holonomías valen $0$ o $\pi$,
-hay uno en que todas las fases valen $0$ o $\pi$: se anulan en un árbol generador del grafo, y cada arista restante queda con la
-holonomía de su ciclo fundamental. En ese gauge, $\ev{B_e}=2v_\perp\sin\phi_e=0$ en todas las aristas.
-
-Sea $P=X^{\otimes N}$, el giro de ángulo $\pi$ alrededor de $x$: fija $A_e$ y $C_e$ y cambia el signo de $B_e$ y $Z_j$. Fija, pues,
-los datos, y por la unicidad del Lema~\ref{lem:maxent}, $\rho_G$; como es un producto de unitarias de un sitio, fija también
-$\rho_A$, y $K_A$ y $U_\tau$ conmutan con $P$. Lleva $\mathcal F$ en sí misma y conmuta con $\Phi$. Por inducción, todos los $\rho_k$
-son invariantes por $P$; por la independencia lineal de los operadores de $\Vis$, sus multiplicadores de $B_e$ y de $Z_j$ son
-nulos, y $\rho_k=e^{\sum(\lambda^A_eA_e+\lambda^C_eC_e)}/Z$ es invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es
-imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son invariantes por el antiunitario $\Tinv$ también es real; así $v_a=0$ para
-$O_a=A_e,C_e$. Para $O_a=B_e,Z_j$, que cambian de signo con $P$ mientras $\rho_k$ y $K_A$ quedan fijos,
-$\tr(\rho_k[O_a,K_A])=-\tr(\rho_k[O_a,K_A])=0$. La Proposición~\ref{prop:fisher} da el resto.
+$P=X^{\otimes N}$ fija los datos y $\rho_G$ (Lema~\ref{lem:simetrias}(c)); como es un producto de unitarias de un sitio, fija también
+$\rho_A$, y $K_A$ y $U_\tau$ conmutan con $P$. Lleva $\mathcal F$ en sí misma, porque fija $A_e$ y $C_e$ y cambia el signo de $B_e$ y
+$Z_j$, y conmuta con $\Phi$. Por inducción, todos los $\rho_k$ son invariantes por $P$; por la independencia lineal de los
+operadores de $\Vis$, sus multiplicadores de $B_e$ y de $Z_j$ son nulos, y $\rho_k=e^{\sum(\lambda^A_eA_e+\lambda^C_eC_e)}/Z$ es
+invariante por $\Tinv$. Para $v$: $\tr(\rho_k[O_a,K_A])$ es imaginario puro, y si $\rho_k$, $K_A$ y $O_a$ son invariantes por el
+antiunitario $\Tinv$ también es real; así $v_a=0$ para $O_a=A_e,C_e$. Para $O_a=B_e,Z_j$, que cambian de signo con $P$ mientras
+$\rho_k$ y $K_A$ quedan fijos, $\tr(\rho_k[O_a,K_A])=-\tr(\rho_k[O_a,K_A])=0$. La Proposición~\ref{prop:fisher} da el resto.
 \end{proof}
 
 Como $\Tinv$ fija $A_e$, $B_e$ y $C_e$ y cambia el signo de $Z_j$, un elemento de $\mathcal F$ es invariante por $\Tinv$ si y solo
 si sus multiplicadores de los $Z_j$ son nulos: la invariancia de los $\rho_k$ por $\Tinv$ equivale a que el olvido no retenga
-magnetización, $\ev{Z_j}=0$. Con otras
-holonomías no hay un gauge con fases $0$ o $\pi$, y $P$ no es una simetría: en el anillo con flujo $\Theta\notin\{0,\pi\}$, la reflexión $R$ que deja fijo el arco $A$ compuesta
-con $P$ sigue fijando los datos (las dos cambian el signo de las fases), pero lleva $Z_j$ a $-Z_{r(j)}$ y solo impone
-$\ev{Z_j}=-\ev{Z_{r(j)}}$. El flujo del reloj puede entonces crear magnetización, los $\rho_k$ con $k\ge1$ pierden la invariancia
-por $\Tinv$ y $\Delta S_k(\tau)\ne\Delta S_k(-\tau)$ a orden $\tau^3$ (Tabla~\ref{tab:fisher}, $\Theta=\pi/2$), aunque las
-sucesiones completas con $\pm\tau$ sigan teniendo las mismas entropías por la Proposición~\ref{prop:olvido}(b): la parte impar
-compara un paso $-\tau$ desde el $\rho_k$ de la sucesión $+\tau$, que no pertenece a ninguna de las dos. En los anillos de 6 y 8,
-cinco pasos de $\tau=1$ a $0{,}9\,\vmax(0)$ dejan magnetización con $\Theta=\pi/2$ y ninguna, a la precisión del ajuste, con
-$\Theta=0$ y $\pi$ (numérico).
+magnetización, $\ev{Z_j}=0$. Las dos simetrías hacen papeles distintos. $\Tinv$ basta para que el sentido de la flecha no sea el
+del reloj: las sucesiones con $\pm\tau$ tienen las mismas entropías (Proposición~\ref{prop:olvido}(b)). $P$ da algo más fuerte: que
+cada paso, desde cualquier $\rho_k$ de la sucesión, produzca lo mismo con $\tau$ que con $-\tau$. Con holonomía, $P$ deja de ser una simetría, el olvido puede retener magnetización y aparece una parte
+impar del salto, de orden $\tau^3$ y de tamaño finito (apéndice~\ref{sec:holonomia-flecha}).
 
 \subsection{Números}\label{sec:numeros-flecha}
 
@@ -872,88 +793,59 @@ Todos los cálculos de esta sección son con la memoria extendida $\Vis$, en el 
 reloj de la mitad $A_1=\{0,\dots,n/2-1\}$, y
 comprueban la Proposición~\ref{prop:olvido}(a) a menos de $5\times10^{-8}$ en cada paso, y la igualdad de las entropías con $\pm\tau$.
 
-\paragraph{Trayectorias.} En el anillo de 10 con $\tau=1$, a $0{,}5\,\vmax(0)$ la entropía global se satura: los saltos se reducen a
-la mitad en cada paso y tras 12 pasos ha subido $0{,}2626$. A $0{,}9\,\vmax(0)$, tras un primer salto de $1{,}06$ se llega en unos 5
-pasos a una meseta, un ritmo cuasiestacionario de $5{,}84\times10^{-4}$ por paso con $\Theta=0$, que no decae en 60 pasos. No puede
+\paragraph{Trayectorias.} En el anillo de 10 con $\tau=1$, a $0{,}5\,\vmax$ la entropía global se satura: los saltos se reducen a
+la mitad en cada paso y tras 12 pasos ha subido $0{,}2626$. A $0{,}9\,\vmax$, tras un primer salto de $1{,}06$ se llega en unos 5
+pasos a una meseta, un ritmo cuasiestacionario de $5{,}84\times10^{-4}$ por paso, que no decae en 60 pasos. No puede
 ser estacionario en sentido estricto: la entropía crece en cada paso y está acotada por $n\ln2$, así que $\sum_k\Delta S_k$ es finita
 y $\Delta S_k\to0$ cuando $k\to\infty$ con $n$ fijo. Con lo que falta hasta la cota, la meseta puede durar del orden de $10^4$ pasos; lo
 que tiene sentido preguntar es su valor por sitio cuando $n\to\infty$ antes que $k\to\infty$. El reloj de la mitad
 desplazada $A_2=\{2,\dots,6\}$ da la misma entropía global, porque es una traslación, pero no la misma entropía de $A_1$: tras 5
-pasos a $0{,}9\,\vmax(0)$, $S(A_1)$ ha subido $0{,}555$ con el reloj ajeno y $0{,}003$ con el propio (numérico).
+pasos a $0{,}9\,\vmax$, $S(A_1)$ ha subido $0{,}555$ con el reloj ajeno y $0{,}003$ con el propio (numérico).
 
-\paragraph{Flujo frente a temperatura.} El primer salto cambia poco con el flujo y en el mismo sentido que al enfriar: con $\tau=1$ y
-$\Theta=\pi/2$, $1{,}072$ con flujo y $1{,}083$ enfriado, frente a $1{,}059$ sin flujo ($n=10$), y $1{,}050$, $1{,}054$ y $1{,}0465$
-($n=12$). El ritmo cuasiestacionario no se comporta igual en los dos tamaños (Tabla~\ref{tab:olvido}): en el anillo de 10 el flujo lo
-multiplica entre 3 y 32 veces respecto del estado enfriado ---el 32, con $\tau=2$, viene sobre todo de que ahí el ritmo sin flujo
-es pequeño: el ritmo no es monótono en $\tau$---, y en el de 12, con $\tau=1$, el cociente es $0{,}97$ con $\Theta=\pi/2$ y
-$0{,}72$ con $\Theta=\pi$. El efecto de la holonomía en el ritmo cuasiestacionario no es robusto con el tamaño; el ritmo sin flujo crece
-de $5{,}84$ a $9{,}76\times10^{-4}$ de $n=10$ a $n=12$, y no sabemos si por sitio tiene límite (numérico).
+\paragraph{Tamaños.} La Tabla~\ref{tab:olvido} da el ritmo cuasiestacionario con tres pasos en el anillo de 10 y con $\tau=1$ en el de
+12. De $n=10$ a $n=12$ crece de $5{,}84$ a $9{,}76\times10^{-4}$, y no sabemos si por sitio tiene límite (numérico).
 
 \begin{table}[ht]
 \centering
-\caption{Ritmo cuasiestacionario de producción de entropía por paso, a $0{,}9\,\vmax(0)$, en unidades de $10^{-4}$; «enfr.», el estado
-sin flujo enfriado al lapso global del de la columna anterior; cocientes, flujo/enfriado para $\pi/2$ y $\pi$, calculados con los
-valores sin redondear. Media de los saltos
-de los pasos 16 a 30 ($n=10$) y 11 a 20 ($n=12$); en todas las casillas, la dispersión de los saltos en la ventana es menor
-que un 1\,\% de su media.}\label{tab:olvido}
-\begin{tabular}{lcccccc}
+\caption{Ritmo cuasiestacionario de producción de entropía por paso, a $0{,}9\,\vmax$, en unidades de $10^{-4}$. Media de los
+saltos de los pasos 16 a 30 ($n=10$) y 11 a 20 ($n=12$); la dispersión de los saltos en la ventana es menor que un 1\,\% de su
+media.}\label{tab:olvido}
+\begin{tabular}{lcccc}
 \toprule
-& $\Theta=0$ & $\pi/2$ & enfr. & $\pi$ & enfr. & cocientes\\
+& $n=10$, $\tau=0{,}5$ & $n=10$, $\tau=1$ & $n=10$, $\tau=2$ & $n=12$, $\tau=1$\\
 \midrule
-$n=10$, $\tau=0{,}5$ & $4{,}25$ & $14{,}9$ & $4{,}54$ & $23{,}1$ & $4{,}83$ & $3{,}3$; $4{,}8$\\
-$n=10$, $\tau=1$ & $5{,}84$ & $25{,}0$ & $6{,}11$ & $29{,}9$ & $6{,}38$ & $4{,}1$; $4{,}7$\\
-$n=10$, $\tau=2$ & $0{,}813$ & $32{,}7$ & $1{,}03$ & $9{,}00$ & $1{,}29$ & $32$; $7{,}0$\\
-$n=12$, $\tau=1$ & $9{,}76$ & $9{,}83$ & $10{,}2$ & $7{,}59$ & $10{,}6$ & $0{,}97$; $0{,}72$\\
+ritmo & $4{,}25$ & $5{,}84$ & $0{,}813$ & $9{,}76$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{La ley de Fisher.} Para comprobar la Proposición~\ref{prop:fisher} se calculan, a $0{,}9\,\vmax(0)$, $g_{\rm KM}$,
+\paragraph{La ley de Fisher.} Para comprobar la Proposición~\ref{prop:fisher} se calculan, a $0{,}9\,\vmax$, $g_{\rm KM}$,
 $v^{\mathsf T}G^{-1}v$ (con $G$ por diferencias centradas de las medias) y los saltos $\Delta S(\pm\tau)$ para
 $\tau=0{,}2$ a $0{,}0125$, en el primer paso ($\rho_G$) y en un paso desde $\rho_5$, tras cinco pasos de $\tau=1$, con $K_A$ el de
 $\rho_G$. Separamos la parte par, $\frac12(\Delta S(\tau)+\Delta S(-\tau))$, y la impar. La Tabla~\ref{tab:fisher} da el resultado
 con $\tau=0{,}0125$.
 \begin{itemize}
-\item La parte par cumple la ley en los tres tamaños, con cociente $0{,}9991$--$0{,}9998$ y una corrección $-c\tau^2$ estable al
-bajar $\tau$, con $c$ entre $1{,}3$ y $6{,}0$: el resto es $O(\tau^4)$, como exige la Proposición~\ref{prop:fisher}.
-\item En $\rho_G$, $v^{\mathsf T}G^{-1}v$ es nulo a la precisión de la máquina ($<10^{-27}$) y la parte impar también, como dice la
-Proposición~\ref{prop:horizonte}(a). Sin flujo, desde $\rho_5$, también: Corolario~\ref{cor:par}.
-\item Con flujo y desde $\rho_5$, la proyección no es nula y hace falta: sin restarla, el cociente se queda en $0{,}901$, $0{,}972$ y
-$0{,}966$ ($n=8$, 10 y 12). La parte impar, de orden $\tau^3$, vale $+0{,}40$, $+0{,}035$ y $-0{,}005$ en unidades de
-$\frac12\tau^3g_\perp$: un efecto de tamaño finito.
-\item Con $\Theta=\pi$ (solo $n=8$), también desde $\rho_5$ la proyección es menor que $10^{-22}$ y $\Delta S(\tau)=\Delta S(-\tau)$
-en las siete cifras guardadas: la parte impar es nula, como predice el Corolario~\ref{cor:par}, y la ley se cumple con $g_\perp=g_{\rm KM}$.
-\item $g_{\rm KM}$ en el primer paso apenas depende de $n$: $7{,}17$, $7{,}10$ y $6{,}96$ con $\Theta=0$, y $8{,}08$, $7{,}37$ y
-$7{,}04$ con $\Theta=\pi/2$. Es lo que pide la Proposición~\ref{prop:horizonte}(b) si $M$ se concentra en las dos aristas del
-horizonte (interpretación; numérico, tres tamaños).
+\item La parte par cumple la ley en los tres tamaños, con cociente $0{,}9996$--$0{,}9998$ y una corrección $-c\tau^2$ estable al
+bajar $\tau$, con $c$ entre $1{,}33$ y $2{,}35$: el resto es $O(\tau^4)$, como exige la Proposición~\ref{prop:fisher}.
+\item En $\rho_G$ y desde $\rho_5$, $v^{\mathsf T}G^{-1}v$ es nulo a la precisión de la máquina ($<10^{-27}$ en $\rho_G$) y la parte
+impar también, como dicen la Proposición~\ref{prop:horizonte}(a) y el Corolario~\ref{cor:par}.
+\item $g_{\rm KM}$ en el primer paso apenas depende de $n$: $7{,}17$, $7{,}10$ y $6{,}96$. Es lo que pide la
+Proposición~\ref{prop:horizonte}(b) si $M$ se concentra en las dos aristas del horizonte (interpretación; numérico, tres tamaños).
 \end{itemize}
 
 \begin{table}[ht]
 \centering
-\caption{Ley de Fisher a $0{,}9\,\vmax(0)$, $\tau=0{,}0125$: $g_\perp$, cociente de la parte par del salto con
-$\frac12\tau^2g_\perp$, coeficiente $c$ de $1-\text{cociente}\approx c\tau^2$, y, desde $\rho_5$ con flujo, la proyección
-$v^{\mathsf T}G^{-1}v$, el cociente sin restarla y la parte impar en unidades de $\frac12\tau^3g_\perp$.}\label{tab:fisher}
+\caption{Ley de Fisher a $0{,}9\,\vmax$, $\tau=0{,}0125$: $g_\perp$, cociente de la parte par del salto con
+$\frac12\tau^2g_\perp$ y coeficiente $c$ de $1-\text{cociente}\approx c\tau^2$.}\label{tab:fisher}
 \small
 \begin{tabular}{llccc}
 \toprule
 Caso & & $n=8$ & $n=10$ & $n=12$\\
 \midrule
-$\Theta=0$, $\rho_G$ & $g_\perp$ & $7{,}173$ & $7{,}095$ & $6{,}959$\\
+$\rho_G$ & $g_\perp$ & $7{,}173$ & $7{,}095$ & $6{,}959$\\
  & cociente; $c$ & $0{,}99968$; $2{,}03$ & $0{,}99968$; $2{,}07$ & $0{,}99968$; $2{,}05$\\
-$\Theta=0$, $\rho_5$ & $g_\perp$ & $2{,}46\times10^{-2}$ & $5{,}39\times10^{-3}$ & $7{,}23\times10^{-3}$\\
+$\rho_5$ & $g_\perp$ & $2{,}46\times10^{-2}$ & $5{,}39\times10^{-3}$ & $7{,}23\times10^{-3}$\\
  & cociente; $c$ & $0{,}99979$; $1{,}33$ & $0{,}99970$; $1{,}92$ & $0{,}99963$; $2{,}35$\\
-$\Theta=\pi/2$, $\rho_G$ & $g_\perp$ & $8{,}080$ & $7{,}369$ & $7{,}043$\\
- & cociente; $c$ & $0{,}99962$; $2{,}44$ & $0{,}99966$; $2{,}18$ & $0{,}99967$; $2{,}09$\\
-$\Theta=\pi/2$, $\rho_5$ & $g_\perp$ & $3{,}77\times10^{-2}$ & $3{,}23\times10^{-2}$ & $7{,}30\times10^{-3}$\\
- & cociente; $c$ & $0{,}99958$; $2{,}70$ & $0{,}99907$; $5{,}96$ & $0{,}99969$; $1{,}99$\\
- & $v^{\mathsf T}G^{-1}v/g_{\rm KM}$ & $0{,}099$ & $0{,}027$ & $0{,}034$\\
- & sin proyectar & $0{,}901$ & $0{,}972$ & $0{,}966$\\
- & parte impar & $+0{,}404$ & $+0{,}035$ & $-0{,}005$\\
-$\Theta=\pi$, $\rho_G$ & $g_\perp$ & $9{,}066$ & -- & --\\
- & cociente; $c$ & $0{,}99955$; $2{,}89$ & -- & --\\
-$\Theta=\pi$, $\rho_5$ & $g_\perp$ & $4{,}43\times10^{-2}$ & -- & --\\
- & cociente; $c$ & $0{,}99953$; $2{,}98$ & -- & --\\
- & parte impar & $0$ & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1000,8 +892,8 @@ por U(1) y por $\Tinv$, que excluye los $Z_j$ (Lema~\ref{lem:simetrias}(a)), y l
 contiguos son combinaciones de $A_e$, $B_e$, $C_e$ e $I$; luego $\rho_A$ está en la familia si y solo si $K_A$ no tiene otros
 términos. Entonces $\rho_A$ tiene sus propias medias y es $\sigma_0$; $K_A=-\ln\rho_A$ conmuta con él, y
 $U_\tau\sigma_0U_\tau^\dagger=\sigma_0$.
-(d) Las rotaciones de gauge y $P$ son productos de unitarias de un sitio que llevan el espacio generado por $\Vis_A$ en sí mismo,
-de modo que llevan $\mathcal F_A$ en sí misma y conmutan con $\Phi_A$; la demostración es la misma.
+(d) $P$ es un producto de unitarias de un sitio que lleva el espacio generado por $\Vis_A$ en sí mismo, de modo que lleva
+$\mathcal F_A$ en sí misma y conmuta con $\Phi_A$; la demostración es la misma.
 (e) $\rho_1=\sigma_0\otimes I/2^{|\bar A|}$ por (a), que no usa el reloj, y $e^{i\tau\ln\sigma_0}$ conmuta con $\sigma_0$.
 (f) El primer paso es el de (a), con el reloj de $\rho_G$. Desde $\rho_1$, por inducción, $\rho_k=\rho_1$: su marginal en $A$ es
 $\sigma_0$, el reloj actualizado es $-\ln\sigma_0$ y deja $\rho_k$ fijo, y $\Phi_A(\rho_1)=\rho_1$.
@@ -1023,17 +915,17 @@ de $\tau$ ni de su signo, y no es producción de entropía del reloj, sino la di
 datos y lo que el observador puede retener; más de la mitad es el estado de $\bar A$, que el observador no ve. La flecha del
 observador se cuenta, pues, desde $\rho_1$, y en ella sí vale el Corolario~\ref{cor:zeno}.
 
-\paragraph{Números.} En el anillo de $n$ sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad y $\tau=1$, la Tabla~\ref{tab:memoria}
+\paragraph{Números.} En el anillo de $n$ sitios a $0{,}9\,\vmax$, con $A$ la mitad y $\tau=1$, la Tabla~\ref{tab:memoria}
 compara las dos memorias (numérico).
 \begin{itemize}
-\item El salto inicial con la memoria local, entre $2{,}470$ y $3{,}311$, es mayor que el primer salto con la memoria extendida
-($1{,}06$ en el anillo de 10), porque además olvida el estado de $\bar A$. De él, $I(A:\bar A)$ está entre $1{,}149$ y $1{,}254$, y
+\item El salto inicial con la memoria local, entre $2{,}470$ y $3{,}303$, es mayor que el primer salto con la memoria extendida
+($1{,}06$ en el anillo de 10), porque además olvida el estado de $\bar A$. De él, $I(A:\bar A)$ está entre $1{,}149$ y $1{,}173$, y
 $D(\rho_A\|\sigma_0)$ es menor que $0{,}006$: casi todo lo olvidado es la correlación con $\bar A$ y el estado de $\bar A$.
-\item Desde $\sigma_0$ la ley de la Proposición~\ref{prop:fisher} se cumple con $\tau=0{,}02$, con cocientes entre $0{,}9986$ y
-$0{,}9994$, y la parte impar es menor que $10^{-9}$ en unidades de la par, también con flujo: $\Phi_A$ conmuta con $\Tinv$, así que
-$\sigma_0$ es invariante, y la Proposición~\ref{prop:fisher} la anula. Es el análogo local de la Proposición~\ref{prop:horizonte}(a): el primer paso que
+\item Desde $\sigma_0$ la ley de la Proposición~\ref{prop:fisher} se cumple con $\tau=0{,}02$, con cocientes entre $0{,}9992$ y
+$0{,}9994$, y la parte impar es nula: $\Phi_A$ conmuta con $\Tinv$, así que $\sigma_0$ es invariante, y la
+Proposición~\ref{prop:fisher} la anula. Es el análogo local de la Proposición~\ref{prop:horizonte}(a): el primer paso que
 depende de $\tau$ es par.
-\item Con la memoria extendida, la correlación con $\bar A$ se borra sola: en el anillo de 8 sin flujo, $I(A:\bar A)$ pasa de
+\item Con la memoria extendida, la correlación con $\bar A$ se borra sola: en el anillo de 8, $I(A:\bar A)$ pasa de
 $1{,}173$ en $\rho_G$ a $8{,}81\times10^{-2}$, $4{,}57\times10^{-3}$ y $2{,}00\times10^{-4}$ en los tres primeros pasos y a $3{,}4\times10^{-7}$ en el quinto, y la coherencia
 $|\ev{\sigma^+_i\sigma^-_j}|$ de las aristas del horizonte baja de $0{,}548$ a $2{,}8\times10^{-4}$ en cinco pasos; en el de 10, $I(A:\bar A)$ vale $1{,}8\times10^{-6}$ en el quinto.
 A partir de ahí el estado está factorizado entre $A$ y $\bar A$, y el protocolo extendido hace lo mismo que el local.
@@ -1044,30 +936,24 @@ la misma trayectoria paso a paso.
 
 \begin{table}[ht]
 \centering
-\caption{Memoria local frente a memoria extendida, a $0{,}9\,\vmax(0)$, $A$ la mitad del anillo, $\tau=1$. $\Delta S_0$, $I(A:\bar A)$
+\caption{Memoria local frente a memoria extendida, a $0{,}9\,\vmax$, $A$ la mitad del anillo, $\tau=1$. $\Delta S_0$, $I(A:\bar A)$
 y $g_\perp$ (en $\sigma_0$) son los de la memoria local; mesetas en unidades de $10^{-4}$, media de los saltos de los pasos 16 a 30
 ($n=8$ y 10) y 11 a 20 ($n=12$); la extendida, de la Tabla~\ref{tab:olvido} para $n=10$ y 12. En el anillo de 8 los saltos
 de la ventana se dispersan entre un 1 y un 2\,\%.}\label{tab:memoria}
-\begin{tabular}{llccccc}
+\begin{tabular}{lccccc}
 \toprule
-& $\Theta$ & $\Delta S_0$ & $I(A:\bar A)$ & $g_\perp$ & meseta local & meseta extendida\\
+& $\Delta S_0$ & $I(A:\bar A)$ & $g_\perp$ & meseta local & meseta extendida\\
 \midrule
-$n=8$ & $0$ & $2{,}470$ & $1{,}173$ & $2{,}54\times10^{-2}$ & $29{,}6$ & $29{,}7$\\
- & $\pi/2$ & $2{,}514$ & $1{,}213$ & $3{,}57\times10^{-2}$ & $53{,}0$ & $53{,}2$\\
- & $\pi$ & $2{,}561$ & $1{,}254$ & $6{,}08\times10^{-2}$ & $34{,}6$ & --\\
-$n=10$ & $0$ & $2{,}886$ & $1{,}161$ & $5{,}54\times10^{-3}$ & $5{,}84$ & $5{,}84$\\
- & $\pi/2$ & $2{,}900$ & $1{,}174$ & $1{,}84\times10^{-2}$ & $25{,}0$ & $25{,}0$\\
- & $\pi$ & $2{,}913$ & $1{,}186$ & $3{,}39\times10^{-2}$ & $29{,}9$ & $29{,}9$\\
-$n=12$ & $0$ & $3{,}303$ & $1{,}149$ & $6{,}36\times10^{-3}$ & $9{,}76$ & $9{,}76$\\
- & $\pi/2$ & $3{,}307$ & $1{,}152$ & $7{,}57\times10^{-3}$ & $9{,}81$ & $9{,}83$\\
- & $\pi$ & $3{,}311$ & $1{,}156$ & $9{,}23\times10^{-3}$ & $7{,}58$ & $7{,}59$\\
+$n=8$ & $2{,}470$ & $1{,}173$ & $2{,}54\times10^{-2}$ & $29{,}6$ & $29{,}7$\\
+$n=10$ & $2{,}886$ & $1{,}161$ & $5{,}54\times10^{-3}$ & $5{,}84$ & $5{,}84$\\
+$n=12$ & $3{,}303$ & $1{,}149$ & $6{,}36\times10^{-3}$ & $9{,}76$ & $9{,}76$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 El ritmo de la flecha a largo plazo, por tanto, no depende de que el observador recuerde su horizonte: es una propiedad del par
 formado por su reloj $K_A$ y su memoria $\Vis_A$, dentro de $A$. Eso traslada las preguntas abiertas sobre la meseta, y sobre el
-efecto de la holonomía en ella, a ese par.
+efecto de la holonomía en ella (apéndice~\ref{sec:holonomia-flecha}), a ese par.
 
 \subsection{El reloj actualizado}\label{sec:reloj-actualizado}
 
@@ -1087,7 +973,7 @@ total está acotada, con cualesquiera $\tau$ y $k$:
 (c) $\sigma_0\otimes\bar\sigma_0$ es un punto fijo de la sucesión y el único elemento de $\mathcal F$ factorizado entre $A$ y $\bar A$
 con las medias de (a); la cota de (b) se alcanza si y solo si $\rho_k=\sigma_0\otimes\bar\sigma_0$.
 (d) En todos los pasos, las componentes de $v$ en $\Vis_A$ y $\Vis_{\bar A}$ son nulas, y $g_{\rm KM}=\tr\big([K^{(k)}_A,\rho_k]
-[K^{(k)}_A,M_k]\big)$ con $M_k=K_k-K^{(k)}_A\otimes I-I\otimes K^{(k)}_{\bar A}$. Si todas las holonomías valen $0$ o $\pi$, $v=0$ y
+[K^{(k)}_A,M_k]\big)$ con $M_k=K_k-K^{(k)}_A\otimes I-I\otimes K^{(k)}_{\bar A}$. Además, $v=0$ y
 $\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ en todos los pasos: la Proposición~\ref{prop:horizonte} vale paso a paso.
 \end{proposicion}
 
@@ -1107,7 +993,7 @@ con las medias de (a): por la unicidad del Lema~\ref{lem:maxent}, $\sigma_0\otim
 solo si la divergencia es nula.
 (d) Para $O_a$ en $A$, $\tr(\rho_k[O_a,K^{(k)}_A])=\tr((\rho_k)_A[O_a,K^{(k)}_A])=0$ porque $K^{(k)}_A$ es función de $(\rho_k)_A$; en
 $\bar A$, $O_a$ conmuta con $K^{(k)}_A$. La expresión de $g_{\rm KM}$ es la de la Proposición~\ref{prop:horizonte}(b) con $\rho_k$ en
-lugar de $\rho_G$. Con holonomías $0$ o $\pi$, la demostración del Corolario~\ref{cor:par} pasa a la sucesión con el reloj
+lugar de $\rho_G$. La demostración del Corolario~\ref{cor:par} pasa a la sucesión con el reloj
 actualizado: si $\rho_k$ es invariante por $P$ y por $\Tinv$, que son productos de operadores de un sitio, también lo es su marginal
 en $A$, y con ella $K^{(k)}_A$ y $U_k$.
 \end{proof}
@@ -1132,8 +1018,7 @@ esa norma.
 $\rho_k\to\pi$ y $D_k$ decrece geométricamente. $\|L\|<1$, que implica $r<1$, equivale a que ningún operador de $\mathcal W$ sea
 autovector de $X\mapsto\sigma_0^{i\tau}X\sigma_0^{-i\tau}$; entonces $D_{k+1}\le(\|L\|^2+o(1))D_k$, y $\pi$ es el único estado de
 $\mathcal M$ cerca de $\pi$ en que el paso no produce entropía.
-(c) El espectro de $L$ no depende de la holonomía.
-(d) Sin hipótesis sobre los datos no hay convergencia global: con $v_\perp=0$ en todas las aristas, $\rho_G$ es diagonal en la base
+(c) Sin hipótesis sobre los datos no hay convergencia global: con $v_\perp=0$ en todas las aristas, $\rho_G$ es diagonal en la base
 de $Z$, conmuta con $\rho_A\otimes I$ y es un punto fijo, distinto de $\sigma_0\otimes\bar\sigma_0$ en cuanto el multiplicador de
 alguna arista del horizonte es no nulo.
 \end{proposicion}
@@ -1156,16 +1041,13 @@ cada $u_0x_ju_0^\dagger$ es proporcional a $x_j$. El paso es diferenciable cerca
 derivada en el punto fijo $\pi$, en coordenadas de $\mathcal M$, es $L$; con $r<1$, $\pi$ es un punto fijo atractor (teorema de
 Ostrowski). $D(e^{\ln\pi+h}/Z\|\pi)=\frac12\|h\|^2+O(\|h\|^3)$ y $\|h_{k+1}\|\le\|L\|\|h_k\|+O(\|h_k\|^2)$ dan la tasa. Si el paso no produce entropía en $\rho=e^{\ln\pi+h}/Z$, $\|Lh\|=\|h\|+O(\|h\|^2)$, imposible
 con $\|L\|<1$ y $h$ pequeño no nulo.
-(c) En las cadenas $A$ y $\bar A$ no hay ciclos, y una rotación de gauge de un sitio quita las fases de las vistas: $\sigma_0$ y
-$\bar\sigma_0$ son, salvo ese gauge, los de $\Theta=0$. El gauge lleva $\mathcal H_\partial$ en sí mismo, conserva la métrica y conjuga
-$L$.
-(d) Con $v_\perp=0$, $\ev{A_e}=\ev{B_e}=0$ y el estado de máxima entropía es el de Gibbs de $\sum\lambda_eC_e$, diagonal; su
+(c) Con $v_\perp=0$, $\ev{A_e}=\ev{B_e}=0$ y el estado de máxima entropía es el de Gibbs de $\sum\lambda_eC_e$, diagonal; su
 marginal en $A$ también lo es, $U_0$ conmuta con $\rho_G$ y $\rho_1=\Phi(\rho_G)=\rho_G$. Si un $\lambda_e$ del horizonte es no nulo,
 $\ln\rho_G$ no es una suma de un operador de $A$ y otro de $\bar A$, y $\rho_G$ no es un producto.
 \end{proof}
 
 En (b), la condición falla con $\tau=0$ y, en general, solo en valores resonantes de $\tau$, en que $\tau$ por las diferencias de
-autovalores de $\ln\sigma_0$ que conecta un operador de $\mathcal W$ cae en $2\pi\mathbb Z$. (d) muestra que la convergencia
+autovalores de $\ln\sigma_0$ que conecta un operador de $\mathcal W$ cae en $2\pi\mathbb Z$. (c) muestra que la convergencia
 global depende de los datos: necesita que el reloj no conmute con el estado. La coherencia transversal de los datos basta, con dos
 condiciones sobre la sucesión. Sea $\Delta(\rho)=\ln p_{\max}-\ln p_{\min}$ la anchura del espectro de la marginal $\rho_A$.
 
@@ -1211,8 +1093,8 @@ Proposición~\ref{prop:reloj-actualizado}(c) es $\pi$. Una sucesión en un compa
 \end{proof}
 
 (i) se cumple en el anillo de la recta isótropa, donde $v_\perp=v>0$ en todas las aristas, y falla en el contraejemplo de la
-Proposición~\ref{prop:reloj-estabilidad}(d). (ii) se reduce a una condición sobre los datos (Proposición~\ref{prop:cota-multiplicadores}), certificada en el anillo de 8 sin
-holonomía (Proposición~\ref{prop:certificado}); (iii) se comprueba sobre la sucesión calculada, y es una condición de paso pequeño que se estrecha con el tamaño, porque la anchura $\Delta$ crece con $A$. Con
+Proposición~\ref{prop:reloj-estabilidad}(c). (ii) se reduce a una condición sobre los datos (Proposición~\ref{prop:cota-multiplicadores}), certificada en el anillo de 8
+(Proposición~\ref{prop:certificado}); (iii) se comprueba sobre la sucesión calculada, y es una condición de paso pequeño que se estrecha con el tamaño, porque la anchura $\Delta$ crece con $A$. Con
 pasos mayores, el lema deja abierta la posibilidad de puntos límite resonantes, en que $\tau$ por las diferencias de autovalores
 de $\ln\rho_A$ que conecta $Z_j$ cae en $\pi\mathbb Z$.
 
@@ -1278,15 +1160,15 @@ está en la envolvente convexa $Q$ de los $q_i$, que son medias de estados de ra
 $C$, los multiplicadores están acotados sin pasar por los rayos; comprobar $P\subset Q$ es un problema finito de geometría
 poliédrica.
 
-\begin{proposicion}[certificado; anillo de 8, $\Theta=0$; asistido por ordenador]\label{prop:certificado}
-En el anillo de 8 sitios a $0{,}9\,\vmax(0)$, con $\Theta=0$ y $A$ la mitad, todo estado con las medias de los datos en $X$ y
+\begin{proposicion}[certificado; anillo de 8; asistido por ordenador]\label{prop:certificado}
+En el anillo de 8 sitios a $0{,}9\,\vmax$, con $A$ la mitad, todo estado con las medias de los datos en $X$ y
 $S\ge S(\rho_G)$ tiene sus medias del horizonte en un compacto del interior de $C$. Por tanto, todo rayo cruza $S(\rho_G)$, y la
 hipótesis de la Proposición~\ref{prop:cota-multiplicadores}(b) se cumple: los multiplicadores del horizonte de toda sucesión con
 el reloj actualizado, con cualquier $\tau$, están acotados.
 \end{proposicion}
 
 \begin{proof}[Comprobación]
-\emph{Simetrías.} Con $\Theta=0$, los datos son invariantes por tres unitarias: la rotación U(1) solo en $\bar A$,
+\emph{Simetrías.} Los datos son invariantes por tres unitarias: la rotación U(1) solo en $\bar A$,
 $e^{-i\alpha\sum_{j\in\bar A}Z_j/2}$, $P=X^{\otimes n}$ y la reflexión del anillo que conserva $A$ e intercambia las dos aristas del
 horizonte. Conservan las medias de los datos en $X$, y con ellas $C$, la entropía máxima $S^*(\mu)$ con medias del horizonte $\mu$
 y el conjunto $\mathcal K=\{\mu\in C:S^*(\mu)\ge S(\rho_G)\}$. Sobre las medias del horizonte actúan de forma ortogonal: la rotación
@@ -1313,17 +1195,17 @@ medias, $\mathcal M\cong\mathbb R^6\to\operatorname{int}C$, es un homeomorfismo 
 están acotados en $\mathcal K$, y $\rho(tw)$, que sale de todo compacto del interior cuando $t\to\infty$, cruza $S(\rho_G)$.
 \end{proof}
 
-\paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax(0)$, con $A$ la mitad, $\tau=1$ y $\Theta=0$, $\pi/2$
-y $\pi$ (numérico):
+\paragraph{Números.} En los anillos de 8, 10 y 12 sitios a $0{,}9\,\vmax$, con $A$ la mitad y $\tau=1$
+(numérico):
 \begin{itemize}
-\item La cota de (b) está entre $1{,}149$ y $1{,}266$, y excede a $I(A:\bar A)$ en menos de $0{,}012$: casi todo lo que el reloj
+\item La cota de (b) está entre $1{,}149$ y $1{,}175$, y excede a $I(A:\bar A)$ en menos de $0{,}012$: casi todo lo que el reloj
 actualizado puede olvidar es la correlación con $\bar A$.
 \item El primer paso es el del reloj fijo. Desde el segundo, $D_k=D(\rho_k\|\sigma_0\otimes\bar\sigma_0)$ se divide en cada paso por un
 factor entre 13 y 22; tras cinco pasos está entre $5{,}1\times10^{-7}$ y $2{,}1\times10^{-6}$, y la sucesión se detiene en la cota, a
 menos de $2\times10^{-7}$, con $I(A:\bar A)<10^{-9}$: llega a $\sigma_0\otimes\bar\sigma_0$ en todos los casos. Las medias de
 $\Vis_A$ y $\Vis_{\bar A}$ se conservan a menos de $10^{-7}$, el error de los ajustes.
 \item La linealización de la Proposición~\ref{prop:reloj-estabilidad} da, con $\tau=1$, $\|L\|=r=0{,}254$, $0{,}250$ y $0{,}243$ en
-los anillos de 8, 10 y 12, con el mismo espectro para los tres valores de $\Theta$, como pide (c). El cociente entre los saltos 5 y 6
+los anillos de 8, 10 y 12. El cociente entre los saltos 5 y 6
 está entre $16{,}0$ y $22{,}6$, por encima de $1/\|L\|^2$ (entre $15{,}5$ y $16{,}9$), como pide (b): la sucesión ya está en el
 régimen lineal. En la malla $\tau=0{,}05,0{,}10,\dots,6$, $r<1$ en los tres tamaños; baja hasta $0{,}026$, y su máximo,
 $0{,}996$, está en $\tau=0{,}05$: cuando $\tau\to0$, $1-r$ es de orden $\tau^2$ ($(1-r)/\tau^2$ está entre $1{,}54$ y $1{,}58$ en $\tau=0{,}05$), el mismo orden $\tau^2$ que el salto
@@ -1333,16 +1215,16 @@ no superan en ningún paso el mayor de $\rho_G$, $0{,}908$ y $0{,}822$, y la anc
 $\sigma_0$. Con $\tau=0{,}4$, $\tau\Delta$ tiende a $2{,}36$ y $3{,}09$, menores que $\pi$: se cumplen (ii) y (iii), y la sucesión llega
 a la cota a menos de $3\times10^{-7}$ en 44 a 47 pasos, como asegura el teorema. Con $\tau=1$, (iii) falla, y la convergencia es
 solo numérica. El paso que cubre (iii) es $\tau<\pi/\Delta$, $0{,}53$ y $0{,}41$.
-\item Cota a priori de la Proposición~\ref{prop:cota-multiplicadores}, con $\Theta=0$: en los anillos de 8 y 10, todas las direcciones
+\item Cota a priori de la Proposición~\ref{prop:cota-multiplicadores}: en los anillos de 8 y 10, todas las direcciones
 calculadas (los 12 ejes, y 60 y 12 al azar) cruzan $S(\rho_G)$, y $S_w$ decrece en todos los puntos de la malla. En la dirección de
 $\rho_G$, $T=|\lambda_\partial(\rho_G)|$, $1{,}604$ y $1{,}609$, como pide (c). Las direcciones al azar cruzan a más tardar en $t=11{,}1$, y
 la más lenta es la del $ZZ$ puro de una arista del horizonte, la de la cara grande vacía, con $T<53$ en los dos tamaños: cerca de
 ella, en el anillo de 8, $T$ baja a $11{,}1$ y $17{,}3$ con una mezcla de $0{,}1$ y $0{,}05$ de otra vista, y con los dos $ZZ$ a la vez
-a $8{,}9$. Así, con $\Theta=0$, los multiplicadores del horizonte de cualquier sucesión con el reloj actualizado tienen norma menor
+a $8{,}9$. Así, los multiplicadores del horizonte de cualquier sucesión con el reloj actualizado tienen norma menor
 que 53 (numérico: la esfera de direcciones está muestreada, no cubierta). En el anillo de 8, que todo rayo cruza está certificado
 (Proposición~\ref{prop:certificado}).
-\item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$
-sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale $1{,}263$ y $1{,}378$.
+\item Con el reloj fijo, en el anillo de 8, la entropía producida supera la cota en el quinto paso ($1{,}187$ frente a $1{,}175$)
+y en el paso 30 vale $1{,}263$.
 \end{itemize}
 
 %=====================================================================
@@ -1350,15 +1232,15 @@ sin flujo; $1{,}242$ frente a $1{,}220$ con $\Theta=\pi/2$) y en el paso 30 vale
 
 \paragraph{Qué da cada postulado.}
 \begin{itemize}
-\item \ref{P:datos}+\ref{P:inferencia}: un estado de Gibbs de un hamiltoniano local, invariante por U(1) y por $\Tinv$
-(Lemas~\ref{lem:maxent} y~\ref{lem:simetrias}). La localidad no se supone: la dan los datos locales.
+\item \ref{P:datos}+\ref{P:inferencia}: un estado de Gibbs de un hamiltoniano local, invariante por U(1) y por $\Tinv$, y con ejes
+alineados también por $P$ (Lemas~\ref{lem:maxent} y~\ref{lem:simetrias}). La localidad no se supone: la dan los datos locales.
 \item \ref{P:reloj}: un tiempo por observador, con conos cuyo soporte es la bola del grafo para generadores de primeros vecinos
 ---exactamente para el $K$ global, aproximadamente para los $K_A$, que tienen colas de largo alcance pequeñas---, de modo que la
 geometría es una salida (Proposición~\ref{prop:soporte}, Corolario~\ref{cor:distancia}); un lapso de tipo Bisognano--Wichmann (numérico); relojes que se
-relacionan arista a arista, por medias geométricas del lapso en la parte de primeros vecinos de los $K_A$ (isótropa, sin flujo), y no por un factor
+relacionan arista a arista, por medias geométricas del lapso en la parte de primeros vecinos de los $K_A$ (isótropa), y no por un factor
 global ni por un cociclo pequeño (Corolario~\ref{cor:geometrica}, Lema~\ref{lem:cociclo}); y ningún sentido del tiempo (Proposición~\ref{prop:simetria}).
-\item \ref{P:memoria}: una flecha cuyo sentido es el de la composición y no el del reloj (Proposición~\ref{prop:olvido}), cuyo
-ritmo instantáneo es la información de Fisher del reloj fuera de la memoria (Proposición~\ref{prop:fisher}), que exige una
+\item \ref{P:memoria}: una flecha cuyo sentido es el de la composición y no el del reloj (Proposición~\ref{prop:olvido}), con
+saltos pares en $\tau$ en todos los pasos (Corolario~\ref{cor:par}), cuyo ritmo instantáneo es la información de Fisher del reloj fuera de la memoria (Proposición~\ref{prop:fisher}), que exige una
 granularidad finita (Corolario~\ref{cor:zeno}). Con la memoria local, el primer paso olvida de golpe la correlación con el
 complemento, y la flecha que sigue nace de que el reloj de $A$ no cabe en la memoria de $A$, $[K_A,\sigma_0]\ne0$
 (Proposición~\ref{prop:memoria-local}); con la memoria extendida, ese olvido se reparte en unos pocos pasos que nacen en el horizonte
@@ -1372,14 +1254,13 @@ que el reloj no sea el global ($K_A\ne K$, Proposición~\ref{prop:horizonte}(c))
 un estado de máxima entropía con las vistas de $A$, es decir, que $K_A$ tenga colas (Proposición~\ref{prop:memoria-local}(c)); y que el
 paso $\tau$ sea finito, salvo el olvido inicial de la memoria local, que no depende de $\tau$ y no es una flecha.
 
-\paragraph{Qué sobra.} La holonomía. En el estado es una torsión de contorno, que ningún gauge quita, más una renormalización de los
-multiplicadores; en los relojes y en las cantidades entrópicas, su efecto es casi un cambio de temperatura
-(sección~\ref{sec:holonomia-reloj}); no puede dar una flecha, porque es invariante por $\Tinv$ (Proposición~\ref{prop:olvido}(b));
-y su efecto en el ritmo cuasiestacionario de la flecha no es robusto con el tamaño, mientras que la parte impar que introduce en un paso
-es nula si las holonomías valen $0$ o $\pi$ (Corolario~\ref{cor:par}) y, con $\Theta=\pi/2$, decrece con $n$ en los tres tamaños
-calculados (sección~\ref{sec:numeros-flecha}). Una teoría mínima del tiempo y de la flecha
-puede prescindir de ella. Lo que la holonomía tiene de propio está en las fases $\theta^A_e$ de \eqref{eq:coeficientes}, que no
-entran en la cota de los conos ni en la definición del lapso; si entran o no en el ritmo de la flecha queda abierto.
+\paragraph{Qué sobra.} La holonomía de los datos (apéndice~\ref{sec:holonomia}). Que sobre no es una consecuencia de haberla
+quitado en el cuerpo: las demostraciones de la flecha ---su existencia, su sentido, la ley de Fisher, el horizonte, la memoria local y
+el reloj actualizado--- valen con holonomías cualesquiera, y con ella solo se pierden el salto par paso a paso, que depende de $P$,
+y la forma isótropa de los $K_A$ de la que sale la ley de relojes, que con holonomía queda sin demostrar. No puede
+dar una flecha, porque es invariante por $\Tinv$; en los relojes y en las cantidades entrópicas su efecto es casi un cambio de temperatura; y su efecto en la flecha, una
+parte impar del salto de tamaño finito y un cambio del ritmo cuasiestacionario que no es robusto con el tamaño, no se ha visto que
+sobreviva al crecer $n$. Una teoría mínima del tiempo y de la flecha puede prescindir de ella.
 
 \paragraph{Qué no se deduce.} La flecha no sale de la nada: \ref{P:memoria} pone la asimetría, y lo que se demuestra es
 \emph{dónde} tiene que estar ---en la regla de actualización del observador, y no en los datos ni en el estado--- y cuánto
@@ -1403,11 +1284,12 @@ coherencia transversal en los datos, multiplicadores acotados y paso pequeño (T
 multiplicadores se reduce a una condición sobre los datos, que cada rayo de multiplicadores del horizonte cruce $S(\rho_G)$
 (Proposición~\ref{prop:cota-multiplicadores}), comprobada en direcciones muestreadas. Esa condición equivale a que la entropía
 máxima en cada cara $F_w$ del conjunto de medias del horizonte sea menor que $S(\rho_G)$, y se puede certificar con un número
-finito de comprobaciones poliédricas (Proposición~\ref{prop:caras}); en el anillo de 8 con $\Theta=0$ el certificado está completo,
-con ayuda de las simetrías de los datos (Proposición~\ref{prop:certificado}). Faltan otros tamaños y holonomías, donde hay menos
+finito de comprobaciones poliédricas (Proposición~\ref{prop:caras}); en el anillo de 8 el certificado está completo,
+con ayuda de las simetrías de los datos (Proposición~\ref{prop:certificado}). Faltan otros tamaños y datos con holonomía, donde hay menos
 simetrías y el certificado es más caro. Falta también excluir puntos límite resonantes con pasos mayores, como
 $\tau=1$, donde la convergencia solo es numérica.
-\item Tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo, y grafos que no sean anillos.
+\item Grafos que no sean anillos, y tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo
+(apéndice~\ref{sec:holonomia-flecha}).
 \end{itemize}
 
 %=====================================================================
@@ -1418,19 +1300,17 @@ $\tau=1$, donde la convergencia solo es numérica.
 Afirmación & Estado\\
 \midrule
 \endhead
-$\vmax=-E_0/(3n)$ en el anillo sin flujo (Lema~\ref{lem:vmax}) & demostrado\\
+$\vmax=-E_0/(3n)$ en el anillo (Lema~\ref{lem:vmax}) & demostrado\\
 $\rho_G$ de Gibbs de un $K$ local, único (Lema~\ref{lem:maxent}) & demostrado\\
-Invariancia U(1), $\Tinv$; SU(2) y Heisenberg térmico sin flujo (Lema~\ref{lem:simetrias}) & demostrado\\
-$x^B/x^A=\tan(\Theta/n)$ con $\Theta=0,\pi$; renormalización con otros $\Theta$ & demostrado; numérico, anillo de 10\\
-Llegadas simétricas, pares en $s$ y sin sentido de giro (Proposición~\ref{prop:simetria}) & demostrado; asimetría $<2\times10^{-13}$ en el anillo de 10 con flujo\\
+Invariancia U(1), $\Tinv$ y $P$; SU(2) y Heisenberg térmico en la recta isótropa (Lema~\ref{lem:simetrias}) & demostrado\\
+Llegadas simétricas y pares en $s$ (Proposición~\ref{prop:simetria}) & demostrado\\
 Soporte $s^{2d}$ y cota del coeficiente (Proposición~\ref{prop:soporte}) & demostrado (primeros vecinos: el $K$ global; para los $K_A$, aproximado)\\
 $\dmod=d$ (Corolario~\ref{cor:distancia}) & demostrado; Betti, numérico y conocido \cite{adamaszek}\\
 Velocidad del frente $\propto b$ & numérico, anillo de 10\\
 Lapso de Bisognano--Wichmann y térmico & marco conocido; comprobación numérica, anillos de 10 y 12\\
 Llegadas y tiempo óptico; relojes de dos observadores & numérico, anillo de 12\\
-Primer orden con Jacobsthal; relojes por medias geométricas (Proposición~\ref{prop:jacobsthal}, Corolario~\ref{cor:geometrica}) & demostrado para $K_A$ isótropo de primeros vecinos (sin flujo); con $K_A$ completo, numérico y solo en una ventana de $\eta$\\
+Primer orden con Jacobsthal; relojes por medias geométricas (Proposición~\ref{prop:jacobsthal}, Corolario~\ref{cor:geometrica}) & demostrado para $K_A$ isótropo de primeros vecinos; con $K_A$ completo, numérico y solo en una ventana de $\eta$\\
 Horquilla del cociclo (Lema~\ref{lem:cociclo}); sin cota superior & demostrado; sin cota, numérico\\
-Holonomía en el lapso y la entropía $\approx$ temperatura & numérico, $n=10$, 12 y 14\\
 Sin memoria no hay flecha; $S(A_1)(s)$ par & demostrado; mínimo en $s=0$, numérico\\
 Olvido: $\Delta S=D\ge0$, mismo sentido con $\pm\tau$ (Proposición~\ref{prop:olvido}) & demostrado\\
 $\Delta S=\frac12\tau^2g_\perp+O(\tau^3)$; $O(\tau^4)$ con $\Tinv$ (Proposición~\ref{prop:fisher}) & demostrado; numérico $n=8$, 10, 12\\
@@ -1441,24 +1321,310 @@ Memoria extendida: la correlación con $\bar A$ se borra en pocos pasos; misma m
 Reloj actualizado y memoria extendida: medias de $A$ y $\bar A$ conservadas, entropía acotada, punto fijo $\sigma_0\otimes\bar\sigma_0$
 (Proposición~\ref{prop:reloj-actualizado}) & demostrado; convergencia a la cota, numérico, $n=8$, 10 y 12\\
 Reloj actualizado: convergencia global con $v_\perp\ne0$, multiplicadores acotados y $\tau\Delta<\pi$
-(Teorema~\ref{teo:reloj-global}) & demostrado; (ii), certificada en $n=8$, $\Theta=0$; (ii) y (iii), numérico, $n=8$ y 10 con $\tau=0{,}4$\\
+(Teorema~\ref{teo:reloj-global}) & demostrado; (ii), certificada en $n=8$; (ii) y (iii), numérico, $n=8$ y 10 con $\tau=0{,}4$\\
 Desigualdad de Gibbs, caras del conjunto de medias del horizonte y soporte en un autoespacio (Proposición~\ref{prop:caras})
 & demostrado\\
-Todo rayo cruza $S(\rho_G)$: multiplicadores acotados (Proposición~\ref{prop:certificado}) & certificado por ordenador, $n=8$,
-$\Theta=0$ (coma flotante)\\
+Todo rayo cruza $S(\rho_G)$: multiplicadores acotados (Proposición~\ref{prop:certificado}) & certificado por ordenador, $n=8$
+(coma flotante)\\
 Cota a priori de los multiplicadores si cada rayo cruza $S(\rho_G)$ (Proposición~\ref{prop:cota-multiplicadores}) & demostrado; la
-condición, numérico, direcciones muestreadas, $n=8$ y 10; certificada en $n=8$, $\Theta=0$\\
-Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes, espectro de $L$ sin holonomía; sin
+condición, numérico, direcciones muestreadas, $n=8$ y 10; certificada en $n=8$\\
+Reloj actualizado: $\sigma_0\otimes\bar\sigma_0$ atrae localmente fuera de $\tau$ resonantes; sin
 convergencia global con datos clásicos (Proposición~\ref{prop:reloj-estabilidad}) & demostrado; $\|L\|<1$ en la malla de $\tau$,
 numérico, $n=8$, 10 y 12\\
-Holonomías $0$ o $\pi$, salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico, anillos de 6 a 12\\
+Salto par en todos los pasos (Corolario~\ref{cor:par}) & demostrado; numérico, anillos de 8 a 12\\
 $g_{\rm KM}$ del primer paso casi independiente de $n$ & numérico, tres tamaños\\
+\midrule
+\multicolumn{2}{l}{\emph{Holonomía (apéndice~\ref{sec:holonomia})}}\\
+$x^B/x^A=\tan(\Theta/n)$ con $\Theta=0,\pi$; renormalización con otros $\Theta$ (Proposición~\ref{prop:renormalizacion}) & demostrado; numérico, anillo de 10\\
+Sin sentido de giro (Proposición~\ref{prop:giro}) & demostrado; asimetría $<2\times10^{-13}$ en el anillo de 10 con flujo\\
+Holonomía en el lapso y la entropía $\approx$ temperatura & numérico, $n=10$, 12 y 14\\
+Holonomías $0$ o $\pi$, salto par en todos los pasos (Corolario~\ref{cor:par-pi}) & demostrado; numérico, anillos de 6 a 12\\
+Espectro de $L$ sin holonomía (Proposición~\ref{prop:L-holonomia}) & demostrado; numérico, $n=8$, 10 y 12\\
 Efecto de la holonomía en el ritmo cuasiestacionario & numérico, no robusto ($n=10$ frente a 12)\\
 \bottomrule
 \end{longtable}
 
 %=====================================================================
 \appendix
+\section{Holonomía}\label{sec:holonomia}
+
+En el cuerpo del texto los ejes transversales están alineados: $\phi_e=0$ en todas las aristas. Este apéndice admite fases
+cualesquiera. Las incluimos por dos razones. La primera es generalidad: son los datos más generales de dos qubits invariantes por
+rotaciones alrededor de $z$, y una teoría que solo funcionara con ejes alineados sería menos convincente. La segunda es que la
+holonomía es la candidata natural a romper la simetría del tiempo: una circulación alrededor de un ciclo distingue un sentido de giro,
+y podría haber distinguido también un sentido del tiempo. El resultado es que no lo hace.
+
+\subsection{Gauge, holonomía e inversión temporal}\label{sec:holonomia-datos}
+
+\paragraph{Gauge y holonomía.} Los ejes transversales de cada qubit son una convención: nada obliga a medir $X$ e $Y$ en una
+orientación y no en otra girada alrededor de $z$. Cambiar esa convención en el qubit $j$ es aplicar la rotación
+$e^{-i\alpha Z_j/2}$, que multiplica $\sigma^-_j$ por $e^{\pm i\alpha}$ y cambia $\phi_e$ en $\pm\alpha$ en todas las aristas que
+tocan $j$, con el signo de la orientación. Dos conjuntos de datos que difieren en una de esas rotaciones describen la misma física con
+otras convenciones: sus estados compatibles se corresponden por una unitaria de producto, con las mismas entropías de todas las
+regiones. Las rotaciones locales son, en este sentido, un \emph{gauge}, y las fases $\phi_e$ son las componentes de una conexión
+U(1) discreta en el grafo.
+
+Lo que no depende de la convención es el giro neto alrededor de un ciclo $C$,
+\[
+  \Theta_C=\sum_{e\in C}\pm\phi_e\pmod{2\pi},
+\]
+la \emph{holonomía} de $C$, con el signo de la orientación de cada arista respecto del recorrido: al cambiar los ejes de un vértice
+del ciclo, la arista que entra y la que sale cambian en cantidades opuestas. Si todas las holonomías son nulas, las fases se pueden
+quitar a la vez (se anulan en un árbol generador, y cada arista restante queda con la holonomía de su ciclo fundamental), y los datos
+son los del cuerpo del texto. Si $\Theta_C\neq0$, no hay ninguna elección de ejes en la que todas las aristas del ciclo estén
+alineadas. Las perspectivas son \emph{localmente} consistentes ---cada arista por separado es un estado de Werner con otros ejes--- y
+\emph{globalmente} torcidas. Ninguna arista sola ve la holonomía; solo la ve quien recorre el ciclo entero. En el anillo de $n$ sitios
+hay un solo ciclo y una sola holonomía, que escribimos $\Theta$ y que por un gauge se puede repartir uniformemente, $\phi_e=\Theta/n$;
+la llamamos también \emph{flujo}, por la analogía con el flujo magnético que atraviesa un anillo en el efecto de Aharonov--Bohm, donde
+tampoco hay campo en el anillo y solo cuenta la fase acumulada en una vuelta. En lenguaje de magnetismo, es un giro de
+Dzyaloshinskii--Moriya acumulado alrededor del ciclo.
+
+\paragraph{La holonomía no rompe la inversión temporal.} La analogía con el flujo magnético tiene un límite que importa aquí. Un
+flujo magnético rompe la invariancia por inversión temporal de una partícula cargada; esta holonomía no rompe la del modelo. La
+inversión temporal de espines, $\Tinv=(iY)^{\otimes N}\mathcal K$, invierte los tres espines de cada qubit, y por tanto deja fijo
+todo producto de dos de ellos: $A_e$, $C_e$ y también $B_e=(\boldsymbol\sigma_i\times\boldsymbol\sigma_j)_z$. Los datos con
+cualquier holonomía son invariantes por $\Tinv$. Lo que la holonomía rompe es otra cosa: la conjugación compleja sola,
+$\mathcal K$, o la reflexión del ciclo, que cambian $\Theta$ por $-\Theta$. Por eso la holonomía distingue un sentido de giro, pero
+no un sentido del tiempo, y es la razón última de que no pueda dar una flecha.
+
+\paragraph{Qué vale con holonomía.} Las demostraciones del cuerpo que usan solo la invariancia U(1), la invariancia por $\Tinv$ y la
+estructura de familia exponencial valen sin cambios con cualesquiera fases: los Lemas~\ref{lem:maxent} y~\ref{lem:simetrias}(a), las
+Proposiciones~\ref{prop:simetria}, \ref{prop:soporte} (que admite fases arbitrarias), \ref{prop:olvido}, \ref{prop:fisher}
+y~\ref{prop:horizonte}, la Proposición~\ref{prop:memoria-local} salvo (d), la Proposición~\ref{prop:reloj-actualizado} salvo la
+última frase de (d), las Proposiciones~\ref{prop:reloj-estabilidad}, \ref{prop:cota-multiplicadores} y~\ref{prop:caras}, el
+Lema~\ref{lem:sin-produccion} y el Teorema~\ref{teo:reloj-global}. En particular, la flecha tiene con holonomía el mismo sentido
+con $\pm\tau$ (Proposición~\ref{prop:olvido}(b)). Lo que usa $\phi_e=0$ es lo que depende de la simetría $P$ o de la isotropía: el
+Lema~\ref{lem:simetrias}(b) y~(c), y con ellos la forma isótropa de los $K_A$ de la Proposición~\ref{prop:jacobsthal}, el
+Corolario~\ref{cor:par} y el certificado de la Proposición~\ref{prop:certificado}. Con holonomía, $K_A$ tiene en
+\eqref{eq:coeficientes} fases $\theta^A_e$ genéricas.
+
+\subsection{El estado}\label{sec:holonomia-estado}
+
+En la recta isótropa del anillo con flujo $\Theta$ definimos $\vmax(\Theta)$ como el mayor $v$ compatible; $\vmax(0)$ es el $\vmax$
+del Lema~\ref{lem:vmax}, y en este apéndice damos $v$, como en el cuerpo, como fracción de $\vmax(0)$. Con flujo, el mismo $v$ está
+más cerca del borde del conjunto compatible: a $v$ fijo, el multiplicador global de la máxima entropía crece con $\Theta$ cerca de
+$\vmax$ (en el anillo de 10, a $0{,}9\,\vmax(0)$, el lapso global de la sección~\ref{sec:observadores} es un $2{,}4$\,\% mayor con
+$\Theta=\pi/2$ y un $4{,}7$\,\% con $\Theta=\pi$; numérico). La torsión global de las perspectivas cuesta correlación: la holonomía
+frustra el pegado (interpretación). El efecto es propio de la región cercana a $\vmax$: lejos de ella la renormalización es casi nula
+(sección~\ref{sec:holonomia-reloj}).
+
+\begin{proposicion}[renormalización de los multiplicadores]\label{prop:renormalizacion}
+En el anillo con flujo uniforme $\Theta$, la invariancia por traslación da $x_e=(x^A,x^B,x^C)$ igual en todas las aristas, con
+$x^B/x^A=\tan(\Theta/n)$ si $\Theta\in\{0,\pi\}$.
+\end{proposicion}
+
+\begin{proof}
+Con $\Theta\in\{0,\pi\}$ hay un gauge con todas las fases en $\{0,\pi\}$ (en el anillo, $\phi_e=0$ salvo en una arista, con
+$\phi_e=\Theta$), en el que $\ev{B_e}=0$; el giro $P=X^{\otimes N}$, que fija $A_e$ y $C_e$ y cambia el signo de $B_e$, deja fijos
+esos datos, y por la unicidad $\rho_G$: ahí los multiplicadores de los $B_e$ son nulos. El gauge que vuelve a las fases uniformes
+$\Theta/n$ gira el par $(A_e,B_e)$ de cada arista el ángulo que suma a su fase, $\Theta/n$ o $\Theta/n-\Theta$, y con él los
+multiplicadores: $x^B/x^A=\tan(\Theta/n)$ en todas las aristas, porque $\tan(\Theta/n-\pi)=\tan(\Theta/n)$.
+\end{proof}
+
+Con otros $\Theta$, $x^B/x^A$ se separa de $\tan(\Theta/n)$ (con $\Theta=\pi/2$ y $n=10$: $0{,}158385$, $0{,}158552$ y $0{,}173680$ a
+$0{,}3$, $0{,}6$ y $0{,}9\,\vmax(0)$, frente a $\tan(\pi/20)=0{,}158384$; numérico). Esa \emph{renormalización} de los
+multiplicadores es lo único que la holonomía añade al estado además de la torsión misma: las fases se pueden repartir por un gauge,
+pero su suma $\Theta$ no se quita, y sin renormalización $K$ sería el de $\Theta=0$ con una torsión $\Theta$ en el contorno del
+anillo. Se entiende así (interpretación): si los multiplicadores fueran solo el giro de los del caso sin flujo, $K$ sería un
+Heisenberg girado, y sus marginales tendrían una correlación menor que la pedida, porque la torsión frustra el estado; la máxima
+entropía compensa reforzando los multiplicadores, es decir, enfriando. Esa es la intuición de que la holonomía actúe casi como un
+cambio de temperatura.
+
+\subsection{Los relojes}\label{sec:holonomia-reloj}
+
+\begin{proposicion}[sin sentido de giro]\label{prop:giro}
+En el anillo con flujo uniforme $\Theta$, sea $r$ una reflexión del anillo que deja fijo el arco $A$ (como conjunto). Entonces
+$N^A_{jk}(s)=N^A_{r(j)r(k)}(s)$ y $t_A(j\to k)=t_A(r(j)\to r(k))$: la señal que sale de $j$ en un sentido llega a la vez que la que
+sale del sitio espejo $r(j)$ en el sentido contrario.
+\end{proposicion}
+
+\begin{proof}
+Sea $R$ la unitaria que permuta los sitios según $r$. Invierte la orientación de todas las aristas, así que fija $A_e$ y $C_e$ y
+lleva los datos con fase $\phi_e$ a datos con fase $-\phi_e$. La conjugación compleja $\mathcal K$ fija $X$ y $Z$ y cambia el signo
+de $Y$: fija $A_e$ y $C_e$, cambia el signo de $B_e$ y también lleva $\phi_e$ a $-\phi_e$. El antiunitario $R\mathcal K$ deja fijos
+los datos, y por la unicidad del Lema~\ref{lem:maxent} deja fijo $\rho_G$. Como $r(A)=A$, la traza parcial conmuta con $R\mathcal K$,
+y $\rho_A$ y $K_A$ son invariantes por su restricción. Esta lleva $Z_j$ a $Z_{r(j)}$ y $e^{-iK_As}$ a $e^{iK_As}$, luego
+$N^A_{jk}(s)=N^A_{r(j)r(k)}(-s)$, que por la Proposición~\ref{prop:simetria} es $N^A_{r(j)r(k)}(s)$.
+\end{proof}
+
+Con holonomía, $K_A$ tiene fases y podría distinguir un sentido de giro; no lo hace: $\Theta$ distingue un sentido de giro en los
+datos, pero la reflexión, que lo invierte, compuesta con la conjugación compleja, que lo vuelve a invertir, es una simetría del
+observador. La reciprocidad de la Proposición~\ref{prop:simetria} se comprueba numéricamente con flujo: en el anillo de 10 con
+$\Theta=\pi/2$, $v=0{,}9$ y $0{,}97\,\vmax(0)$ y un arco de 5 sitios, $\max|t_A(j\to k)-t_A(k\to j)|$ es menor que $2\times10^{-13}$,
+la precisión con que se localiza la llegada (numérico). En el anillo de 10, con $v\le0{,}6\,\vmax(0)$, las llegadas del frente de la
+sección~\ref{sec:conos} no cambian con $\Theta\in\{0,\pi/2,\pi\}$ en una malla de paso $0{,}05$, y en los anillos de 6, 8 y 10 a
+$0{,}5\,\vmax(0)$, también con $\Theta=\pi/2$, $\dmod=d$ en todos los pares y el complejo de clique tiene los números de Betti de la
+sección~\ref{sec:conos} (numérico).
+
+\paragraph{Lo que los relojes no ven.} Lejos de $\vmax$, el lapso apenas ve la holonomía: en el anillo de 10, con la mitad de 5
+sitios, el mayor cambio relativo del lapso al pasar de $\Theta=0$ a $\Theta=\pi/2$ o $\pi$, al mismo $v$, es menor que un 0,3\,\% con
+$v/\vmax(0)=0{,}25$--$0{,}75$, y llega al 3,8\,\% en $0{,}9$ (numérico). Y lo poco que ve es temperatura. Con datos fijos, la
+holonomía renormaliza los multiplicadores y acerca $v$ al borde del conjunto compatible
+(Proposición~\ref{prop:renormalizacion}); comparamos el estado con flujo $x_m=x(v,\Theta)$ con el estado sin flujo
+\emph{enfriado} hasta el mismo lapso global, $x_T=x(v,0)L^V(x_m)/L^V(x(v,0))$. A $0{,}9\,\vmax(0)$, en el anillo de 10, el
+enfriamiento cambia el lapso de la mitad como mucho un $1{,}8$ y un $3{,}6$\,\% ($\Theta=\pi/2$ y $\pi$), frente a $1{,}9$ y
+$3{,}8$\,\% con flujo, y la diferencia $L^A(x_m)/L^A(x_T)-1$ es como mucho un $0{,}19$\,\%; en el de 12, $0{,}03$\,\%. Lo mismo
+pasa en las cantidades entrópicas. Separamos el cambio con datos fijos en una parte directa (el giro puro de $x(v,0)$, $x_g$, frente a
+$x(v,0)$) y la renormalización ($x_m$ frente a $x_g$), y comparamos la renormalización con el enfriamiento ($x_T$ frente a
+$x(v,0)$). Para el pegado de dos observadores, recubrimos el anillo con dos arcos $A_1=M_2LM_1$ y $A_2=M_1RM_2$ que se solapan en dos
+sitios sueltos, $M_1$ y $M_2$, y tomamos la información mutua condicional $I(L:R\,|\,M_1M_2)=S(A_1)+S(A_2)-S(M_1M_2)-S(\rho_G)$. En
+ella, el cociente renormalización/enfriamiento es $1$ a menos de $1{,}1\times10^{-3}$ hasta $0{,}7\,\vmax(0)$, y a $0{,}9\,\vmax(0)$
+vale $0{,}95$, $0{,}98$ y $0{,}993$ con $n=10$, 12 y 14. En la entropía global se aparta antes de 1 ($0{,}989$, $0{,}998$ y
+$0{,}9996$ a $0{,}7\,\vmax(0)$; $0{,}82$, $0{,}92$ y $0{,}97$ a $0{,}9$), pero también se acerca a 1 al crecer $n$ (numérico;
+$\Theta=\pi/2$). En los relojes y en estas cantidades, la holonomía de los datos es casi un cambio de temperatura, y lo que se aparta
+de él decrece con $n$.
+
+\subsection{La flecha}\label{sec:holonomia-flecha}
+
+Sin memoria tampoco hay flecha con holonomía: el argumento de la sección~\ref{sec:flecha} solo usa $\Tinv$, y en el anillo de 10 con
+$\Theta=\pi/2$, a $0{,}9\,\vmax(0)$, $S(A_1)(s)$ con el reloj ajeno tiene también su mínimo en $s=0$ (numérico).
+
+\begin{corolario}[holonomías $0$ o $\pi$: el salto es par en todos los pasos]\label{cor:par-pi}
+Si el grafo es conexo y todas las holonomías $\Theta_C$ valen $0$ o $\pi$, con cualesquiera $v_\perp$ y $v_z$, todos los $\rho_k$
+son invariantes por $\Tinv$, $v=0$ en todos los pasos, y $\Delta S_k(\tau)=\frac12\tau^2g_{\rm KM}+O(\tau^4)$ para todo $k$; lo mismo
+con la memoria local y, con la memoria extendida, con el reloj actualizado. En particular, en el anillo con $\Theta=\pi$.
+\end{corolario}
+
+\begin{proof}
+Las rotaciones $G=\prod_je^{-i\alpha_jZ_j/2}$ conmutan con $\Tinv$ y con los $Z_j$ y llevan $\mathcal F$ en sí misma; si llevan unos
+datos a otros, llevan el $\rho_G$ y los $K_A$ de unos a los de los otros, y conjugan toda la sucesión \eqref{eq:olvido}, sin cambiar
+ni las entropías ni la invariancia por $\Tinv$ ni $v$. Basta, pues, probarlo en un gauge. Si todas las holonomías valen $0$ o $\pi$,
+hay uno en que todas las fases valen $0$ o $\pi$: se anulan en un árbol generador del grafo, y cada arista restante queda con la
+holonomía de su ciclo fundamental. En ese gauge, $\ev{B_e}=2v_\perp\sin\phi_e=0$ en todas las aristas, $P$ fija los datos, y la
+demostración del Corolario~\ref{cor:par} (y de las Proposiciones~\ref{prop:memoria-local}(d) y~\ref{prop:reloj-actualizado}(d))
+se aplica sin cambios.
+\end{proof}
+
+Con otras holonomías no hay un gauge con fases $0$ o $\pi$, y $P$ no es una simetría: en el anillo con flujo
+$\Theta\notin\{0,\pi\}$, la reflexión $R$ que deja fijo el arco $A$ compuesta con $P$ sigue fijando los datos (las dos cambian el
+signo de las fases), pero lleva $Z_j$ a $-Z_{r(j)}$ y solo impone $\ev{Z_j}=-\ev{Z_{r(j)}}$. El flujo del reloj puede entonces crear
+magnetización, los $\rho_k$ con $k\ge1$ pierden la invariancia por $\Tinv$ y $\Delta S_k(\tau)\ne\Delta S_k(-\tau)$ a orden
+$\tau^3$ (Tabla~\ref{tab:fisher-holonomia}, $\Theta=\pi/2$), aunque las sucesiones completas con $\pm\tau$ sigan teniendo las mismas
+entropías por la Proposición~\ref{prop:olvido}(b): la parte impar compara un paso $-\tau$ desde el $\rho_k$ de la sucesión $+\tau$,
+que no pertenece a ninguna de las dos. En los anillos de 6 y 8, cinco pasos de $\tau=1$ a $0{,}9\,\vmax(0)$ dejan magnetización con
+$\Theta=\pi/2$ y ninguna, a la precisión del ajuste, con $\Theta=0$ y $\pi$ (numérico).
+
+\paragraph{Flujo frente a temperatura.} El primer salto cambia poco con el flujo y en el mismo sentido que al enfriar: con $\tau=1$ y
+$\Theta=\pi/2$, $1{,}072$ con flujo y $1{,}083$ enfriado, frente a $1{,}059$ sin flujo ($n=10$), y $1{,}050$, $1{,}054$ y $1{,}0465$
+($n=12$). El ritmo cuasiestacionario no se comporta igual en los dos tamaños (Tabla~\ref{tab:olvido-holonomia}): en el anillo de 10
+el flujo lo multiplica entre 3 y 32 veces respecto del estado enfriado ---el 32, con $\tau=2$, viene sobre todo de que ahí el ritmo
+sin flujo es pequeño: el ritmo no es monótono en $\tau$---, y en el de 12, con $\tau=1$, el cociente es $0{,}97$ con $\Theta=\pi/2$ y
+$0{,}72$ con $\Theta=\pi$. El efecto de la holonomía en el ritmo cuasiestacionario no es robusto con el tamaño (numérico).
+
+\begin{table}[ht]
+\centering
+\caption{Ritmo cuasiestacionario de producción de entropía por paso con holonomía, a $0{,}9\,\vmax(0)$, en unidades de $10^{-4}$,
+como en la Tabla~\ref{tab:olvido}; «enfr.», el estado sin flujo enfriado al lapso global del de la columna anterior; cocientes,
+flujo/enfriado para $\pi/2$ y $\pi$, calculados con los valores sin redondear. En todas las casillas, la dispersión de los saltos en
+la ventana es menor que un 1\,\% de su media.}\label{tab:olvido-holonomia}
+\begin{tabular}{lcccccc}
+\toprule
+& $\Theta=0$ & $\pi/2$ & enfr. & $\pi$ & enfr. & cocientes\\
+\midrule
+$n=10$, $\tau=0{,}5$ & $4{,}25$ & $14{,}9$ & $4{,}54$ & $23{,}1$ & $4{,}83$ & $3{,}3$; $4{,}8$\\
+$n=10$, $\tau=1$ & $5{,}84$ & $25{,}0$ & $6{,}11$ & $29{,}9$ & $6{,}38$ & $4{,}1$; $4{,}7$\\
+$n=10$, $\tau=2$ & $0{,}813$ & $32{,}7$ & $1{,}03$ & $9{,}00$ & $1{,}29$ & $32$; $7{,}0$\\
+$n=12$, $\tau=1$ & $9{,}76$ & $9{,}83$ & $10{,}2$ & $7{,}59$ & $10{,}6$ & $0{,}97$; $0{,}72$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{La ley de Fisher con holonomía.} Con el mismo cálculo que la Tabla~\ref{tab:fisher} (Tabla~\ref{tab:fisher-holonomia}):
+\begin{itemize}
+\item La parte par cumple la ley también con flujo; contando los tres valores de $\Theta$, el cociente está entre $0{,}9991$ y
+$0{,}9998$ y $c$ entre $1{,}3$ y $6{,}0$. En $\rho_G$, la proyección y la parte impar son nulas, como dice la
+Proposición~\ref{prop:horizonte}(a), que no usa $P$.
+\item Con flujo y desde $\rho_5$, la proyección no es nula y hace falta: sin restarla, el cociente se queda en $0{,}901$, $0{,}972$ y
+$0{,}966$ ($n=8$, 10 y 12). La parte impar, de orden $\tau^3$, vale $+0{,}40$, $+0{,}035$ y $-0{,}005$ en unidades de
+$\frac12\tau^3g_\perp$: un efecto de tamaño finito.
+\item Con $\Theta=\pi$ (solo $n=8$), también desde $\rho_5$ la proyección es menor que $10^{-22}$ y $\Delta S(\tau)=\Delta S(-\tau)$
+en las siete cifras guardadas: la parte impar es nula, como predice el Corolario~\ref{cor:par-pi}, y la ley se cumple con
+$g_\perp=g_{\rm KM}$.
+\item $g_{\rm KM}$ en el primer paso, con $\Theta=\pi/2$, es $8{,}08$, $7{,}37$ y $7{,}04$, y se acerca al valor sin flujo al crecer
+$n$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Ley de Fisher con holonomía, como en la Tabla~\ref{tab:fisher}, y, desde $\rho_5$ con $\Theta=\pi/2$, la proyección
+$v^{\mathsf T}G^{-1}v$, el cociente sin restarla y la parte impar en unidades de $\frac12\tau^3g_\perp$.}\label{tab:fisher-holonomia}
+\small
+\begin{tabular}{llccc}
+\toprule
+Caso & & $n=8$ & $n=10$ & $n=12$\\
+\midrule
+$\Theta=\pi/2$, $\rho_G$ & $g_\perp$ & $8{,}080$ & $7{,}369$ & $7{,}043$\\
+ & cociente; $c$ & $0{,}99962$; $2{,}44$ & $0{,}99966$; $2{,}18$ & $0{,}99967$; $2{,}09$\\
+$\Theta=\pi/2$, $\rho_5$ & $g_\perp$ & $3{,}77\times10^{-2}$ & $3{,}23\times10^{-2}$ & $7{,}30\times10^{-3}$\\
+ & cociente; $c$ & $0{,}99958$; $2{,}70$ & $0{,}99907$; $5{,}96$ & $0{,}99969$; $1{,}99$\\
+ & $v^{\mathsf T}G^{-1}v/g_{\rm KM}$ & $0{,}099$ & $0{,}027$ & $0{,}034$\\
+ & sin proyectar & $0{,}901$ & $0{,}972$ & $0{,}966$\\
+ & parte impar & $+0{,}404$ & $+0{,}035$ & $-0{,}005$\\
+$\Theta=\pi$, $\rho_G$ & $g_\perp$ & $9{,}066$ & -- & --\\
+ & cociente; $c$ & $0{,}99955$; $2{,}89$ & -- & --\\
+$\Theta=\pi$, $\rho_5$ & $g_\perp$ & $4{,}43\times10^{-2}$ & -- & --\\
+ & cociente; $c$ & $0{,}99953$; $2{,}98$ & -- & --\\
+ & parte impar & $0$ & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{La memoria local con holonomía.} La Tabla~\ref{tab:memoria-holonomia} repite la Tabla~\ref{tab:memoria} con flujo.
+Contando los tres valores de $\Theta$, el salto inicial está entre $2{,}470$ y $3{,}311$ e $I(A:\bar A)$ entre $1{,}149$ y $1{,}254$;
+desde $\sigma_0$ la ley de Fisher se cumple con cocientes entre $0{,}9986$ y $0{,}9994$, y la parte impar es menor que $10^{-9}$ en
+unidades de la par, también con flujo: $\Phi_A$ conmuta con $\Tinv$, así que $\sigma_0$ es invariante, y la
+Proposición~\ref{prop:fisher} la anula. Las mesetas de las dos memorias coinciden también con flujo a menos de un 1\,\%: el efecto de
+la holonomía en el ritmo, sea cual sea, es una propiedad del par $(K_A,\Vis_A)$ (numérico).
+
+\begin{table}[ht]
+\centering
+\caption{Memoria local frente a memoria extendida con holonomía, como en la Tabla~\ref{tab:memoria}; la extendida, de la
+Tabla~\ref{tab:olvido-holonomia} para $n=10$ y 12.}\label{tab:memoria-holonomia}
+\begin{tabular}{llccccc}
+\toprule
+& $\Theta$ & $\Delta S_0$ & $I(A:\bar A)$ & $g_\perp$ & meseta local & meseta extendida\\
+\midrule
+$n=8$ & $\pi/2$ & $2{,}514$ & $1{,}213$ & $3{,}57\times10^{-2}$ & $53{,}0$ & $53{,}2$\\
+ & $\pi$ & $2{,}561$ & $1{,}254$ & $6{,}08\times10^{-2}$ & $34{,}6$ & --\\
+$n=10$ & $\pi/2$ & $2{,}900$ & $1{,}174$ & $1{,}84\times10^{-2}$ & $25{,}0$ & $25{,}0$\\
+ & $\pi$ & $2{,}913$ & $1{,}186$ & $3{,}39\times10^{-2}$ & $29{,}9$ & $29{,}9$\\
+$n=12$ & $\pi/2$ & $3{,}307$ & $1{,}152$ & $7{,}57\times10^{-3}$ & $9{,}81$ & $9{,}83$\\
+ & $\pi$ & $3{,}311$ & $1{,}156$ & $9{,}23\times10^{-3}$ & $7{,}58$ & $7{,}59$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{El reloj actualizado con holonomía.} La cota de la Proposición~\ref{prop:reloj-actualizado}(b) y la convergencia a ella
+no dependen de $\phi_e=0$.
+
+\begin{proposicion}[el espectro de $L$ no depende de la holonomía]\label{prop:L-holonomia}
+La linealización $L$ de la Proposición~\ref{prop:reloj-estabilidad}(a) tiene el mismo espectro con cualquier holonomía.
+\end{proposicion}
+
+\begin{proof}
+En las cadenas $A$ y $\bar A$ no hay ciclos, y una rotación de gauge de un sitio quita las fases de las vistas: $\sigma_0$ y
+$\bar\sigma_0$ son, salvo ese gauge, los de $\Theta=0$. El gauge lleva $\mathcal H_\partial$ en sí mismo, conserva la métrica y
+conjuga $L$.
+\end{proof}
+
+En los anillos de 8, 10 y 12 a $0{,}9\,\vmax(0)$, con $\tau=1$ y $\Theta=0$, $\pi/2$ y $\pi$ (numérico): la cota está entre $1{,}149$
+y $1{,}266$; la sucesión llega a $\sigma_0\otimes\bar\sigma_0$ en todos los casos, con los mismos factores de convergencia y el mismo
+espectro de $L$ para los tres valores de $\Theta$, como pide la Proposición~\ref{prop:L-holonomia}; con $\tau=0{,}4$, las hipótesis
+del Teorema~\ref{teo:reloj-global} se cumplen también con flujo. Con el reloj fijo, en el anillo de 8 con $\Theta=\pi/2$, la entropía
+producida supera la cota en el quinto paso ($1{,}242$ frente a $1{,}220$) y en el paso 30 vale $1{,}378$. El certificado de la
+Proposición~\ref{prop:certificado} no está hecho con holonomía: sin $P$ y sin la reflexión, el grupo de simetrías es menor y el
+cálculo, más caro.
+
+\subsection{Lo que la holonomía tiene de propio}
+
+En el estado, la holonomía es una torsión de contorno que ningún gauge quita, más una renormalización de los multiplicadores; en los
+relojes y en las cantidades entrópicas, su efecto es casi un cambio de temperatura; no puede dar una flecha, porque es invariante por
+$\Tinv$; su efecto en el ritmo cuasiestacionario de la flecha no es robusto con el tamaño; y la parte impar que introduce en un paso es
+nula si las holonomías valen $0$ o $\pi$ (Corolario~\ref{cor:par-pi}) y, con $\Theta=\pi/2$, decrece con $n$ en los tres tamaños
+calculados. Lo que la holonomía tiene de propio está en las fases $\theta^A_e$ de \eqref{eq:coeficientes}, que no entran en la cota
+de los conos ni en la definición del lapso; si entran o no en el ritmo de la flecha queda abierto, y pide tamaños mayores que 12
+sitios.
+
 \section{Verificación y reproducibilidad}\label{sec:verificacion}
 
 El código está en el directorio \texttt{scripts/} del repositorio, y cada guion lleva en su cabecera qué calcula y cómo se ejecuta,
@@ -1469,7 +1635,7 @@ con el entorno \texttt{.venv}. Las cifras de este documento proceden de:
 \toprule
 Guion & Sección & Datos (en \texttt{data/})\\
 \midrule
-\fich{modular_frente.py} & \ref{sec:datos}, \ref{sec:conos} & \fich{modular_frente.csv}\\
+\fich{modular_frente.py} & \ref{sec:conos}, \ref{sec:holonomia-estado}, \ref{sec:holonomia-reloj} & \fich{modular_frente.csv}\\
 \fich{relojes_jacobsthal.py} & \ref{sec:relojes} & en pantalla\\
 \fich{relojes_geometrica.py} & \ref{sec:lapso}, \ref{sec:relojes}, Tablas~\ref{tab:lapsos} y~\ref{tab:leyes} & \fich{relojes_geometrica.csv}\\
 \fich{relojes_observadores.py} & \ref{sec:sinflecha-reloj}, \ref{sec:conos}, \ref{sec:lapso}, \ref{sec:flecha} &
@@ -1478,13 +1644,13 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{lapso_flujo_temperatura.py} & \ref{sec:holonomia-reloj} & \fich{lapso_flujo_temperatura_n{10,12}.csv}\\
 \fich{markov_pegado.py} (modo \texttt{limpio}) & \ref{sec:holonomia-reloj} & \fich{markov_limpio_n{10,12,14}.csv}\\
 \fich{olvido.py} & \ref{sec:numeros-flecha} & \fich{olvido_n10.csv}, \fich{olvido_n10_largo.csv}\\
-\fich{olvido_ritmo.py} & Tabla~\ref{tab:olvido} & \fich{olvido_ritmo.csv}\\
-\fich{olvido_fisher.py} & Tabla~\ref{tab:fisher} & \fich{olvido_fisher_n{8,10,12}.csv}, \fich{olvido_fisher_n8_pi.csv}\\
-\fich{olvido_par_pi.py} & Corolario~\ref{cor:par} ($\Theta=\pi$, $n=6$ y 8) & \fich{olvido_par_pi.csv}\\
-\fich{memoria_local.py} & Tabla~\ref{tab:memoria} (memoria local) & \fich{memoria_local_n{8,10,12}.csv}\\
+\fich{olvido_ritmo.py} & Tablas~\ref{tab:olvido} y~\ref{tab:olvido-holonomia} & \fich{olvido_ritmo.csv}\\
+\fich{olvido_fisher.py} & Tablas~\ref{tab:fisher} y~\ref{tab:fisher-holonomia} & \fich{olvido_fisher_n{8,10,12}.csv}, \fich{olvido_fisher_n8_pi.csv}\\
+\fich{olvido_par_pi.py} & Corolario~\ref{cor:par-pi} ($\Theta=\pi$, $n=6$ y 8) & \fich{olvido_par_pi.csv}\\
+\fich{memoria_local.py} & Tablas~\ref{tab:memoria} y~\ref{tab:memoria-holonomia} (memoria local) & \fich{memoria_local_n{8,10,12}.csv}\\
 \fich{olvido_horizonte.py} & Tabla~\ref{tab:memoria} (memoria extendida, horizonte) & \fich{olvido_horizonte_n8.csv}, \fich{olvido_horizonte_n10_corto.csv}\\
 \fich{olvido_reloj.py} & \ref{sec:reloj-actualizado}, Teorema~\ref{teo:reloj-global} & \fich{olvido_reloj_n{8,10,12}.csv}, \fich{olvido_reloj_n{8,10}_tau0.4.csv}\\
-\fich{reloj_estabilidad.py} & Proposición~\ref{prop:reloj-estabilidad} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
+\fich{reloj_estabilidad.py} & Proposiciones~\ref{prop:reloj-estabilidad} y~\ref{prop:L-holonomia} & \fich{reloj_estabilidad_n{8,10,12}.csv}\\
 \fich{reloj_certificado.py} & Proposición~\ref{prop:caras} (comprobación sin simetrías; no completa) & --\\
 \fich{reloj_certificado_sim.py} & Proposición~\ref{prop:certificado} & \fich{reloj_certificado_sim_n8.csv},
 \fich{reloj_certificado_puntos_n8_th0.00.csv}\\
@@ -1502,7 +1668,7 @@ se hicieron antes de que los guiones escribieran CSV; su salida en pantalla se c
 
 \paragraph{Comprobación de las cifras.} \fich{tiempo_flecha_numeros.py} compara cada cifra del texto con su CSV, con el redondeo
 del texto (las cotas, como desigualdades), y comprueba que todo número decimal del texto está comprobado o tiene un motivo
-anotado (parámetros de los cálculos, tiempos de cálculo). No recalcula nada caro: solo $\vmax(0)$ de los anillos y el perfil
+anotado (parámetros de los cálculos, tiempos de cálculo). No recalcula nada caro: solo $\vmax$ de los anillos y el perfil
 \eqref{eq:bw}.
 
 \begin{thebibliography}{99}
