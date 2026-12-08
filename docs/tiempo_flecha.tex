@@ -48,7 +48,10 @@ pequeñas, y para ellos la lectura es aproximada); un lapso local que crece desd
 Bisognano--Wichmann (numérico); relojes de dos observadores que, a umbral pequeño, se relacionan por el cociente de las medias
 geométricas de sus lapsos (demostrado para la parte isótropa de primeros vecinos de sus hamiltonianos modulares, que es la de los
 datos de la recta isótropa; con los términos de largo alcance, solo en una ventana de umbrales, numérico); y la ausencia de toda flecha: lo que se calcula es par en el tiempo modular
-(demostrado). La flecha aparece con un cuarto ingrediente, la memoria: si el observador, tras cada paso $\tau$ de su reloj, olvida
+(demostrado). En el estado crítico de $T=0$, los relojes completos de las mitades del anillo generan a baja energía el grupo de Lorentz de
+2+1 dimensiones: su conmutador es el momento, y la rapidez de Bisognano--Wichmann, $2\pi$, se alcanza con correcciones $1/n^2$
+(numérico, anillos de 8 a 14 sitios); en dimensión finita esa estructura solo puede ser aproximada (demostrado), y desaparece en el
+régimen térmico en que se estudia la flecha. La flecha aparece con un cuarto ingrediente, la memoria: si el observador, tras cada paso $\tau$ de su reloj, olvida
 todo lo que no está en las vistas de arista de su región, la entropía crece en la divergencia relativa olvidada, con el mismo sentido para
 $\pm\tau$ (demostrado). El primer olvido no depende de $\tau$ y borra de golpe la correlación con el complemento; la flecha que
 sigue vive dentro de $A$, y solo existe porque el reloj, inferido con todos los datos, lleva información de fuera de $A$ que la
@@ -149,7 +152,9 @@ observador y el resumen, sus vistas de arista.
 \paragraph{Qué es nuevo aquí.} Lo nuevo no es ninguna de esas piezas, sino su combinación en un modelo de red concreto, sin
 dinámica, y lo que de ella se demuestra o se calcula. La ley $\Delta S=\frac12\tau^2g_\perp$ es una consecuencia directa de la
 geometría de \cite{balian86} aplicada a este protocolo; lo propio de este trabajo es: el orden exacto del primer conmutador en un
-camino (números de Jacobsthal) y la ley de relojes por medias geométricas; que el modelo no tiene flecha, ni sentido de giro con
+camino (números de Jacobsthal) y la ley de relojes por medias geométricas; que los relojes completos de las mitades del anillo
+crítico cierran, a baja energía, un álgebra de Lorentz $\mathfrak{so}(2,1)$ con la rapidez $2\pi$, en una ventana que el
+Lema~\ref{lem:compacto} acota; que el modelo no tiene flecha, ni sentido de giro con
 holonomía; que con la memoria propia del observador la correlación con el complemento se olvida de golpe y la flecha que sigue vive
 dentro de su región, con el mismo ritmo que una memoria que recordara también el horizonte; que la flecha existe porque el reloj del
 observador lleva información de fuera de su región que su memoria no puede guardar, y que con reloj y memoria inferidos solo de los
@@ -601,6 +606,126 @@ En el anillo de 12, para pares del solape con $d=1$ a $4$ y $\lambda$ en una mal
 la cota superior no existe ($f_-$ no llega a $\sqrt\eta$) y la horquilla no informa: $K_2-\lambda K_1$ contiene con su peso completo las aristas que un observador tiene y el otro no, que están
 en el borde del solape (con desplazamiento 1, son las del horizonte del otro) (numérico). La relación de relojes no sale de un cociclo pequeño, sino de la
 estructura arista a arista del primer conmutador. \emph{Los relojes de dos observadores difieren precisamente en los bordes de sus regiones.}
+
+\subsection{El álgebra de los relojes: Lorentz emergente}\label{sec:lorentz}
+
+Los relojes de dos observadores no se relacionan por un factor ni por un cociclo pequeño. Queda la pregunta de qué forman sus
+generadores juntos. En el vacío de una teoría conforme, los grupos modulares de las regiones generan el grupo conforme, que contiene
+al de Lorentz \cite{hislop,bgl}. Esta sección compara esa estructura con los relojes de las mitades del anillo en el estado de
+$T=0$, el límite $v\to\vmax$ de los datos de la recta isótropa (sección~\ref{sec:lapso}).
+
+\paragraph{Relojes completos.} Sea $H_j=\{j,\dots,j+n/2-1\}$ (módulo $n$) la mitad del anillo que empieza en $j$, con $n$ par, y
+$\bar H_j$ su complemento. El \emph{reloj completo} del observador $H_j$ es
+\[
+  \hat K_j=K_{H_j}\otimes\Id-\Id\otimes K_{\bar H_j},
+\]
+el generador del flujo modular de $H_j$ en todo el sistema: con un estado puro $|\Omega\rangle$, $\hat K_j|\Omega\rangle=0$, porque
+$\rho_{H_j}$ y $\rho_{\bar H_j}$ tienen el mismo espectro en la descomposición de Schmidt, y $\hat K_{j+n/2}=-\hat K_j$. Con
+$K_{H_j}$ solo, la teoría conforme no da una predicción limpia: su perfil $\zeta$ tiene un pico en los bordes, y las
+identidades de abajo dejan de valer. Con $\hat K_j$, el perfil \eqref{eq:bw} con $w=n/2$ se continúa al complemento con el signo
+cambiado,
+\begin{equation}\label{eq:zeta-mitad}
+  \hat K_j=\frac{2\pi}{v}\int\zeta_j(x)\,T_{00}(x)\,dx,\qquad \zeta_j(x)=\frac n{2\pi}\sin\frac{2\pi(x-j)}n,
+\end{equation}
+sobre todo el anillo. Ese campo es suave y pertenece a $\mathfrak{sl}(2)$, el álgebra de los campos $1$, $\cos(2\pi x/n)$ y $\sin(2\pi x/n)$.
+
+\paragraph{La predicción.} Escribimos $T_{00}=T+\bar T$, con $T(f)=\int fT$ y $\bar T(f)=\int f\bar T$ las dos quiralidades,
+$[T(f),T(g)]=-ivT(fg'-f'g)$ y $[\bar T(f),\bar T(g)]=+iv\bar T(fg'-f'g)$; los términos centrales se cancelan entre las dos
+quiralidades. Con $P=(T(1)-\bar T(1))/v$ el momento y $\theta_j=2\pi j/n$, un cálculo directo a partir de \eqref{eq:zeta-mitad} da
+tres relaciones sin parámetros libres:
+\begin{align*}
+  &\text{(P1)}\quad \hat K_j=\frac{\sin(\theta_1-\theta_j)}{\sin\theta_1}\,\hat K_0+\frac{\sin\theta_j}{\sin\theta_1}\,\hat K_1;\\
+  &\text{(P2)}\quad C:=i[\hat K_0,\hat K_1]=2\pi n\sin\theta_1\,P;\\
+  &\text{(P3)}\quad i[\hat K_0,C]=4\pi^2\big(\hat K_1-\cos\theta_1\,\hat K_0\big),\quad i[\hat K_1,C]=-4\pi^2\big(\hat K_0-\cos\theta_1\,\hat K_1\big).
+\end{align*}
+(P1) dice que los relojes de todas las mitades están en un plano. (P2) dice que el conmutador de dos relojes es el momento. (P3)
+dice que $\{\hat K_0,\hat K_1,C\}$ cierran un álgebra de dimensión 3 isomorfa a $\mathfrak{so}(2,1)\cong\mathfrak{sl}(2,\mathbb
+R)$, el grupo de Lorentz en 2+1 dimensiones y el de Möbius del anillo. En ella $\hat K_0$ y $\hat K_{n/4}$ son boosts y $P$ es una
+rotación. $D_0=i\ad_{\hat K_0}$ tiene autovalores $\{0,+2\pi,-2\pi\}$, reales, y la forma de Killing tiene signatura $(+,+,-)$. El
+$2\pi$ es la rapidez por unidad de tiempo modular de Bisognano--Wichmann, y no depende de $v$. Además, cada $\hat K_j$ es
+combinación de $L_{\pm1}$ y $\bar L_{\pm1}$, sin $L_0$, de modo que cambia el nivel conforme en $\pm1$ exactamente. El signo de (P2)
+depende del convenio para el sentido del momento.
+
+En el anillo, ninguna de las tres relaciones puede ser exacta.
+
+\begin{lema}[compacidad en dimensión finita]\label{lem:compacto}
+Sea $\mathfrak g$ un espacio real de matrices hermíticas de $N\times N$ cerrado por $(X,Y)\mapsto i[X,Y]$, y $D_X=i\ad_X$ restringido a
+$\mathfrak g$. Los autovalores de $D_X$ son imaginarios puros y la forma de Killing $\kappa(X,Y)=\tr_{\mathfrak g}(D_XD_Y)$ es
+semidefinida negativa. En particular, $\mathfrak g\not\cong\mathfrak{so}(2,1)$.
+\end{lema}
+
+\begin{proof}
+$\langle Y,Z\rangle=\tr(YZ)$ es un producto escalar real definido positivo en las matrices hermíticas, y
+$\tr(i[X,Y]Z)=-\tr(Y\,i[X,Z])$, así que $D_X$ es antisimétrica respecto de él en $\mathfrak g$. Sus autovalores son imaginarios y
+$\kappa(X,X)=\tr D_X^2\le0$. En $\mathfrak{so}(2,1)$ un boost tiene $\kappa>0$.
+\end{proof}
+
+La estructura de Lorentz solo puede ser, entonces, aproximada y de baja energía: los términos que el Lema impone tienen que estar en
+los estados altos.
+
+\paragraph{Cómo se compara.} Las identidades se aplican, como vectores, a los estados bajos $\psi$ de
+$H=\sum_i(X_iX_{i+1}+Y_iY_{i+1}+\Delta Z_iZ_{i+1})$ con $E-E_0\le L\cdot2\pi v/n$, es decir, hasta $L$ niveles conformes; el
+fundamental se excluye, porque todas lo anulan. Usamos los operadores completos, sin truncar estados intermedios. Para la
+signatura, los coeficientes de $i[\hat K_0,C]$ y de $i[\hat K_1,C]$ en $\{\hat K_0,\hat K_1,C,\Id\}$ se ajustan por mínimos
+cuadrados en esos vectores, y de ellos salen la matriz de $D_0$ y la forma de Killing. Comprimir los operadores a un bloque de
+estados bajos, $V^\dagger XV$, da resultados que dependen del corte: un bloque truncado no hereda las relaciones de conmutación.
+$\Delta=1$ es el estado de $T=0$ de los datos, con $v=2\pi$; $\Delta=0$ (cadena XX, $v=4$) es un control sin operador marginal, cuyas
+correcciones son potencias de $1/n$.
+
+\paragraph{Resultados.} Con $\Delta=1$ y $\Delta=0$, en los anillos de 8, 10, 12 y 14 sitios (numérico; Tabla~\ref{tab:lorentz}):
+\begin{itemize}
+\item $\hat K_0$ es un operador escalera: aplicado al primer multiplete excitado, deja más de $0{,}999$ de su peso a un nivel conforme
+de distancia ($\pm0{,}5$ niveles).
+\item (P1) se cumple con un residuo menor que $0{,}09$ y coeficientes a menos de $0{,}013$ de los predichos, en todos los tamaños y
+cortes.
+\item (P3) en los primarios ($L=0{,}6$): el ajuste cierra con un residuo menor que $0{,}11$, la signatura es $(+,+,-)$ y el autovalor
+positivo de $D_0$ es real y tiende a $2\pi$. $n^2(1-\lambda_0/2\pi)$ está entre $23{,}6$ y $23{,}8$ con $\Delta=1$ y entre $15{,}8$ y
+$16{,}0$ con $\Delta=0$: la corrección es $c/n^2$, con $c$ constante a un 1\,\% en los cuatro tamaños. El coeficiente de
+$\hat K_1$ en $i[\hat K_0,C]$ tiende a $4\pi^2$.
+\item (P2) con $L=1{,}1$: el cociente entre el coeficiente ajustado de $P$ y $2\pi n\sin\theta_1$ tiende a 1 en valor absoluto, con
+un residuo menor que $0{,}10$.
+\item Al subir $L$, el álgebra ajustada pasa a ser compacta, como exige el Lema~\ref{lem:compacto}. El mayor corte con signatura
+$(+,+,-)$ y autovalor real sube con $n$: $L=0{,}6$, $1{,}6$, $1{,}6$ y $2{,}1$ con $\Delta=1$, y $1{,}1$, $1{,}6$, $1{,}6$ y $2{,}1$ con
+$\Delta=0$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Álgebra de los relojes de las mitades del anillo en el fundamental de $H$. $\lambda_0$: autovalor positivo de
+$D_0=i\ad_{\hat K_0}$ ajustado en los primarios (predicción $2\pi$); $a_1$: coeficiente de $\hat K_1$ en $i[\hat K_0,C]$ sobre
+$4\pi^2$ (predicción 1); $|c_P|$: cociente de (P2) con $L=1{,}1$ (predicción 1).}\label{tab:lorentz}
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+& \multicolumn{4}{c}{$\Delta=1$ (Heisenberg)} & \multicolumn{4}{c}{$\Delta=0$ (XX)}\\
+$n$ & $\lambda_0/2\pi$ & $n^2(1-\lambda_0/2\pi)$ & $a_1$ & $|c_P|$ & $\lambda_0/2\pi$ & $n^2(1-\lambda_0/2\pi)$ & $a_1$ & $|c_P|$\\
+\midrule
+$8$ & $0{,}631$ & $23{,}6$ & $0{,}398$ & $0{,}672$ & $0{,}750$ & $16{,}0$ & $0{,}563$ & $0{,}796$\\
+$10$ & $0{,}763$ & $23{,}7$ & $0{,}583$ & $0{,}798$ & $0{,}841$ & $15{,}9$ & $0{,}707$ & $0{,}878$\\
+$12$ & $0{,}835$ & $23{,}7$ & $0{,}697$ & $0{,}867$ & $0{,}890$ & $15{,}9$ & $0{,}792$ & $0{,}921$\\
+$14$ & $0{,}879$ & $23{,}8$ & $0{,}772$ & $0{,}907$ & $0{,}919$ & $15{,}8$ & $0{,}845$ & $0{,}945$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Control térmico.} Con $\hat K_j$ formado con el $\rho_G$ de los datos y las mismas comparaciones:
+\begin{itemize}
+\item A $0{,}5\,\vmax$ ($b=0{,}28$), el régimen de la sección~\ref{sec:flecha}, no hay plano: el residuo de (P1) es $0{,}99$ con $n=10$
+y 12. El álgebra ajustada es compacta y $\hat K_0$ ya no es un operador escalera (peso $0{,}71$ con $n=12$).
+\item A $0{,}99\,\vmax$ el caso es intermedio y empeora con $n$: residuo de (P1) $0{,}25$ y $0{,}36$, y $\lambda_0/2\pi=0{,}664$ y $0{,}692$,
+por debajo de los de $T=0$ (numérico).
+\end{itemize}
+Es lo esperable: un estado térmico elige un sistema de referencia en reposo.
+
+\paragraph{Lectura.} En el estado crítico, los relojes de los observadores no conmutan, y lo que no conmuta es el momento: dos
+relojes desplazados un sitio difieren en una traslación. Juntos generan, a baja energía, el grupo de Lorentz de 2+1 dimensiones,
+con la rapidez de Bisognano--Wichmann. Hay dos límites (interpretación):
+\begin{itemize}
+\item La estructura vive en una ventana de energía que crece con $n$. Por el Lema~\ref{lem:compacto}, en dimensión finita no puede
+extenderse a todo el espectro.
+\item No es una propiedad de los datos, sino del régimen crítico. En el régimen en que la sección~\ref{sec:flecha} estudia la
+flecha no hay invariancia de Lorentz que ver: los relojes son los de un sistema en reposo.
+\end{itemize}
 
 %=====================================================================
 \section{La flecha}\label{sec:flecha}
@@ -1254,7 +1379,8 @@ alineados también por $P$ (Lemas~\ref{lem:maxent} y~\ref{lem:simetrias}). La lo
 ---exactamente para el $K$ global, aproximadamente para los $K_A$, que tienen colas de largo alcance pequeñas---, de modo que la
 geometría es una salida (Proposición~\ref{prop:soporte}, Corolario~\ref{cor:distancia}); un lapso de tipo Bisognano--Wichmann (numérico); relojes que se
 relacionan arista a arista, por medias geométricas del lapso en la parte de primeros vecinos de los $K_A$ (isótropa), y no por un factor
-global ni por un cociclo pequeño (Corolario~\ref{cor:geometrica}, Lema~\ref{lem:cociclo}); y ningún sentido del tiempo (Proposición~\ref{prop:simetria}).
+global ni por un cociclo pequeño (Corolario~\ref{cor:geometrica}, Lema~\ref{lem:cociclo}); en el estado crítico, relojes
+completos que generan a baja energía el álgebra de Lorentz de 2+1 dimensiones (numérico; sección~\ref{sec:lorentz}); y ningún sentido del tiempo (Proposición~\ref{prop:simetria}).
 \item \ref{P:memoria}: una flecha cuyo sentido es el de la composición y no el del reloj (Proposición~\ref{prop:olvido}), con
 saltos pares en $\tau$ en todos los pasos (Corolario~\ref{cor:par}), cuyo ritmo instantáneo es la información de Fisher del reloj fuera de la memoria (Proposición~\ref{prop:fisher}), que exige una
 granularidad finita (Corolario~\ref{cor:zeno}). Con la memoria local, el primer paso olvida de golpe la correlación con el
@@ -1305,6 +1431,8 @@ finito de comprobaciones poliédricas (Proposición~\ref{prop:caras}); en el ani
 con ayuda de las simetrías de los datos (Proposición~\ref{prop:certificado}). Faltan otros tamaños y datos con holonomía, donde hay menos
 simetrías y el certificado es más caro. Falta también excluir puntos límite resonantes con pasos mayores, como
 $\tau=1$, donde la convergencia solo es numérica.
+\item El álgebra de Lorentz de los relojes (sección~\ref{sec:lorentz}): el valor de las constantes de $c/n^2$, cómo crece con $n$ la
+ventana de energía en que vale, y si sobrevive algo de ella con regiones que no sean mitades o a temperatura finita con $b$ del orden de $n$.
 \item Grafos que no sean anillos, y tamaños mayores que 12 sitios para el efecto de la holonomía en el ritmo
 (apéndice~\ref{sec:holonomia-flecha}).
 \end{itemize}
@@ -1328,6 +1456,9 @@ Lapso de Bisognano--Wichmann y térmico & marco conocido; comprobación numéric
 Llegadas y tiempo óptico; relojes de dos observadores & numérico, anillo de 12\\
 Primer orden con Jacobsthal; relojes por medias geométricas (Proposición~\ref{prop:jacobsthal}, Corolario~\ref{cor:geometrica}) & demostrado para $K_A$ isótropo de primeros vecinos; con $K_A$ completo, numérico y solo en una ventana de $\eta$\\
 Horquilla del cociclo (Lema~\ref{lem:cociclo}); sin cota superior & demostrado; sin cota, numérico\\
+Relojes completos de las mitades en el estado crítico: plano, conmutador $\propto P$, $\mathfrak{so}(2,1)$ con rapidez $2\pi$
+(sección~\ref{sec:lorentz}) & marco conocido (teoría conforme); numérico, $n=8$ a 14, correcciones $1/n^2$\\
+Sin $\mathfrak{so}(2,1)$ exacta en dimensión finita (Lema~\ref{lem:compacto}) & demostrado\\
 Sin memoria no hay flecha; $S_{A_1}(s)$ par & demostrado; mínimo en $s=0$, numérico\\
 Olvido: $\Delta S=D\ge0$, mismo sentido con $\pm\tau$ (Proposición~\ref{prop:olvido}) & demostrado\\
 $\Delta S=\frac12\tau^2g_\perp+O(\tau^3)$; $O(\tau^4)$ con $\Tinv$ (Proposición~\ref{prop:fisher}) & demostrado; numérico $n=8$, 10, 12\\
@@ -1657,6 +1788,8 @@ Guion & Sección & Datos (en \texttt{data/})\\
 \fich{relojes_observadores.py} & \ref{sec:sinflecha-reloj}, \ref{sec:conos}, \ref{sec:lapso}, \ref{sec:flecha} &
 \fich{relojes_observadores_{rindler,termico,asimetria,paridad,distancia}_n*.csv}\\
 \fich{relojes_cociclo.py} & \ref{sec:relojes} (horquilla) & en pantalla\\
+\fich{inclusiones_modulares.py} & \ref{sec:lorentz}, Tabla~\ref{tab:lorentz} & \fich{inclusiones_modulares_{T0,T0_D0}_n{8,10,12,14}.csv},
+\fich{inclusiones_modulares_{f0.99,f0.5}_n{10,12}.csv}\\
 \fich{lapso_flujo_temperatura.py} & \ref{sec:holonomia-reloj} & \fich{lapso_flujo_temperatura_n{10,12}.csv}\\
 \fich{markov_pegado.py} (modo \texttt{limpio}) & \ref{sec:holonomia-reloj} & \fich{markov_limpio_n{10,12,14}.csv}\\
 \fich{olvido.py} & \ref{sec:numeros-flecha} & \fich{olvido_n10.csv}, \fich{olvido_n10_largo.csv}\\
@@ -1705,6 +1838,14 @@ A.~Connes, Une classification des facteurs de type III, Ann.\ Sci.\ \'Ec.\ Norm.
 \bibitem{bisognano}
 J.~J. Bisognano y E.~H. Wichmann, On the duality condition for a Hermitian scalar field, J.\ Math.\ Phys.\ \textbf{16}, 985
 (1975), doi:10.1063/1.522605.
+
+\bibitem{hislop}
+P.~D. Hislop y R.~Longo, Modular structure of the local algebras associated with the free massless scalar field theory,
+Commun.\ Math.\ Phys.\ \textbf{84}, 71 (1982).
+
+\bibitem{bgl}
+R.~Brunetti, D.~Guido y R.~Longo, Modular structure and duality in conformal quantum field theory, Commun.\ Math.\ Phys.\
+\textbf{156}, 201 (1993).
 
 \bibitem{lieb}
 E.~H. Lieb y D.~W. Robinson, The finite group velocity of quantum spin systems, Commun.\ Math.\ Phys.\ \textbf{28}, 251 (1972),

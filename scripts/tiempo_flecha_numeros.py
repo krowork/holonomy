@@ -44,7 +44,8 @@ OTROS = {
     "0,04": "umbral del frente de modular_frente.py (0,2 al cuadrado)",
     "2,107": "b del estado de 0,99 vmax del anillo de 12, parámetro de relojes_geometrica.py",
     "0,277": "b del estado de 0,5 vmax (parámetro de relojes_geometrica.py) y lapso central de la Tabla tab:lapsos",
-    "10,12": "lista n = 10, 12, no es un dato",
+    "10,12": "lista n = 10, 12, no es un dato", "12,14": "nombre de fichero inclusiones_modulares_*_n{8,10,12,14}.csv",
+    "1,6": "corte L de inclusiones_modulares.py (comprobado como ventana)", "2,1": "corte L de inclusiones_modulares.py (comprobado como ventana)",
     "1,3": "extremo inferior del intervalo de c (comprobado como mínimo)",
     "2,3": "horas de olvido_fisher.py con n = 12 (tiempo medido, no un dato)",
     "99,5": "cota de la parte de primeros vecinos (comprobada como mínimo de NN)",
@@ -557,6 +558,58 @@ def main():
         chk.check(ce[k] == v and str(v) in s, f"certificado: {k} = {ce[k]:.0f} ({v} en el texto)")
     er = {r["magnitud"]: float(r["valor"]) for r in leer("reloj_certificado_error_resumen_n8.csv")}
     chk.check(abs(er["correccion_max"] - ce["correccion_max"]) < 1e-15, "corrección máxima: la misma en los dos CSV")
+
+    # --- §3.6: álgebra de los relojes (inclusiones_modulares.py)
+    def im(nombre):
+        return {(r["caso"], r["magnitud"]): float(r["valor"]) for r in leer(f"inclusiones_modulares_{nombre}.csv")}
+    dos_pi = 2 * np.pi
+    p1r, p1c, p3r, p2r, esc = [], [], [], [], []
+    for t, ns_txt in (("T0", {8: ("0,631", "23,6", "0,398", "0,672", "0,6"), 10: ("0,763", "23,7", "0,583", "0,798", "1,6"),
+                              12: ("0,835", "23,7", "0,697", "0,867", "1,6"), 14: ("0,879", "23,8", "0,772", "0,907", "2,1")}),
+                      ("T0_D0", {8: ("0,750", "16,0", "0,563", "0,796", "1,1"), 10: ("0,841", "15,9", "0,707", "0,878", "1,6"),
+                                 12: ("0,890", "15,9", "0,792", "0,921", "1,6"), 14: ("0,919", "15,8", "0,845", "0,945", "2,1")})):
+        nn2 = []
+        for n, (tev, tn2, ta1, tp, tL) in ns_txt.items():
+            d = im(f"{t}_n{n}")
+            casos = sorted({k[0] for k in d if k[0].startswith("L=")}, key=lambda x: float(x[2:]))
+            ev = d[("L=0.6", "P3_ev0_max_re")] / dos_pi
+            c(tev, ev, f"{t}, n = {n}: lambda_0 / 2 pi")
+            c(tn2, n * n * (1 - ev), f"{t}, n = {n}: n^2 (1 - lambda_0 / 2 pi)")
+            nn2.append(n * n * (1 - ev))
+            c(ta1, d[("L=0.6", "P3_a0_Kh1_sobre_4pi2")], f"{t}, n = {n}: a_1")
+            c(tp, -d[("L=1.1", "P2_cociente")], f"{t}, n = {n}: |c_P|")
+            chk.check(d[("L=1.1", "P2_cociente")] < 0, f"{t}, n = {n}: signo de c_P negativo con el convenio del guion")
+            # D1: espejo de D0, (a1_Kh0, a1_Kh1) / (-1, cos th1) igual a a0_Kh1
+            th1 = 2 * np.pi / n
+            chk.check(abs(d[("L=0.6", "P3_a1_Kh0_sobre_4pi2")] / -1 - d[("L=0.6", "P3_a0_Kh1_sobre_4pi2")]) < 1e-6
+                      and abs(d[("L=0.6", "P3_a1_Kh1_sobre_4pi2")] / np.cos(th1) - d[("L=0.6", "P3_a0_Kh0_sobre_4pi2")] / -np.cos(th1)) < 1e-6,
+                      f"{t}, n = {n}: i[Kh_1, C] es el espejo de i[Kh_0, C]")
+            chk.check(d[("L=0.6", "P3_killing_pos")] == 2 and d[("L=0.6", "P3_killing_neg")] == 1
+                      and d[("L=0.6", "P3_ev0_max_im")] < 1e-9, f"{t}, n = {n}: signatura (+,+,-) y autovalor real en los primarios")
+            lor = [x for x in casos if d[(x, "P3_killing_pos")] == 2 and d[(x, "P3_ev0_max_im")] < 1e-9]
+            c(tL, float(lor[-1][2:]), f"{t}, n = {n}: mayor corte L con signatura de Lorentz")
+            chk.check(all(x in lor for x in casos[:casos.index(lor[-1]) + 1]), f"{t}, n = {n}: la ventana de Lorentz es un intervalo")
+            chk.check(d[(casos[-1], "P3_killing_pos")] == 0, f"{t}, n = {n}: con el mayor corte el álgebra es compacta")
+            p1r += [d[(x, "P1_residuo_max")] for x in casos]; p1c += [d[(x, "P1_desv_coef_max")] for x in casos]
+            p3r.append(d[("L=0.6", "P3_residuo_D0C")]); p2r.append(d[("L=1.1", "P2_residuo")])
+            esc.append(d[("estado", "escalera_peso_min")])
+        lo, hi = ("23,6", "23,8") if t == "T0" else ("15,8", "16,0")
+        c(lo, min(nn2), f"{t}: mínimo de n^2 (1 - lambda_0 / 2 pi)"); c(hi, max(nn2), f"{t}: máximo")
+        chk.check(max(nn2) / min(nn2) - 1 < 0.0105, f"{t}: n^2 (1 - lambda_0/2pi) constante a un 1 % ({max(nn2)/min(nn2)-1:.4f})")
+    cota("0,09", max(p1r), "P1: residuo máximo")
+    cota("0,013", max(p1c), "P1: desviación máxima de los coeficientes")
+    cota("0,11", max(p3r), "P3: residuo máximo del ajuste en los primarios")
+    cota("0,10", max(p2r), "P2: residuo máximo con L = 1,1")
+    cota("0,999", min(esc), "escalera: peso mínimo a un nivel", menor=False)
+    for n in (10, 12):
+        d5, d99 = im(f"f0.5_n{n}"), im(f"f0.99_n{n}")
+        c("0,28", d5[("estado", "b")], f"b a 0,5 vmax, n = {n}")
+        c("0,99", d5[("L=0.6", "P1_residuo_max")], f"0,5 vmax, n = {n}: residuo de P1")
+        chk.check(all(d5[(x, "P3_killing_pos")] == 0 for x in ("L=0.6", "L=1.1")), f"0,5 vmax, n = {n}: álgebra compacta")
+        c({10: "0,25", 12: "0,36"}[n], d99[("L=0.6", "P1_residuo_max")], f"0,99 vmax, n = {n}: residuo de P1")
+        c({10: "0,664", 12: "0,692"}[n], d99[("L=0.6", "P3_ev0_max_re")] / dos_pi, f"0,99 vmax, n = {n}: lambda_0 / 2 pi")
+        chk.check(d99[("L=0.6", "P3_ev0_max_re")] < im(f"T0_n{n}")[("L=0.6", "P3_ev0_max_re")], f"0,99 vmax, n = {n}: por debajo de T = 0")
+    c("0,71", im("f0.5_n12")[("estado", "escalera_peso_min")], "0,5 vmax, n = 12: peso de la escalera")
 
     # --- cobertura
     faltan = sorted(set(en_tex) - vistas - set(OTROS))
